@@ -1,0 +1,27 @@
+.sidebarProfileBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5% 0% 10% 1%;
+  border-bottom: 1px solid white;
+}
+.sidebarProfileBoxInner {
+  width: 49%;
+  height: 49%;
+  border-radius: 100%;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sidebarProfileBoxInner img {
+  width: 130%;
+  height: 130%;
+}
+
+.sidebarbuttonbox {
+  padding: 20px 0px 20px 20px;
+}
+
+
+

@@ -1,0 +1,50 @@
+{
+    "LOGIN":"Login",
+    "EMAIL":"Email",
+    "FORGOT_PASSWORD" :"Forgot password?",
+    "ENTER":"Enter",
+    "PASSWORD":"Password",
+    "PRIVACY_POLICY": "Privacy Policy",
+    "TERMS_CONDITIONS": "Terms & Conditions",
+    "ALL_RIGHTS_RESERVED_SWIFTVAN":"All Rights Reserved © SwiftVan",
+    "COPY_RIGHT_DATE":"2024",
+    "LOGIN_SUCCESSFULLY":"Logged in succesfully.",
+
+    "CURRENT_JOB":"Current Job",
+    "DASHBOARD":"Dashboard",
+    "USER":"User",
+    "JOBS":"Jobs",
+    "CATEGORY":"Category",
+    "B2B_enquiry":"B2B enquiry",
+    "METADATA":"Metadata",
+    "LIVE_CHAT":"Live chat",
+    "SUPPORT":"Support",
+    "COMMISSION":"Commission",
+    "BROADCASTING":"Broadcasting",
+
+    "SOURCE_LOCATION":"Source Location",
+    "DESTINATION_LOCATION":"Destination Location",
+    "CUSTOMER":"Customer",
+    "DRIVER":"Driver",
+    "DATE":"Date",
+    "PAYMENT_STATUS":"Payment Status",
+    "STOPS":"Stops",
+    "STATUS":"Status",
+    "CATEGORYTABLE":"Category",
+    "AMOUNT":"Amount",
+    "ACTION":"Action",
+
+    "PLEASE_ENTER_EMAIL": "Please enter email address.",
+    "EMAIL_MUST_BE_5_CHARACTER": "Email must be at least 5 characters.",
+    "EMAIL_NOT_LESS_THAN_100_CHARACTER": "Email must be less than 100 characters.",
+    "PLEASE_PROVIDE_A_VALID_EMAIL_ADDRESS": "Please provide a valid email address.",
+  
+
+    "ENTER_PASSWORD": "Please enter password.",
+    "PASSWORD_MUST_6_CH": "Password must be at least 6 characters.",
+    "PASSWORD_NOT_MORE_THAN_12_CH": "Password must be less than 12 characters.",
+    "PASSWORD_MUST_CONTAIN": "Password, one uppercase letter, special character and digit",
+    "PASSWORD_NOT_MATCHED": "Password not matched."
+
+
+}

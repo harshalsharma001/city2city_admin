@@ -1,0 +1,90 @@
+.dashboardCard {
+  width: 100%;
+}
+
+.dashboardCardInner {
+  width: 100%;
+  border-radius: 15px;
+  background: #2fc2fe;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  padding: 20px 0px;
+  margin-bottom: 30px;
+}
+
+.dashboardCardInner span {
+  width: 80px;
+  height: 75px;
+  margin-bottom: 18px;
+}
+
+.dashboardCardInner h1 {
+  color: #fff;
+  text-align: center;
+  font-family: Inter;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.dashboardCardInner p {
+  color: #fff;
+  text-align: center;
+  font-family: Inter;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  margin: 0px;
+}
+
+.tableDate {
+  color: #000000 !important;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tableCategory {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+  color: #202020;
+}
+
+.tableAmount {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+}
+
+.tableStatus {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tableStops {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.tableDrr {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+  color: #202020;
+  width: 265px;
+}
+
+@media (max-width: 375px) {
+  .dashboardCardInner {
+    margin-bottom: 15px;
+  }
+}
