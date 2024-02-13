@@ -68,20 +68,6 @@
   font-weight: 500;
 }
 
-.tableStops {
-  font-family: Inter;
-  font-size: 15px;
-  font-weight: 500;
-  color: #333333;
-}
-
-.tableDrr {
-  font-family: Inter;
-  font-size: 14px;
-  font-weight: 400;
-  color: #202020;
-  width: 265px;
-}
 
 @media (max-width: 375px) {
   .dashboardCardInner {

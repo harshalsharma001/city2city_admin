@@ -9,6 +9,7 @@
     "ALL_RIGHTS_RESERVED_SWIFTVAN":"All Rights Reserved © SwiftVan",
     "COPY_RIGHT_DATE":"2024",
     "LOGIN_SUCCESSFULLY":"Logged in succesfully.",
+    
 
     "CURRENT_JOB":"Current Job",
     "DASHBOARD":"Dashboard",
@@ -44,7 +45,35 @@
     "PASSWORD_MUST_6_CH": "Password must be at least 6 characters.",
     "PASSWORD_NOT_MORE_THAN_12_CH": "Password must be less than 12 characters.",
     "PASSWORD_MUST_CONTAIN": "Password, one uppercase letter, special character and digit",
-    "PASSWORD_NOT_MATCHED": "Password not matched."
+    "PASSWORD_NOT_MATCHED": "Password not matched.",
+
+
+    "JOB_LIST":"Job List",
+    "SEARCH_BY_NAME_EMAIL":"Search by name, email...",
+    "IMG":"Img",
+    "CONTACT_NUMBER":"Contact Number",
+    "VIEW":"View",
+    "USER_DETAILS":"User Details",
+    "USER_NAME":"Jeremy Renne",
+    "USER_EMAIL":"jeremy.renner@gmail.com",
+    "USER_CONTACT":"+44 686 566 4215",
+    "SELECT_DATE":"Select Date",
+    "SELECT_STATUS":"Select Status",
+    "SELECT_PAYMENT_STATUS":"Select Payment Status",
+    "SELECT_CATEGORY":"Select Category",
+    "APPLY_FILTER":"Apply Filter",
+    "RESET":"Reset",
+    "RATING":"Rating",
+    "SELECT_RATING":"Select rating",
+    "DOCUMENT_VERIFICATION":"Document Verification",
+    "SELECT":"Select",
+
+    "DRIVER_DETAILS":"Driver Details"
+
+
+
+
+
 
 
 }

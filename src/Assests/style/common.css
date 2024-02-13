@@ -23,11 +23,6 @@
   box-shadow: unset !important;
 }
 
-@media (max-width: 991px) {
-  .navbar-collapse {
-    display: none;
-  }
-}
 @media (max-width: 425px) {
   .headersection .navbar-brand img {
     width: 115px;
@@ -47,7 +42,7 @@
   color: white !important;
 }
 
-.footerSection .navbar-nav{
+.footerSection .navbar-nav {
   flex-direction: row;
   flex-wrap: wrap;
 }
@@ -90,18 +85,6 @@
   padding: 30px;
 }
 
-@media (max-width: 375px) {
-  .adminPageInner_heading {
-    padding: 15px;
-  }
-  .dashboard_dashboard_card_inner {
-    margin-bottom: 15px;
-  }
-  .headersection nav {
-    padding: 0px 15px;
-  }
-}
-
 /* -----dashboard--table-------- */
 .tableMainSection {
   width: 100%;
@@ -110,6 +93,7 @@
   border: 1px solid #8b8b8b;
   border-radius: 10px;
   overflow: hidden;
+  box-shadow: 0px 0px 4px 0px #00000026;
 }
 .tableMainInner h2 {
   font-family: Inter;
@@ -119,14 +103,11 @@
   margin-bottom: 0px;
   color: #000000;
 }
-.tableResponsive th {
+/* .tableThBg {
   background: #555555;
-  color: white;
-  border: none;
-  height: 48px;
-}
+} */
 
-.tableResponsive .tableDashtd {
+.DashboardTableInner .tableDashtd {
   font-family: Inter;
   font-size: 14px;
   font-weight: 400;
@@ -134,15 +115,15 @@
   height: 48px;
 }
 
-.tableResponsive .tablethleft {
+.DashboardTableInner .tablethleft {
   border-top-left-radius: 10px;
 }
 
-.tableResponsive .tablethRight {
+.DashboardTableInner .tablethRight {
   border-top-right-radius: 10px;
 }
 
-.tableMainSection table {
+.tableMainSection .tabledashboard {
   width: 100%;
   overflow-y: scroll !important;
   width: max-content;
@@ -166,8 +147,20 @@
   border-radius: 9px;
 }
 
-.tableMainSection .dashboardTdSource {
+.dashboardTdSource {
   width: 265px;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+  color: #202020;
+  width: 265px;
+}
+
+.tableTdStops {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333333;
 }
 
 /* --------Pagination-------- */
@@ -232,15 +225,15 @@
   color: #0094f6;
 }
 
-.sidebarSection .activeClicked .gmeTLe.active {
+.sidebar-content .activeClicked .gmeTLe.active {
   color: #0094f6;
 }
 
-.sidebarSection .hQSxZz {
+.sidebar-content .hQSxZz {
   margin: 10px 0px 10px 15px;
 }
 
-.sidebarSection .gmeTLe.toggled {
+.sidebar-content .gmeTLe.toggled {
   -webkit-box-pack: center;
   justify-content: center;
   border-radius: 100%;
@@ -251,7 +244,7 @@
   align-items: center;
 }
 
-.sidebarSection .gmeTLe .side-icon {
+.sidebar-content .gmeTLe .side-icon {
   margin-right: 15px;
   width: 30px;
   font-size: 19px;
@@ -286,7 +279,7 @@
   border-radius: 100%;
 }
 
-.sidebar-content .cvIITU {
+.sidebar-content .sidebarAction {
   padding: 0px 2px !important;
 }
 
@@ -295,7 +288,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
   flex-wrap: wrap;
 }
 .topSearchSectionInner h1 {
@@ -303,6 +295,7 @@
   font-size: 30px;
   font-weight: 600;
   color: #333333;
+  margin-bottom: 15px;
 }
 .topSearchMain {
   border: 1px solid #d4d4d4;
@@ -312,11 +305,13 @@
   align-items: center;
   padding: 5px 5px 5px 15px;
   background: #f3f3f3;
+  margin-bottom: 15px;
 }
 
 .topSearchMain .form-control {
   border: none;
   background: #f3f3f3;
+  width: 375px;
 }
 .topSearchMain .form-control::placeholder {
   font-family: Inter;
@@ -327,4 +322,346 @@
 
 .form-control:focus {
   box-shadow: none;
+}
+
+/* -----user-table---- */
+.UserTableInner {
+  margin-bottom: 50px;
+}
+
+/* table-comman--- */
+.tableMainInner .tableThBg {
+  background: #555555;
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  height: 48px;
+}
+.tableMainInner .tableTdText {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+  color: #202020;
+}
+
+/* --------userDetails----- */
+.userDetailsBackBtn {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.userDetailsBackBtn a {
+  text-decoration: none;
+}
+.userDetailsBackBtn a svg {
+  width: 50px;
+  height: 50px;
+}
+.userDetailsBackBtn h1 {
+  font-family: Inter;
+  font-size: 30px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 0px;
+  margin-left: 12px;
+}
+
+/* ----userDetailsProfile---- */
+.userDetailsProfile {
+  position: relative;
+  height: 100%;
+  padding: 110px 0px 0px 0px;
+  margin-bottom: 25px;
+}
+
+.userDetailsProfileInner {
+  background-color: #f7f7f7;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 120px 0px 25px 0px;
+  border-radius: 6px;
+  box-shadow: 0px 0px 4px 0px #00000040;
+}
+.userDetailsProfileInner .userDetailsProfileImg {
+  width: 200px;
+  height: 200px;
+  border-radius: 100%;
+  background: linear-gradient(88.85deg, #4770eb 0.73%, #6931df 99.01%);
+  position: absolute;
+  top: 0px;
+  background-image: url(../Images/UserDetailsimage.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* .userDetailsProfileImg img{
+  width: 200px;
+  height: 200px;
+  background-position: center;
+  background-size: cover;
+
+} */
+
+.userDetailsProfileInner h1 {
+  font-family: Inter;
+  font-size: 43px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 10px;
+}
+.userDetailsProfileInner p {
+  font-family: Inter;
+  font-size: 22px;
+  font-weight: 400;
+  color: #626262;
+  margin-bottom: 10px;
+}
+.userDetailsProfileInner h5 {
+  font-family: Inter;
+  font-size: 22px;
+  font-weight: 500;
+  color: #0f7dff;
+  margin-bottom: 0px;
+}
+
+.userDetailMain .topSearchSectionInner h1 {
+  font-family: Inter;
+  font-size: 20px;
+  font-weight: 500;
+  color: #0f7dff;
+}
+
+/* ----userDetailsdropdown----- */
+
+.UserDetailDropMenu {
+  background-color: #d7d7d7;
+  border-radius: 6px;
+  border: 0.6px solid #d7d7d7;
+  padding: 20px 20px 10px 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(0deg, #f4f4f4, #d7d7d7);
+}
+
+.userDetailsBtn {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+}
+
+.inputDrop {
+  height: 45px;
+  font-family: "Inter";
+  font-size: 13px;
+  font-weight: 400;
+  background-size: auto;
+  border-radius: 4px;
+  color: #757575;
+  background-image: url(../Images/drop_Down_Arrow_icon.png);
+  border: 0.8px solid #d0d0d0;
+}
+
+.DateIcon {
+  background-size: auto;
+  background-image: url(../Images/dateIcon.png);
+}
+
+.UserDetailDropMenu .form-Label {
+  font-family: "Inter";
+  font-size: 15px;
+  font-weight: 500;
+  color: #000000;
+}
+.filterBtn {
+  background: #0094f6;
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  color: #ffffff;
+  padding: 9px 22px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  border: 0.8px solid #0094f6;
+}
+.resetBtn {
+  color: #0094f6;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 7px 38px;
+  border-radius: 3px;
+  border: 0.8px solid #0094f6;
+}
+
+.userDetailMain .topSearchSectionInner h1 {
+  margin-bottom: 20px;
+}
+.userDetailMain .topSearchMain {
+  margin-bottom: 20px;
+}
+
+/* -----driver---- */
+.userDetailsBtn {
+  display: flex;
+  align-items: end;
+  flex-direction: column;
+}
+
+.driverMainSection .UserTableInner {
+  margin-bottom: 10px;
+}
+
+/* -----driverDetails----  */
+
+.userDetailsTabsMain .nav.nav-tabs.nav-justified {
+  padding: 8px 0px;
+  border: 1px solid #cfcfcf;
+  border-radius: 5px;
+}
+
+.userDetailsTabsMain .nav-tabs .nav-link {
+  border-right: 1px solid #555555;
+  padding: 0px;
+  border-top-right-radius: 0px;
+  border-top: 0px;
+  font-family: Inter;
+  font-size: 18px;
+  font-weight: 500;
+  color: #555555;
+  border-bottom: none;
+}
+.userDetailsTabsMain .nav-tabs .nav-link.active {
+  color: #0094f6;
+}
+.userDetailsTabsMain button#justify-tab-example-tab-Review {
+  border-right: none;
+}
+.driverDetailsMainSection .textDescription {
+  font-family: Inter;
+  font-size: 10px;
+  font-weight: 400;
+  color: #343434;
+}
+.vehicleInfoheight {
+  height: 70px;
+}
+
+/* -----driverDetaildCategory--- */
+.driverDetaildCategory .nav-fill .nav-item .nav-link {
+  border-radius: 6px;
+  font-family: Inter;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 12px;
+ width: inherit;
+ box-shadow: 0px 0px 4px 0px #00000040;
+ background-color: #F7F7F7;
+
+}
+@media (max-width: 991px) {
+  .navbar-collapse {
+    display: none;
+  }
+  .userDetailsBtn {
+    align-items: start;
+  }
+  .topSearchSectionInner {
+    display: initial;
+  }
+  .topSearchMain {
+    justify-content: flex-start;
+  }
+  .topSearchMain .form-control {
+    width: 100%;
+  }
+  .driverDetaildCategory .nav-fill .nav-item .nav-link {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 775px) {
+  .topSearchMain .form-control {
+    width: 100%;
+  }
+  .userDetailsProfileInner .userDetailsProfileImg {
+    width: 175px;
+    height: 175px;
+  }
+  .topSearchSectionInner h1 {
+    font-size: 27px;
+  }
+  .userDetailsProfileInner {
+    padding: 80px 0px 25px 0px;
+  }
+  .userDetailsProfileInner h1 {
+    font-size: 34px;
+  }
+
+  .userDetailsProfileInner p {
+    font-size: 17px;
+  }
+  .userDetailsProfileInner h5 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 425px) {
+  .userDetailsProfileInner .userDetailsProfileImg {
+    width: 106px;
+    height: 106px;
+  }
+  .topSearchSectionInner h1 {
+    font-size: 23px;
+  }
+  .userDetailsProfile {
+    padding: 56px 0px 0px 0px;
+  }
+  .userDetailsProfileInner {
+    padding: 63px 0px 25px 0px;
+  }
+  .userDetailsProfileInner h1 {
+    font-size: 25px;
+  }
+  .userDetailsProfileInner p {
+    font-size: 13px;
+  }
+  .userDetailsProfileInner h5 {
+    font-size: 15px;
+  }
+  .userDetailsBackBtn a svg {
+    width: 44px;
+    height: 44px;
+  }
+  .userDetailsBackBtn h1 {
+    font-size: 25px;
+  }
+  .userDetailsTabsMain .nav.nav-tabs.nav-justified {
+    flex-direction: column;
+  }
+  .driverDetaildCategory .nav-fill .nav-item .nav-link {
+    font-size: 12px;
+  }
+}
+
+
+
+@media (max-width: 375px) {
+  .adminPageInner_heading {
+    padding: 15px;
+  }
+  .dashboard_dashboard_card_inner {
+    margin-bottom: 15px;
+  }
+  .headersection nav {
+    padding: 0px 15px;
+  }
 }

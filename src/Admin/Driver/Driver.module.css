@@ -1,0 +1,29 @@
+
+.tabline{
+    width: 1px;
+    height: 10px;
+    background-color: black;
+}
+
+.driverDetailsDate{
+    height: 45px;
+    font-family: "Inter";
+    font-size: 13px;
+    font-weight: 400;
+    background-size: auto;
+    border-radius: 4px;
+    color: #757575;
+    background-repeat: no-repeat;
+    background-position: 90%;
+    /* background-image: url(../../Assests/Images/uiw_date.png); */
+    border: 0.8px solid #d0d0d0;
+    z-index: 1;
+}
+@media (max-width: 1200px) {
+    .colRemoveResponsive{
+     display: none;
+    }
+    .userDetailsBtn{
+        text-align: start;
+    }
+}

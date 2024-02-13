@@ -33,12 +33,12 @@ const Sidebar = () => {
             </div>
           </div>
           <CDBSidebarMenu>
-            <NavLink exact to="/dashboard" activeClassName="activeClicked">
+            <NavLink  to="/dashboard" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className="gmeTLe " role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -57,12 +57,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/user" activeClassName="activeClicked">
+            <NavLink  to="/user"  >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -81,12 +81,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/driver" activeClassName="activeClicked">
+            <NavLink  to="/driver" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -96,8 +96,8 @@ const Sidebar = () => {
                       fill="none"
                     >
                       <path
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
                         d="M9.37496 5.9375C9.37496 5.66437 12.1975 3.75 15 3.75C17.8025 3.75 20.625 5.66437 20.625 5.9375C20.625 6.9125 20.5212 7.49 20.4337 7.80438C20.3756 8.01063 20.1825 8.125 19.9681 8.125H10.0318C9.81746 8.125 9.62434 8.01063 9.56621 7.80438C9.47871 7.49 9.37496 6.9125 9.37496 5.9375ZM14.0625 5.625C13.8967 5.625 13.7377 5.69085 13.6205 5.80806C13.5033 5.92527 13.4375 6.08424 13.4375 6.25C13.4375 6.41576 13.5033 6.57473 13.6205 6.69194C13.7377 6.80915 13.8967 6.875 14.0625 6.875H15.9375C16.1032 6.875 16.2622 6.80915 16.3794 6.69194C16.4966 6.57473 16.5625 6.41576 16.5625 6.25C16.5625 6.08424 16.4966 5.92527 16.3794 5.80806C16.2622 5.69085 16.1032 5.625 15.9375 5.625H14.0625ZM10.0237 12.0113C7.94246 11.3675 8.46746 10.2175 9.26121 9.375H20.9125C21.5475 10.1863 21.8881 11.2806 19.9687 11.9356C20.0472 12.6319 19.9784 13.3369 19.7669 14.0048C19.5554 14.6728 19.2058 15.2889 18.7409 15.8131C18.276 16.3373 17.7061 16.7579 17.0682 17.0477C16.4302 17.3375 15.7385 17.49 15.0379 17.4953C14.3372 17.5006 13.6433 17.3586 13.001 17.0784C12.3588 16.7983 11.7826 16.3863 11.3099 15.8691C10.8371 15.352 10.4783 14.7413 10.2567 14.0766C10.0352 13.4119 9.95577 12.708 10.0237 12.0106M14.83 12.4994C16.4812 12.4994 17.7612 12.4119 18.7425 12.2594C18.7747 12.7689 18.7026 13.2797 18.5304 13.7604C18.3583 14.2411 18.0898 14.6816 17.7415 15.0549C17.3931 15.4282 16.9721 15.7264 16.5044 15.9312C16.0367 16.1361 15.5321 16.2433 15.0216 16.2462C14.511 16.2492 14.0052 16.1478 13.5351 15.9483C13.0651 15.7489 12.6408 15.4556 12.2881 15.0863C11.9354 14.7171 11.6619 14.2797 11.4843 13.801C11.3066 13.3223 11.2286 12.8124 11.255 12.3025C12.1693 12.4288 13.3412 12.4994 14.83 12.4994ZM20.2606 21.625C19.6953 20.743 18.9171 20.0174 17.9978 19.515C17.0785 19.0126 16.0476 18.7495 15 18.75C13.9519 18.7493 12.9205 19.0124 12.0009 19.5151C11.0812 20.0177 10.3028 20.7437 9.73746 21.6263C9.52764 21.3031 9.20539 21.0693 8.83309 20.97L7.62559 20.6469C7.22536 20.5396 6.7989 20.5956 6.44001 20.8028C6.08112 21.0099 5.81919 21.351 5.71184 21.7512L5.22684 23.5625C5.17372 23.7607 5.16017 23.9674 5.18695 24.1709C5.21374 24.3744 5.28034 24.5705 5.38295 24.7482C5.48556 24.926 5.62217 25.0817 5.78498 25.2066C5.94779 25.3315 6.13362 25.4232 6.33184 25.4762L7.53871 25.8C7.74171 25.8547 7.95369 25.8677 8.16185 25.8383C8.37002 25.8088 8.57008 25.7376 8.74996 25.6287C8.75046 25.7945 8.81678 25.9533 8.93435 26.0701C9.05191 26.187 9.21108 26.2524 9.37684 26.2519C9.5426 26.2514 9.70137 26.1851 9.81823 26.0675C9.93509 25.9499 10.0005 25.7908 9.99996 25.625V25C9.99996 24.7619 10.0168 24.5275 10.0487 24.2981L13.3012 25.17C13.4522 25.4932 13.6922 25.7665 13.9931 25.9581C14.294 26.1496 14.6433 26.2514 15 26.2514C15.3566 26.2514 15.7059 26.1496 16.0068 25.9581C16.3077 25.7665 16.5477 25.4932 16.6987 25.17L19.9512 24.2981C19.9831 24.5275 20 24.7619 20 25V25.625C19.9991 25.7908 20.0642 25.9501 20.1808 26.0679C20.2974 26.1857 20.4561 26.2523 20.6218 26.2531C20.7876 26.254 20.9469 26.1889 21.0647 26.0723C21.1825 25.9557 21.2491 25.797 21.25 25.6312C21.6 25.8412 22.0325 25.9144 22.4581 25.8L23.6656 25.4769C23.8638 25.4238 24.0496 25.3322 24.2124 25.2073C24.3753 25.0823 24.5119 24.9266 24.6145 24.7489C24.7171 24.5712 24.7837 24.375 24.8105 24.1715C24.8373 23.9681 24.8237 23.7613 24.7706 23.5631L24.285 21.7519C24.1776 21.3517 23.9157 21.0105 23.5568 20.8034C23.1979 20.5963 22.7714 20.5402 22.3712 20.6475L21.1637 20.9706C20.7923 21.0695 20.4706 21.303 20.2606 21.625ZM10.3768 23.0912C10.7145 22.2748 11.2623 21.5624 11.9646 21.0262C12.6668 20.4901 13.4984 20.1494 14.375 20.0387V22.6069C14.0949 22.7062 13.8423 22.8706 13.6381 23.0865C13.4338 23.3023 13.2837 23.5636 13.2 23.8488L10.3768 23.0912ZM19.6231 23.0912C19.2853 22.2749 18.7375 21.5624 18.0353 21.0263C17.3331 20.4902 16.5015 20.1495 15.625 20.0387V22.6069C16.19 22.8069 16.6312 23.2694 16.8 23.8488L19.6231 23.0912ZM15 25C15.1657 25 15.3247 24.9342 15.4419 24.8169C15.5591 24.6997 15.625 24.5408 15.625 24.375C15.625 24.2092 15.5591 24.0503 15.4419 23.9331C15.3247 23.8158 15.1657 23.75 15 23.75C14.8342 23.75 14.6752 23.8158 14.558 23.9331C14.4408 24.0503 14.375 24.2092 14.375 24.375C14.375 24.5408 14.4408 24.6997 14.558 24.8169C14.6752 24.9342 14.8342 25 15 25Z"
                         fill="white"
                       />
@@ -107,12 +107,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/jobs" activeClassName="activeClicked">
+            <NavLink  to="/jobs" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -131,12 +131,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/category" activeClassName="activeClicked">
+            <NavLink  to="/category" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -155,12 +155,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/benquiry" activeClassName="activeClicked">
+            <NavLink  to="/benquiry" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -179,12 +179,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/metadata" activeClassName="activeClicked">
+            <NavLink  to="/metadata" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -203,12 +203,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/livechat" activeClassName="activeClicked">
+            <NavLink  to="/livechat" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -217,7 +217,7 @@ const Sidebar = () => {
                       viewBox="0 0 30 30"
                       fill="none"
                     >
-                      <g clip-path="url(#clip0_1864_2025)">
+                      <g clipPath="url(#clip0_1864_2025)">
                         <path
                           d="M15 2.5C21.9037 2.5 27.5 8.09625 27.5 15C27.5 21.9037 21.9037 27.5 15 27.5H5C4.33696 27.5 3.70107 27.2366 3.23223 26.7678C2.76339 26.2989 2.5 25.663 2.5 25V15C2.5 8.09625 8.09625 2.5 15 2.5ZM15 17.5H11.25C10.9185 17.5 10.6005 17.6317 10.3661 17.8661C10.1317 18.1005 10 18.4185 10 18.75C10 19.0815 10.1317 19.3995 10.3661 19.6339C10.6005 19.8683 10.9185 20 11.25 20H15C15.3315 20 15.6495 19.8683 15.8839 19.6339C16.1183 19.3995 16.25 19.0815 16.25 18.75C16.25 18.4185 16.1183 18.1005 15.8839 17.8661C15.6495 17.6317 15.3315 17.5 15 17.5ZM18.75 12.5H11.25C10.9314 12.5004 10.625 12.6223 10.3933 12.8411C10.1616 13.0598 10.0222 13.3587 10.0035 13.6767C9.98486 13.9948 10.0883 14.308 10.2928 14.5523C10.4973 14.7966 10.7874 14.9536 11.1038 14.9913L11.25 15H18.75C19.0686 14.9996 19.375 14.8777 19.6067 14.6589C19.8384 14.4402 19.9778 14.1413 19.9965 13.8233C20.0151 13.5052 19.9117 13.192 19.7072 12.9477C19.5027 12.7034 19.2126 12.5464 18.8962 12.5087L18.75 12.5Z"
                           fill="white"
@@ -234,12 +234,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/support" activeClassName="activeClicked">
+            <NavLink  to="/support" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -258,12 +258,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/commission" activeClassName="activeClicked">
+            <NavLink  to="/commission" >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -282,12 +282,12 @@ const Sidebar = () => {
                 </div>
               </CDBSidebarMenuItem>
             </NavLink>
-            <NavLink exact to="/broadcasting" activeClassName="activeClicked">
+            <NavLink  to="/broadcasting"  >
               <CDBSidebarMenuItem>
-                <div className="sc-Nxspf gmeTLe" tabindex="0" role="button">
+                <div className=" gmeTLe"index="0" role="button">
                   <i
                     data-test="fa"
-                    className="sc-gFqAkR cvIITU fa  fa-md side-icon"
+                    className="sidebarAction  fa  fa-md side-icon"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -299,15 +299,15 @@ const Sidebar = () => {
                       <path
                         d="M15.4998 17.8929C15.8724 17.8936 16.2414 17.8208 16.5859 17.6788C16.9303 17.5368 17.2434 17.3283 17.5072 17.0653C17.7711 16.8022 17.9805 16.4898 18.1236 16.1458C18.2667 15.8018 18.3406 15.433 18.3411 15.0604C18.3405 14.6879 18.2665 14.3191 18.1234 13.9752C17.9803 13.6313 17.7709 13.3189 17.507 13.0559C17.2432 12.793 16.9301 12.5845 16.5857 12.4426C16.2413 12.3006 15.8723 12.2279 15.4998 12.2285C14.7477 12.2274 14.0259 12.525 13.4932 13.0559C12.9605 13.5869 12.6605 14.3077 12.6592 15.0598C12.6596 15.4323 12.7334 15.8012 12.8764 16.1452C13.0194 16.4892 13.2288 16.8017 13.4925 17.0648C13.7563 17.3279 14.0694 17.5365 14.4138 17.6786C14.7582 17.8206 15.1272 17.8935 15.4998 17.8929Z"
                         stroke="white"
-                        stroke-width="2.5"
-                        stroke-linejoin="round"
+                        strokeWidth="2.5"
+                        strokeLinejoin="round"
                       />
                       <path
                         d="M10.4997 9.375C7.16656 12.4812 7.16656 17.5188 10.4997 20.625M20.4997 20.625C23.8328 17.5188 23.8328 12.4812 20.4997 9.375M6.66094 6.25C1.77969 11.1162 1.77969 19.0062 6.66094 23.8725M24.3384 23.8725C29.2197 19.0062 29.2197 11.1162 24.3384 6.25"
                         stroke="white"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
                     </svg>
                   </i>

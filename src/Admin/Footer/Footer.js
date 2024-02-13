@@ -8,6 +8,7 @@ import styles from "../Footer/Footer.module.css"
 
 const Footer = () => {
   const { t } = useTranslation();
+  const currentYear = new Date().getFullYear();
   return (
     <div className="footerSection">
       <Navbar expand="lg" className="bg-body-tertiary">
@@ -25,7 +26,7 @@ const Footer = () => {
         <Container>
           <p>
             {t("ALL_RIGHTS_RESERVED_SWIFTVAN")}{" "}
-            <span>{t("COPY_RIGHT_DATE")}</span>
+            <span>{currentYear}</span>
           </p>
         </Container>
       </div>

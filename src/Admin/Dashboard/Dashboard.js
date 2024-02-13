@@ -59,35 +59,35 @@ const Dashboard = () => {
             <div className="tableMainSection">
               <div className="tableMainInner">
                 <h2>{t("CURRENT_JOB")}</h2>
-                <div className="tableResponsive">
-                  <Table striped responsive="md">
+                <div className="DashboardTableInner">
+                  <Table className="tabledashboard" striped responsive="md">
                     <thead>
                       <tr className="align-middle">
-                        <th className="tablethleft dashboardTdSource">
+                        <th className="tableThBg tablethleft dashboardTdSource">
                           {t("SOURCE_LOCATION")}
                         </th>
-                        <th className="dashboardTdSource">
+                        <th className="tableThBg dashboardTdSource">
                           {t("DESTINATION_LOCATION")}
                         </th>
-                        <th className="">{t("CUSTOMER")}</th>
-                        <th>{t("DRIVER")}</th>
-                        <th>{t("DATE")}</th>
-                        <th>{t("PAYMENT_STATUS")}</th>
-                        <th>{t("STOPS")}</th>
-                        <th>{t("STATUS")}</th>
-                        <th>{t("CATEGORYTABLE")}</th>
-                        <th>{t("AMOUNT")}</th>
-                        <th className="tablethRight">{t("ACTION")}</th>
+                        <th className="tableThBg">{t("CUSTOMER")}</th>
+                        <th className="tableThBg">{t("DRIVER")}</th>
+                        <th className="tableThBg">{t("DATE")}</th>
+                        <th className="tableThBg">{t("PAYMENT_STATUS")}</th>
+                        <th className="tableThBg">{t("STOPS")}</th>
+                        <th className="tableThBg">{t("STATUS")}</th>
+                        <th className="tableThBg">{t("CATEGORYTABLE")}</th>
+                        <th className="tableThBg">{t("AMOUNT")}</th>
+                        <th className="tableThBg tablethRight">{t("ACTION")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {dashboardTable.map((item, index) => {
                         return (
                           <tr className="tableDashtd align-middle" key={index}>
-                            <td className={Styles.tableDrr}>
+                            <td className="dashboardTdSource">
                               {item.SourceLocation}
                             </td>
-                            <td className={Styles.tableDrr}>
+                            <td className="dashboardTdSource">
                               {item.DestinationLocation}
                             </td>
                             <td className={Styles.tableDr}>{item.Customer}</td>
@@ -101,7 +101,7 @@ const Dashboard = () => {
                             <td style={{ color: item.Color }}>
                               {item.PaymentStatus}
                             </td>
-                            <td className={Styles.tableStops}>{item.Stops}</td>
+                            <td className="tableTdStops text-center">{item.Stops}</td>
                             <td
                               style={{ color: item.StatusColor }}
                               className={Styles.tableStatus}
@@ -114,7 +114,7 @@ const Dashboard = () => {
                             <td className={Styles.tableAmount}>
                               {item.Amount}
                             </td>
-                            <td>{item.Action}</td>
+                            <td  className="text-center">{item.Action}</td>
                           </tr>
                         );
                       })}

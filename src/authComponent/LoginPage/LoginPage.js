@@ -18,14 +18,31 @@ const Login = () => {
     mode: "onChange",
   });
 
-  const Adddata = (data) => {
-    if (data.email === "user" && data.password === "password") {
+  // const Adddata = (data) => {
+  //   console.log("data",data)
+  //   if (data.email === "user" && data.password === "password") {
+  //     setLoggedIn(true);
+   
+  //   } else {
+  //     Toster(t("LOGIN_SUCCESSFULLY"), "success");
+  //     navigate("/dashboard");
+  //   }
+  // };
+
+  const onSubmit = (data) => {
+    
+    console.log("data",data);
+    const trimmedEmail = data.email.trim();
+    const trimmedPassword = data.password.trim();
+    
+    if (trimmedEmail === "email" && trimmedPassword === "password") {
       setLoggedIn(true);
     } else {
       Toster(t("LOGIN_SUCCESSFULLY"), "success");
       navigate("/dashboard");
     }
-  };
+  }
+
 
   return (
     <div className={styles.loginMain}>
@@ -35,23 +52,29 @@ const Login = () => {
             <div className={styles.loginBoxTop}>
               <div className={styles.loginBoxLogo}>
                 <div className={styles.loginLogoIn}>
-                  <img src={logo} alt="" />
+                  <img src={logo} alt="profile img" />
                 </div>
               </div>
               <form
                 className={styles.loginForm}
-                onSubmit={handleSubmit(Adddata)}
+                onSubmit={handleSubmit(onSubmit)}
               >
                 <div className={styles.formGroup}>
-                  <label for="username" className={styles.login_lable}>
+                  <label htmlFor="username" className={styles.loginLable}>
                     {t("EMAIL")}
                   </label>
                   <br />
                   <input
-                    {...register("email", Validation.email)}
                     type="text"
                     name="email"
-                    placeholder="Enter Email"
+                    placeholder={`${t("ENTER")} ${t("EMAIL")}`}
+                    {...register("email", Validation.email)}
+                    onChange={(e) => {
+                      setValue("email", e.target.value.replace(/\s/g, ""), {
+                        shouldValidate: true,
+                      })
+                    }}
+
                   />
                   {formState.errors.email && (
                     <p style={{ color: "red" }}>
@@ -60,7 +83,7 @@ const Login = () => {
                   )}
                 </div>
                 <div className={styles.formGroup}>
-                  <label className={styles.loginLable} for="password">
+                  <label className={styles.loginLable} htmlFor="password">
                     {t("PASSWORD")}
                   </label>
                   <br />
@@ -68,10 +91,16 @@ const Login = () => {
 
                   <input
                     className={styles.forgetPasswordInput}
-                    {...register("password", Validation.password)}
                     type={isVisible ? "text" : "password"}
                     placeholder={`${t("ENTER")} ${t("PASSWORD")}`}
                     name="password"
+                    {...register("password", Validation.password)}
+                    onChange={(e) => {
+                      setValue("password", e.target.value.replace(/\s/g, ""), {
+                        shouldValidate: true,
+                      })
+                    }}
+  
                   />
                   {formState.errors.password && (
                     <p style={{ color: "red", mb: 1 }}>

@@ -1,5 +1,5 @@
-import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import React, { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Dashboard from "../Admin/Dashboard/Dashboard";
 import User from "../Admin/User/User";
 import Jobs from "../Admin/Jobs/Jobs";
@@ -13,13 +13,23 @@ import Driver from "../Admin/Driver/Driver";
 import Commission from "../Admin/Commission/Commission";
 import Login from "../authComponent/LoginPage/LoginPage";
 import Footer from "../Admin/Footer/Footer";
+import UserDetails from "../Admin/User/UserDetails";
+import DriverDetails from "../Admin/Driver/DriverDetails";
 
 const Router = () => {
+  const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+    useEffect(() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, [pathname]);
+
+    return null;
+  };
 
   return (
     <BrowserRouter>
-      <div></div>
-
+     <ScrollToTop />
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
@@ -33,6 +43,8 @@ const Router = () => {
         <Route path="/support" element={<Support />} />
         <Route path="/benquiry" element={<B2Benquiry />} />
         <Route path="/broadcasting" element={<Broadcasting />} />
+        <Route path="/userdetails" element={<UserDetails />}/>
+        <Route path="/driverdetails" element={<DriverDetails />}/>
       </Routes>
       <Footer />
     </BrowserRouter>
