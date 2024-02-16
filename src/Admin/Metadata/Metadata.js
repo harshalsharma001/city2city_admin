@@ -9,7 +9,11 @@ import Tab from "react-bootstrap/Tab";
 import Table from "react-bootstrap/Table";
 import Styles from "../Metadata/metadata.module.css";
 import VanPopup from "./VanPopup";
-import HelperPopup from "./VanPopup";
+import HelperPopup from "./HelperPopup";
+import FloorPopup from "./FloorPopup";
+import PropertyPopup from "./PropertyPopup";
+import EnquiryPopup from "./EnquiryPopup";
+import ColorPopup from "./ColorPopup";
 
 const Metadata = () => {
   const { t } = useTranslation();
@@ -19,10 +23,24 @@ const Metadata = () => {
   const handleShow = () => setShow(true);
 
   const [helpershow, setShowHelper] = useState(false);
-  const helperClose = () => setShowHelper(false);
-  const helperShow = () => setShowHelper(true);
+  const helperClosePopup = () => setShowHelper(false);
+  const helperShowPopup = () => setShowHelper(true);
 
+  const [floorshow, setShowFloor] = useState(false);
+  const floorClosePopup = () => setShowFloor(false);
+  const floorShowPopup = () => setShowFloor(true);
 
+  const [propertyshow, setShowProperty] = useState(false);
+  const propertyClosePopup = () => setShowProperty(false);
+  const propertyShowPopup = () => setShowProperty(true);
+
+  const [enquiryshow, setShowEnquiry] = useState(false);
+  const enquiryClosePopup = () => setShowEnquiry(false);
+  const enquiryShowPopup = () => setShowEnquiry(true);
+
+  const [colorshow, setShowColor] = useState(false);
+  const colorClosePopup = () => setShowColor(false);
+  const colorShowPopup = () => setShowColor(true);
 
   return (
     <div className="adminPageWrapper">
@@ -34,7 +52,7 @@ const Metadata = () => {
           <div className="headersection">
             <Header />
           </div>
-
+  
           <div className="adminPageInner_heading">
             <div className="metadataMinSection">
               <Tab.Container id="left-tabs-example" defaultActiveKey="Van">
@@ -222,7 +240,7 @@ const Metadata = () => {
 
                           <div className={Styles.vanTabAddVanButtion}>
                             <button  onClick={() => {
-                                  helperShow();
+                                  helperShowPopup();
                                 }}>
                               <span>
                                 <svg
@@ -291,7 +309,9 @@ const Metadata = () => {
                           </div>
 
                           <div className={Styles.vanTabAddVanButtion}>
-                            <button onClick={handleShow}>
+                            <button onClick={() => {
+                                  floorShowPopup();
+                                }}>
                               <span>
                                 <svg
                                   width="12"
@@ -348,7 +368,9 @@ const Metadata = () => {
                           </div>
 
                           <div className={Styles.vanTabAddVanButtion}>
-                            <button>
+                            <button onClick={() => {
+                                  propertyShowPopup();
+                                }}>
                               <span>
                                 <svg
                                   width="12"
@@ -405,7 +427,9 @@ const Metadata = () => {
                           </div>
 
                           <div className={Styles.vanTabAddVanButtion}>
-                            <button>
+                            <button onClick={() => {
+                                  colorShowPopup();
+                                }}>
                               <span>
                                 <svg
                                   width="12"
@@ -468,7 +492,10 @@ const Metadata = () => {
                           </div>
 
                           <div className={Styles.vanTabAddVanButtion}>
-                            <button>
+                            <button onClick={() => {
+                                  enquiryShowPopup();
+                                }}>
+                            
                               <span>
                                 <svg
                                   width="12"
@@ -495,10 +522,14 @@ const Metadata = () => {
                     </Tab.Content>
                   </Col>
                 </Row>
-              </Tab.Container>
+              </Tab.Container>   
 
               <VanPopup show={show} handleClose={handleClose} />
-              <HelperPopup helpershow={helpershow} HelperClose={helperClose} />
+              <HelperPopup helpershow={helpershow} helperClosePopup={helperClosePopup} />
+              <FloorPopup floorshow={floorshow} floorClosePopup={floorClosePopup}/>
+              <PropertyPopup propertyshow={propertyshow} propertyClosePopup={propertyClosePopup} />
+              <EnquiryPopup  enquiryshow={enquiryshow} enquiryClosePopup={enquiryClosePopup}/>
+              <ColorPopup colorshow={colorshow} colorClosePopup={colorClosePopup} />
             </div>
           </div>
         </div>

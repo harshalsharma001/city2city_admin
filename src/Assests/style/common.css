@@ -843,10 +843,10 @@
   color: white;
 }
 
-.addVanPopupMain .modal-body{
-  padding: 30px ;
+.addVanPopupMain .modal-body {
+  padding: 30px;
 }
-.popupInput{
+.popupInput {
   margin-bottom: 25px;
 }
 
@@ -869,9 +869,9 @@
   color: #555555;
 }
 
-.addVanPopupMain span{
+.addVanPopupMain span {
   background-color: #0094f6;
-  width: 32px ;
+  width: 32px;
   height: 32px;
   border-radius: 100%;
   display: flex;
@@ -879,11 +879,18 @@
   align-items: center;
   cursor: pointer;
 }
-.addVanPopupMain span svg{
+.addVanPopupMain span svg {
   width: 15px;
   height: 14.6px;
 }
 
+.helperPopupMain .addVanPopupMain .modal-body {
+  padding: 50px 30px 30px 30px;
+}
+
+.helperPopupMain .popupInput {
+  margin-bottom: 50px;
+}
 
 @media (max-width: 991px) {
   .navbar-collapse {
