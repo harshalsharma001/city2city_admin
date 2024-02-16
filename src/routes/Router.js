@@ -43,8 +43,8 @@ const Router = () => {
         <Route path="/support" element={<Support />} />
         <Route path="/benquiry" element={<B2Benquiry />} />
         <Route path="/broadcasting" element={<Broadcasting />} />
-        <Route path="/userdetails" element={<UserDetails />}/>
-        <Route path="/driverdetails" element={<DriverDetails />}/>
+        <Route path="/user/user-details" element={<UserDetails />}/>
+        <Route path="/driver/driver-details" element={<DriverDetails />}/>
       </Routes>
       <Footer />
     </BrowserRouter>

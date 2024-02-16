@@ -1,20 +1,19 @@
-// Create a new file, for example, Context.js
+// import React, { createContext, useState, useContext } from 'react';
 
-import React, { createContext, useContext } from "react";
+// export const ModalContext = createContext();
 
-// Create the context
-const AppContext = createContext();
+// export const ModalProvider = ({ children }) => {
+//     const [show, setShow] = useState(false);
 
-// Create a provider component
-export const AppProvider = ({ children }) => {
-   
+//     const handleClose = () => setShow(false);
+//     const handleShow = () => setShow(true);
 
-  return (
-    <AppContext.Provider>
-      {children}
-    </AppContext.Provider>
-  );
-};
+//     return (
+//         <ModalContext.Provider value={{ show, handleClose, handleShow }}>
+//             {children}
+//         </ModalContext.Provider>
+//     );
+// };
 
-// Create a custom hook for using the context
-export const useAppContext = () => useContext(AppContext);
+// export const useModalState = () => useContext(ModalContext);
+

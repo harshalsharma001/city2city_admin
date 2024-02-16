@@ -1,29 +1,131 @@
-
-.tabline{
-    width: 1px;
-    height: 10px;
-    background-color: black;
+.tabline {
+  width: 1px;
+  height: 10px;
+  background-color: black;
 }
 
-.driverDetailsDate{
-    height: 45px;
-    font-family: "Inter";
-    font-size: 13px;
-    font-weight: 400;
-    background-size: auto;
-    border-radius: 4px;
-    color: #757575;
-    background-repeat: no-repeat;
-    background-position: 90%;
-    /* background-image: url(../../Assests/Images/uiw_date.png); */
-    border: 0.8px solid #d0d0d0;
-    z-index: 1;
+.driverDetailsDate {
+  height: 45px;
+  font-family: "Inter";
+  font-size: 13px;
+  font-weight: 400;
+  background-size: auto;
+  border-radius: 4px;
+  color: #757575;
+  background-repeat: no-repeat;
+  background-position: 90%;
+  /* background-image: url(../../Assests/Images/uiw_date.png); */
+  border: 0.8px solid #d0d0d0;
+  z-index: 1;
 }
+.driverDetDocumentTabRow {
+  width: 580px;
+  display: flex;
+  justify-content: start;
+  align-items: flex-start;
+}
+.tableDate {
+  color: #000000 !important;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tableCategory {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+  color: #202020;
+}
+
+.tableAmount {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+}
+
+.tableStatus {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* -------review----- */
+.reviewCard {
+  border-bottom: 1px solid #d9d9d9;
+  margin-bottom: 30px;
+}
+.reviewCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.reviewTopLeft {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-bottom: 15px;
+}
+
+.TopLeftSection img {
+  width: 60px;
+  height: 60px;
+}
+.TopRightSection h3 {
+  font-family: Inter;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.TopRightSection h5 {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 400;
+  color: #626262;
+}
+.TopRightSection p {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 400;
+  color: #a3a3a3;
+  margin-bottom: 0px;
+}
+.reviewCardDescription {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 400;
+  color: #333333;
+  max-width: 80%;
+  margin-bottom: 30px;
+}
+
 @media (max-width: 1200px) {
-    .colRemoveResponsive{
-     display: none;
-    }
-    .userDetailsBtn{
-        text-align: start;
-    }
+  .colRemoveResponsive {
+    display: none;
+  }
+  .userDetailsBtn {
+    text-align: start;
+  }
+}
+@media (max-width: 991px) {
+  .driverDetDocumentTabRow {
+    display: flex;
+    justify-content: start;
+    align-items: flex-start;
+  }
+  .reviewCard p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 375px) {
+  .reviewTopLeft {
+    justify-content: start;
+  }
 }

@@ -63,21 +63,48 @@ const Dashboard = () => {
                   <Table className="tabledashboard" striped responsive="md">
                     <thead>
                       <tr className="align-middle">
-                        <th className="tableThBg tablethleft dashboardTdSource">
+                        <th
+                          className="tableThBg tablethleft dashboardTdSource"
+                          style={{ minWidth: "300px" }}
+                        >
                           {t("SOURCE_LOCATION")}
                         </th>
-                        <th className="tableThBg dashboardTdSource">
+                        <th
+                          className="tableThBg dashboardTdSource"
+                          style={{ minWidth: "300px" }}
+                        >
                           {t("DESTINATION_LOCATION")}
                         </th>
-                        <th className="tableThBg">{t("CUSTOMER")}</th>
-                        <th className="tableThBg">{t("DRIVER")}</th>
-                        <th className="tableThBg">{t("DATE")}</th>
-                        <th className="tableThBg">{t("PAYMENT_STATUS")}</th>
-                        <th className="tableThBg">{t("STOPS")}</th>
-                        <th className="tableThBg">{t("STATUS")}</th>
-                        <th className="tableThBg">{t("CATEGORYTABLE")}</th>
-                        <th className="tableThBg">{t("AMOUNT")}</th>
-                        <th className="tableThBg tablethRight">{t("ACTION")}</th>
+                        <th className="tableThBg" style={{ minWidth: "180px" }}>
+                          {t("CUSTOMER")}
+                        </th>
+                        <th className="tableThBg" style={{ minWidth: "150px" }}>
+                          {t("DRIVER")}
+                        </th>
+                        <th className="tableThBg" style={{ minWidth: "100px" }}>
+                          {t("DATE")}
+                        </th>
+                        <th className="tableThBg" style={{ minWidth: "100px" }}>
+                          {t("PAYMENT_STATUS")}
+                        </th>
+                        <th
+                          className="tableThBg text-center"
+                          style={{ minWidth: "100px" }}
+                        >
+                          {t("STOPS")}
+                        </th>
+                        <th className="tableThBg" style={{ minWidth: "150px" }}>
+                          {t("STATUS")}
+                        </th>
+                        <th className="tableThBg" style={{ minWidth: "250px" }}>
+                          {t("CATEGORYTABLE")}
+                        </th>
+                        <th className="tableThBg" style={{ minWidth: "150px" }}>
+                          {t("AMOUNT")}
+                        </th>
+                        <th className="tableThBg tablethRight">
+                          {t("ACTION")}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -101,7 +128,9 @@ const Dashboard = () => {
                             <td style={{ color: item.Color }}>
                               {item.PaymentStatus}
                             </td>
-                            <td className="tableTdStops text-center">{item.Stops}</td>
+                            <td className="tableTdStops text-center">
+                              {item.Stops}
+                            </td>
                             <td
                               style={{ color: item.StatusColor }}
                               className={Styles.tableStatus}
@@ -114,14 +143,13 @@ const Dashboard = () => {
                             <td className={Styles.tableAmount}>
                               {item.Amount}
                             </td>
-                            <td  className="text-center">{item.Action}</td>
+                            <td className="text-center">{item.Action}</td>
                           </tr>
                         );
                       })}
                     </tbody>
                   </Table>
 
-            
                   {/* pagination */}
                   <div className="tablePaginationDash">
                     <Pagination>
@@ -166,7 +194,6 @@ const Dashboard = () => {
                       </div>
                       {/* <Pagination.Next /> */}
                     </Pagination>
-
                   </div>
                 </div>
               </div>

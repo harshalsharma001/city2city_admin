@@ -1,0 +1,40 @@
+.userDetailsDate{
+    height: 45px;
+    font-family: "Inter";
+    font-size: 13px;
+    font-weight: 400;
+    background-size: auto;
+    border-radius: 4px;
+    color: #757575;
+    background-repeat: no-repeat;
+    background-position: 90%;
+    /* background-image: url(../../Assests/Images/uiw_date.png); */
+    border: 0.8px solid #d0d0d0;
+    z-index: 1;
+}
+.tableDate {
+    color: #000000 !important;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .tableCategory {
+    font-family: Inter;
+    font-size: 15px;
+    font-weight: 500;
+    color: #202020;
+  }
+  
+  .tableAmount {
+    font-family: Inter;
+    font-size: 15px;
+    font-weight: 600;
+    color: #202020;
+  }
+  
+  .tableStatus {
+    font-family: Inter;
+    font-size: 15px;
+    font-weight: 500;
+  }

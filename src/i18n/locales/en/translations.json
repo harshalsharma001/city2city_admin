@@ -46,6 +46,7 @@
     "PASSWORD_NOT_MORE_THAN_12_CH": "Password must be less than 12 characters.",
     "PASSWORD_MUST_CONTAIN": "Password, one uppercase letter, special character and digit",
     "PASSWORD_NOT_MATCHED": "Password not matched.",
+    "NAME":"Name",
 
 
     "JOB_LIST":"Job List",
@@ -68,7 +69,33 @@
     "DOCUMENT_VERIFICATION":"Document Verification",
     "SELECT":"Select",
 
-    "DRIVER_DETAILS":"Driver Details"
+    "DRIVER_DETAILS":"Driver Details",
+    "VERIFIED":"Verified",
+
+    "FURNITURE_OTHER_ITEMS":"Furniture & other items",
+    "HOME_REMOVALS":"Home removals",
+    "BUSINESS_TO_BUSSINESS":"Business to business",
+    "VEHICLE_NAME":"Vehicle Name",
+    "DESCRIPTION":"Description",
+    "REJECT":"Reject",
+    "APPROVE":"Approve",
+    "VEHICLE_INFO":"Vehicle Info",
+    "DOCUMENT":"Document",
+    "REVIEW":"Review",
+
+    "B2B_ENQUIRY":"B2B Enquiry",
+    "SMALL_BOX":"Small Box",
+    "MEDIUM_BOX":"Medium Box",
+    "LARGE_BOX":"Large Box",
+    "WEIGHT":"Weight",
+    "MILES":"Miles",
+    "BOOKING_TYPE":"Booking type",
+    "STATUS_TYPE":"Status type",
+    "ISSUE_TYPE":"Issue type"
+
+ 
+
+
 
 
 

@@ -1,26 +1,509 @@
-import React from "react";
+import React, { useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
-
+import { Col, Row } from "react-bootstrap";
+import { VehicleInfo } from "../../mockData";
+import Nav from "react-bootstrap/Nav";
+import { useTranslation } from "react-i18next";
+import Tab from "react-bootstrap/Tab";
+import Table from "react-bootstrap/Table";
+import Styles from "../Metadata/metadata.module.css";
+import VanPopup from "./VanPopup";
+import HelperPopup from "./VanPopup";
 
 const Metadata = () => {
+  const { t } = useTranslation();
+
+  const [show, setShow] = useState(false);
+  const handleClose = () => setShow(false);
+  const handleShow = () => setShow(true);
+
+  const [helpershow, setShowHelper] = useState(false);
+  const helperClose = () => setShowHelper(false);
+  const helperShow = () => setShowHelper(true);
+
+
+
   return (
     <div className="adminPageWrapper">
-    <div className="adminPageInner">
-      <div className="adminPageInner_sidebar">
-        <Sidebar />
-      </div>
-      <div className="adminPageInner_rightside">
-        <div className="headersection">
-          <Header />
+      <div className="adminPageInner">
+        <div className="adminPageInner_sidebar">
+          <Sidebar />
         </div>
+        <div className="adminPageInner_rightside">
+          <div className="headersection">
+            <Header />
+          </div>
 
-        <div className="adminPageInner_heading">
-         
+          <div className="adminPageInner_heading">
+            <div className="metadataMinSection">
+              <Tab.Container id="left-tabs-example" defaultActiveKey="Van">
+                <Row>
+                  <Col lg={3} md={6} sm={12}>
+                    <div className="metadataTapLeft">
+                      <Nav variant="pills" className="flex-column">
+                        <div className="metaDataTitle">
+                          <h1>Metadata</h1>
+                        </div>
+                        <Nav.Item>
+                          <Nav.Link eventKey="Van">Van</Nav.Link>
+                        </Nav.Item>
+                        <Nav.Item>
+                          <Nav.Link eventKey="Helper">Helper</Nav.Link>
+                        </Nav.Item>
+                        <Nav.Item>
+                          <Nav.Link eventKey="Floor">Floor</Nav.Link>
+                        </Nav.Item>
+                        <Nav.Item>
+                          <Nav.Link eventKey="Property">Property</Nav.Link>
+                        </Nav.Item>
+                        <Nav.Item>
+                          <Nav.Link eventKey="Colors">Colors</Nav.Link>
+                        </Nav.Item>
+                        <Nav.Item>
+                          <Nav.Link eventKey="B2B Enquiry">
+                            B2B Enquiry
+                          </Nav.Link>
+                        </Nav.Item>
+                      </Nav>
+                    </div>
+                  </Col>
+                  <Col lg={9} md={6} sm={12}>
+                    <Tab.Content
+                      style={{ flexWrap: "wrap", overflow: "hidden" }}
+                    >
+                      {/* ---van--- */}
+                      <Tab.Pane eventKey="Van">
+                        {/* table */}
+                        <div className="tableMainSection">
+                          <div className="tableMainInner">
+                            <div className={Styles.MetaDatVanTableInner}>
+                              <Table
+                                striped
+                                responsive="lg"
+                                style={{ marginBottom: "100px" }}
+                              >
+                                <thead>
+                                  <tr className="align-middle ">
+                                    <th
+                                      className="tableThBg tablethleft"
+                                      style={{
+                                        minWidth: "150px",
+                                        padding: "0px 20px",
+                                      }}
+                                    >
+                                      {t("IMG")}
+                                    </th>
+                                    <th
+                                      className="tableThBg"
+                                      style={{ minWidth: "150px" }}
+                                    >
+                                      {t("VEHICLE_NAME")}
+                                    </th>
+                                    <th
+                                      className="tableThBg"
+                                      style={{ minWidth: "400px" }}
+                                    >
+                                      {t("DESCRIPTION")}
+                                    </th>
+                                    <th className="tableThBg tablethRight text-center">
+                                      {t("ACTION")}
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {VehicleInfo.map((item, index) => {
+                                    return (
+                                      <tr
+                                        key={index}
+                                        className="align-middle vehicleInfoheight"
+                                      >
+                                        <td
+                                          className="tableTdText"
+                                          style={{
+                                            width: "200px",
+                                            padding: "0px 20px",
+                                          }}
+                                        >
+                                          <img
+                                            style={{
+                                              width: "77px",
+                                              height: "50px",
+                                            }}
+                                            src={item.Img}
+                                            alt=""
+                                          ></img>
+                                        </td>
+                                        <td
+                                          className="tableTdText"
+                                          style={{ width: "300px" }}
+                                        >
+                                          {item.Vehicle_Name}
+                                        </td>
+                                        <td className="tableTdText textDescription">
+                                          {item.Description}
+                                        </td>
+                                        <td
+                                          className="text-center "
+                                          style={{
+                                            width: "100px",
+                                            padding: "0px 20px",
+                                          }}
+                                        >
+                                          {item.Action}
+                                        </td>
+                                      </tr>
+                                    );
+                                  })}
+                                </tbody>
+                              </Table>
+                            </div>
+                            <div className={Styles.vanTabAddVanButtion}>
+                              <button
+                                onClick={() => {
+                                  handleShow();
+                                }}
+                              >
+                                <span>
+                                  <svg
+                                    width="12"
+                                    height="12"
+                                    viewBox="0 0 12 12"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                  >
+                                    <path
+                                      d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                      fill="white"
+                                    />
+                                    <path
+                                      d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                      fill="white"
+                                    />
+                                  </svg>
+                                </span>
+                                Add Van
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </Tab.Pane>
+
+                      {/* ---Helper--- */}
+                      <Tab.Pane eventKey="Helper">
+                        <div className={Styles.helperMainSection}>
+                          <div className={Styles.helperTop}>
+                            <h1>Floor</h1>
+                          </div>
+                          <div className={Styles.helperMainTable}>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>Driving Helper</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Driving + 1</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>Driving + 2</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Driving + 2</h2>
+                              <button>Remove</button>
+                            </div>
+                          </div>
+
+                          <div className={Styles.vanTabAddVanButtion}>
+                            <button  onClick={() => {
+                                  helperShow();
+                                }}>
+                              <span>
+                                <svg
+                                  width="12"
+                                  height="12"
+                                  viewBox="0 0 12 12"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                    fill="white"
+                                  />
+                                  <path
+                                    d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                    fill="white"
+                                  />
+                                </svg>
+                              </span>
+                              Add Helper
+                            </button>
+                          </div>
+                        </div>
+                      </Tab.Pane>
+
+                      {/* ---floor-- */}
+                      <Tab.Pane eventKey="Floor">
+                        <div className={Styles.helperMainSection}>
+                          <div className={Styles.helperTop}>
+                            <h1>Floor</h1>
+                          </div>
+                          <div className={Styles.helperMainTable}>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>Basement</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Ground floor</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>1st floor</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>2nd floor</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>3rd floor</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Above 3rd floor</h2>
+                              <button>Remove</button>
+                            </div>
+                          </div>
+
+                          <div className={Styles.vanTabAddVanButtion}>
+                            <button onClick={handleShow}>
+                              <span>
+                                <svg
+                                  width="12"
+                                  height="12"
+                                  viewBox="0 0 12 12"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                    fill="white"
+                                  />
+                                  <path
+                                    d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                    fill="white"
+                                  />
+                                </svg>
+                              </span>
+                              Add Floor
+                            </button>
+                          </div>
+                        </div>
+                      </Tab.Pane>
+
+                      {/* ----Property----- */}
+                      <Tab.Pane eventKey="Property">
+                        <div className={Styles.helperMainSection}>
+                          <div className={Styles.helperTop}>
+                            <h1>Property Type</h1>
+                          </div>
+                          <div className={Styles.helperMainTable}>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>Room</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Storage</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>House</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Flat</h2>
+                              <button>Remove</button>
+                            </div>
+                          </div>
+
+                          <div className={Styles.vanTabAddVanButtion}>
+                            <button>
+                              <span>
+                                <svg
+                                  width="12"
+                                  height="12"
+                                  viewBox="0 0 12 12"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                    fill="white"
+                                  />
+                                  <path
+                                    d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                    fill="white"
+                                  />
+                                </svg>
+                              </span>
+                              Add Property
+                            </button>
+                          </div>
+                        </div>
+                      </Tab.Pane>
+
+                      {/* ----Colors----- */}
+                      <Tab.Pane eventKey="Colors">
+                        <div className={Styles.helperMainSection}>
+                          <div className={Styles.helperTop}>
+                            <h1>Colors</h1>
+                          </div>
+                          <div className={Styles.helperMainTable}>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>Black</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Red</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div className={Styles.helperTableRowt}>
+                              <h2>Gray</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>White</h2>
+                              <button>Remove</button>
+                            </div>
+                          </div>
+
+                          <div className={Styles.vanTabAddVanButtion}>
+                            <button>
+                              <span>
+                                <svg
+                                  width="12"
+                                  height="12"
+                                  viewBox="0 0 12 12"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                    fill="white"
+                                  />
+                                  <path
+                                    d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                    fill="white"
+                                  />
+                                </svg>
+                              </span>
+                              Add Color
+                            </button>
+                          </div>
+                        </div>
+                      </Tab.Pane>
+
+                      {/* ----B2B Enquiry----- */}
+                      <Tab.Pane eventKey="B2B Enquiry">
+                        <div className={Styles.helperMainSection}>
+                          <div className={Styles.helperTop}>
+                            <h1>B2b Enquiry Category</h1>
+                          </div>
+                          <div className={Styles.helperMainTable}>
+                            <div
+                              style={{ backgroundColor: "" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Prescription & medicinal Delivery Service</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "#F3F3F3" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>White Glooves Service</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Value - Added services</h2>
+                              <button>Remove</button>
+                            </div>
+                            <div
+                              style={{ backgroundColor: "" }}
+                              className={Styles.helperTableRowt}
+                            >
+                              <h2>Freight Forwarding</h2>
+                              <button>Remove</button>
+                            </div>
+                          </div>
+
+                          <div className={Styles.vanTabAddVanButtion}>
+                            <button>
+                              <span>
+                                <svg
+                                  width="12"
+                                  height="12"
+                                  viewBox="0 0 12 12"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                    fill="white"
+                                  />
+                                  <path
+                                    d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                    fill="white"
+                                  />
+                                </svg>
+                              </span>
+                              Add Category
+                            </button>
+                          </div>
+                        </div>
+                      </Tab.Pane>
+                    </Tab.Content>
+                  </Col>
+                </Row>
+              </Tab.Container>
+
+              <VanPopup show={show} handleClose={handleClose} />
+              <HelperPopup helpershow={helpershow} HelperClose={helperClose} />
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
   );
 };
 

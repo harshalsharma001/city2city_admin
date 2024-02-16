@@ -5,12 +5,10 @@ import InputSearch from "../../Assests/Images/uil_search.png";
 import { useTranslation } from "react-i18next";
 import Form from "react-bootstrap/Form";
 import { Col, Row } from "react-bootstrap";
-import { NavLink } from "react-router-dom";
 import Pagination from "react-bootstrap/Pagination";
 import { DriverTable } from "../../mockData";
 import Table from "react-bootstrap/Table";
 import { useNavigate } from "react-router-dom";
-import styled from "@emotion/styled";
 import Styles from "../Driver/Driver.module.css";
 
 const Driver = () => {
@@ -60,7 +58,6 @@ const Driver = () => {
                     </Form.Select>
                   </Col>
 
-
                   <Col className="mb-3">
                     <Form.Label>{t("DOCUMENT_VERIFICATION")}</Form.Label>
                     <Form.Select
@@ -74,8 +71,7 @@ const Driver = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col className={Styles.colRemoveResponsive} >
-                  </Col>
+                  <Col className={Styles.colRemoveResponsive}></Col>
 
                   <Col className="mb-3">
                     <div className="userDetailsBtn">
@@ -90,18 +86,46 @@ const Driver = () => {
               <div className="tableMainSection">
                 <div className="tableMainInner">
                   <div className="DriverTableInner">
-                    <Table striped responsive="xl">
+                    <Table striped responsive="lg">
                       <thead>
                         <tr className="align-middle">
                           <th className="tableThBg tablethleft text-center">
                             {t("IMG")}
                           </th>
-                          <th className="tableThBg">{t("NAME")}</th>
-                          <th className="tableThBg">{t("EMAIL")}</th>
-                          <th className="tableThBg">{t("CONTACT_NUMBER")}</th>
-                          <th className="tableThBg">{t("JOBS")}</th>
-                          <th className="tableThBg">{t("RATING")}</th>
-                          <th className="tableThBg">
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "180px" }}
+                          >
+                            {t("NAME")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "220px" }}
+                          >
+                            {t("EMAIL")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "180px" }}
+                          >
+                            {t("CONTACT_NUMBER")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "80px" }}
+                          >
+                            {t("JOBS")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "80px" }}
+                          >
+                            {t("RATING")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "180px" }}
+                          >
                             {t("DOCUMENT_VERIFICATION")}
                           </th>
                           <th className="tableThBg tablethRight text-center">
@@ -125,14 +149,12 @@ const Driver = () => {
                               <td className="tableTdText">{item.Rating}</td>
                               <td
                                 className="tableTdText"
-                                style={{ color: item.Color, cursor:"pointer" }}
+                                style={{ color: item.Color, cursor: "pointer" }}
                                 onClick={() => {
-                                  navigate("/driverdetails");
+                                  navigate("/driver/driver-details");
                                 }}
                               >
-                
                                 {item.Document_Verification}
-                          
                               </td>
 
                               <td className="text-center">{item.Action}</td>
@@ -190,8 +212,6 @@ const Driver = () => {
                   </div>
                 </div>
               </div>
-
-              
             </div>
           </div>
         </div>

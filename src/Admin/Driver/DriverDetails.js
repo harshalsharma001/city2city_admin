@@ -1,27 +1,32 @@
-import React from "react";
+import React, { useState } from "react";
 import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import { useTranslation } from "react-i18next";
-import { NavLink } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
-// import styled from "@emotion/styled/types/base";
 import Table from "react-bootstrap/Table";
 import Styles from "../Driver/Driver.module.css";
 import Form from "react-bootstrap/Form";
 import { Col, Row } from "react-bootstrap";
-import { DriverTable } from "../../mockData";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import { dashboardTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
 import { VehicleInfo } from "../../mockData";
-
+import Container from "react-bootstrap/Container";
+import { DocumentTab } from "../../mockData";
+import { ReviewTap } from "../../mockData";
 import Nav from "react-bootstrap/Nav";
 
 const DriverDetails = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+
+  const [displayText, setDisplayText] = useState("");
+  const showText = (text) => {
+    setDisplayText(text);
+  };
+
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">
@@ -103,368 +108,824 @@ const DriverDetails = () => {
               </div>
 
               {/* ---userDetail--profile---- */}
-              <div className="userDetailsProfile">
-                <div className="userDetailsProfileInner">
-                  <div className="userDetailsProfileImg"></div>
-                  <h1>{t("USER_NAME")}</h1>
-                  <p>{t("USER_EMAIL")}</p>
-                  <h5>{t("USER_CONTACT")}</h5>
+              <div className="driverDetailsProfil">
+                <div className="userDetailsProfile">
+                  <div className="userDetailsProfileInner">
+                    <Row>
+                      <div className="userProfileTop">
+                        <Col>
+                          <div className="ProfileTopInnerLeft">
+                            <p>{t("DOCUMENT_VERIFICATION")}</p>
+                            <h1>{t("VERIFIED")}</h1>
+                          </div>
+                        </Col>
+                        <Col
+                          style={{
+                            width: "100%",
+                            display: "flex",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <div className="userDetailsProfileImg"></div>
+                        </Col>
+
+                        <Col>
+                          <div className="ProfileTopInnerRight">
+                            <ul>
+                              <li>
+                                <svg
+                                  width="34"
+                                  height="32"
+                                  viewBox="0 0 34 32"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
+                                    fill="#EBB93A"
+                                  />
+                                </svg>
+                              </li>
+                              <li>
+                                <svg
+                                  width="34"
+                                  height="32"
+                                  viewBox="0 0 34 32"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
+                                    fill="#EBB93A"
+                                  />
+                                </svg>
+                              </li>
+                              <li>
+                                <svg
+                                  width="34"
+                                  height="32"
+                                  viewBox="0 0 34 32"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
+                                    fill="#EBB93A"
+                                  />
+                                </svg>
+                              </li>
+                              <li>
+                                <svg
+                                  width="34"
+                                  height="32"
+                                  viewBox="0 0 34 32"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
+                                    fill="#EBB93A"
+                                  />
+                                </svg>
+                              </li>
+                              <li>
+                                <svg
+                                  width="40"
+                                  height="40"
+                                  viewBox="0 0 40 40"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path
+                                    d="M9.70801 36.6667L12.4163 24.9583L3.33301 17.0833L15.333 16.0417L19.9997 5L24.6663 16.0417L36.6663 17.0833L27.583 24.9583L30.2913 36.6667L19.9997 30.4583L9.70801 36.6667Z"
+                                    fill="#CBCBCB"
+                                  />
+                                  <path
+                                    d="M9.70898 36.6667L12.4173 24.9583L3.33398 17.0833L15.334 16.0417L20.0007 5V17.0833V28V30.4583L9.70898 36.6667Z"
+                                    fill="#EBB93A"
+                                  />
+                                </svg>
+                              </li>
+                            </ul>
+                            <h5>
+                              {t("RATING")} <span>(4.5)</span>
+                            </h5>
+                          </div>
+                        </Col>
+                      </div>
+                    </Row>
+
+                    <div className="hh">
+                      <h1>{t("USER_NAME")}</h1>
+                      <p>{t("USER_EMAIL")}</p>
+                      <h5>{t("USER_CONTACT")}</h5>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-{/* ---driverDetaildCategory--- */}
+              {/* ---driverDetaildCategory--- */}
               <div className="driverDetaildCategory">
-                <Tabs
-                  defaultActiveKey="profile"
-                  id="fill-tab-example"
-                  className="mb-3"
-                  fill
-                >
-                  <Tab eventKey="hom" title=" Category ">
-                    Category
-                  </Tab>
+                <Tab.Container id="left-tabs-example" defaultActiveKey="first">
+                  <Row>
+                    <Col lg={12}>
+                      <Nav variant="pills">
+                        <div className="driverDetaildTabBtn">
+                          <Nav.Item>
+                            <Nav.Link className="categorybtn ">
+                              {" "}
+                              {t("CATEGORY")}
+                            </Nav.Link>
+                          </Nav.Item>
 
-                  <Tab eventKey="home" title="Furniture & other items">
-                    Furniture & other items
-                  </Tab>
-                  <Tab eventKey="profile" title="Home removals">
-                    Home removals
-                  </Tab>
-                  <Tab eventKey="longer-tab" title="Business to business">
-                    Business to business
-                  </Tab>
-                </Tabs>
-              </div>
+                          <div className="driverDetaildTabBtn_Right">
+                            <Nav.Item>
+                              <Nav.Link eventKey="first">
+                                {" "}
+                                {t("FURNITURE_OTHER_ITEMS")}
+                              </Nav.Link>
+                            </Nav.Item>
 
-              {/* -------userDetails---tabs */}
+                            <Nav.Item>
+                              <Nav.Link eventKey="second">
+                                {t("HOME_REMOVALS")}
+                              </Nav.Link>
+                            </Nav.Item>
 
-              <div className="userDetailsTabsMain">
-                <Tabs
-                  defaultActiveKey="profile"
-                  id="justify-tab-example"
-                  className="mb-3"
-                  justify
-                >
-                  {/* ---tab-joblist--- */}
-                  <Tab eventKey="home" title="Job List">
-                    <div className="">
-                      {/*---search-section---*/}
-                      <div className="topSearchSection">
-                        <div className="topSearchSectionInner">
-                          <h1>{t("JOB_LIST")}</h1>
-                          <div className="topSearchMain">
-                            <img src={InputSearch} alt="" />
-                            <Form.Control
-                              placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                              aria-label="Username"
-                              aria-describedby="basic-addon1"
-                            />
+                            <Nav.Item>
+                              <Nav.Link eventKey="there">
+                                {t("BUSINESS_TO_BUSSINESS")}
+                              </Nav.Link>
+                            </Nav.Item>
                           </div>
                         </div>
-                      </div>
+                      </Nav>
 
-                      {/* ---userDetail---dropdown-dateall */}
-                      <div className="UserDetailDropMenu">
-                        <Row xs={1} sm={2} md={2} lg={3} xl={5}>
-                          <Col className="mb-3">
-                            <Form.Label>{t("DATE")}</Form.Label>
-                            <Form.Group>
-                              <Form.Control
-                                type="date"
-                                name="order"
-                                className={Styles.driverDetailsDate}
-                                placeholder={t("SELECT_DELIVERY_DATE")}
-                                autoComplete="off"
-                              />
-                            </Form.Group>
-                          </Col>
+                      <Col sm={12}>
+                        <Tab.Content>
+                          <Tab.Pane eventKey="first">
+                            {/* -------userDetails---tabs */}
+                            <div className="userDetailsTabsMain">
+                              <Tabs
+                                defaultActiveKey="home"
+                                id="justify-tab-example"
+                                className="mb-3"
+                                justify
+                              >
+                                {/* ---tab-joblist--- */}
+                                <Tab eventKey="home" title={t("JOB_LIST")}>
+                                  {/*---search-section---*/}
+                                  <div className="topSearchSection">
+                                    <div className="topSearchSectionInner">
+                                      <h1>{t("JOB_LIST")}</h1>
+                                      <div className="topSearchMain">
+                                        <img src={InputSearch} alt="" />
+                                        <Form.Control
+                                          placeholder={`${t(
+                                            "SEARCH_BY_NAME_EMAIL"
+                                          )}`}
+                                          aria-label="Username"
+                                          aria-describedby="basic-addon1"
+                                        />
+                                      </div>
+                                    </div>
+                                  </div>
 
-                          <Col className="mb-3">
-                            <Form.Label>{t("STATUS")}</Form.Label>
+                                  {/* ---userDetail---dropdown-dateall */}
+                                  <div className="UserDetailDropMenu">
+                                    <Row xs={1} sm={2} md={2} lg={3} xl={5}>
+                                      <Col className="mb-3">
+                                        <Form.Label>{t("DATE")}</Form.Label>
+                                        <Form.Group>
+                                          <Form.Control
+                                            type="date"
+                                            name="order"
+                                            className={Styles.driverDetailsDate}
+                                            placeholder={t(
+                                              "SELECT_DELIVERY_DATE"
+                                            )}
+                                            autoComplete="off"
+                                          />
+                                        </Form.Group>
+                                      </Col>
 
-                            <Form.Select
-                              className="inputDrop"
-                              aria-label="Default select example"
-                              type="date"
-                            >
-                              <option>{t("SELECT_STATUS")} </option>
-                              <option value="1">One</option>
-                              <option value="2">Two</option>
-                              <option value="3">Three</option>
-                            </Form.Select>
-                          </Col>
+                                      <Col className="mb-3">
+                                        <Form.Label>{t("STATUS")}</Form.Label>
 
-                          <Col className="mb-3">
-                            <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
-                            <Form.Select
-                              aria-label="Default select example"
-                              className="inputDrop"
-                            >
-                              <option>{t("SELECT_PAYMENT_STATUS")}</option>
-                              <option value="1">One</option>
-                              <option value="2">Two</option>
-                              <option value="3">Three</option>
-                            </Form.Select>
-                          </Col>
+                                        <Form.Select
+                                          className="inputDrop"
+                                          aria-label="Default select example"
+                                          type="date"
+                                        >
+                                          <option>{t("SELECT_STATUS")} </option>
+                                          <option value="1">One</option>
+                                          <option value="2">Two</option>
+                                          <option value="3">Three</option>
+                                        </Form.Select>
+                                      </Col>
 
-                          <Col className="mb-3">
-                            <Form.Label>{t("CATEGORY")}</Form.Label>
-                            <Form.Select
-                              aria-label="Default select example"
-                              className="inputDrop"
-                            >
-                              <option>{t("SELECT_CATEGORY")}</option>
-                              <option value="1">One</option>
-                              <option value="2">Two</option>
-                              <option value="3">Three</option>
-                            </Form.Select>
-                          </Col>
+                                      <Col className="mb-3">
+                                        <Form.Label>
+                                          {t("PAYMENT_STATUS")}
+                                        </Form.Label>
+                                        <Form.Select
+                                          aria-label="Default select example"
+                                          className="inputDrop"
+                                        >
+                                          <option>
+                                            {t("SELECT_PAYMENT_STATUS")}
+                                          </option>
+                                          <option value="1">One</option>
+                                          <option value="2">Two</option>
+                                          <option value="3">Three</option>
+                                        </Form.Select>
+                                      </Col>
 
-                          <Col className="mb-3">
-                            <div className="userDetailsBtn">
-                              <button className="filterBtn">
-                                {t("APPLY_FILTER")}
-                              </button>
-                              <button className="resetBtn">{t("RESET")}</button>
-                            </div>
-                          </Col>
-                        </Row>
-                      </div>
+                                      <Col className="mb-3">
+                                        <Form.Label>{t("CATEGORY")}</Form.Label>
+                                        <Form.Select
+                                          aria-label="Default select example"
+                                          className="inputDrop"
+                                        >
+                                          <option>
+                                            {t("SELECT_CATEGORY")}
+                                          </option>
+                                          <option value="1">One</option>
+                                          <option value="2">Two</option>
+                                          <option value="3">Three</option>
+                                        </Form.Select>
+                                      </Col>
 
-                      <div className="tableMainSection">
-                        <div className="tableMainInner">
-                          <div className="DashboardTableInner">
-                            <Table
-                              className="tabledashboard"
-                              striped
-                              responsive="md"
-                            >
-                              <thead>
-                                <tr className="align-middle">
-                                  <th className="tableThBg tablethleft dashboardTdSource">
-                                    {t("SOURCE_LOCATION")}
-                                  </th>
-                                  <th className="tableThBg dashboardTdSource">
-                                    {t("DESTINATION_LOCATION")}
-                                  </th>
-                                  <th className="tableThBg">{t("CUSTOMER")}</th>
-                                  <th className="tableThBg">{t("DRIVER")}</th>
-                                  <th className="tableThBg">{t("DATE")}</th>
-                                  <th className="tableThBg">
-                                    {t("PAYMENT_STATUS")}
-                                  </th>
-                                  <th className="tableThBg">{t("STOPS")}</th>
-                                  <th className="tableThBg">{t("STATUS")}</th>
-                                  <th className="tableThBg">
-                                    {t("CATEGORYTABLE")}
-                                  </th>
-                                  <th className="tableThBg">{t("AMOUNT")}</th>
-                                  <th className="tableThBg tablethRight">
-                                    {t("ACTION")}
-                                  </th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {dashboardTable.map((item, index) => {
-                                  return (
-                                    <tr
-                                      className="tableDashtd align-middle"
-                                      key={index}
-                                    >
-                                      <td className="dashboardTdSource">
-                                        {item.SourceLocation}
-                                      </td>
-                                      <td className="dashboardTdSource">
-                                        {item.DestinationLocation}
-                                      </td>
-                                      <td className={Styles.tableDr}>
-                                        {item.Customer}
-                                      </td>
-                                      <td className={Styles.tableDr}>
-                                        {item.Driver}
-                                      </td>
-                                      <td
-                                        className={Styles.tableDate}
-                                        style={{ Color: "#000000" }}
+                                      <Col className="mb-3">
+                                        <div className="userDetailsBtn">
+                                          <button className="filterBtn">
+                                            {t("APPLY_FILTER")}
+                                          </button>
+                                          <button className="resetBtn">
+                                            {t("RESET")}
+                                          </button>
+                                        </div>
+                                      </Col>
+                                    </Row>
+                                  </div>
+
+                                  <div className="tableMainSection">
+                                    <div className="tableMainInner">
+                                      <div className="DashboardTableInner">
+                                        <Table
+                                          className="tabledashboard"
+                                          striped
+                                          responsive="md"
+                                        >
+                                          <thead>
+                                            <tr className="align-middle">
+                                              <th
+                                                className="tableThBg tablethleft dashboardTdSource"
+                                                style={{ minWidth: "300px" }}
+                                              >
+                                                {t("SOURCE_LOCATION")}
+                                              </th>
+                                              <th
+                                                className="tableThBg dashboardTdSource"
+                                                style={{ minWidth: "300px" }}
+                                              >
+                                                {t("DESTINATION_LOCATION")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "180px" }}
+                                              >
+                                                {t("CUSTOMER")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "150px" }}
+                                              >
+                                                {t("DRIVER")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "100px" }}
+                                              >
+                                                {t("DATE")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "100px" }}
+                                              >
+                                                {t("PAYMENT_STATUS")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "100px" }}
+                                              >
+                                                {t("STOPS")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "150px" }}
+                                              >
+                                                {t("STATUS")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "250px" }}
+                                              >
+                                                {t("CATEGORYTABLE")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "150px" }}
+                                              >
+                                                {t("AMOUNT")}
+                                              </th>
+                                              <th className="tableThBg tablethRight">
+                                                {t("ACTION")}
+                                              </th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            {dashboardTable.map(
+                                              (item, index) => {
+                                                return (
+                                                  <tr
+                                                    className="tableDashtd align-middle"
+                                                    key={index}
+                                                  >
+                                                    <td className="dashboardTdSource">
+                                                      {item.SourceLocation}
+                                                    </td>
+                                                    <td className="dashboardTdSource">
+                                                      {item.DestinationLocation}
+                                                    </td>
+                                                    <td
+                                                      className={Styles.tableDr}
+                                                    >
+                                                      {item.Customer}
+                                                    </td>
+                                                    <td
+                                                      className={Styles.tableDr}
+                                                    >
+                                                      {item.Driver}
+                                                    </td>
+                                                    <td
+                                                      className={
+                                                        Styles.tableDate
+                                                      }
+                                                      style={{
+                                                        Color: "#000000",
+                                                      }}
+                                                    >
+                                                      {item.Date}
+                                                    </td>
+                                                    <td
+                                                      style={{
+                                                        color: item.Color,
+                                                      }}
+                                                    >
+                                                      {item.PaymentStatus}
+                                                    </td>
+                                                    <td className="tableTdStops text-center">
+                                                      {item.Stops}
+                                                    </td>
+                                                    <td
+                                                      style={{
+                                                        color: item.StatusColor,
+                                                      }}
+                                                      className={
+                                                        Styles.tableStatus
+                                                      }
+                                                    >
+                                                      {item.Status}
+                                                    </td>
+                                                    <td
+                                                      className={
+                                                        Styles.tableCategory
+                                                      }
+                                                    >
+                                                      {item.Category}
+                                                    </td>
+                                                    <td
+                                                      className={
+                                                        Styles.tableAmount
+                                                      }
+                                                    >
+                                                      {item.Amount}
+                                                    </td>
+                                                    <td className="text-center">
+                                                      {item.Action}
+                                                    </td>
+                                                  </tr>
+                                                );
+                                              }
+                                            )}
+                                          </tbody>
+                                        </Table>
+
+                                        {/* pagination */}
+                                        <div className="tablePaginationDash">
+                                          <Pagination>
+                                            <div className="paginationPrev">
+                                              <span>
+                                                <svg
+                                                  width="22"
+                                                  height="22"
+                                                  viewBox="0 0 22 22"
+                                                  fill="none"
+                                                  xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                  <path
+                                                    d="M14.7221 2.25024C14.9799 2.50809 15.1247 2.85776 15.1247 3.22236C15.1247 3.58696 14.9799 3.93664 14.7221 4.19449L7.91588 11.0007L14.7221 17.807C14.9726 18.0663 15.1112 18.4136 15.1081 18.7742C15.1049 19.1347 14.9603 19.4796 14.7054 19.7345C14.4504 19.9894 14.1056 20.134 13.7451 20.1372C13.3845 20.1403 13.0372 20.0017 12.7779 19.7512L4.99951 11.9729C4.74173 11.715 4.59692 11.3653 4.59692 11.0007C4.59692 10.6361 4.74173 10.2865 4.99951 10.0286L12.7779 2.25024C13.0357 1.99246 13.3854 1.84766 13.75 1.84766C14.1146 1.84766 14.4643 1.99246 14.7221 2.25024Z"
+                                                    fill="white"
+                                                  />
+                                                </svg>
+                                              </span>
+                                            </div>
+                                            {/* <Pagination.Prev /> */}
+                                            <div className="PaginationDashInner">
+                                              <p>
+                                                1<span>/8</span>
+                                              </p>
+                                            </div>
+                                            {/* <Pagination.Item active>{1}</Pagination.Item> */}
+                                            <div className="paginationNext">
+                                              <span>
+                                                <svg
+                                                  width="22"
+                                                  height="22"
+                                                  viewBox="0 0 22 22"
+                                                  fill="none"
+                                                  xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                  <path
+                                                    d="M7.27787 19.7498C7.0201 19.4919 6.87529 19.1422 6.87529 18.7776C6.87529 18.413 7.0201 18.0634 7.27787 17.8055L14.0841 10.9993L7.27787 4.19301C7.0274 3.93368 6.88881 3.58636 6.89194 3.22583C6.89508 2.86531 7.03968 2.52045 7.29462 2.26551C7.54956 2.01057 7.89442 1.86597 8.25494 1.86283C8.61546 1.8597 8.96279 1.99829 9.22212 2.24876L17.0005 10.0271C17.2583 10.285 17.4031 10.6347 17.4031 10.9993C17.4031 11.3639 17.2583 11.7135 17.0005 11.9714L9.22212 19.7498C8.96427 20.0075 8.6146 20.1523 8.25 20.1523C7.88539 20.1523 7.53572 20.0075 7.27787 19.7498Z"
+                                                    fill="white"
+                                                  />
+                                                </svg>
+                                              </span>
+                                            </div>
+                                            {/* <Pagination.Next /> */}
+                                          </Pagination>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </Tab>
+
+                                {/* ---Vehicle Info--- */}
+                                <Tab
+                                  eventKey="profile"
+                                  title={t("VEHICLE_INFO")}
+                                >
+                                  {/* table */}
+                                  <div className="tableMainSection">
+                                    <div className="tableMainInner">
+                                      <div className="DriverTableInner">
+                                        <Table striped responsive="lg">
+                                          <thead>
+                                            <tr className="align-middle ">
+                                              <th
+                                                className="tableThBg tablethleft"
+                                                style={{
+                                                  minWidth: "250px",
+                                                  padding: "0px 20px",
+                                                }}
+                                              >
+                                                {t("IMG")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "200px" }}
+                                              >
+                                                {t("VEHICLE_NAME")}
+                                              </th>
+                                              <th
+                                                className="tableThBg"
+                                                style={{ minWidth: "280px" }}
+                                              >
+                                                {t("DESCRIPTION")}
+                                              </th>
+                                              <th className="tableThBg tablethRight text-center">
+                                                {t("ACTION")}
+                                              </th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            {VehicleInfo.map((item, index) => {
+                                              return (
+                                                <tr
+                                                  key={index}
+                                                  className="align-middle vehicleInfoheight"
+                                                >
+                                                  <td
+                                                    className="tableTdText"
+                                                    style={{
+                                                      width: "200px",
+                                                      padding: "0px 20px",
+                                                    }}
+                                                  >
+                                                    <img
+                                                      style={{
+                                                        width: "77px",
+                                                        height: "50px",
+                                                      }}
+                                                      src={item.Img}
+                                                      alt=""
+                                                    ></img>
+                                                  </td>
+                                                  <td
+                                                    className="tableTdText"
+                                                    style={{ width: "300px" }}
+                                                  >
+                                                    {item.Vehicle_Name}
+                                                  </td>
+                                                  <td className="tableTdText textDescription">
+                                                    {item.Description}
+                                                  </td>
+                                                  <td
+                                                    className="text-center "
+                                                    style={{
+                                                      width: "100px",
+                                                      padding: "0px 20px",
+                                                    }}
+                                                  >
+                                                    {item.Action}
+                                                  </td>
+                                                </tr>
+                                              );
+                                            })}
+                                          </tbody>
+                                        </Table>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </Tab>
+
+                                {/* ---Document--- */}
+                                <Tab eventKey="Document" title={t("DOCUMENT")}>
+                                  <Container>
+                                    <div className="driverDetDocumentTab">
+                                      <Row
+                                        className={
+                                          Styles.driverDetDocumentTabRow
+                                        }
                                       >
-                                        {item.Date}
-                                      </td>
-                                      <td style={{ color: item.Color }}>
-                                        {item.PaymentStatus}
-                                      </td>
-                                      <td className="tableTdStops text-center">
-                                        {item.Stops}
-                                      </td>
-                                      <td
-                                        style={{ color: item.StatusColor }}
-                                        className={Styles.tableStatus}
-                                      >
-                                        {item.Status}
-                                      </td>
-                                      <td className={Styles.tableCategory}>
-                                        {item.Category}
-                                      </td>
-                                      <td className={Styles.tableAmount}>
-                                        {item.Amount}
-                                      </td>
-                                      <td className="text-center">
-                                        {item.Action}
-                                      </td>
-                                    </tr>
-                                  );
-                                })}
-                              </tbody>
-                            </Table>
+                                        {/*  */}
+                                        {DocumentTab.map((item, index) => {
+                                          return (
+                                            <Col
+                                              lg={6}
+                                              md={6}
+                                              className="mb-5"
+                                              key={index}
+                                            >
+                                              <div className="driverDetDocumentTabInner">
+                                                <h4>{item.Title}</h4>
+                                                <div className="driverDetCardImg">
+                                                  <div className="driverDetCardImgOverlay">
+                                                    <img src={item.Img} />
+                                                    <span>
+                                                      <svg
+                                                        width="40"
+                                                        height="40"
+                                                        viewBox="0 0 40 40"
+                                                        fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                      >
+                                                        <path
+                                                          d="M20.0003 15C18.6742 15 17.4025 15.5268 16.4648 16.4645C15.5271 17.4021 15.0003 18.6739 15.0003 20C15.0003 21.3261 15.5271 22.5979 16.4648 23.5355C17.4025 24.4732 18.6742 25 20.0003 25C21.3264 25 22.5982 24.4732 23.5359 23.5355C24.4735 22.5979 25.0003 21.3261 25.0003 20C25.0003 18.6739 24.4735 17.4021 23.5359 16.4645C22.5982 15.5268 21.3264 15 20.0003 15ZM20.0003 28.3333C17.7902 28.3333 15.6706 27.4554 14.1078 25.8926C12.545 24.3298 11.667 22.2101 11.667 20C11.667 17.7899 12.545 15.6702 14.1078 14.1074C15.6706 12.5446 17.7902 11.6667 20.0003 11.6667C22.2105 11.6667 24.3301 12.5446 25.8929 14.1074C27.4557 15.6702 28.3337 17.7899 28.3337 20C28.3337 22.2101 27.4557 24.3298 25.8929 25.8926C24.3301 27.4554 22.2105 28.3333 20.0003 28.3333ZM20.0003 7.5C11.667 7.5 4.55033 12.6833 1.66699 20C4.55033 27.3167 11.667 32.5 20.0003 32.5C28.3337 32.5 35.4503 27.3167 38.3337 20C35.4503 12.6833 28.3337 7.5 20.0003 7.5Z"
+                                                          fill="white"
+                                                        />
+                                                      </svg>
+                                                    </span>
+                                                  </div>
+                                                </div>
+                                                <div className="driverDetCardBtn">
+                                                  <Row>
+                                                    <p
+                                                      style={{
+                                                        display: displayText
+                                                          ? "block"
+                                                          : "none",
+                                                        color: " #058321",
+                                                        textAlign: "center",
+                                                        fontSize: "20px",
+                                                        fontWeight: "600",
+                                                      }}
+                                                    >
+                                                      {displayText &&
+                                                        ` ${displayText}`}
+                                                    </p>
 
-                            {/* pagination */}
-                            <div className="tablePaginationDash">
-                              <Pagination>
-                                <div className="paginationPrev">
-                                  <span>
-                                    <svg
-                                      width="22"
-                                      height="22"
-                                      viewBox="0 0 22 22"
-                                      fill="none"
-                                      xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                      <path
-                                        d="M14.7221 2.25024C14.9799 2.50809 15.1247 2.85776 15.1247 3.22236C15.1247 3.58696 14.9799 3.93664 14.7221 4.19449L7.91588 11.0007L14.7221 17.807C14.9726 18.0663 15.1112 18.4136 15.1081 18.7742C15.1049 19.1347 14.9603 19.4796 14.7054 19.7345C14.4504 19.9894 14.1056 20.134 13.7451 20.1372C13.3845 20.1403 13.0372 20.0017 12.7779 19.7512L4.99951 11.9729C4.74173 11.715 4.59692 11.3653 4.59692 11.0007C4.59692 10.6361 4.74173 10.2865 4.99951 10.0286L12.7779 2.25024C13.0357 1.99246 13.3854 1.84766 13.75 1.84766C14.1146 1.84766 14.4643 1.99246 14.7221 2.25024Z"
-                                        fill="white"
-                                      />
-                                    </svg>
-                                  </span>
-                                </div>
-                                {/* <Pagination.Prev /> */}
-                                <div className="PaginationDashInner">
-                                  <p>
-                                    1<span>/8</span>
-                                  </p>
-                                </div>
-                                {/* <Pagination.Item active>{1}</Pagination.Item> */}
-                                <div className="paginationNext">
-                                  <span>
-                                    <svg
-                                      width="22"
-                                      height="22"
-                                      viewBox="0 0 22 22"
-                                      fill="none"
-                                      xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                      <path
-                                        d="M7.27787 19.7498C7.0201 19.4919 6.87529 19.1422 6.87529 18.7776C6.87529 18.413 7.0201 18.0634 7.27787 17.8055L14.0841 10.9993L7.27787 4.19301C7.0274 3.93368 6.88881 3.58636 6.89194 3.22583C6.89508 2.86531 7.03968 2.52045 7.29462 2.26551C7.54956 2.01057 7.89442 1.86597 8.25494 1.86283C8.61546 1.8597 8.96279 1.99829 9.22212 2.24876L17.0005 10.0271C17.2583 10.285 17.4031 10.6347 17.4031 10.9993C17.4031 11.3639 17.2583 11.7135 17.0005 11.9714L9.22212 19.7498C8.96427 20.0075 8.6146 20.1523 8.25 20.1523C7.88539 20.1523 7.53572 20.0075 7.27787 19.7498Z"
-                                        fill="white"
-                                      />
-                                    </svg>
-                                  </span>
-                                </div>
-                                {/* <Pagination.Next /> */}
-                              </Pagination>
+                                                    <Col>
+                                                      <button
+                                                        className="rejectBtn"
+                                                        onClick={() =>
+                                                          showText("Reject")
+                                                        }
+                                                        style={{
+                                                          display: displayText
+                                                            ? "none"
+                                                            : "",
+                                                        }}
+                                                      >
+                                                        <span>
+                                                          <svg
+                                                            width="21"
+                                                            height="21"
+                                                            viewBox="0 0 21 21"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              d="M6.74967 15.709L10.4997 11.959L14.2497 15.709L15.708 14.2507L11.958 10.5007L15.708 6.75065L14.2497 5.29232L10.4997 9.04232L6.74967 5.29232L5.29134 6.75065L9.04134 10.5007L5.29134 14.2507L6.74967 15.709ZM10.4997 20.9173C9.0587 20.9173 7.70454 20.6437 6.43718 20.0965C5.16981 19.5493 4.06738 18.8073 3.12988 17.8704C2.19238 16.9329 1.45037 15.8305 0.903841 14.5632C0.357314 13.2958 0.0837023 11.9416 0.0830078 10.5007C0.0830078 9.05968 0.356619 7.70551 0.903841 6.43815C1.45106 5.17079 2.19308 4.06836 3.12988 3.13086C4.06738 2.19336 5.16981 1.45135 6.43718 0.904818C7.70454 0.35829 9.0587 0.0846788 10.4997 0.0839844C11.9406 0.0839844 13.2948 0.357596 14.5622 0.904818C15.8295 1.45204 16.932 2.19405 17.8695 3.13086C18.807 4.06836 19.5493 5.17079 20.0965 6.43815C20.6438 7.70551 20.917 9.05968 20.9163 10.5007C20.9163 11.9416 20.6427 13.2958 20.0955 14.5632C19.5483 15.8305 18.8063 16.9329 17.8695 17.8704C16.932 18.8079 15.8295 19.5503 14.5622 20.0975C13.2948 20.6447 11.9406 20.918 10.4997 20.9173Z"
+                                                              fill="#EC3B1E"
+                                                            />
+                                                          </svg>
+                                                        </span>
+                                                        <p>{t("REJECT")}</p>
+                                                      </button>
+                                                    </Col>
+                                                    <Col>
+                                                      <button
+                                                        onClick={() =>
+                                                          showText("Approve")
+                                                        }
+                                                        style={{
+                                                          display: displayText
+                                                            ? "none"
+                                                            : "",
+                                                        }}
+                                                        className="approveBtn"
+                                                        // style={{
+                                                        //   border: "1px solid #058321",
+                                                        //   Color: "#058321",
+                                                        // }}
+                                                      >
+                                                        <span>
+                                                          <svg
+                                                            width="25"
+                                                            height="25"
+                                                            viewBox="0 0 25 25"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              fill-rule="evenodd"
+                                                              clip-rule="evenodd"
+                                                              d="M12.4997 22.9173C13.8676 22.9173 15.2222 22.6479 16.486 22.1244C17.7498 21.6009 18.8981 20.8336 19.8654 19.8663C20.8326 18.8991 21.5999 17.7507 22.1234 16.4869C22.6469 15.2231 22.9163 13.8686 22.9163 12.5007C22.9163 11.1327 22.6469 9.77817 22.1234 8.51436C21.5999 7.25056 20.8326 6.10223 19.8654 5.13495C18.8981 4.16768 17.7498 3.40039 16.486 2.87691C15.2222 2.35342 13.8676 2.08398 12.4997 2.08398C9.737 2.08398 7.08748 3.18145 5.13398 5.13495C3.18047 7.08846 2.08301 9.73798 2.08301 12.5007C2.08301 15.2633 3.18047 17.9128 5.13398 19.8663C7.08748 21.8198 9.737 22.9173 12.4997 22.9173ZM12.2312 16.7136L18.0182 9.76917L16.2404 8.28769L11.2636 14.2588L8.68833 11.6824L7.05176 13.3189L10.524 16.7912L11.4198 17.687L12.2312 16.7136Z"
+                                                              fill="#058321"
+                                                            />
+                                                          </svg>
+                                                        </span>
+                                                        <p>{t("APPROVE")}</p>
+                                                      </button>
+                                                    </Col>
+                                                  </Row>
+                                                </div>
+                                              </div>
+                                            </Col>
+                                          );
+                                        })}
+                                      </Row>
+                                    </div>
+                                  </Container>
+                                </Tab>
+
+                                {/* ----Review----- */}
+                                <Tab
+                                  eventKey="Review"
+                                  title={t("REVIEW")}
+                                  className="mt-5"
+                                >
+                                  <div className={Styles.reviewMainSection}>
+                                    {ReviewTap.map((item, index) => {
+                                      return (
+                                        <div
+                                          className={Styles.reviewCard}
+                                          key={index}
+                                        >
+                                          <div className={Styles.reviewCardTop}>
+                                            <div
+                                              className={Styles.reviewTopLeft}
+                                            >
+                                              <div
+                                                className={
+                                                  Styles.TopLeftSection
+                                                }
+                                              >
+                                                <img src={item.Img} />
+                                              </div>
+                                              <div
+                                                className={
+                                                  Styles.TopRightSection
+                                                }
+                                              >
+                                                <h3>{item.Name}</h3>
+                                                <h5>{item.Email}</h5>
+                                                <p>{item.Date}</p>
+                                              </div>
+                                            </div>
+
+                                            <div className="reviewTopRight">
+                                              <div className="ProfileTopInnerRight">
+                                                <ul>
+                                                  <li>
+                                                    <svg
+                                                      width="21"
+                                                      height="20"
+                                                      viewBox="0 0 21 20"
+                                                      fill="none"
+                                                      xmlns="http://www.w3.org/2000/svg"
+                                                    >
+                                                      <path
+                                                        d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
+                                                        fill="#FD9700"
+                                                      />
+                                                    </svg>
+                                                  </li>
+                                                  <li>
+                                                    <svg
+                                                      width="21"
+                                                      height="20"
+                                                      viewBox="0 0 21 20"
+                                                      fill="none"
+                                                      xmlns="http://www.w3.org/2000/svg"
+                                                    >
+                                                      <path
+                                                        d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
+                                                        fill="#FD9700"
+                                                      />
+                                                    </svg>
+                                                  </li>
+                                                  <li>
+                                                    <svg
+                                                      width="21"
+                                                      height="20"
+                                                      viewBox="0 0 21 20"
+                                                      fill="none"
+                                                      xmlns="http://www.w3.org/2000/svg"
+                                                    >
+                                                      <path
+                                                        d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
+                                                        fill="#FD9700"
+                                                      />
+                                                    </svg>
+                                                  </li>
+                                                  <li>
+                                                    <svg
+                                                      width="22"
+                                                      height="20"
+                                                      viewBox="0 0 22 20"
+                                                      fill="none"
+                                                      xmlns="http://www.w3.org/2000/svg"
+                                                    >
+                                                      <path
+                                                        d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
+                                                        fill="#CCCCCC"
+                                                      />
+                                                    </svg>
+                                                  </li>
+                                                  <li>
+                                                    <svg
+                                                      width="22"
+                                                      height="20"
+                                                      viewBox="0 0 22 20"
+                                                      fill="none"
+                                                      xmlns="http://www.w3.org/2000/svg"
+                                                    >
+                                                      <path
+                                                        d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
+                                                        fill="#CCCCCC"
+                                                      />
+                                                    </svg>
+                                                  </li>
+                                                </ul>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <p
+                                            className={
+                                              Styles.reviewCardDescription
+                                            }
+                                          >
+                                            {item.desc}
+                                          </p>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </Tab>
+                              </Tabs>
                             </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Tab>
+                          </Tab.Pane>
 
-                  {/* ---Vehicle Info--- */}
-                  <Tab eventKey="profile" title="Vehicle Info">
-                    {/* table */}
-                    <div className="tableMainSection">
-                      <div className="tableMainInner">
-                        <div className="DriverTableInner">
-                          <Table striped responsive="xl">
-                            <thead>
-                              <tr className="align-middle ">
-                                <th
-                                  className="tableThBg tablethleft"
-                                  style={{
-                                    width: "100px",
-                                    padding: "0px 20px",
-                                  }}
-                                >
-                                  {t("IMG")}
-                                </th>
-                                <th
-                                  className="tableThBg"
-                                  style={{
-                                    width: "100px",
-                                  }}
-                                >
-                                  Vehicle Name
-                                </th>
-                                <th
-                                  className="tableThBg"
-                                  style={{
-                                    width: "800px",
-                                  }}
-                                >
-                                  Description
-                                </th>
-                                <th className="tableThBg tablethRight text-center">
-                                  {t("ACTION")}
-                                </th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {VehicleInfo.map((item, index) => {
-                                return (
-                                  <tr
-                                    key={index}
-                                    className="align-middle vehicleInfoheight"
-                                  >
-                                    <td
-                                      className="tableTdText"
-                                      style={{
-                                        width: "200px",
-                                        padding: "0px 20px",
-                                      }}
-                                    >
-                                      <img
-                                        style={{
-                                          width: "77px",
-                                          height: "50px",
-                                        }}
-                                        src={item.Img}
-                                        alt=""
-                                      ></img>
-                                    </td>
-                                    <td
-                                      className="tableTdText"
-                                      style={{ width: "300px" }}
-                                    >
-                                      {item.Vehicle_Name}
-                                    </td>
-                                    <td className="tableTdText textDescription">
-                                      {item.Description}
-                                    </td>
-                                    <td
-                                      className="text-center "
-                                      style={{
-                                        width: "100px",
-                                        padding: "0px 20px",
-                                      }}
-                                    >
-                                      {item.Action}
-                                    </td>
-                                  </tr>
-                                );
-                              })}
-                            </tbody>
-                          </Table>
-                        </div>
-                      </div>
-                    </div>
-                  </Tab>
-
-                  <Tab eventKey="Document" title="Document">
-                    Tab content for Loooonger Tab
-                  </Tab>
-
-                  <Tab eventKey="Review" title="Review">
-                    Tab content for Profile
-                  </Tab>
-                </Tabs>
+                      
+                        </Tab.Content>
+                      </Col>
+                    </Col>
+                  </Row>
+                </Tab.Container>
               </div>
             </div>
           </div>

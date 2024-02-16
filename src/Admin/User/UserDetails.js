@@ -30,9 +30,12 @@ const UserDetails = () => {
             <div className="userDetailMain">
               {/* ---userDetail--BackBtn---- */}
               <div className="userDetailsBackBtn">
-                <span style={{ cursor:"pointer"}} onClick={() => {
-                                  navigate("/user");
-                                }}>
+                <span
+                  style={{ cursor: "pointer" }}
+                  onClick={() => {
+                    navigate("/user");
+                  }}
+                >
                   <svg
                     width="58"
                     height="58"
@@ -120,16 +123,13 @@ const UserDetails = () => {
               {/* ---userDetail---dropdown-dateall */}
               <div className="UserDetailDropMenu">
                 <Row xs={1} sm={2} md={2} lg={3} xl={5}>
-
-               
-                  <Col  className="mb-3">
+                  <Col className="mb-3">
                     <Form.Label>{t("DATE")}</Form.Label>
-                    <Form.Group >
+                    <Form.Group>
                       <Form.Control
                         type="date"
                         name="order"
                         className={Styles.userDetailsDate}
-                      
                         placeholder={t("SELECT_DELIVERY_DATE")}
                         autoComplete="off"
                       />
@@ -151,7 +151,7 @@ const UserDetails = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col  className="mb-3">
+                  <Col className="mb-3">
                     <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                     <Form.Select
                       aria-label="Default select example"
@@ -164,7 +164,7 @@ const UserDetails = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col  className="mb-3">
+                  <Col className="mb-3">
                     <Form.Label>{t("CATEGORY")}</Form.Label>
                     <Form.Select
                       aria-label="Default select example"
@@ -177,7 +177,7 @@ const UserDetails = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col  className="mb-3">
+                  <Col className="mb-3">
                     <div className="userDetailsBtn">
                       <button className="filterBtn">{t("APPLY_FILTER")}</button>
                       <button className="resetBtn">{t("RESET")}</button>
@@ -193,19 +193,60 @@ const UserDetails = () => {
                     <Table className="tabledashboard" striped responsive="md">
                       <thead>
                         <tr className="align-middle">
-                          <th className="tableThBg tablethleft dashboardTdSource">
+                          <th
+                            className="tableThBg tablethleft dashboardTdSource"
+                            style={{ minWidth: "300px" }}
+                          >
                             {t("SOURCE_LOCATION")}
                           </th>
-                          <th className="tableThBg dashboardTdSource">
+                          <th
+                            className="tableThBg dashboardTdSource"
+                            style={{ minWidth: "300px" }}
+                          >
                             {t("DESTINATION_LOCATION")}
                           </th>
-                          <th className="tableThBg">{t("CUSTOMER")}</th>
-                          <th className="tableThBg">{t("DRIVER")}</th>
-                          <th className="tableThBg">{t("DATE")}</th>
-                          <th className="tableThBg">{t("PAYMENT_STATUS")}</th>
-                          <th className="tableThBg">{t("STOPS")}</th>
-                          <th className="tableThBg">{t("STATUS")}</th>
-                          <th className="tableThBg">{t("AMOUNT")}</th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "180px" }}
+                          >
+                            {t("CUSTOMER")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "150px" }}
+                          >
+                            {t("DRIVER")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "100px" }}
+                          >
+                            {t("DATE")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "100px" }}
+                          >
+                            {t("PAYMENT_STATUS")}
+                          </th>
+                          <th
+                            className="tableThBg text-center "
+                            style={{ minWidth: "100px" }}
+                          >
+                            {t("STOPS")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "150px" }}
+                          >
+                            {t("STATUS")}
+                          </th>
+                          <th
+                            className="tableThBg"
+                            style={{ minWidth: "150px" }}
+                          >
+                            {t("AMOUNT")}
+                          </th>
                           <th className="tableThBg tablethRight">
                             {t("ACTION")}
                           </th>

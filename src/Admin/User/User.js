@@ -46,7 +46,7 @@ const User = () => {
               <div className="tableMainSection">
                 <div className="tableMainInner">
                   <div className="UserTableInner">
-                    <Table striped responsive="xl">
+                    <Table striped responsive="lg">
                       <thead>
                         <tr className="align-middle">
                           <th className="tableThBg tablethleft text-center">
@@ -69,14 +69,14 @@ const User = () => {
                               <td className="tableTdText text-center ">
                                 <img src={item.Img} alt="gdgdg"></img>
                               </td>
-                              <td className="tableTdText">{item.Name}</td>
-                              <td className="tableTdText">{item.Email}</td>
-                              <td className="tableTdText">
+                              <td className="tableTdText " style={{minWidth:"180px" }}>{item.Name}</td>
+                              <td className="tableTdText" style={{minWidth:"200px"}}>{item.Email}</td>
+                              <td className="tableTdText" style={{minWidth:"180px"}}>
                                 {item.Contact_Number}
                               </td>
-                              <td className="tableTdText">{item.Jobs}</td>
+                              <td className="tableTdText"  style={{minWidth:"120px"}}>{item.Jobs}</td>
                               <td className="text-center">
-                                <NavLink to="/userdetails">
+                                <NavLink to="/user/user-details">
                                   <svg
                                     width="20"
                                     height="14"
