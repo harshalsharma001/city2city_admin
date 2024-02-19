@@ -892,6 +892,84 @@
   margin-bottom: 50px;
 }
 
+/* -----Category----- */
+.categoryMinSection .metaDataTitle h1 {
+  border-bottom: 0px solid #626262;
+}
+.categoryMinSection .nav-item {
+  margin-bottom: 20px;
+}
+.categoryMinSection .nav-item .nav-link {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.categoryMinSection .metadataTapLeft .nav-pills .nav-link.active span svg {
+  fill: white;
+}
+.categoryMinSection .metadataTapLeft .nav-pills .nav-link span {
+  fill: #555555;
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+}
+
+.categoryMinSection .nav-item .nav-link p {
+  font-family: Inter;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 0px;
+}
+/* ----commision--- */
+.commissionSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.commissionSection .form-control {
+  padding: 15px 10px;
+  margin-bottom: 250px;
+}
+
+/* ------broadcasting----- */
+.broadcasting .topSearchMain .form-control {
+  width: 100%;
+}
+.broadcasting .topSearchSectionInner {
+  display: initial;
+}
+.broadcasting .form-check-input {
+  border-color: #828282;
+  border-radius: 0px;
+  border-width: 2px;
+  cursor: pointer;
+}
+.broadcasting .form-check-input:checked {
+  border-width: 0px;
+}
+
+.broadcastingCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 18px;
+  border-bottom: 1px solid #d9d9d9ed;
+}
+
+.broadcastingCard .form-check-input {
+  border-color: #828282;
+  border-radius: 0px;
+  border-width: 2px;
+  cursor: pointer;
+}
+.broadcastingCard .form-check-input:checked {
+  border-width: 0px;
+}
+
 @media (max-width: 991px) {
   .navbar-collapse {
     display: none;
