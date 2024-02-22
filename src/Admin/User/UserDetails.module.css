@@ -12,3 +12,19 @@
     border: 0.8px solid #d0d0d0;
     z-index: 1;
 }
+
+.tableAmount{
+    font-family: Inter;
+font-size: 15px;
+font-weight: 600;
+color: #202020;
+
+}
+.tableDate{
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+
+    
+}

@@ -25,18 +25,18 @@ const Benquiry = () => {
               <div className="topSearchSection">
                 <div className="topSearchSectionInner">
                   <h1>{t("B2B_ENQUIRY")}</h1>
-                  
                 </div>
               </div>
 
               {/* table */}
               <div className="tableMainSection">
                 <div className="tableMainInner">
+                <div className="tableBootomScroll">
                   <div className="UserTableInner">
                     <Table striped responsive="xl">
                       <thead>
                         <tr className="align-middle">
-                          <th className="tableThBg tablethleft text-center">
+                          <th className="tableThBg tablethleft text-center leftsidepadding">
                             {t("IMG")}
                           </th>
                           <th
@@ -47,54 +47,54 @@ const Benquiry = () => {
                           </th>
                           <th
                             className="tableThBg"
-                            style={{ minWidth: "100px" }}
+                            style={{ minWidth: "30px" }}
                           >
                             {t("EMAIL")}
                           </th>
                           <th
                             className="tableThBg text-center"
-                            style={{ minWidth: "50px" }}
+                            style={{ minWidth: "30px" }}
                           >
                             {t("SMALL_BOX")}
                           </th>
                           <th
                             className="tableThBg text-center"
-                            style={{ minWidth: "50px" }}
+                            style={{ minWidth: "20px" }}
                           >
                             {t("MEDIUM_BOX")}
                           </th>
                           <th
                             className="tableThBg text-center"
-                            style={{ minWidth: "50px" }}
+                            style={{ minWidth: "20px" }}
                           >
                             {t("LARGE_BOX")}
                           </th>
                           <th
                             className="tableThBg text-center"
-                            style={{ minWidth: "50px" }}
+                            style={{ minWidth: "20px" }}
                           >
                             {t("WEIGHT")}
                           </th>
                           <th
                             className="tableThBg text-center"
-                            style={{ minWidth: "50px" }}
+                            style={{ minWidth: "30px" }}
                           >
                             {t("MILES")}
                           </th>
-                          
+
                           <th
                             className="tableThBg"
-                            style={{ minWidth: "200px" }}
+                            style={{ minWidth: "190px" }}
                           >
                             {t("CATEGORYTABLE")}
                           </th>
                           <th
                             className="tableThBg"
-                            style={{ minWidth: "180px" }}
+                            style={{ minWidth: "210px" }}
                           >
                             {t("DESCRIPTION")}
                           </th>
-                          <th className="tableThBg tablethRight text-center">
+                          <th className="tableThBg tablethRight text-center rightsidepadding">
                             {t("ACTION")}
                           </th>
                         </tr>
@@ -103,25 +103,36 @@ const Benquiry = () => {
                         {B2BEnquiryTable.map((item, index) => {
                           return (
                             <tr key={index} className="align-middle">
-                              <td className="tableTdText text-center ">
-                                <img src={item.Img} alt="gdgdg"></img>
+                              <td className="tableTdText text-center leftsidepadding ">
+                                <img src={item.Img} alt="gdgdg"/>
                               </td>
                               <td className="tableTdText ">{item.Name}</td>
                               <td className="tableTdText">{item.Email}</td>
 
-                              <td className="tableTdText text-center">{item.SMALL_BOX}</td>
-                              <td className="tableTdText text-center">{item.MEDIUM_BOX}</td>
-                              <td className="tableTdText text-center">{item.LARGE_BOX}</td>
-                              <td className="tableTdText text-center">{item.WEIGHT}</td>
-                              <td className="tableTdText text-center">{item.MILES}</td>
+                              <td className="tableTdText text-center">
+                                {item.SMALL_BOX}
+                              </td>
+                              <td className="tableTdText text-center">
+                                {item.MEDIUM_BOX}
+                              </td>
+                              <td className="tableTdText text-center">
+                                {item.LARGE_BOX}
+                              </td>
+                              <td className="tableTdText text-center">
+                                {item.WEIGHT}
+                              </td>
+                              <td className="tableTdText text-center">
+                                {item.MILES}
+                              </td>
                               <td className="tableTdText">{item.Category}</td>
                               <td className="tableTdText">{item.Desc}</td>
-                              <td className="text-center">{item.Action}</td>
+                              <td className="text-center rightsidepadding">{item.Action}</td>
                             </tr>
                           );
                         })}
                       </tbody>
                     </Table>
+                  </div>
                   </div>
 
                   {/* pagination */}

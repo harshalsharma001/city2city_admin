@@ -5,13 +5,16 @@ import { useTranslation } from "react-i18next";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
-import { Col, Row } from "react-bootstrap";
+import { Col, NavLink, Row } from "react-bootstrap";
 import Styles from '../Jobs/jobs.module.css';
 import { dashboardTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
+import { useNavigate } from 'react-router-dom';
 
 const Jobs = () => {
   const { t } = useTranslation();
+
+  const navigate = useNavigate()
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">
@@ -112,12 +115,13 @@ const Jobs = () => {
                {/* table */}
             <div className="tableMainSection">
               <div className="tableMainInner">
+              <div className="tableBootomScroll">
                 <div className="DashboardTableInner">
                   <Table className="tabledashboard" striped responsive="md">
                     <thead>
                       <tr className="align-middle">
                         <th
-                          className="tableThBg tablethleft dashboardTdSource"
+                          className="tableThBg tablethleft dashboardTdSource leftsidepadding"
                           style={{ minWidth: "300px" }}
                         >
                           {t("SOURCE_LOCATION")}
@@ -155,7 +159,7 @@ const Jobs = () => {
                         <th className="tableThBg" style={{ minWidth: "150px" }}>
                           {t("AMOUNT")}
                         </th>
-                        <th className="tableThBg tablethRight">
+                        <th className="tableThBg tablethRight rightsidepadding">
                           {t("ACTION")}
                         </th>
                       </tr>
@@ -164,7 +168,7 @@ const Jobs = () => {
                       {dashboardTable.map((item, index) => {
                         return (
                           <tr className="tableDashtd align-middle" key={index}>
-                            <td className="dashboardTdSource">
+                            <td className="dashboardTdSource leftsidepadding">
                               {item.SourceLocation}
                             </td>
                             <td className="dashboardTdSource">
@@ -185,10 +189,16 @@ const Jobs = () => {
                               {item.Stops}
                             </td>
                             <td
-                              style={{ color: item.StatusColor }}
+                              style={{ color: item.StatusColor,cursor:"pointer" }}
                               className={Styles.tableStatus}
-                            >
+                              onClick={() => {
+                                navigate("/jobs/job-details");
+                              }}
+                              >
+
+                             
                               {item.Status}
+                           
                             </td>
                             <td className={Styles.tableCategory}>
                               {item.Category}
@@ -196,12 +206,14 @@ const Jobs = () => {
                             <td className={Styles.tableAmount}>
                               {item.Amount}
                             </td>
-                            <td className="text-center">{item.Action}</td>
+                            <td className="text-center rightsidepadding">{item.Action}</td>
                           </tr>
                         );
                       })}
                     </tbody>
                   </Table>
+                </div>
+                </div>
 
                   {/* pagination */}
                   <div className="tablePaginationDash">
@@ -248,7 +260,6 @@ const Jobs = () => {
                       {/* <Pagination.Next /> */}
                     </Pagination>
                   </div>
-                </div>
               </div>
             </div>
 

@@ -2,15 +2,17 @@ import React from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "../Category/category.module.css"
+import { useTranslation } from "react-i18next";
 
 const AddItemPopup = ({ addItemshow, addItemhandleClose }) => {
+  const { t } = useTranslation();
   return (
     <>
       <Modal show={addItemshow} onHide={addItemhandleClose}>
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
-              <Modal.Title>Add Item </Modal.Title>
+              <Modal.Title>{t("ADD_ITEM")} </Modal.Title>
               <span onClick={addItemhandleClose}>
                 <svg
                   width="15"
@@ -35,10 +37,10 @@ const AddItemPopup = ({ addItemshow, addItemhandleClose }) => {
                 <Row>
                   <Col lg={12}>
                     <Form.Group className="popupInput">
-                      <Form.Label>Item Name</Form.Label>
+                    <Form.Label>{t("ITEM_NAME")}</Form.Label>
                       <Form.Control
                         type="text"
-                        placeholder="Enter name"
+                        placeholder={`${t("ENTER_NAME")}`}
                         autoComplete="off"
                       />
                       <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -47,7 +49,7 @@ const AddItemPopup = ({ addItemshow, addItemhandleClose }) => {
                 </Row>
 
                 <div className={Styles.AddVanBtn}>
-                  <button type="submit">Add Item</button>
+                <button type="submit">{t("ADD_ITEM")}</button>
                 </div>
               </Form>
             </Modal.Body>

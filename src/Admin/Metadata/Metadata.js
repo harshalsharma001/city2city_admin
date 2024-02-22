@@ -61,26 +61,26 @@ const Metadata = () => {
                     <div className="metadataTapLeft">
                       <Nav variant="pills" className="flex-column">
                         <div className="metaDataTitle">
-                          <h1>Metadata</h1>
+                          <h1>{t("METADATA")}</h1>
                         </div>
                         <Nav.Item>
-                          <Nav.Link eventKey="Van">Van</Nav.Link>
+                          <Nav.Link eventKey="Van">{t("VAN")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                          <Nav.Link eventKey="Helper">Helper</Nav.Link>
+                          <Nav.Link eventKey="Helper">{t("HELPER")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                          <Nav.Link eventKey="Floor">Floor</Nav.Link>
+                          <Nav.Link eventKey="Floor">{t("FLOOR")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                          <Nav.Link eventKey="Property">Property</Nav.Link>
+                          <Nav.Link eventKey="Property">{t("PROPERTY")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
-                          <Nav.Link eventKey="Colors">Colors</Nav.Link>
+                          <Nav.Link eventKey="Colors">{t("COLORS")}</Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
                           <Nav.Link eventKey="B2B Enquiry">
-                            B2B Enquiry
+                          {t("B2B_ENQUIRY")}
                           </Nav.Link>
                         </Nav.Item>
                       </Nav>
@@ -200,7 +200,7 @@ const Metadata = () => {
                                     />
                                   </svg>
                                 </span>
-                                Add Van
+                                {t("ADD_VAN")}
                               </button>
                             </div>
                           </div>
@@ -211,30 +211,30 @@ const Metadata = () => {
                       <Tab.Pane eventKey="Helper">
                         <div className={Styles.helperMainSection}>
                           <div className={Styles.helperTop}>
-                            <h1>Floor</h1>
+                            <h1>{t("FLOOR")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
                             <div className={Styles.helperTableRowt}>
                               <h2>Driving Helper</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Driving + 1</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>Driving + 2</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Driving + 2</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                           </div>
 
@@ -260,7 +260,7 @@ const Metadata = () => {
                                   />
                                 </svg>
                               </span>
-                              Add Helper
+                              {t("ADD_HELPER")}
                             </button>
                           </div>
                         </div>
@@ -270,41 +270,41 @@ const Metadata = () => {
                       <Tab.Pane eventKey="Floor">
                         <div className={Styles.helperMainSection}>
                           <div className={Styles.helperTop}>
-                            <h1>Floor</h1>
+                            <h1>{t("FLOOR")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
                             <div className={Styles.helperTableRowt}>
                               <h2>Basement</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Ground floor</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>1st floor</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>2nd floor</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>3rd floor</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Above 3rd floor</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                           </div>
 
@@ -330,7 +330,7 @@ const Metadata = () => {
                                   />
                                 </svg>
                               </span>
-                              Add Floor
+                              {t("ADD_FlOOR")}
                             </button>
                           </div>
                         </div>
@@ -340,30 +340,30 @@ const Metadata = () => {
                       <Tab.Pane eventKey="Property">
                         <div className={Styles.helperMainSection}>
                           <div className={Styles.helperTop}>
-                            <h1>Property Type</h1>
+                            <h1>{t("PROPERTY_TYPE")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
                             <div className={Styles.helperTableRowt}>
                               <h2>Room</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Storage</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>House</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Flat</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                           </div>
 
@@ -389,7 +389,7 @@ const Metadata = () => {
                                   />
                                 </svg>
                               </span>
-                              Add Property
+                              {t("ADD_PROPERTY")}
                             </button>
                           </div>
                         </div>
@@ -399,30 +399,30 @@ const Metadata = () => {
                       <Tab.Pane eventKey="Colors">
                         <div className={Styles.helperMainSection}>
                           <div className={Styles.helperTop}>
-                            <h1>Colors</h1>
+                            <h1>{t("COLORS")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
                             <div className={Styles.helperTableRowt}>
                               <h2>Black</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Red</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>Gray</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>White</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                           </div>
 
@@ -448,7 +448,7 @@ const Metadata = () => {
                                   />
                                 </svg>
                               </span>
-                              Add Color
+                              {t("ADD_COLOR")}
                             </button>
                           </div>
                         </div>
@@ -458,7 +458,7 @@ const Metadata = () => {
                       <Tab.Pane eventKey="B2B Enquiry">
                         <div className={Styles.helperMainSection}>
                           <div className={Styles.helperTop}>
-                            <h1>B2b Enquiry Category</h1>
+                            <h1>{t("B2B_ENQUIRY_CATEGORY")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
                             <div
@@ -466,28 +466,28 @@ const Metadata = () => {
                               className={Styles.helperTableRowt}
                             >
                               <h2>Prescription & medicinal Delivery Service</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>White Glooves Service</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Value - Added services</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                             <div
                               style={{ backgroundColor: "" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Freight Forwarding</h2>
-                              <button>Remove</button>
+                              <button>{t("REMOVE")}</button>
                             </div>
                           </div>
 
@@ -514,7 +514,7 @@ const Metadata = () => {
                                   />
                                 </svg>
                               </span>
-                              Add Category
+                              {t("ADD_CATEGORY")}
                             </button>
                           </div>
                         </div>

@@ -5,12 +5,12 @@ import { Col, Row } from "react-bootstrap";
 import Nav from "react-bootstrap/Nav";
 import Tab from "react-bootstrap/Tab";
 import Styles from "../Category/category.module.css";
-import CloseIcon from "../../Assests/Images/RejectIcon.svg";
-import { style } from "@mui/system";
 import AddSubCategoryPopup from "./AddSubCategoryPopup";
 import AddItemPopup from "./AddItemPopup";
+import { useTranslation } from "react-i18next";
 
 const Category = () => {
+  const { t } = useTranslation();
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -41,14 +41,14 @@ const Category = () => {
                     <div className="metadataTapLeft">
                       <Nav variant="pills" className="flex-column">
                         <div className="metaDataTitle">
-                          <h1>Categories</h1>
+                          <h1>{t("CATEGORY")}</h1>
                         </div>
                         <Nav.Item>
                           <Nav.Link eventKey="Furniture & other items">
                             <span>
                               <svg
                                 width="40"
-                                height="30"
+                                height="40"
                                 viewBox="0 0 40 30"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
@@ -67,7 +67,7 @@ const Category = () => {
                                 />
                               </svg>
                             </span>
-                            <p>Furniture & other items</p>
+                            <p>{t("FURNITURE_OTHER_ITEMS")}</p>
                           </Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
@@ -110,7 +110,7 @@ const Category = () => {
                                 />
                               </svg>
                             </span>
-                            <p>Home removals</p>
+                            <p>{t("HOME_REMOVALS")}</p>
                           </Nav.Link>
                         </Nav.Item>
                         <Nav.Item>
@@ -163,7 +163,7 @@ const Category = () => {
                                 />
                               </svg>
                             </span>
-                            <p> Business to business</p>
+                            <p>{t("BUSINESS_TO_BUSSINESS")}</p>
                           </Nav.Link>
                         </Nav.Item>
                       </Nav>
@@ -177,18 +177,18 @@ const Category = () => {
                       <Tab.Pane eventKey="Furniture & other items">
                         <div className={Styles.furnitureMainSection}>
                           <div className={Styles.furnitureMainTop}>
-                            <h1>Sub Categories</h1>
+                            <h1>{t("SUB_CATEGORIES")}</h1>
                             <button
                               onClick={() => {
                                 handleShow();
                               }}
                             >
-                              Add More
+                             {t("ADD_MORE")}
                             </button>
                           </div>
 
                           <Row>
-                            <Col lg={4}>
+                            <Col lg={4} md={6}>
                               <div className={Styles.furnitureDiv}>
                                 <span>
                                   <svg
@@ -205,7 +205,7 @@ const Category = () => {
                                     />
                                   </svg>
                                 </span>
-                                <p>Sofas</p>
+                                <p>{t("SOFAS")}</p>
                                 <h5>
                                   <svg
                                     width="21"
@@ -222,7 +222,7 @@ const Category = () => {
                                 </h5>
                               </div>
                             </Col>
-                            <Col lg={4}>
+                            <Col lg={4} md={6}>
                               <div className={Styles.furnitureDiv}>
                                 <span>
                                   <svg
@@ -238,7 +238,7 @@ const Category = () => {
                                     />
                                   </svg>
                                 </span>
-                                <p>Beds & Mattresses</p>
+                                <p>{t("BEDS_MATTRESSES")}</p>
                                 <h5>
                                   <svg
                                     width="21"
@@ -255,7 +255,7 @@ const Category = () => {
                                 </h5>
                               </div>
                             </Col>
-                            <Col lg={4}>
+                            <Col lg={4} md={6}>
                               <div className={Styles.furnitureDiv}>
                                 <span>
                                   <svg
@@ -273,7 +273,7 @@ const Category = () => {
                                     />
                                   </svg>
                                 </span>
-                                <p>Beds & Mattresses</p>
+                                <p>{t("BOXES")}</p>
                                 <h5>
                                   <svg
                                     width="21"
@@ -290,7 +290,7 @@ const Category = () => {
                                 </h5>
                               </div>
                             </Col>
-                            <Col lg={4}>
+                            <Col lg={4} md={6}>
                               <div className={Styles.furnitureDiv}>
                                 <span>
                                   <svg
@@ -309,7 +309,7 @@ const Category = () => {
                                     />
                                   </svg>
                                 </span>
-                                <p>Wardrobes</p>
+                                <p>{t("WARDROBES")}</p>
                                 <h5>
                                   <svg
                                     width="21"
@@ -326,7 +326,7 @@ const Category = () => {
                                 </h5>
                               </div>
                             </Col>
-                            <Col lg={4}>
+                            <Col lg={4} md={6}>
                               <div className={Styles.furnitureDiv}>
                                 <span>
                                   <svg
@@ -342,7 +342,7 @@ const Category = () => {
                                     />
                                   </svg>
                                 </span>
-                                <p>Tables</p>
+                                <p>{t("TABLES")}</p>
                                 <h5>
                                   <svg
                                     width="21"
@@ -359,7 +359,7 @@ const Category = () => {
                                 </h5>
                               </div>
                             </Col>
-                            <Col lg={4}>
+                            <Col lg={4} md={6}>
                               <div className={Styles.furnitureDiv}>
                                 <span>
                                   <svg
@@ -375,7 +375,7 @@ const Category = () => {
                                     />
                                   </svg>
                                 </span>
-                                <p>Chairs</p>
+                                <p>{t("CHAIRS")}</p>
                                 <h5>
                                   <svg
                                     width="21"
@@ -397,18 +397,18 @@ const Category = () => {
 
                         <div className={Styles.furnitureMainBottom}>
                           <div className={Styles.furnitureMainTop}>
-                            <h1>Sofas</h1>
+                            <h1>{t("SOFAS")}</h1>
                             <button
                               onClick={() => {
                                 addItemhandleShow();
                               }}
                             >
-                              Add More
+                              {t("ADD_MORE")}
                             </button>
                           </div>
 
                           <Row>
-                            <Col lg={6}>
+                            <Col lg={6} md={6}>
                               <div className={Styles.furnitureBottom}>
                                 <p>Two Seater Sofa</p>
                                 <span>
@@ -428,7 +428,7 @@ const Category = () => {
                                 </span>
                               </div>
                             </Col>
-                            <Col lg={6}>
+                            <Col lg={6} md={6}>
                               <div className={Styles.furnitureBottom}>
                                 <p>Three Seater Sofa</p>
                                 <span>
@@ -448,7 +448,7 @@ const Category = () => {
                                 </span>
                               </div>
                             </Col>
-                            <Col lg={6}>
+                            <Col lg={6} md={6}>
                               <div className={Styles.furnitureBottom}>
                                 <p>Four Seater Sofa</p>
                                 <span>
@@ -468,7 +468,7 @@ const Category = () => {
                                 </span>
                               </div>
                             </Col>
-                            <Col lg={6}>
+                            <Col lg={6} md={6}>
                               <div className={Styles.furnitureBottom}>
                                 <p>Five Seater Sofa</p>
                                 <span>
@@ -488,7 +488,7 @@ const Category = () => {
                                 </span>
                               </div>
                             </Col>
-                            <Col lg={6}>
+                            <Col lg={6} md={6}>
                               <div className={Styles.furnitureBottom}>
                                 <p>Armchair Chair</p>
                                 <span>
@@ -508,7 +508,7 @@ const Category = () => {
                                 </span>
                               </div>
                             </Col>
-                            <Col lg={6}>
+                            <Col lg={6} md={6}>
                               <div className={Styles.furnitureBottom}>
                                 <p>Couch</p>
                                 <span>
@@ -531,7 +531,7 @@ const Category = () => {
                           </Row>
 
                           <div className={Styles.furnitureUpdate}>
-                            <button>Update Category</button>
+                            <button>{t("UPDATE_CATEGORY")}</button>
                           </div>
                         </div>
                       </Tab.Pane>

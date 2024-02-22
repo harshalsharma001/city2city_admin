@@ -3,8 +3,10 @@ import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import { Col, Form, Row } from "react-bootstrap";
 import Styles from "../Commission/Commission.module.css";
+import { useTranslation } from "react-i18next";
 
 const Commission = () => {
+  const { t } = useTranslation();
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">
@@ -19,15 +21,15 @@ const Commission = () => {
           <div className="adminPageInner_heading">
             <div className="commissionSection">
               <div className={Styles.commissionMainSection}>
-                <h5>Commission</h5>
+                <h5>{t("COMMISSION")}</h5>
 
                 <Row>
                   <Col lg={12}>
                     <Form.Group className="popupInput">
-                      <Form.Label>Commission Rate</Form.Label>
+                      <Form.Label>{t("COMMISSION_RATE")}</Form.Label>
                       <Form.Control
                         type="text"
-                        placeholder="5%"
+                        placeholder={`${t("COMMISSION_5%")}`}
                         autoComplete="off"
                       />
                       <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -36,7 +38,7 @@ const Commission = () => {
                 </Row>
 
                 <div className={Styles.AddVanBtn}>
-                  <button type="submit">Update</button>
+                  <button type="submit">{t("UPDATE")}</button>
                 </div>
               </div>
             </div>

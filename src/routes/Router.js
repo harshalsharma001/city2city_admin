@@ -15,6 +15,7 @@ import Login from "../authComponent/LoginPage/LoginPage";
 import Footer from "../Admin/Footer/Footer";
 import UserDetails from "../Admin/User/UserDetails";
 import DriverDetails from "../Admin/Driver/DriverDetails";
+import JobDetails from "../Admin/Jobs/JobDetails";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -36,6 +37,7 @@ const Router = () => {
         <Route path="/user" element={<User />} />
         <Route path="/driver" element={<Driver />} />
         <Route path="/jobs" element={<Jobs />} />
+        <Route path="/jobs/job-details" element={<JobDetails />} />
         <Route path="/commission" element={<Commission />} />
         <Route path="/category" element={<Category />} />
         <Route path="/livechat" element={<Livechat />} />

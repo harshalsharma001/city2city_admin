@@ -2,15 +2,17 @@ import React from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
+import { useTranslation } from "react-i18next";
 
 const FloorPopup = ({ floorshow, floorClosePopup }) => {
+  const { t } = useTranslation();
   return (
     <>
     <Modal show={floorshow} onHide={floorClosePopup}>  
     <div className="helperPopupMain">
       <div className="addVanPopupMain">
         <Modal.Header>
-          <Modal.Title>Add Floor </Modal.Title>
+          <Modal.Title>{t("ADD_FlOOR")}</Modal.Title>
           <span onClick={floorClosePopup}>            
             <svg
               width="15"
@@ -35,10 +37,10 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
             <Row>
               <Col lg={12}>
                 <Form.Group className="popupInput">
-                  <Form.Label>Floor name</Form.Label>
+                  <Form.Label>{t("FLOOR_NAME")}</Form.Label>
                   <Form.Control
                     type="text"
-                    placeholder="Enter floor name"
+                    placeholder={`${t("ENTER_FLOOR_NAME")}`}
                     autoComplete="off"
                   />
                   <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -47,7 +49,7 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
             </Row>
 
             <div className={Styles.AddVanBtn}>
-              <button type="submit">Add Floor</button>
+              <button type="submit">{t("ADD_FlOOR")}</button>
             </div>
           </Form>
         </Modal.Body>

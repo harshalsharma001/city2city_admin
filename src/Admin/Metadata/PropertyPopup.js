@@ -2,15 +2,17 @@ import React from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
+import { useTranslation } from "react-i18next";
 
 const PropertyPopup = ({propertyshow,propertyClosePopup}) => {
+  const { t } = useTranslation();
   return (
     <>
     <Modal show={propertyshow} onHide={propertyClosePopup}>  
     <div className="helperPopupMain">
       <div className="addVanPopupMain">
         <Modal.Header>
-          <Modal.Title>Add Property Type </Modal.Title>
+          <Modal.Title>{t("ADD_PROPERTY_TYPE")} </Modal.Title>
           <span onClick={propertyClosePopup}>            
             <svg
               width="15"
@@ -35,10 +37,10 @@ const PropertyPopup = ({propertyshow,propertyClosePopup}) => {
             <Row>
               <Col lg={12}>
                 <Form.Group className="popupInput">
-                  <Form.Label>Property Type</Form.Label>
+                  <Form.Label>{t("PROPERTY_TYPE")}</Form.Label>
                   <Form.Control
                     type="text"
-                    placeholder="Enter property type"
+                    placeholder={t("ENTER_PROPERTY_TYPE")}
                     autoComplete="off"
                   />
                   <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -47,7 +49,7 @@ const PropertyPopup = ({propertyshow,propertyClosePopup}) => {
             </Row>
 
             <div className={Styles.AddVanBtn}>
-              <button type="submit">Add Property Type</button>
+              <button type="submit">{t("ADD_PROPERTY_TYPE")}</button>
             </div>
           </Form>
         </Modal.Body>

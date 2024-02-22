@@ -2,16 +2,18 @@ import React from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
+import { useTranslation } from "react-i18next";
 
 
 const EnquiryPopup = ({enquiryshow,enquiryClosePopup}) => {
+  const { t } = useTranslation();
   return (
     <>
     <Modal show={enquiryshow} onHide={enquiryClosePopup}>  
     <div className="helperPopupMain">
       <div className="addVanPopupMain">
         <Modal.Header>
-          <Modal.Title>Add B2B Enquiry Category</Modal.Title>
+          <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
           <span onClick={enquiryClosePopup}>            
             <svg
               width="15"
@@ -36,10 +38,10 @@ const EnquiryPopup = ({enquiryshow,enquiryClosePopup}) => {
             <Row>
               <Col lg={12}>
                 <Form.Group className="popupInput">
-                  <Form.Label>Category</Form.Label>
+                  <Form.Label>{t("CATEGORY")}</Form.Label>
                   <Form.Control
                     type="text"
-                    placeholder="Enter property type"
+                    placeholder={t("ENTER_PROPERTY_TYPE")}
                     autoComplete="off"
                   />
                   <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -48,7 +50,7 @@ const EnquiryPopup = ({enquiryshow,enquiryClosePopup}) => {
             </Row>
 
             <div className={Styles.AddVanBtn}>
-              <button type="submit">Add Category</button>
+              <button type="submit">{t("ADD_CATEGORY")}</button>
             </div>
           </Form>
         </Modal.Body>

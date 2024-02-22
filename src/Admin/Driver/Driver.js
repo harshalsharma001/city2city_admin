@@ -137,8 +137,12 @@ const Driver = () => {
                         {DriverTable.map((item, index) => {
                           return (
                             <tr key={index} className="align-middle">
-                              <td className="tableTdText text-center ">
-                                <img src={item.Img} alt=""></img>
+                              <td className="tableTdText text-center tableImgMain ">
+                              <span>
+                                    
+                                <img src={item.Img} alt=""/>
+
+                                  </span>
                               </td>
                               <td className="tableTdText">{item.Name}</td>
                               <td className="tableTdText">{item.Email}</td>
@@ -149,7 +153,7 @@ const Driver = () => {
                               <td className="tableTdText">{item.Rating}</td>
                               <td
                                 className="tableTdText"
-                                style={{ color: item.Color, cursor: "pointer" }}
+                                style={{ color: item.Color, cursor:"pointer" }}
                                 onClick={() => {
                                   navigate("/driver/driver-details");
                                 }}

@@ -189,12 +189,13 @@ const UserDetails = () => {
               {/* table */}
               <div className="tableMainSection">
                 <div className="tableMainInner">
+                <div className="tableBootomScroll">
                   <div className="userDetailsTable">
                     <Table className="tabledashboard" striped responsive="md">
                       <thead>
                         <tr className="align-middle">
                           <th
-                            className="tableThBg tablethleft dashboardTdSource"
+                            className="tableThBg tablethleft dashboardTdSource leftsidepadding"
                             style={{ minWidth: "300px" }}
                           >
                             {t("SOURCE_LOCATION")}
@@ -247,7 +248,7 @@ const UserDetails = () => {
                           >
                             {t("AMOUNT")}
                           </th>
-                          <th className="tableThBg tablethRight">
+                          <th className="tableThBg tablethRight rightsidepadding">
                             {t("ACTION")}
                           </th>
                         </tr>
@@ -259,7 +260,7 @@ const UserDetails = () => {
                               className="tableDashtd align-middle"
                               key={index}
                             >
-                              <td className="dashboardTdSource">
+                              <td className="dashboardTdSource leftsidepadding">
                                 {item.SourceLocation}
                               </td>
                               <td className="dashboardTdSource">
@@ -291,7 +292,7 @@ const UserDetails = () => {
                               <td className={Styles.tableAmount}>
                                 {item.Amount}
                               </td>
-                              <td className="text-center">{item.Action}</td>
+                              <td className="text-center rightsidepadding">{item.Action}</td>
                             </tr>
                           );
                         })}
@@ -299,6 +300,7 @@ const UserDetails = () => {
                     </Table>
                   </div>
 
+                  </div>
                   {/* pagination */}
                   <div className="tablePaginationDash">
                     <Pagination>

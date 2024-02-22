@@ -4,9 +4,11 @@ import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
 import FileImg from "../../Assests/Images/FileInput.png";
 import CameraImg from "../../Assests/Images/uploadCamera.png";
+import { useTranslation } from "react-i18next";
 
 
 function MetadataPopup({ show, handleClose }) {
+  const { t } = useTranslation();
   const fileInputRef = useRef(null);
   const handleButtonClick = () => {
     fileInputRef.current.click();
@@ -21,7 +23,7 @@ function MetadataPopup({ show, handleClose }) {
       <Modal show={show} onHide={handleClose}>
         <div className="addVanPopupMain">
           <Modal.Header>
-            <Modal.Title>Add Van</Modal.Title>
+            <Modal.Title>{t("ADD_VAN")}</Modal.Title>
             <span onClick={handleClose}>
               <svg
                 width="15"
@@ -43,7 +45,7 @@ function MetadataPopup({ show, handleClose }) {
 
           <Modal.Body>
             <div className={Styles.addVanUploadBtn}>
-              <h1>Image</h1>
+              <h1>{t("IMAGE")}</h1>
               <div className={Styles.vanUploadBtnInner}>
                 <div className={Styles.vanUploadImgIcon}>
                   <label htmlFor="fileInput">
@@ -62,7 +64,7 @@ function MetadataPopup({ show, handleClose }) {
                     onChange={handleFileSelection}
                   />
                 </div>
-                <p>Upload Van Image</p>
+                <p>{t("UPLOAD_VAN_IMAGE")}</p>
                 <div>
                   {/* Hidden file input element */}
                   <input
@@ -74,7 +76,7 @@ function MetadataPopup({ show, handleClose }) {
                   {/* Button to trigger file dialog */}
                   <button type="button" onClick={handleButtonClick}>
                     <img src={CameraImg} alt="Camera" />
-                    Upload
+                    {t("UPLOAD")}
                   </button>
                 </div>
               </div>
@@ -84,10 +86,10 @@ function MetadataPopup({ show, handleClose }) {
               <Row>
                 <Col lg={12}>
                   <Form.Group className="popupInput">
-                    <Form.Label>Van name</Form.Label>
+                    <Form.Label>{t("VAN_NAME")}</Form.Label>
                     <Form.Control
                       type="text"
-                      placeholder="Enter vehicle name"
+                      placeholder={`${t("ENTER_VEHICLE_NAME")}`}
                       autoComplete="off"
                     />
                     <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -95,12 +97,12 @@ function MetadataPopup({ show, handleClose }) {
                 </Col>
                 <Col lg={12}>
                   <Form.Group className="popupInput">
-                    <Form.Label>Description</Form.Label>
+                    <Form.Label>{t("DESCRIPTION")}</Form.Label>
 
                     <Form.Control
                       as="textarea"
                       rows={4}
-                      placeholder="Enter description"
+                      placeholder={`${t("ENTER_DESCRIPTION")}`}
                       autoComplete="off"
                     />
                     <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -109,7 +111,7 @@ function MetadataPopup({ show, handleClose }) {
               </Row>
 
               <div className={Styles.AddVanBtn}>
-                <button type="submit">Add Van</button>
+                <button type="submit">{t("ADD_VAN")}</button>
               </div>
             </Form>
           </Modal.Body>

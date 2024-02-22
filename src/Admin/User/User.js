@@ -10,7 +10,6 @@ import { UserTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
 import { NavLink } from "react-router-dom";
 
-
 const User = () => {
   const { t } = useTranslation();
 
@@ -45,57 +44,81 @@ const User = () => {
               {/* table */}
               <div className="tableMainSection">
                 <div className="tableMainInner">
-                  <div className="UserTableInner">
-                    <Table striped responsive="lg">
-                      <thead>
-                        <tr className="align-middle">
-                          <th className="tableThBg tablethleft text-center">
-                            {t("IMG")}
-                          </th>
-                          <th className="tableThBg">{t("NAME")}</th>
-                          <th className="tableThBg">{t("EMAIL")}</th>
-                          <th className="tableThBg">{t("CONTACT_NUMBER")}</th>
-                          <th className="tableThBg">{t("JOBS")}</th>
-                          <th className="tableThBg text-center">{t("VIEW")}</th>
-                          <th className="tableThBg tablethRight text-center">
-                            {t("ACTION")}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {UserTable.map((item, index) => {
-                          return (
-                            <tr key={index} className="align-middle">
-                              <td className="tableTdText text-center ">
-                                <img src={item.Img} alt="gdgdg"></img>
-                              </td>
-                              <td className="tableTdText " style={{minWidth:"180px" }}>{item.Name}</td>
-                              <td className="tableTdText" style={{minWidth:"200px"}}>{item.Email}</td>
-                              <td className="tableTdText" style={{minWidth:"180px"}}>
-                                {item.Contact_Number}
-                              </td>
-                              <td className="tableTdText"  style={{minWidth:"120px"}}>{item.Jobs}</td>
-                              <td className="text-center">
-                                <NavLink to="/user/user-details">
-                                  <svg
-                                    width="20"
-                                    height="14"
-                                    viewBox="0 0 20 14"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path d={item.View} fill="#333333" />
-                                  </svg>
-                                </NavLink>
-                              </td>
-                              <td className="text-center">{item.Action}</td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </Table>
-                  </div>
+                  <div className="tableBootomScroll">
+                    <div className="UserTableInner">
+                      <Table striped responsive="lg">
+                        <thead>
+                          <tr className="align-middle">
+                            <th className="tableThBg tablethleft text-center">
+                              {t("IMG")}
+                            </th>
+                            <th className="tableThBg">{t("NAME")}</th>
+                            <th className="tableThBg">{t("EMAIL")}</th>
+                            <th className="tableThBg">{t("CONTACT_NUMBER")}</th>
+                            <th className="tableThBg">{t("JOBS")}</th>
+                            <th className="tableThBg text-center">
+                              {t("VIEW")}
+                            </th>
+                            <th className="tableThBg tablethRight text-center">
+                              {t("ACTION")}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {UserTable.map((item, index) => {
+                            return (
+                              <tr key={index} className="align-middle">
+                                <td className="tableTdText text-center tableImgMain ">
+                                  <span>
+                                      <img src={item.Img} alt="gdgdg"/>
 
+                                  </span>
+                                </td>
+                                <td
+                                  className="tableTdText "
+                                  style={{ minWidth: "180px" }}
+                                >
+                                  {item.Name}
+                                </td>
+                                <td
+                                  className="tableTdText"
+                                  style={{ minWidth: "200px" }}
+                                >
+                                  {item.Email}
+                                </td>
+                                <td
+                                  className="tableTdText"
+                                  style={{ minWidth: "180px" }}
+                                >
+                                  {item.Contact_Number}
+                                </td>
+                                <td
+                                  className="tableTdText"
+                                  style={{ minWidth: "120px" }}
+                                >
+                                  {item.Jobs}
+                                </td>
+                                <td className="text-center">
+                                  <NavLink to="/user/user-details">
+                                    <svg
+                                      width="20"
+                                      height="14"
+                                      viewBox="0 0 20 14"
+                                      fill="none"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <path d={item.View} fill="#333333" />
+                                    </svg>
+                                  </NavLink>
+                                </td>
+                                <td className="text-center">{item.Action}</td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </Table>
+                    </div>
+                  </div>
                   {/* pagination */}
                   <div className="tablePaginationDash">
                     <Pagination>

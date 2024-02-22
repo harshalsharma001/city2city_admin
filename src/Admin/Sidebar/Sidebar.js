@@ -38,8 +38,8 @@ const Sidebar = () => {
 
                 <li className={styles.lili}>
 
-                  <CDBSidebarMenuItem className="hh">
-                    <div className="gmeTLe  new1 " >
+                  <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                    <div role="button" className="gmeTLe eDStxa " >
                       <i
                         data-test="fa"
                         className="sidebarAction fa  fa-md side-icon"
@@ -63,8 +63,8 @@ const Sidebar = () => {
                 </li>
               </NavLink>
               <NavLink to="/user">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -87,8 +87,8 @@ const Sidebar = () => {
                 </CDBSidebarMenuItem>
               </NavLink>
               <NavLink to="/driver">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -113,8 +113,8 @@ const Sidebar = () => {
                 </CDBSidebarMenuItem>
               </NavLink>
               <NavLink to="/jobs">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -137,8 +137,8 @@ const Sidebar = () => {
                 </CDBSidebarMenuItem>
               </NavLink>
               <NavLink to="/category">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -161,8 +161,8 @@ const Sidebar = () => {
                 </CDBSidebarMenuItem>
               </NavLink>
               <NavLink to="/benquiry">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -182,11 +182,11 @@ const Sidebar = () => {
                     </i>
                     <span className="item-content"> {t("B2B_enquiry")}</span>
                   </div>
-                </CDBSidebarMenuItem>
+                </CDBSidebarMenuItem >
               </NavLink>
               <NavLink to="/metadata">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -209,8 +209,8 @@ const Sidebar = () => {
                 </CDBSidebarMenuItem>
               </NavLink>
               <NavLink to="/livechat">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem cclassName="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -237,11 +237,11 @@ const Sidebar = () => {
                     </i>
                     <span className="item-content"> {t("LIVE_CHAT")}</span>
                   </div>
-                </CDBSidebarMenuItem>
+                </CDBSidebarMenuItem >
               </NavLink>
               <NavLink to="/support">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -264,8 +264,8 @@ const Sidebar = () => {
                 </CDBSidebarMenuItem>
               </NavLink>
               <NavLink to="/commission">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"
@@ -288,8 +288,8 @@ const Sidebar = () => {
                 </CDBSidebarMenuItem>
               </NavLink>
               <NavLink to="/broadcasting">
-                <CDBSidebarMenuItem>
-                  <div className=" gmeTLe" index="0" role="button">
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
                     <i
                       data-test="fa"
                       className="sidebarAction  fa  fa-md side-icon"

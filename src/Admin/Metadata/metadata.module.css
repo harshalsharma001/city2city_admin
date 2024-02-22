@@ -141,19 +141,67 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap:10px;
+  gap: 10px;
   border: none;
   padding: 6px 20px;
 }
-.vanUploadBtnInner button  img{
-  width: 18px ;
+.vanUploadBtnInner button img {
+  width: 18px;
   height: 18px;
 }
 
+/* ----color--- */
+.colorPopupMian {
+  display: flex;
+  justify-content: center;
+}
+.colorPopupInner {
+  width: 70%;
+}
+
+.SelectedColorPreview {
+  border-radius: 12px;
+  height: 60px;
+  margin-bottom: 30px;
+}
+
+.selectedColorBox {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+}
+
 @media (max-width: 425px) {
-  .vanUploadBtnInner{
+  .vanUploadBtnInner {
     width: 100%;
-
   }
-
+  .MetaDatVanTableInner {
+    margin-bottom: 0px;
+  }
+  .helperTop h1 {
+    font-size: 18px;
+  }
+  .helperTableRowt h2 {
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 500;
+    color: #202020;
+    margin-bottom: 0px;
+  }
+  
+  .helperTableRowt button {
+    border: 0.5px solid #0f7dff54;
+    border-radius: 4px;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f7dff;
+    padding: 6px 18px;
+    background: linear-gradient(
+        0deg,
+        rgba(15, 125, 255, 0.33),
+        rgba(15, 125, 255, 0.33)
+      ),
+      linear-gradient(0deg, rgba(15, 125, 255, 0.13), rgba(15, 125, 255, 0.13));
+  }
 }

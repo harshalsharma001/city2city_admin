@@ -2,15 +2,17 @@ import React from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
+import { useTranslation } from "react-i18next";
 
 function HelperPopup({ helpershow, helperClosePopup }) {
+  const { t } = useTranslation();
   return (    
     <>
       <Modal show={helpershow} onHide={helperClosePopup}>  
       <div className="helperPopupMain">
         <div className="addVanPopupMain">
           <Modal.Header>
-            <Modal.Title>Add Helper </Modal.Title>
+            <Modal.Title>{t("ADD_HELPER")}</Modal.Title>
             <span onClick={helperClosePopup}>            
               <svg
                 width="15"
@@ -35,10 +37,10 @@ function HelperPopup({ helpershow, helperClosePopup }) {
               <Row>
                 <Col lg={12}>
                   <Form.Group className="popupInput">
-                    <Form.Label>Title</Form.Label>
+                    <Form.Label>{t("TITLE")}</Form.Label>
                     <Form.Control
                       type="text"
-                      placeholder="Enter title"
+                      placeholder={`${t("ENTER_TITLE")}`}
                       autoComplete="off"
                     />
                     <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
@@ -47,7 +49,7 @@ function HelperPopup({ helpershow, helperClosePopup }) {
               </Row>
 
               <div className={Styles.AddVanBtn}>
-                <button type="submit">Add Helper</button>
+                <button type="submit">{t("ADD_HELPER")}</button>
               </div>
             </Form>
           </Modal.Body>

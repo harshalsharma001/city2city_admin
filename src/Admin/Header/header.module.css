@@ -1,0 +1,53 @@
+.bellmessageBox {
+  background-color: #EDEDED;
+  border-radius: 4px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.bellmessageBox h5 {
+  width: 40px;
+  height: 40px;
+  border: 0.2px solid #555555;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100px;
+  margin-right: 10px;
+}
+.bellmessageBox h5 img {
+  width: 40px;
+  height: 40px;
+  border-radius: 100px;
+}
+.bellmessageBoxText{
+    text-align: start;
+}
+
+.bellmessageBoxText span {
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: start;
+  color: #333333;
+}
+
+.bellmessageBoxText span b {
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #202020;
+  text-align: start;
+}
+.bellmessageBoxText p {
+  font-family: Inter;
+  font-size: 8px;
+  font-weight: 400;
+  color: #828282;
+  margin-bottom: 0px;
+  text-align: start;
+}
+

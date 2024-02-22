@@ -1,40 +1,130 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import HeaderLogo from "../../Assests/Images/Header_logo.png";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { useNavigate } from "react-router-dom";
 import Toster from "../../Utils/Toster";
 import { useTranslation } from "react-i18next";
+import Overlay from "react-bootstrap/Overlay";
+import Tooltip from "react-bootstrap/Tooltip";
+import Styles from "../Header/header.module.css";
+import img1 from "../../Assests/Images/liveChatImg1.png";
 
 const Header = () => {
   const { t } = useTranslation();
   const [isLoggedIn, setLoggedIn] = useState(false);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const handlelogout = (()=>{
+  const handlelogout = () => {
     if (handlelogout) {
       setLoggedIn(false);
     } else {
       Toster(t("LOGIN_SUCCESSFULLY"), "success");
-    navigate("/dashboard");
+      navigate("/dashboard");
     }
- 
-  })
-  
+  };
+
+  const [show, setShow] = useState(false);
+  const target = useRef(null);
+
   return (
     <div className="headersection">
       <Navbar expand="lg" className="bg-body-tertiary">
         <Navbar.Brand href="#home">
-          <img src={HeaderLogo} alt="" /> 
+          <img src={HeaderLogo} alt="" />
         </Navbar.Brand>
 
         {/* BUTTOM TO OPEN SIDE BAR */}
-        <Navbar.Toggle
-          aria-controls="responsive-navbar-nav"
-        />
+        <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav>
-            <Nav.Link to="/" onClick={handlelogout}  >
+            <Overlay target={target.current} show={show} placement="bottom">
+              {(props) => (
+                <Tooltip
+                  id="overlay-example"
+                  {...props}
+                  className="bellIconMessageSection"
+                >
+                  <div className={Styles.bellmessageBox}>
+                    <h5>
+                      <img src={img1} />
+                    </h5>
+                    <div className={Styles.bellmessageBoxText}>
+                    <span>
+                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
+                        David Thomson
+                      </span>
+                      <p>25 min ago</p>
+                     
+                    </div>
+                  </div>
+
+                  <div className={Styles.bellmessageBox}>
+                    <h5>
+                      <img src={img1} />
+                    </h5>
+                    <div className={Styles.bellmessageBoxText}>
+                    <span>
+                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
+                        David Thomson
+                      </span>
+                      <p>25 min ago</p>
+                     
+                    </div>
+                  </div>
+
+
+
+                  <div className={Styles.bellmessageBox}>
+                    <h5>
+                      <img src={img1} />
+                    </h5>
+                    <div className={Styles.bellmessageBoxText}>
+                      <span>
+                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
+                        David Thomson
+                      </span>
+                      <p>25 min ago</p>
+                     
+                    </div>
+                  </div>
+
+
+                  <div className={Styles.bellmessageBox}>
+                    <h5>
+                      <img src={img1} />
+                    </h5>
+                    <div className={Styles.bellmessageBoxText}>
+                    <span>
+                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
+                        David Thomson
+                      </span>
+                      <p>25 min ago</p>
+                     
+                    </div>
+                  </div>
+
+
+                  <div className={Styles.bellmessageBox}>
+                    <h5>
+                      <img src={img1} />
+                    </h5>
+                    <div className={Styles.bellmessageBoxText}>
+                    <span>
+                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
+                        David Thomson
+                      </span>
+                      <p>25 min ago</p>
+                     
+                    </div>
+                  </div>
+
+
+                </Tooltip>
+              )}
+            </Overlay>
+
+            <Nav.Link ref={target} onClick={() => setShow(!show)}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="40"
@@ -60,10 +150,13 @@ const Header = () => {
                 </defs>
               </svg>
             </Nav.Link>
-            <Nav.Link onClick={()=>{
-              navigate("/")
-            }}
-            to="/">
+
+            <Nav.Link
+              onClick={() => {
+                navigate("/");
+              }}
+              to="/"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="40"
