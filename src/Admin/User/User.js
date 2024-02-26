@@ -1,6 +1,5 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import Header from "../Header/Header";
-import Styles from "../User/User.module.css";
 import { useTranslation } from "react-i18next";
 import Sidebar from "../Sidebar/Sidebar";
 import Table from "react-bootstrap/Table";
@@ -9,9 +8,16 @@ import InputSearch from "../../Assests/Images/uil_search.png";
 import { UserTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
 import { NavLink } from "react-router-dom";
+import Styles from "../User/User.module.css";
+import UserShowMessage from "./UserShowMessage";
+// import ReactPaginate from "react-paginate";
+
 
 const User = () => {
   const { t } = useTranslation();
+  const [show, setShow] = useState(false);
+  const target = useRef(null);
+  
 
   return (
     <div className="adminPageWrapper">
@@ -70,7 +76,7 @@ const User = () => {
                               <tr key={index} className="align-middle">
                                 <td className="tableTdText text-center tableImgMain ">
                                   <span>
-                                      <img src={item.Img} alt="gdgdg"/>
+                                      <img src={item.Img} alt="img"/>
 
                                   </span>
                                 </td>
@@ -111,7 +117,15 @@ const User = () => {
                                     </svg>
                                   </NavLink>
                                 </td>
-                                <td className="text-center">{item.Action}</td>
+                                <td className="text-center">
+                                  {/* {item.Action} */}
+                                  <div className={Styles.dote} ref={target} onClick={() => setShow(!show)} ><ul >
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
+                                  
+                                  </td>
                               </tr>
                             );
                           })}
@@ -119,8 +133,33 @@ const User = () => {
                       </Table>
                     </div>
                   </div>
+
                   {/* pagination */}
                   <div className="tablePaginationDash">
+
+
+
+
+                  {/* <ReactPaginate
+                        previousLabel="Previous"
+                        nextLabel="Next"
+                        pageClassName="page-item"
+                        pageLinkClassName="page-link"
+                        previousClassName="paginationPrev"
+                        nextLinkClassName="page-link"
+                        breakLabel="..."
+                        breakLinkClassName="page-link"
+                        containerClassName="pagination"
+                        activeClassName="active"
+                        pageCount={5}
+                        marginPagesDisplayed={2}
+                        pageRangeDisplayed={5}
+                  
+                      /> */}
+
+
+
+
                     <Pagination>
                       <div className="paginationPrev">
                         <span>
@@ -170,6 +209,7 @@ const User = () => {
           </div>
         </div>
       </div>
+      <UserShowMessage target={target} show={show} />
     </div>
   );
 };

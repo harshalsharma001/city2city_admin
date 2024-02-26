@@ -111,7 +111,12 @@ const Support = () => {
                                     </td>
 
                                     <td className="text-center">
-                                      {item.Action}
+                                      {/* {item.Action} */}
+                                      <div className={Styles.dote}><ul>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
                                     </td>
                                   </tr>
                                 );

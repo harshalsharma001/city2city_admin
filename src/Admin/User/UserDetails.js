@@ -7,7 +7,6 @@ import Form from "react-bootstrap/Form";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import { dashboardTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
-import { NavLink } from "react-router-dom";
 import { Col, Row } from "react-bootstrap";
 import Styles from "../User/UserDetails.module.css";
 import { useNavigate } from "react-router-dom";
@@ -58,10 +57,10 @@ const UserDetails = () => {
                         width="58"
                         height="58"
                         filterUnits="userSpaceOnUse"
-                        color-interpolation-filters="sRGB"
+                        colorInterpolationFilters="sRGB"
                       >
                         <feFlood
-                          flood-opacity="0"
+                          floodOpacity="0"
                           result="BackgroundImageFix"
                         />
                         <feColorMatrix
@@ -292,7 +291,14 @@ const UserDetails = () => {
                               <td className={Styles.tableAmount}>
                                 {item.Amount}
                               </td>
-                              <td className="text-center rightsidepadding">{item.Action}</td>
+                              <td className="text-center rightsidepadding">
+                                {/* {item.Action} */}
+                                <div className={Styles.dote}><ul>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
+                                </td>
                             </tr>
                           );
                         })}

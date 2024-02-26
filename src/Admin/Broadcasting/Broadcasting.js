@@ -55,8 +55,8 @@ const Broadcasting = () => {
 
                     {BroadcastingCard.map((item, index) => {
                       return (
-                        <div className="broadcastingCard">
-                          <div className={Styles.broadcastingLeft}>
+                        <div className="broadcastingCard" key={index} >
+                          <div className={Styles.broadcastingLeft} >
                             <div className={Styles.broadLeftInner}>
                               <img src={item.Img} />
                               <div className={Styles.broadLeftTitle}>

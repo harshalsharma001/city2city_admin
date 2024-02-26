@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { B2BEnquiryTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
 import Table from "react-bootstrap/Table";
+import Styles from "../B2Benquiry/B2benquiry.module.css"
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -126,7 +127,14 @@ const Benquiry = () => {
                               </td>
                               <td className="tableTdText">{item.Category}</td>
                               <td className="tableTdText">{item.Desc}</td>
-                              <td className="text-center rightsidepadding">{item.Action}</td>
+                              <td className="text-center rightsidepadding">
+                                {/* {item.Action} */}
+                                <div className={Styles.dote}><ul>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
+                                </td>
                             </tr>
                           );
                         })}

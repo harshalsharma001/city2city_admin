@@ -37,9 +37,9 @@ const AddSubCategoryPopup = ({ show, handleClose }) => {
                 <path
                   d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
                   stroke="white"
-                  stroke-width="3.9"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="3.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </span>

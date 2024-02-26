@@ -4,7 +4,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  padding: 12px;
+  padding: 12px 12px 2px 12px;
   margin-bottom: 10px;
 }
 .bellmessageBox h5 {
@@ -16,6 +16,7 @@
   align-items: center;
   border-radius: 100px;
   margin-right: 10px;
+  margin-bottom: 10px;
 }
 .bellmessageBox h5 img {
   width: 40px;
@@ -24,6 +25,7 @@
 }
 .bellmessageBoxText{
     text-align: start;
+
 }
 
 .bellmessageBoxText span {
@@ -49,5 +51,6 @@
   color: #828282;
   margin-bottom: 0px;
   text-align: start;
+  margin-bottom: 10px;
 }
 

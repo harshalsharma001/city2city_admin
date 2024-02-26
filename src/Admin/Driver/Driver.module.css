@@ -112,6 +112,36 @@ font-weight: 500 !important;
 color: #0F7DFF !important;
 
 }
+.userDetailsHeading h1{
+  font-family: Inter;
+font-size: 43px;
+font-weight: 600;
+color: #333333;
+
+}
+/* ------ */
+.dote{
+  text-align: start;
+}
+.dote ul {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 3px;
+  padding: 0px;
+  cursor: pointer;
+  margin-bottom: 0px;
+
+}
+.dote ul li{
+  list-style: none;
+  width: 3.11px ;
+  height: 3.11px;
+  border-radius: 100%;
+  background-color: 
+  #333333;
+}
 
 @media (max-width: 1200px) {
   .colRemoveResponsive {
@@ -130,10 +160,25 @@ color: #0F7DFF !important;
   .reviewCard p {
     max-width: 100%;
   }
+  .userDetailsHeading h1{
+  font-size: 40px;
+  }
 }
-
+@media (max-width: 775px) {
+  .userDetailsHeading h1{
+    font-size: 30px;
+    }
+}
+@media (max-width: 425px) {
+  .userDetailsHeading h1{
+    font-size: 22px;
+    }
+}
 @media (max-width: 375px) {
   .reviewTopLeft {
     justify-content: start;
   }
+  .userDetailsHeading h1{
+    font-size: 16px;
+    }
 }

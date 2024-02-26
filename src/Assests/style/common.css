@@ -394,11 +394,15 @@
 }
 .userDetailsBackBtn h1 {
   font-family: Inter;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 600;
   color: #333333;
   margin-bottom: 0px;
   margin-left: 12px;
+}
+.userDetailsBackBtn span svg{
+  width: 50px;
+  height: 50px;
 }
 
 /* ----userDetailsProfile---- */
@@ -603,10 +607,15 @@
   margin-right: 6px;
   list-style: none;
   height: 40px;
-  width: 40px;
+  width: 30px;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.ProfileTopInnerRight ul li svg {
+  height: 40px;
+  width: 40px;
 }
 
 /* -----driverDetails----  */
@@ -903,6 +912,9 @@
 }
 
 /* -----Category----- */
+.categoryTapLeft .metadataTapLeft {
+  height: 100vh;
+}
 .categoryMinSection .metaDataTitle h1 {
   border-bottom: 0px solid #626262;
 }
@@ -1069,31 +1081,72 @@
   box-shadow: 0px 0px 4px 0px #0F7DFF;
   background-color: #F7F7F7;
   border-radius: 6px;
-  transform: translate3d(174%, 86px, 0px) !important;
-  width: 34% !important;
+  transform: translate3d(253%, 86px, 0px) !important;
+  width: 27% !important;
 }
 .tooltip{
   opacity: 10 !important;
 }
+
 .bellIconMessageSection .tooltip-inner{
   background-color: #F7F7F7;
   color: #000000;
   max-width: 100%;
   padding: 20px 20px 10px 20px;
+  overflow-y: scroll;
+  height: 70vh;
 }
 
 .bellIconMessageSection .tooltip-arrow::before {
   position: absolute !important;
   content: "" !important;
-  border-color: 0px -2px 3px 0px #0000001A !important;
+  border-width: 8px 9px 16px 9px !important;
   border-style: solid !important;
-  border-bottom-color: #EDEDED !important;
   border-width: 11px !important;
-  transform: translate3d(338%, -1px, 0px) !important;
+  transform: translate3d(280%, -1px, 0px) !important;
+  border-bottom-color: #f3f0f0 !important;
+}
+
+.bellIconMessageSection .tooltip-inner::-webkit-scrollbar {
+  width: 6px;
+  border-radius: 50px;
+}
+
+.bellIconMessageSection .tooltip-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Handle */
+.bellIconMessageSection .tooltip-inner::-webkit-scrollbar-thumb {
+  background: #D6D6D6;
+  border-radius: 50px;
 }
 
 
 
+@media (max-width: 1024px) {
+  .topSearchSectionInner h1 {
+    font-size: 26px;
+  }
+  .metaDataTitle h1 {
+    font-size: 26px;
+  }
+  .categoryMinSection .nav-item .nav-link p {
+    font-size: 20px;
+  }
+  .categoryMinSection .metadataTapLeft .nav-pills .nav-link span svg {
+    width: 36px;
+    height: 36px;
+  }
+  .userDetailsBackBtn h1 {
+  font-size: 26px;
+  }
+  .userDetailsBackBtn span svg{
+    width: 46px;
+    height: 46px;
+  }
+ 
+  }
 
 
 
@@ -1119,6 +1172,15 @@
   .bellIconMessageSection{
     display: none;
   }
+  .userDetailsProfileInner .userDetailsProfileImg {
+    width: 175px;
+    height: 175px;
+  }
+
+  .categoryTapLeft .metadataTapLeft {
+    height: 50vh;
+  }
+ 
 }
 
 @media (max-width: 775px) {
@@ -1136,14 +1198,12 @@
     height: 150px;
   }
   .topSearchSectionInner h1 {
-    font-size: 27px;
+    font-size: 23px;
   }
   .userDetailsProfileInner {
     padding: 68px 0px 25px 0px;
   }
-  .userDetailsProfileInner h1 {
-    font-size: 32px;
-  }
+
 
   .userDetailsProfileInner p {
     font-size: 17px;
@@ -1192,19 +1252,29 @@
     margin-bottom: 10px;
   }
   .userDetailsBackBtn span svg {
-    width: 52px;
-    height: 52px;
+    width: 53px;
+    height: 53px;
 }
 .userDetailsBackBtn h1 {
   font-size: 26px;
+}
+.metadataTapLeft{
+  height: 60vh;
+}
+.footerSection .navbar-brand img {
+  width: 140px !important;
+  height: 55px;
+}
+.footerSection .nav-link {
+  font-size: 13px;
 }
 
 }
 
 @media (max-width: 425px) {
   .userDetailsProfileInner .userDetailsProfileImg {
-    width: 106px;
-    height: 106px;
+    width: 95px;
+    height: 95px;
   }
   .topSearchSectionInner h1 {
     font-size: 22px;
@@ -1215,9 +1285,7 @@
   .userDetailsProfileInner {
     padding: 63px 0px 25px 0px;
   }
-  .userDetailsProfileInner h1 {
-    font-size: 20px;
-  }
+ 
   .userDetailsProfileInner p {
     font-size: 12px;
   }
@@ -1269,6 +1337,17 @@
 .metadataTapLeft {
   height: 50vh;
 }
+.driverDetailsProfil .userDetailsProfileInner {
+  padding: 60px 10px 10px 10px;
+}
+.ProfileTopInnerLeft h1 {
+  font-size: 16px;
+}
+
+.tableMainInner h2 {
+  font-size: 18px;
+}
+
 }
 
 @media (max-width: 375px) {
@@ -1283,5 +1362,11 @@
   }
   .jobDetailsInner {
     padding: 10px 15px;
+  }
+  .ProfileTopInnerLeft h1 {
+    font-size: 12px;
+  }
+  .footerSection .nav-link {
+    font-size: 12px;
   }
 }

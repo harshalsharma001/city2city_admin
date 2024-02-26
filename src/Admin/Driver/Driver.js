@@ -85,6 +85,7 @@ const Driver = () => {
               {/* table */}
               <div className="tableMainSection">
                 <div className="tableMainInner">
+                <div className="tableBootomScroll">
                   <div className="DriverTableInner">
                     <Table striped responsive="lg">
                       <thead>
@@ -161,12 +162,21 @@ const Driver = () => {
                                 {item.Document_Verification}
                               </td>
 
-                              <td className="text-center">{item.Action}</td>
+                              <td className="text-center">
+                                {/* {item.Action} */}
+                                <div className={Styles.dote}><ul>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
+                                
+                                </td>
                             </tr>
                           );
                         })}
                       </tbody>
                     </Table>
+                  </div>
                   </div>
 
                   {/* pagination */}

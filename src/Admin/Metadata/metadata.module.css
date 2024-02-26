@@ -171,6 +171,29 @@
   justify-content: center;
 }
 
+.dote{
+  text-align: start;
+}
+.dote ul {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 3px;
+  padding: 0px;
+  cursor: pointer;
+  margin-bottom: 0px;
+
+}
+.dote ul li{
+  list-style: none;
+  width: 3.11px ;
+  height: 3.11px;
+  border-radius: 50%;
+  background-color: 
+  #333333;
+}
+
 @media (max-width: 425px) {
   .vanUploadBtnInner {
     width: 100%;

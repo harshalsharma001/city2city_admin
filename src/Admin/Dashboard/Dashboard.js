@@ -105,6 +105,7 @@ const Dashboard = () => {
                         </th>
                         <th className="tableThBg tablethRight rightsidepadding">
                           {t("ACTION")}
+                        
                         </th>
                       </tr>
                     </thead>
@@ -144,7 +145,16 @@ const Dashboard = () => {
                             <td className={Styles.tableAmount}>
                               {item.Amount}
                             </td>
-                            <td className="text-center rightsidepadding">{item.Action}</td>
+                            <td className="text-center rightsidepadding">
+                              {/* {item.Action} */}
+                              <div className={Styles.dote}><ul>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
+                              
+                              
+                              </td>
                           </tr>
                         );
                       })}

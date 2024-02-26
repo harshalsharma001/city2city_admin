@@ -70,12 +70,9 @@ const DriverDetails = () => {
                         width="58"
                         height="58"
                         filterUnits="userSpaceOnUse"
-                        color-interpolation-filters="sRGB"
+                        colorInterpolationFilters="sRGB"
                       >
-                        <feFlood
-                          flood-opacity="0"
-                          result="BackgroundImageFix"
-                        />
+                        <feFlood floodOpacity="0" result="BackgroundImageFix" />
                         <feColorMatrix
                           in="SourceAlpha"
                           type="matrix"
@@ -190,9 +187,9 @@ const DriverDetails = () => {
                               </li>
                               <li>
                                 <svg
-                                  width="40"
-                                  height="40"
-                                  viewBox="0 0 40 40"
+                                  width="34"
+                                  height="32"
+                                  viewBox="0 0 36 42"
                                   fill="none"
                                   xmlns="http://www.w3.org/2000/svg"
                                 >
@@ -215,7 +212,7 @@ const DriverDetails = () => {
                       </div>
                     </Row>
 
-                    <div className="hh">
+                    <div className={Styles.userDetailsHeading}>
                       <h1>{t("USER_NAME")}</h1>
                       <p>{t("USER_EMAIL")}</p>
                       <h5>{t("USER_CONTACT")}</h5>
@@ -277,7 +274,9 @@ const DriverDetails = () => {
                                   {/*---search-section---*/}
                                   <div className="topSearchSection">
                                     <div className="topSearchSectionInner">
-                                      <h1 className={Styles.jobListName} >{t("JOB_LIST")}</h1>
+                                      <h1 className={Styles.jobListName}>
+                                        {t("JOB_LIST")}
+                                      </h1>
                                       <div className="topSearchMain">
                                         <img src={InputSearch} alt="" />
                                         <Form.Control
@@ -521,7 +520,18 @@ const DriverDetails = () => {
                                                         {item.Amount}
                                                       </td>
                                                       <td className="text-center rightsidepadding">
-                                                        {item.Action}
+                                                        {/* {item.Action} */}
+                                                        <div
+                                                          className={
+                                                            Styles.dote
+                                                          }
+                                                        >
+                                                          <ul>
+                                                            <li></li>
+                                                            <li></li>
+                                                            <li></li>
+                                                          </ul>
+                                                        </div>
                                                       </td>
                                                     </tr>
                                                   );
@@ -657,7 +667,12 @@ const DriverDetails = () => {
                                                       padding: "0px 20px",
                                                     }}
                                                   >
-                                                    {item.Action}
+                                                    {/* {item.Action} */}
+                                                    <div className={Styles.dote}><ul>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
                                                   </td>
                                                 </tr>
                                               );
@@ -779,8 +794,8 @@ const DriverDetails = () => {
                                                             xmlns="http://www.w3.org/2000/svg"
                                                           >
                                                             <path
-                                                              fill-rule="evenodd"
-                                                              clip-rule="evenodd"
+                                                              fillRule="evenodd"
+                                                              clipRule="evenodd"
                                                               d="M12.4997 22.9173C13.8676 22.9173 15.2222 22.6479 16.486 22.1244C17.7498 21.6009 18.8981 20.8336 19.8654 19.8663C20.8326 18.8991 21.5999 17.7507 22.1234 16.4869C22.6469 15.2231 22.9163 13.8686 22.9163 12.5007C22.9163 11.1327 22.6469 9.77817 22.1234 8.51436C21.5999 7.25056 20.8326 6.10223 19.8654 5.13495C18.8981 4.16768 17.7498 3.40039 16.486 2.87691C15.2222 2.35342 13.8676 2.08398 12.4997 2.08398C9.737 2.08398 7.08748 3.18145 5.13398 5.13495C3.18047 7.08846 2.08301 9.73798 2.08301 12.5007C2.08301 15.2633 3.18047 17.9128 5.13398 19.8663C7.08748 21.8198 9.737 22.9173 12.4997 22.9173ZM12.2312 16.7136L18.0182 9.76917L16.2404 8.28769L11.2636 14.2588L8.68833 11.6824L7.05176 13.3189L10.524 16.7912L11.4198 17.687L12.2312 16.7136Z"
                                                               fill="#058321"
                                                             />
@@ -938,8 +953,6 @@ const DriverDetails = () => {
         </div>
       </div>
     </div>
-
-
   );
 };
 

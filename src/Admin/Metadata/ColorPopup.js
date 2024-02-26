@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Col, Form, Row } from "react-bootstrap";
+import { Form} from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
 import { SketchPicker } from "react-color";
@@ -31,9 +31,9 @@ const ColorPopup = ({ colorshow, colorClosePopup }) => {
                   <path
                     d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
                     stroke="white"
-                    stroke-width="3.9"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeWidth="3.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
                 </svg>
               </span>

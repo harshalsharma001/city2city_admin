@@ -95,11 +95,12 @@ const Metadata = () => {
                         {/* table */}
                         <div className="tableMainSection">
                           <div className="tableMainInner">
+                          <div className="tableBootomScroll">
                             <div className={Styles.MetaDatVanTableInner}>
                               <Table
                                 striped
                                 responsive="lg"
-                                style={{ marginBottom: "100px" }}
+                                style={{ marginBottom: "70px" }}
                               >
                                 <thead>
                                   <tr className="align-middle ">
@@ -168,13 +169,19 @@ const Metadata = () => {
                                             padding: "0px 20px",
                                           }}
                                         >
-                                          {item.Action}
+                                          {/* {item.Action} */}
+                                          <div className={Styles.dote}><ul>
+                                <li></li>
+                                <li></li>
+                                <li></li>
+                                </ul></div>
                                         </td>
                                       </tr>
                                     );
                                   })}
                                 </tbody>
                               </Table>
+                            </div>
                             </div>
                             <div className={Styles.vanTabAddVanButtion}>
                               <button

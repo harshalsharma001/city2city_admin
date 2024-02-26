@@ -21,7 +21,6 @@ const JobDetails = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const now = 100;
-  const progress = 50;
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">
@@ -65,10 +64,10 @@ const JobDetails = () => {
                         width="58"
                         height="58"
                         filterUnits="userSpaceOnUse"
-                        color-interpolation-filters="sRGB"
+                        colorInterpolationFilters="sRGB"
                       >
                         <feFlood
-                          flood-opacity="0"
+                          floodOpacity="0"
                           result="BackgroundImageFix"
                         />
                         <feColorMatrix

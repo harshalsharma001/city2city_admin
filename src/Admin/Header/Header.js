@@ -5,10 +5,7 @@ import Navbar from "react-bootstrap/Navbar";
 import { useNavigate } from "react-router-dom";
 import Toster from "../../Utils/Toster";
 import { useTranslation } from "react-i18next";
-import Overlay from "react-bootstrap/Overlay";
-import Tooltip from "react-bootstrap/Tooltip";
-import Styles from "../Header/header.module.css";
-import img1 from "../../Assests/Images/liveChatImg1.png";
+import BellIconMessage from "./BellIconMessage";
 
 const Header = () => {
   const { t } = useTranslation();
@@ -27,6 +24,9 @@ const Header = () => {
   const [show, setShow] = useState(false);
   const target = useRef(null);
 
+ 
+
+
   return (
     <div className="headersection">
       <Navbar expand="lg" className="bg-body-tertiary">
@@ -38,93 +38,9 @@ const Header = () => {
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav>
-            <Overlay target={target.current} show={show} placement="bottom">
-              {(props) => (
-                <Tooltip
-                  id="overlay-example"
-                  {...props}
-                  className="bellIconMessageSection"
-                >
-                  <div className={Styles.bellmessageBox}>
-                    <h5>
-                      <img src={img1} />
-                    </h5>
-                    <div className={Styles.bellmessageBoxText}>
-                    <span>
-                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
-                        David Thomson
-                      </span>
-                      <p>25 min ago</p>
-                     
-                    </div>
-                  </div>
+          
 
-                  <div className={Styles.bellmessageBox}>
-                    <h5>
-                      <img src={img1} />
-                    </h5>
-                    <div className={Styles.bellmessageBoxText}>
-                    <span>
-                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
-                        David Thomson
-                      </span>
-                      <p>25 min ago</p>
-                     
-                    </div>
-                  </div>
-
-
-
-                  <div className={Styles.bellmessageBox}>
-                    <h5>
-                      <img src={img1} />
-                    </h5>
-                    <div className={Styles.bellmessageBoxText}>
-                      <span>
-                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
-                        David Thomson
-                      </span>
-                      <p>25 min ago</p>
-                     
-                    </div>
-                  </div>
-
-
-                  <div className={Styles.bellmessageBox}>
-                    <h5>
-                      <img src={img1} />
-                    </h5>
-                    <div className={Styles.bellmessageBoxText}>
-                    <span>
-                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
-                        David Thomson
-                      </span>
-                      <p>25 min ago</p>
-                     
-                    </div>
-                  </div>
-
-
-                  <div className={Styles.bellmessageBox}>
-                    <h5>
-                      <img src={img1} />
-                    </h5>
-                    <div className={Styles.bellmessageBoxText}>
-                    <span>
-                        <b>Nick Jonas</b> has Sent amount <b>£252.00 </b>for{" "}
-                        David Thomson
-                      </span>
-                      <p>25 min ago</p>
-                     
-                    </div>
-                  </div>
-
-
-                </Tooltip>
-              )}
-            </Overlay>
-
-            <Nav.Link ref={target} onClick={() => setShow(!show)}>
+            <Nav.Link ref={target} onClick={() => setShow(!show)} >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="40"
@@ -173,6 +89,8 @@ const Header = () => {
           </Nav>
         </Navbar.Collapse>
       </Navbar>
+
+    <BellIconMessage target={target} show={show} />
     </div>
   );
 };
