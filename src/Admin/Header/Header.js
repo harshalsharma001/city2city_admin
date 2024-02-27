@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import Toster from "../../Utils/Toster";
 import { useTranslation } from "react-i18next";
 import BellIconMessage from "./BellIconMessage";
+import Styles from "../Header/header.module.css"
 
 const Header = () => {
   const { t } = useTranslation();
@@ -41,6 +42,7 @@ const Header = () => {
           
 
             <Nav.Link ref={target} onClick={() => setShow(!show)} >
+              <span className={Styles.headerMessageicon}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="40"
@@ -65,6 +67,7 @@ const Header = () => {
                   </clipPath>
                 </defs>
               </svg>
+              </span>
             </Nav.Link>
 
             <Nav.Link
@@ -73,6 +76,7 @@ const Header = () => {
               }}
               to="/"
             >
+                <span className={Styles.headerMessageicon}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="40"
@@ -85,6 +89,7 @@ const Header = () => {
                   fill="#EC3B1E"
                 />
               </svg>
+              </span>
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>

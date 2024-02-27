@@ -16,6 +16,8 @@ import Footer from "../Admin/Footer/Footer";
 import UserDetails from "../Admin/User/UserDetails";
 import DriverDetails from "../Admin/Driver/DriverDetails";
 import JobDetails from "../Admin/Jobs/JobDetails";
+import ForgotPassword from "../authComponent/ForgotPassword/ForgotPassword";
+import ResetPassword from "../authComponent/ResetPassword/ResetPassword";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -33,6 +35,8 @@ const Router = () => {
      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/user" element={<User />} />
         <Route path="/driver" element={<Driver />} />

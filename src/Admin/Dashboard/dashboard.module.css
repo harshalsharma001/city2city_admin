@@ -19,8 +19,8 @@
   margin-bottom: 18px;
 }
 .dashboardCardInner span svg {
-  width: 80px;
-  height: 75px;
+  width: 58px;
+  height: 58px;
 
 }
 
@@ -28,7 +28,7 @@
   color: #fff;
   text-align: center;
   font-family: Inter;
-  font-size: 30px;
+  font-size: 26px;
   font-style: normal;
   font-weight: 700;
   margin-bottom: 18px;
@@ -38,7 +38,7 @@
   color: #fff;
   text-align: center;
   font-family: Inter;
-  font-size: 18px;
+  font-size: 16px;
   font-style: normal;
   font-weight: 500;
   margin: 0px;
@@ -47,27 +47,27 @@
 .tableDate {
   color: #000000 !important;
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
 }
 
 .tableCategory {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
   color: #202020;
 }
 
 .tableAmount {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: #202020;
 }
 
 .tableStatus {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -95,27 +95,54 @@
   #333333;
 }
 
+/* ----drop---table */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdownBtn {
+  position: absolute;
+  background-color: #f9f9f9;
+  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  z-index: 1;
+  border-radius: 8px;
+  width: 110px;
+  right: 0;
+}
+
+.dropdownBtn button {
+  background: none;
+  border: none;
+  font-size: 14px;
+  display: flex;
+  font-weight: 600;
+  padding: 5px;
+}
+
 @media (max-width: 768px) {
-  .dashboardCardInner span svg {
-    width: 65px;
-    height: 65px;
-  }
+ 
   .dashboardCardInner span {
     margin-bottom: 15px;
   }
   .dashboardCardInner h1 {
-    font-size: 26px;
+    font-size: 24px;
     margin-bottom: 15px;
   }
   
   .dashboardCardInner p {
-    font-size: 15px;
+    font-size: 14px;
   }
 }
 @media (max-width: 425px) {
   .dashboardCardInner span svg {
-    width: 55px;
-    height: 55px;
+    width: 50px;
+    height: 50px;
   }
   .dashboardCardInner span {
     margin-bottom: 10px;
@@ -126,7 +153,7 @@
   }
   
   .dashboardCardInner p {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 @media (max-width: 375px) {

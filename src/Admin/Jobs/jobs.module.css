@@ -15,27 +15,27 @@
 .tableDate {
   color: #000000 !important;
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
 }
 
 .tableCategory {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
   color: #202020;
 }
 
 .tableAmount {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: #202020;
 }
 
 .tableStatus {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -48,7 +48,7 @@
   flex-wrap: wrap;
   margin-right: 10px;
   font-family: Inter;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
   color: #555555;
   margin-bottom: 10px;
@@ -79,7 +79,7 @@
 }
 .furnitureinnerTopText h1 {
   font-family: Inter;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
   color: #333333;
   padding: 15px;
@@ -135,7 +135,7 @@
 
 .helperRight h1 {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: #202020;
   margin-bottom: 4px;
@@ -173,22 +173,22 @@
   flex-wrap: wrap;
 }
 .customerInfoInner span {
-  width: 42px;
-  height: 42px;
+  width: 35px;
+  height: 35px;
   border-radius: 100%;
   border: 1px solid #0f7dff80;
   margin-right: 15px;
   margin-bottom: 15px;
 }
 .customerInfoInner span img {
-  width: 40px;
-  height: 40px;
+  width: 33px;
+  height: 33px;
   margin-bottom: 15px;
 }
 .customerText h1 {
   margin-bottom: 0px;
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: #202020;
   margin-bottom: 5px;
@@ -216,14 +216,14 @@
 }
 .paymentAmount .helpertabs h1 {
   font-family: Inter;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   color: #333333;
   margin-bottom: 0px;
 }
 .paymentAmount .helpertabs p {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   margin-bottom: 0px;
   color: #333333;
@@ -235,7 +235,7 @@
   align-items: center;
   margin-right: 10px;
   font-family: Inter;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #202020;
   margin-bottom: 5px;
@@ -248,7 +248,7 @@
   align-items: center;
   margin-bottom: 0px;
   font-family: Inter;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #fd9700;
 }
@@ -261,7 +261,7 @@
   border: 2px solid #0f7dff;
   border-radius: 8px;
   font-family: Inter;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: #0f7dff;
   padding: 10px 50px;
@@ -302,14 +302,14 @@
 
 .sourseLocation p {
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: #626262;
   margin-bottom: 5px;
 }
 .sourseLocation h1 {
   font-family: Inter;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   color: #202020;
   margin-bottom: 10px;
@@ -345,14 +345,14 @@
 
 .stopsBootom h1 {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: #000000;
 }
 
 .stopsBootom p {
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: #555555;
   margin-bottom: 0px;
@@ -384,25 +384,25 @@
 }
 .SelectVanInner h1 {
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: #202020;
   margin-bottom: 10px;
 }
 .SelectVanInner p {
   font-family: Inter;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: #4770eb;
   margin-bottom: 0px;
 }
 .SelectVan span {
-  width: 94px;
-  height: 62px;
+  width: 90px;
+  height: 60px;
 }
 .SelectVan span img {
-  width: 94px;
-  height: 62px;
+  width: 90px;
+  height: 60px;
 }
 
 /* ---locationProgressBar-- */

@@ -123,3 +123,15 @@
     width: 86vw;
   }
 }
+
+@media (max-width: 425px) {
+  .loginLogoIn {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .loginLogoIn img {
+    width: 98px;
+    height: 95px;
+  }
+}

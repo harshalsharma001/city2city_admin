@@ -15,19 +15,35 @@
 
 .tableAmount{
     font-family: Inter;
-font-size: 15px;
+font-size: 13px;
 font-weight: 600;
 color: #202020;
 
 }
 .tableDate{
     font-family: Inter;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
-    color: #000000;
-
-    
+    color: #000000;  
 }
+.tableDr{
+  font-family: Inter;
+font-size: 13px;
+font-weight: 400;
+color: #202020;
+}
+.tableStatus {
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+}
+.tableStatu{
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
 /* ------ */
 .dote{
     text-align: start;

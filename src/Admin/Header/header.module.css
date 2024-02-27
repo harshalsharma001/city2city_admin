@@ -53,4 +53,15 @@
   text-align: start;
   margin-bottom: 10px;
 }
+ 
+.headerMessageicon svg{
+width: 35px;
+height: 35px;  
+}
 
+@media (max-width: 1024px) {
+  .headerMessageicon svg{
+    width: 32px;
+    height: 32px;  
+    }
+}

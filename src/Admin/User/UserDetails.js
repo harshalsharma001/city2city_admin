@@ -205,12 +205,7 @@ const UserDetails = () => {
                           >
                             {t("DESTINATION_LOCATION")}
                           </th>
-                          <th
-                            className="tableThBg"
-                            style={{ minWidth: "180px" }}
-                          >
-                            {t("CUSTOMER")}
-                          </th>
+                         
                           <th
                             className="tableThBg"
                             style={{ minWidth: "150px" }}
@@ -265,9 +260,7 @@ const UserDetails = () => {
                               <td className="dashboardTdSource">
                                 {item.DestinationLocation}
                               </td>
-                              <td className={Styles.tableDr}>
-                                {item.Customer}
-                              </td>
+                             
                               <td className={Styles.tableDr}>{item.Driver}</td>
                               <td
                                 className={Styles.tableDate}
@@ -283,7 +276,7 @@ const UserDetails = () => {
                               </td>
                               <td
                                 style={{ color: item.StatusColor }}
-                                className={Styles.tableStatus}
+                                className={Styles.tableStatu}
                               >
                                 {item.Status}
                               </td>

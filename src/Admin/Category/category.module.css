@@ -14,7 +14,7 @@
 }
 .furnitureMainTop h1 {
   font-family: Inter;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 600;
   color: #000000;
   margin-bottom: 15px;
@@ -22,7 +22,7 @@
 
 .furnitureMainTop button {
   font-family: Inter;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #ffffff;
   background: #0f7dff;
@@ -66,14 +66,14 @@
 }
 
 .furnitureDiv span svg{
-  width: 30px;
-  height: 30px;
+  width: 25px;
+  height: 25px;
   margin-right: 10px;
 }
 
 .furnitureDiv p {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   margin-bottom: 0px;
 }
@@ -101,13 +101,13 @@
 .furnitureBottom p {
   margin-bottom: 0px;
   font-family: Inter;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   color: #333333;
 }
 .furnitureBottom span {
-  width: 21px;
-  height: 21px;
+  width: 19px;
+  height: 19px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -126,7 +126,7 @@
 .furnitureUpdate button{
     background: #0F7DFF;
     font-family: Inter;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 600;
     color: #FFFFFF;
     border: none;
@@ -141,7 +141,7 @@
     background: #0f7dff;
     border-radius: 4px;
     font-family: Inter;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     color: #ffffff;
     border: none;
@@ -153,7 +153,7 @@
   }
   .addVanUploadBtn h1 {
     font-family: Inter;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     color: #0094f6;
     margin-bottom: 20px;

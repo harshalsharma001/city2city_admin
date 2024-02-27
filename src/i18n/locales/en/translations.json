@@ -166,7 +166,16 @@
     "RELEASE_PAYMENT":"Release Payment",
     "CUSTOMER_INFO":"Customer info",
     "DRIVER_INFO":"Driver info",
-    "AVAILABLE":"Available"
+    "AVAILABLE":"Available",
+
+
+    "FORGOT_TEXT":"Enter your E-mail address and we ‘ll send you a link to reset your password",
+     "FORGOT_PASSWORD_PAGE":"Forgot Password",
+     "Enter_Email":"Enter Email",
+     "CONFIRM_PASSWORD":"Confirm Password",
+     "CONFIRM_PASS_TEXT":"Confirm Password",
+     "PASSWORD_TEXT":"Password",
+     "NEW_PASSWORD":"New Password"
 
 
  

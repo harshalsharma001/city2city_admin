@@ -121,7 +121,7 @@ const Login = () => {
                 </div>
 
                 <div className={styles.forgetPassword}>
-                  <NavLink to="/#">{t("FORGOT_PASSWORD")}</NavLink>
+                  <NavLink to="/forgot-password">{t("FORGOT_PASSWORD")}</NavLink>
                 </div>
                 <div className={styles.loginButton}>
                   <button type="submit">{t("LOGIN")}</button>
