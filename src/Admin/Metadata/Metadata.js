@@ -14,6 +14,7 @@ import FloorPopup from "./FloorPopup";
 import PropertyPopup from "./PropertyPopup";
 import EnquiryPopup from "./EnquiryPopup";
 import ColorPopup from "./ColorPopup";
+import { Dropdown } from "react-bootstrap";
 
 const Metadata = () => {
   const { t } = useTranslation();
@@ -170,11 +171,34 @@ const Metadata = () => {
                                           }}
                                         >
                                           {/* {item.Action} */}
-                                          <div className={Styles.dote}><ul>
+                                          <div className="TableDropdown">
+                               
+                                  <Dropdown>
+                                    <Dropdown.Toggle
+                                
+                                      id="dropdown-basic"
+                                    >
+                                       <div className={Styles.dote}><ul>
                                 <li></li>
                                 <li></li>
                                 <li></li>
                                 </ul></div>
+                                     
+                                    </Dropdown.Toggle>
+
+                                    <Dropdown.Menu>
+                                      <Dropdown.Item href="#/action-1">
+                                        Edit
+                                      </Dropdown.Item>
+                                      <Dropdown.Item href="#/action-2">
+                                       Delete
+                                      </Dropdown.Item>
+                                      <Dropdown.Item href="#/action-3">
+                                        View
+                                      </Dropdown.Item>
+                                    </Dropdown.Menu>
+                                  </Dropdown>
+                                </div>
                                         </td>
                                       </tr>
                                     );
@@ -223,25 +247,25 @@ const Metadata = () => {
                           <div className={Styles.helperMainTable}>
                             <div className={Styles.helperTableRowt}>
                               <h2>Driving Helper</h2>
-                              <button>{t("REMOVE")}</button>
+                             
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Driving + 1</h2>
-                              <button>{t("REMOVE")}</button>
+                          
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>Driving + 2</h2>
-                              <button>{t("REMOVE")}</button>
+                             
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Driving + 2</h2>
-                              <button>{t("REMOVE")}</button>
+                             
                             </div>
                           </div>
 
@@ -282,36 +306,36 @@ const Metadata = () => {
                           <div className={Styles.helperMainTable}>
                             <div className={Styles.helperTableRowt}>
                               <h2>Basement</h2>
-                              <button>{t("REMOVE")}</button>
+                             
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Ground floor</h2>
-                              <button>{t("REMOVE")}</button>
+                            
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>1st floor</h2>
-                              <button>{t("REMOVE")}</button>
+                        
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>2nd floor</h2>
-                              <button>{t("REMOVE")}</button>
+                           
                             </div>
                             <div className={Styles.helperTableRowt}>
                               <h2>3rd floor</h2>
-                              <button>{t("REMOVE")}</button>
+                              
                             </div>
                             <div
                               style={{ backgroundColor: "#F3F3F3" }}
                               className={Styles.helperTableRowt}
                             >
                               <h2>Above 3rd floor</h2>
-                              <button>{t("REMOVE")}</button>
+                         
                             </div>
                           </div>
 

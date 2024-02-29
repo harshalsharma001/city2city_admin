@@ -95,35 +95,7 @@
   #333333;
 }
 
-/* ----drop---table */
-.dropdown {
-  position: relative;
-  display: inline-block;
-}
 
-.dropdown:hover .dropdown-content {
-  display: block;
-}
-
-.dropdownBtn {
-  position: absolute;
-  background-color: #f9f9f9;
-  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
-  padding: 10px;
-  z-index: 1;
-  border-radius: 8px;
-  width: 110px;
-  right: 0;
-}
-
-.dropdownBtn button {
-  background: none;
-  border: none;
-  font-size: 14px;
-  display: flex;
-  font-weight: 600;
-  padding: 5px;
-}
 
 @media (max-width: 768px) {
  

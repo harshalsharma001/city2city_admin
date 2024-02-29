@@ -67,6 +67,7 @@ export const dashboardTable = [
     Category: "Furniture & Other Items",
     Amount: "£252.00",
     Action: "...",
+    User_id :1
   },
   {
     SourceLocation:
@@ -84,6 +85,7 @@ export const dashboardTable = [
     Category: "Home Removals",
     Amount: "£252.00",
     Action: "...",
+    User_id :2
   },
   {
     SourceLocation:
@@ -101,6 +103,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :3
   },
   {
     SourceLocation:
@@ -118,6 +121,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :4
   },
   {
     SourceLocation:
@@ -135,6 +139,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :5
   },
   {
     SourceLocation:
@@ -152,6 +157,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :6
   },
   {
     SourceLocation:
@@ -169,6 +175,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :7
   },
   {
     SourceLocation:
@@ -186,6 +193,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :8
   },
   {
     SourceLocation:
@@ -203,6 +211,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :9
   },
   {
     SourceLocation:
@@ -220,7 +229,9 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
+    User_id :10
   },
+  
 ];
 
 export const UserTable = [

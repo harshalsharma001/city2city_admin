@@ -10,6 +10,7 @@ import { DriverTable } from "../../mockData";
 import Table from "react-bootstrap/Table";
 import { useNavigate } from "react-router-dom";
 import Styles from "../Driver/Driver.module.css";
+import { Dropdown } from "react-bootstrap";
 
 const Driver = () => {
   const { t } = useTranslation();
@@ -155,21 +156,42 @@ const Driver = () => {
                               <td
                                 className="tableTdText"
                                 style={{ color: item.Color, cursor:"pointer" }}
-                                onClick={() => {
-                                  navigate("/driver/driver-details");
-                                }}
+                               
                               >
                                 {item.Document_Verification}
                               </td>
 
                               <td className="text-center">
-                                {/* {item.Action} */}
-                                <div className={Styles.dote}><ul>
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                </ul></div>
-                                
+                              <div className="TableDropdown">
+                               
+                               <Dropdown>
+                                 <Dropdown.Toggle
+                             
+                                   id="dropdown-basic"
+                                 >
+                                    <div className={Styles.dote}><ul>
+                             <li></li>
+                             <li></li>
+                             <li></li>
+                             </ul></div>
+                                  
+                                 </Dropdown.Toggle>
+
+                                 <Dropdown.Menu>
+                                   <Dropdown.Item href="#/action-1">
+                                     Edit
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/action-2">
+                                    Delete
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/view"  onClick={() => {
+                                  navigate("/driver/driver-details");
+                                }}>
+                                     View
+                                   </Dropdown.Item>
+                                 </Dropdown.Menu>
+                               </Dropdown>
+                             </div>
                                 </td>
                             </tr>
                           );

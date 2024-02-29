@@ -22,7 +22,7 @@
 
 .furnitureMainTop button {
   font-family: Inter;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: #ffffff;
   background: #0f7dff;
@@ -44,7 +44,7 @@
   border: 1px solid #dbdbdb;
   margin-bottom: 20px;
 }
-.furnitureDiv span svg path{
+.furnitureDiv span svg path {
   fill: #333333;
 }
 
@@ -65,15 +65,15 @@
   transition: 0.3s ease-out;
 }
 
-.furnitureDiv span svg{
-  width: 25px;
-  height: 25px;
+.furnitureDiv span svg {
+  width: 24px;
+  height: 24px;
   margin-right: 10px;
 }
 
 .furnitureDiv p {
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   margin-bottom: 0px;
 }
@@ -101,7 +101,7 @@
 .furnitureBottom p {
   margin-bottom: 0px;
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: #333333;
 }
@@ -114,133 +114,114 @@
   cursor: pointer;
 }
 
-.furnitureUpdate{
-    display: flex;
-    justify-content: end;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 50px;
+.furnitureUpdate {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 50px;
 }
 
-
-.furnitureUpdate button{
-    background: #0F7DFF;
-    font-family: Inter;
-    font-size: 15px;
-    font-weight: 600;
-    color: #FFFFFF;
-    border: none;
-    padding: 10px 80px;
-    border-radius: 4px;
+.furnitureUpdate button {
+  background: #0f7dff;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  padding: 10px 80px;
+  border-radius: 4px;
 }
 
 /* ---- */
 .AddVanBtn button {
-    width: 100%;
-    padding: 10px 0px;
-    background: #0f7dff;
-    border-radius: 4px;
-    font-family: Inter;
-    font-size: 16px;
-    font-weight: 600;
-    color: #ffffff;
-    border: none;
-  }
+  width: 100%;
+  padding: 10px 0px;
+  background: #0f7dff;
+  border-radius: 4px;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+}
 
 .addVanUploadBtn {
-    width: 100%;
-  
-  }
-  .addVanUploadBtn h1 {
-    font-family: Inter;
-    font-size: 16px;
-    font-weight: 600;
-    color: #0094f6;
-    margin-bottom: 20px;
-  }
-  .AddSubUploadDiv{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-
-  }
-  .vanUploadBtnInner {
-    border: 1px  dotted #6cadd3;
-    border-radius: 4px;
-    width: 70%;
-    height: 170px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding: 10px;
-    margin-bottom: 35px;
-  }
-  .vanUploadImgIcon img {
-    width: 55px;
-    height: 55px;
-    margin-bottom: 14px;
-  }
-  .vanUploadBtnInner p {
-    font-family: Inter;
-    font-size: 12px;
-    font-weight: 500;
-    color: #777777;
-    margin-bottom: 14px;
-  }
-  .vanUploadBtnInner button {
-    background: linear-gradient(303.02deg, #2fc2fe 29.51%, #0094f6 81.02%);
-    border-radius: 4px;
-    font-family: Inter;
-    font-size: 12px;
-    font-weight: 600;
-    color: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap:10px;
-    border: none;
-    padding: 6px 20px;
-  }
-  .vanUploadBtnInner button  img{
-    width: 18px ;
-    height: 18px;
-  }
-  
-  @media (max-width: 1024px) {
-    .furnitureMainTop button {
-      font-size: 16px;
-    }
+  width: 100%;
 }
-
-  @media (max-width: 425px) {
-    .vanUploadBtnInner{
-      width: 100%;
-  
-    }
-    .furnitureMainTop h1 {
-    font-size: 20px;
-    }
-    .furnitureMainTop button {
-      font-size: 15px;
-    }
-    .furnitureUpdate button{
-      width: 100%;
-      padding: 10px 20px;
-  }
-  .furnitureDiv span svg{
-    width: 26px;
-    height: 26px;
-  }
-  .furnitureDiv p {
-    font-size: 12px;
-  }
-
-.furnitureUpdate button{
+.addVanUploadBtn h1 {
+  font-family: Inter;
   font-size: 16px;
+  font-weight: 600;
+  color: #0094f6;
+  margin-bottom: 20px;
+}
+.AddSubUploadDiv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.vanUploadBtnInner {
+  border: 1px dotted #6cadd3;
+  border-radius: 4px;
+  width: 70%;
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 10px;
+  margin-bottom: 35px;
+}
+.vanUploadImgIcon img {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 14px;
+}
+.vanUploadBtnInner p {
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 500;
+  color: #777777;
+  margin-bottom: 14px;
+}
+.vanUploadBtnInner button {
+  background: linear-gradient(303.02deg, #2fc2fe 29.51%, #0094f6 81.02%);
+  border-radius: 4px;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  padding: 6px 20px;
+}
+.vanUploadBtnInner button img {
+  width: 18px;
+  height: 18px;
 }
 
-
-  
+@media (max-width: 991px) {
+  .furnitureMainTop h1 {
+    font-size: 16px;
   }
+  .furnitureMainTop button {
+    font-size: 13px;
+  }
+  }
+
+
+@media (max-width: 425px) {
+  .vanUploadBtnInner {
+    width: 100%;
+  }
+
+  .furnitureUpdate button {
+    width: 100%;
+    padding: 10px 0px;
+  }
+}

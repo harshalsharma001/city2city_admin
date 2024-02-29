@@ -32,10 +32,11 @@ font-size: 13px;
 font-weight: 400;
 color: #202020;
 }
-.tableStatus {
+
+.paymentStatus{
   font-family: Inter;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
 }
 .tableStatu{
   font-family: Inter;

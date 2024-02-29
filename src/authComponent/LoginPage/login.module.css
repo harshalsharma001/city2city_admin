@@ -47,11 +47,15 @@
 }
 
 .loginLable {
-  color: #202020;
+  /* color: #202020;
   font-family: Inter;
   font-size: 16px;
   font-style: normal;
+  font-weight: 500; */
+  color: #333333;
   font-weight: 500;
+  font-size: 16px;
+  line-height: 25px;
   margin-bottom: 9px;
 }
 
@@ -65,7 +69,7 @@
 }
 
 .formGroup input {
-  width: 100%;
+  /* width: 100%;
   border-radius: 4px;
   border: 0.5px solid #bfbfbf;
   padding: 10px 9px;
@@ -73,7 +77,22 @@
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  line-height: normal; */
+  
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 16.94px;
+  height: 45px;
+  box-shadow: 0px 3px 12px 0px #ffffff33;
+  border: 1px solid #bfbfbf;
+  background: #ffffff;
+  display: block;
+    width: 100%;
+    padding: 12px 0.75rem;
+    border-radius: 5px;
+}
+.formGroup input::placeholder{
+  color: #7a7a7a;
 }
 .loginForm .forgetPasswordInput {
   padding: 10px 42px 10px 10px;
@@ -82,7 +101,7 @@
 
 .formGroup svg {
   position: absolute;
-  top: 40px;
+  top: 45px;
   right: 13px;
   font-size: 22px;
   cursor: pointer;

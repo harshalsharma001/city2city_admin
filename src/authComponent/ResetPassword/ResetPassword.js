@@ -40,6 +40,7 @@ function ResetPassword() {
              
               <div className="otpInput">
                 <Controller
+          
                   name="otp"
                   type="password"
                   control={control}
@@ -54,12 +55,14 @@ function ResetPassword() {
                   render={({ field }) => (
                     <OtpInput
                       inputStyle="inputStyle"
-                  
                       numInputs={4}
                       isInputNum
+
+                  
                       shouldAutoFocus={field.value.length < 4} // Only autofocus if less than 4 digits
                       renderInput={(props, index) => (
                         <input
+                          className="otpInput_inner"
                           {...props}
                           // onKeyDown={(e) => {
                           //     // Allow only digits (0 to 9) and the backspace key

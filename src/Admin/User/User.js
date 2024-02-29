@@ -7,16 +7,19 @@ import Form from "react-bootstrap/Form";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import { UserTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import Styles from "../User/User.module.css";
 import UserShowMessage from "./UserShowMessage";
 // import ReactPaginate from "react-paginate";
+import { Dropdown } from "react-bootstrap";
 
 
 const User = () => {
   const { t } = useTranslation();
   const [show, setShow] = useState(false);
   const target = useRef(null);
+  const navigate = useNavigate();
+
   
 
   return (
@@ -105,7 +108,7 @@ const User = () => {
                                   {item.Jobs}
                                 </td>
                                 <td className="text-center">
-                                  <NavLink to="/user/user-details">
+                            
                                     <svg
                                       width="20"
                                       height="14"
@@ -115,15 +118,37 @@ const User = () => {
                                     >
                                       <path d={item.View} fill="#333333" />
                                     </svg>
-                                  </NavLink>
+                             
                                 </td>
                                 <td className="text-center">
-                                  {/* {item.Action} */}
-                                  <div className={Styles.dote} ref={target} onClick={() => setShow(!show)} ><ul >
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                </ul></div>
+                                <div className="TableDropdown">
+                               
+                               <Dropdown>
+                                 <Dropdown.Toggle
+                             
+                                   id="dropdown-basic"
+                                 >
+                                    <div className={Styles.dote}><ul>
+                             <li></li>
+                             <li></li>
+                             <li></li>
+                             </ul></div>
+                                  
+                                 </Dropdown.Toggle>
+
+                                 <Dropdown.Menu>
+                                   <Dropdown.Item href="#/action-1">
+                                     Edit
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/action-2">
+                                    Delete
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/action-3" onClick={()=>{navigate("/user/user-details")}}>
+                                     View
+                                   </Dropdown.Item>
+                                 </Dropdown.Menu>
+                               </Dropdown>
+                             </div>
                                   
                                   </td>
                               </tr>

@@ -24,7 +24,7 @@ function ForgotPassword() {
               <p>{t("FORGOT_TEXT")}</p>
             </div>
             <Form className=" formTopSpace">
-            <Form.Group className="popupInput">
+            <Form.Group className="formSection ">
                     <Form.Label>{t("EMAIL")}</Form.Label>
                     <Form.Control
                       type="text"
@@ -36,7 +36,7 @@ function ForgotPassword() {
            
 
               <div className={styles.buttonControls}>
-                <button type="button"  onClick={() => navigate("")} className={styles.leftButton}>
+                <button type="button"  onClick={() => navigate("/")} className={styles.leftButton}>
                   {t("CANCEL")}
                 </button>
                 <button type="submit" onClick={() => navigate("/reset-password")} className={styles.rightButton}>

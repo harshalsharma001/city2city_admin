@@ -51,7 +51,7 @@
 }
 .broadLeftInner h3 {
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: #202020;
   margin-bottom: 3px;
@@ -64,8 +64,8 @@
   margin-bottom: 0px;
 }
 .broadLeftInner img {
-  width: 40px;
-  height: 40px;
+  width: 35px;
+  height: 35px;
   border-radius: 100%;
   border: 1px solid #4770eb;
   margin-right: 15px;
@@ -124,7 +124,7 @@
   
   .commissionMainSection h5 {
     font-family: Inter;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     color: #000000;
     margin-bottom: 60px;
@@ -146,7 +146,7 @@
     background: #0f7dff;
     border-radius: 4px;
     font-family: Inter;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     color: #ffffff;
     border: none;

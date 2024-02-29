@@ -93,6 +93,10 @@ class SwiftVanApi {
     return res;
   }
 
+  static async abc() {
+    let res = await this.request(`/verify-forgot-password`, {}, "");
+    return res;
+  }
 
 
 }

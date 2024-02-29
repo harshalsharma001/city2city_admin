@@ -31,6 +31,8 @@
   font-weight: 500;
 }
 
+
+
 .tableCategory {
   font-family: Inter;
   font-size: 13px;
@@ -108,14 +110,14 @@
 
 .jobListName{
   font-family: Inter !important;
-font-size: 20px !important;
+font-size: 18px !important;
 font-weight: 500 !important;
 color: #0F7DFF !important;
 
 }
 .userDetailsHeading h1{
   font-family: Inter;
-font-size: 30px;
+font-size: 28px;
 font-weight: 600;
 color: #333333;
 
@@ -162,24 +164,35 @@ color: #333333;
     max-width: 100%;
   }
   .userDetailsHeading h1{
-  font-size: 40px;
+  font-size: 26px;
   }
+ 
 }
-@media (max-width: 775px) {
+@media (max-width: 768px) {
   .userDetailsHeading h1{
-    font-size: 30px;
+    font-size: 24px;
     }
+  
 }
 @media (max-width: 425px) {
   .userDetailsHeading h1{
-    font-size: 22px;
+    font-size: 20px;
     }
+    .jobListName{
+    font-size: 16px !important;
+    
+    }
+ 
 }
 @media (max-width: 375px) {
   .reviewTopLeft {
     justify-content: start;
   }
-  .userDetailsHeading h1{
-    font-size: 16px;
-    }
+  .userDetailsProfileInner {
+    padding: 50px 0px 25px 0px;
+}
+.userDetailsHeading h1{
+  font-size: 18px;
+  }
+
 }

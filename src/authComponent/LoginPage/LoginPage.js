@@ -90,7 +90,7 @@ const Login = () => {
                   {/* <input  type="password" placeholder={`${t("Enter")} ${t("Password")}`} /> */}
 
                   <input
-                    className={styles.forgetPasswordInput}
+                    // className={styles.forgetPasswordInput}
                     type={isVisible ? "text" : "password"}
                     placeholder={`${t("ENTER")} ${t("PASSWORD")}`}
                     name="password"

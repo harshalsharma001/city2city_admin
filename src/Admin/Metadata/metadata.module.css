@@ -18,7 +18,7 @@
   background-color: #0f7dff;
   gap: 10px;
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: #ffffff;
 }
@@ -40,7 +40,7 @@
 
 .helperTop h1 {
   font-family: Inter;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #333333;
   padding: 15px 15px;
@@ -59,7 +59,7 @@
 
 .helperTableRowt h2 {
   font-family: Inter;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   color: #202020;
   margin-bottom: 0px;
@@ -69,16 +69,12 @@
   border: 0.5px solid #0f7dff54;
   border-radius: 4px;
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: #0f7dff;
   padding: 6px 18px;
-  background: linear-gradient(
-      0deg,
-      rgba(15, 125, 255, 0.33),
-      rgba(15, 125, 255, 0.33)
-    ),
-    linear-gradient(0deg, rgba(15, 125, 255, 0.13), rgba(15, 125, 255, 0.13));
+  background: #0F7DFF21;
+ 
 }
 
 .AddVanBtn button {
@@ -87,7 +83,7 @@
   background: #0f7dff;
   border-radius: 4px;
   font-family: Inter;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   color: #ffffff;
   border: none;
@@ -201,9 +197,7 @@
   .MetaDatVanTableInner {
     margin-bottom: 0px;
   }
-  .helperTop h1 {
-    font-size: 18px;
-  }
+  
   .helperTableRowt h2 {
     font-family: Inter;
     font-size: 12px;

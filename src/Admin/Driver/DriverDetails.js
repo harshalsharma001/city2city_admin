@@ -17,6 +17,7 @@ import Container from "react-bootstrap/Container";
 import { DocumentTab } from "../../mockData";
 import { ReviewTap } from "../../mockData";
 import Nav from "react-bootstrap/Nav";
+import { Dropdown } from "react-bootstrap";
 
 const DriverDetails = () => {
   const { t } = useTranslation();
@@ -485,6 +486,7 @@ const DriverDetails = () => {
                                                         {item.Date}
                                                       </td>
                                                       <td
+                                                    
                                                         style={{
                                                           color: item.Color,
                                                         }}
@@ -520,17 +522,34 @@ const DriverDetails = () => {
                                                         {item.Amount}
                                                       </td>
                                                       <td className="text-center rightsidepadding">
-                                                        {/* {item.Action} */}
-                                                        <div
-                                                          className={
-                                                            Styles.dote
-                                                          }
-                                                        >
-                                                          <ul>
-                                                            <li></li>
-                                                            <li></li>
-                                                            <li></li>
-                                                          </ul>
+                                                        <div className="TableDropdown">
+                                                          <Dropdown>
+                                                            <Dropdown.Toggle id="dropdown-basic">
+                                                              <div
+                                                                className={
+                                                                  Styles.dote
+                                                                }
+                                                              >
+                                                                <ul>
+                                                                  <li></li>
+                                                                  <li></li>
+                                                                  <li></li>
+                                                                </ul>
+                                                              </div>
+                                                            </Dropdown.Toggle>
+
+                                                            <Dropdown.Menu>
+                                                              <Dropdown.Item href="#/action-1">
+                                                                Edit
+                                                              </Dropdown.Item>
+                                                              <Dropdown.Item href="#/action-2">
+                                                                Delete
+                                                              </Dropdown.Item>
+                                                              <Dropdown.Item href="#/action-3">
+                                                                View
+                                                              </Dropdown.Item>
+                                                            </Dropdown.Menu>
+                                                          </Dropdown>
                                                         </div>
                                                       </td>
                                                     </tr>
@@ -668,11 +687,15 @@ const DriverDetails = () => {
                                                     }}
                                                   >
                                                     {/* {item.Action} */}
-                                                    <div className={Styles.dote}><ul>
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                </ul></div>
+                                                    <div
+                                                      className={Styles.dote}
+                                                    >
+                                                      <ul>
+                                                        <li></li>
+                                                        <li></li>
+                                                        <li></li>
+                                                      </ul>
+                                                    </div>
                                                   </td>
                                                 </tr>
                                               );

@@ -10,6 +10,7 @@ import Pagination from "react-bootstrap/Pagination";
 import { Col, Row } from "react-bootstrap";
 import Styles from "../User/UserDetails.module.css";
 import { useNavigate } from "react-router-dom";
+import { Dropdown } from "react-bootstrap";
 
 const UserDetails = () => {
   const { t } = useTranslation();
@@ -268,7 +269,7 @@ const UserDetails = () => {
                               >
                                 {item.Date}
                               </td>
-                              <td style={{ color: item.Color }}>
+                              <td   className={Styles.paymentStatus} style={{ color: item.Color }}>
                                 {item.PaymentStatus}
                               </td>
                               <td className="tableTdStops text-center">
@@ -285,12 +286,34 @@ const UserDetails = () => {
                                 {item.Amount}
                               </td>
                               <td className="text-center rightsidepadding">
-                                {/* {item.Action} */}
-                                <div className={Styles.dote}><ul>
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                </ul></div>
+                              <div className="TableDropdown">
+                               
+                               <Dropdown>
+                                 <Dropdown.Toggle
+                             
+                                   id="dropdown-basic"
+                                 >
+                                    <div className={Styles.dote}><ul>
+                             <li></li>
+                             <li></li>
+                             <li></li>
+                             </ul></div>
+                                  
+                                 </Dropdown.Toggle>
+
+                                 <Dropdown.Menu>
+                                   <Dropdown.Item href="#/action-1">
+                                     Edit
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/action-2">
+                                    Delete
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/action-3">
+                                     View
+                                   </Dropdown.Item>
+                                 </Dropdown.Menu>
+                               </Dropdown>
+                             </div>
                                 </td>
                             </tr>
                           );

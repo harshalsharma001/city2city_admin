@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { B2BEnquiryTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
 import Table from "react-bootstrap/Table";
-import Styles from "../B2Benquiry/B2benquiry.module.css"
+import Styles from "../B2Benquiry/B2benquiry.module.css";
+import { Dropdown } from "react-bootstrap";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -32,115 +33,134 @@ const Benquiry = () => {
               {/* table */}
               <div className="tableMainSection">
                 <div className="tableMainInner">
-                <div className="tableBootomScroll">
-                  <div className="UserTableInner">
-                    <Table striped responsive="xl">
-                      <thead>
-                        <tr className="align-middle">
-                          <th className="tableThBg tablethleft text-center leftsidepadding">
-                            {t("IMG")}
-                          </th>
-                          <th
-                            className="tableThBg"
-                            style={{ minWidth: "150px" }}
-                          >
-                            {t("NAME")}
-                          </th>
-                          <th
-                            className="tableThBg"
-                            style={{ minWidth: "30px" }}
-                          >
-                            {t("EMAIL")}
-                          </th>
-                          <th
-                            className="tableThBg text-center"
-                            style={{ minWidth: "30px" }}
-                          >
-                            {t("SMALL_BOX")}
-                          </th>
-                          <th
-                            className="tableThBg text-center"
-                            style={{ minWidth: "20px" }}
-                          >
-                            {t("MEDIUM_BOX")}
-                          </th>
-                          <th
-                            className="tableThBg text-center"
-                            style={{ minWidth: "20px" }}
-                          >
-                            {t("LARGE_BOX")}
-                          </th>
-                          <th
-                            className="tableThBg text-center"
-                            style={{ minWidth: "20px" }}
-                          >
-                            {t("WEIGHT")}
-                          </th>
-                          <th
-                            className="tableThBg text-center"
-                            style={{ minWidth: "30px" }}
-                          >
-                            {t("MILES")}
-                          </th>
+                  <div className="tableBootomScroll">
+                    <div className="UserTableInner">
+                      <Table striped responsive="xl">
+                        <thead>
+                          <tr className="align-middle">
+                            <th className="tableThBg tablethleft text-center leftsidepadding">
+                              {t("IMG")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "150px" }}
+                            >
+                              {t("NAME")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "30px" }}
+                            >
+                              {t("EMAIL")}
+                            </th>
+                            <th
+                              className="tableThBg text-center"
+                              style={{ minWidth: "30px" }}
+                            >
+                              {t("SMALL_BOX")}
+                            </th>
+                            <th
+                              className="tableThBg text-center"
+                              style={{ minWidth: "20px" }}
+                            >
+                              {t("MEDIUM_BOX")}
+                            </th>
+                            <th
+                              className="tableThBg text-center"
+                              style={{ minWidth: "20px" }}
+                            >
+                              {t("LARGE_BOX")}
+                            </th>
+                            <th
+                              className="tableThBg text-center"
+                              style={{ minWidth: "20px" }}
+                            >
+                              {t("WEIGHT")}
+                            </th>
+                            <th
+                              className="tableThBg text-center"
+                              style={{ minWidth: "30px" }}
+                            >
+                              {t("MILES")}
+                            </th>
 
-                          <th
-                            className="tableThBg"
-                            style={{ minWidth: "190px" }}
-                          >
-                            {t("CATEGORYTABLE")}
-                          </th>
-                          <th
-                            className="tableThBg"
-                            style={{ minWidth: "210px" }}
-                          >
-                            {t("DESCRIPTION")}
-                          </th>
-                          <th className="tableThBg tablethRight text-center rightsidepadding">
-                            {t("ACTION")}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {B2BEnquiryTable.map((item, index) => {
-                          return (
-                            <tr key={index} className="align-middle">
-                              <td className="tableTdText text-center leftsidepadding ">
-                                <img src={item.Img} alt="gdgdg"/>
-                              </td>
-                              <td className="tableTdText ">{item.Name}</td>
-                              <td className="tableTdText">{item.Email}</td>
-
-                              <td className="tableTdText text-center">
-                                {item.SMALL_BOX}
-                              </td>
-                              <td className="tableTdText text-center">
-                                {item.MEDIUM_BOX}
-                              </td>
-                              <td className="tableTdText text-center">
-                                {item.LARGE_BOX}
-                              </td>
-                              <td className="tableTdText text-center">
-                                {item.WEIGHT}
-                              </td>
-                              <td className="tableTdText text-center">
-                                {item.MILES}
-                              </td>
-                              <td className="tableTdText">{item.Category}</td>
-                              <td className="tableTdText">{item.Desc}</td>
-                              <td className="text-center rightsidepadding">
-                                {/* {item.Action} */}
-                                <div className={Styles.dote}><ul>
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                </ul></div>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "190px" }}
+                            >
+                              {t("CATEGORYTABLE")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "210px" }}
+                            >
+                              {t("DESCRIPTION")}
+                            </th>
+                            <th className="tableThBg tablethRight text-center rightsidepadding">
+                              {t("ACTION")}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {B2BEnquiryTable.map((item, index) => {
+                            return (
+                              <tr key={index} className="align-middle">
+                                <td className="tableTdText text-center leftsidepadding ">
+                                  <img src={item.Img} alt="gdgdg" />
                                 </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </Table>
-                  </div>
+                                <td className="tableTdText ">{item.Name}</td>
+                                <td className="tableTdText">{item.Email}</td>
+
+                                <td className="tableTdText text-center">
+                                  {item.SMALL_BOX}
+                                </td>
+                                <td className="tableTdText text-center">
+                                  {item.MEDIUM_BOX}
+                                </td>
+                                <td className="tableTdText text-center">
+                                  {item.LARGE_BOX}
+                                </td>
+                                <td className="tableTdText text-center">
+                                  {item.WEIGHT}
+                                </td>
+                                <td className="tableTdText text-center">
+                                  {item.MILES}
+                                </td>
+                                <td className="tableTdText">{item.Category}</td>
+                                <td className="tableTdText">{item.Desc}</td>
+                                <td className="text-center rightsidepadding">
+                                  <div className="TableDropdown">
+                                    <Dropdown>
+                                      <Dropdown.Toggle id="dropdown-basic">
+                                        <div className={Styles.dote}>
+                                          <ul>
+                                            <li></li>
+                                            <li></li>
+                                            <li></li>
+                                          </ul>
+                                        </div>
+                                      </Dropdown.Toggle>
+
+                                      <Dropdown.Menu>
+                                        <Dropdown.Item href="#/action-1">
+                                          Edit
+                                        </Dropdown.Item>
+                                        <Dropdown.Item href="#/action-2">
+                                          Delete
+                                        </Dropdown.Item>
+                                        <Dropdown.Item href="#/action-3">
+                                          View
+                                        </Dropdown.Item>
+                                      </Dropdown.Menu>
+                                    </Dropdown>
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </Table>
+                    </div>
                   </div>
 
                   {/* pagination */}
