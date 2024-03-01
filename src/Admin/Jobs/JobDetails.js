@@ -16,6 +16,7 @@ import PickupOrderImg1 from "../../Assests/Images/progress_1Icon.png";
 import PickupOrderImg2 from "../../Assests/Images/progress_2Icon.png";
 import PickupOrderImg3 from "../../Assests/Images/progress_3Icon.png";
 import PickupOrderImg4 from "../../Assests/Images/progress_4Icon.png";
+import Footer from "../Footer/Footer";
 
 const JobDetails = () => {
   const { t } = useTranslation();
@@ -422,6 +423,7 @@ const JobDetails = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

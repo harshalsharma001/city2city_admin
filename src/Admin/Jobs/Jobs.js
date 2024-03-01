@@ -11,6 +11,7 @@ import { dashboardTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
 import { useNavigate } from "react-router-dom";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -318,6 +319,7 @@ const Jobs = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

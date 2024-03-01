@@ -8,6 +8,7 @@ import Styles from "../Broadcasting/Broadcasting.module.css";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import image1 from "../../Assests/Images/UserTable1.png";
 import { BroadcastingCard } from "../../mockData";
+import Footer from "../Footer/Footer";
 
 const Broadcasting = () => {
   const { t } = useTranslation();
@@ -290,6 +291,7 @@ const Broadcasting = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

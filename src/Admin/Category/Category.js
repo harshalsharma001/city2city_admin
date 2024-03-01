@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { LuSofa } from "react-icons/lu";
 import { IoHomeOutline } from "react-icons/io5";
 import { HiOutlineBuildingOffice2 } from "react-icons/hi2";
+import Footer from "../Footer/Footer";
 
 const Category = () => {
   const { t } = useTranslation();
@@ -1150,6 +1151,7 @@ const Category = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

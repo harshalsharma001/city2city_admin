@@ -7,25 +7,25 @@ import Toster from "../../Utils/Toster";
 import { useTranslation } from "react-i18next";
 import BellIconMessage from "./BellIconMessage";
 import Styles from "../Header/header.module.css"
+import { useDispatch, useSelector } from "react-redux";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
 
 const Header = () => {
   const { t } = useTranslation();
-  const [isLoggedIn, setLoggedIn] = useState(false);
   const navigate = useNavigate();
+  
 
-  const handlelogout = () => {
-    if (handlelogout) {
-      setLoggedIn(false);
-    } else {
-      Toster(t("LOGIN_SUCCESSFULLY"), "success");
-      navigate("/dashboard");
-    }
-  };
+  const dispatch = useDispatch();
+
 
   const [show, setShow] = useState(false);
   const target = useRef(null);
 
- 
+  const handelLogout = () => {
+    dispatch(userLogoutClear());
+    Toster(t("LOGOUT_SUCCESSFULLY"), "success");
+    navigate("/");
+  };
 
 
   return (
@@ -71,10 +71,7 @@ const Header = () => {
             </Nav.Link>
 
             <Nav.Link
-              onClick={() => {
-                navigate("/");
-              }}
-              to="/"
+              onClick={() => handelLogout()}
             >
                 <span className={Styles.headerMessageicon}>
               <svg

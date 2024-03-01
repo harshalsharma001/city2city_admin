@@ -9,6 +9,7 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
   return (
     <>
     <Modal show={floorshow} onHide={floorClosePopup}>  
+    <div className="floorPopupMain">
     <div className="helperPopupMain">
       <div className="addVanPopupMain">
         <Modal.Header>
@@ -45,7 +46,28 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
                   />
                   <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
                 </Form.Group>
-              </Col>        
+              </Col> 
+              <Col lg={12}>
+                  <Form.Group className="CreateInput">
+                    <Form.Label>{t("MINIMUM_TIME")}</Form.Label>
+                    <div style={{ display: "flex", position: "relative" }}>
+                      <div style={{ width: "100%" }}>
+                        <Form.Control type="text" placeholder={`${t("MINIMUM_TIME_INPUT")}`}/>
+                      </div>
+
+                      <div className={Styles.CategoryDevider}></div>
+                      <Form.Select
+                        aria-label="Default select example"
+                        className={Styles.SelectDuration}
+                      >
+                        <option>{t("MIN")}</option>
+                        <option value="1">10 Min</option>
+                        <option value="2">8 Min</option>
+                        <option value="3">12 Min</option>
+                      </Form.Select>
+                    </div>
+                  </Form.Group>
+                </Col>       
             </Row>
 
             <div className={Styles.AddVanBtn}>
@@ -53,6 +75,7 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
             </div>
           </Form>
         </Modal.Body>
+      </div>
       </div>
       </div>
     </Modal>

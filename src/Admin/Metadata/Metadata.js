@@ -15,6 +15,7 @@ import PropertyPopup from "./PropertyPopup";
 import EnquiryPopup from "./EnquiryPopup";
 import ColorPopup from "./ColorPopup";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const Metadata = () => {
   const { t } = useTranslation();
@@ -122,9 +123,13 @@ const Metadata = () => {
                                     </th>
                                     <th
                                       className="tableThBg"
-                                      style={{ minWidth: "400px" }}
+                                      style={{ minWidth: "300px" }}
                                     >
                                       {t("DESCRIPTION")}
+                                    </th>
+                                    <th  className="tableThBg"
+                                      style={{ minWidth: "150px" }}>
+                                    {t("MINIMUM_TIME")}
                                     </th>
                                     <th className="tableThBg tablethRight text-center">
                                       {t("ACTION")}
@@ -155,13 +160,17 @@ const Metadata = () => {
                                           ></img>
                                         </td>
                                         <td
-                                          className="tableTdText"
+                                          className={Styles.Minimum_time}
                                           style={{ width: "300px" }}
                                         >
                                           {item.Vehicle_Name}
                                         </td>
                                         <td className="tableTdText textDescription">
                                           {item.Description}
+                                        </td>
+
+                                        <td className={Styles.Minimum_time}>
+                                        {item.Minimum_time}
                                         </td>
                                         <td
                                           className="text-center "
@@ -565,6 +574,7 @@ const Metadata = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

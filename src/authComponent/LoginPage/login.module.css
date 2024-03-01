@@ -1,6 +1,7 @@
 .loginMain {
   width: 100%;
-  padding: 108px 0px;
+  /* padding: 101px 0px; */
+  height: 100vh;
   background-color: #0094f6;
   display: flex;
   justify-content: center;
@@ -47,11 +48,6 @@
 }
 
 .loginLable {
-  /* color: #202020;
-  font-family: Inter;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 500; */
   color: #333333;
   font-weight: 500;
   font-size: 16px;
@@ -69,16 +65,6 @@
 }
 
 .formGroup input {
-  /* width: 100%;
-  border-radius: 4px;
-  border: 0.5px solid #bfbfbf;
-  padding: 10px 9px;
-  font-family: Inter;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal; */
-  
   font-weight: 400;
   font-size: 14px;
   line-height: 16.94px;

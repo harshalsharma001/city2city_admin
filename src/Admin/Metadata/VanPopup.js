@@ -1,4 +1,4 @@
-import { useRef} from "react";
+import { useRef } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
@@ -6,13 +6,12 @@ import FileImg from "../../Assests/Images/FileInput.png";
 import CameraImg from "../../Assests/Images/uploadCamera.png";
 import { useTranslation } from "react-i18next";
 
-
 function MetadataPopup({ show, handleClose }) {
   const { t } = useTranslation();
   const fileInputRef = useRef(null);
   const handleButtonClick = () => {
     fileInputRef.current.click();
-  }
+  };
 
   const handleFileSelection = (event) => {
     // const selectedFile = event.target.files[0]
@@ -93,6 +92,27 @@ function MetadataPopup({ show, handleClose }) {
                       autoComplete="off"
                     />
                     <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
+                  </Form.Group>
+                </Col>
+                <Col lg={12}>
+                  <Form.Group className="CreateInput">
+                    <Form.Label>{t("MINIMUM_TIME")}</Form.Label>
+                    <div style={{ display: "flex", position: "relative" }}>
+                      <div style={{ width: "100%" }}>
+                        <Form.Control type="text" placeholder={`${t("MINIMUM_TIME_INPUT")}`}/>
+                      </div>
+
+                      <div className={Styles.CategoryDevider}></div>
+                      <Form.Select
+                        aria-label="Default select example"
+                        className={Styles.SelectDuration}
+                      >
+                        <option>{t("MIN")}</option>
+                        <option value="1">10 Min</option>
+                        <option value="2">8 Min</option>
+                        <option value="3">12 Min</option>
+                      </Form.Select>
+                    </div>
                   </Form.Group>
                 </Col>
                 <Col lg={12}>

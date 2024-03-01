@@ -79,8 +79,8 @@
 .adminPageInner_heading {
   padding: 30px;
   /* ### */
-  height: 110vh;
-  overflow-y: scroll;
+  /* height: 100vh; */
+
 }
 
 .adminPageInner_heading::-webkit-scrollbar {
@@ -102,6 +102,8 @@
 /* -----dashboard--table-------- */
 .tableMainSection {
   width: 100%;
+  overflow-y: scroll;
+  height: 80vh;
 }
 .tableMainSection .tableMainInner {
   border: 1px solid #8b8b8b;
@@ -958,6 +960,41 @@
 .helperPopupMain .popupInput {
   margin-bottom: 50px;
 }
+/* ------VAN-min--- */
+.CreateInput {
+  text-align: start;
+  margin-bottom: 20px;
+  position: relative;
+}
+.CreateInput label {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+}
+.CreateInput .form-control {
+  position: relative;
+  width: 100%;
+  height: 49px;
+  border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    padding: 10px 10px;
+}
+.CreateInput .form-control::placeholder {
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 300;
+  color: #555555;
+  
+}
+.floorPopupMain .helperPopupMain .popupInput {
+  margin-bottom: 12px;
+}
+
+.floorPopupMain .CreateInput {
+  margin-bottom: 30px;
+}
+
 
 /* -----Category----- */
 .categoryTapLeft .metadataTapLeft {

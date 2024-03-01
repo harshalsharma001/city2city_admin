@@ -11,6 +11,7 @@ import Table from "react-bootstrap/Table";
 import { useNavigate } from "react-router-dom";
 import Styles from "../Driver/Driver.module.css";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const Driver = () => {
   const { t } = useTranslation();
@@ -252,6 +253,7 @@ const Driver = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

@@ -11,10 +11,16 @@ import Pagination from "react-bootstrap/Pagination";
 // import ReactPaginate from "react-paginate";
 import Sidebar from "../Sidebar/Sidebar";
 import { Dropdown } from "react-bootstrap";
+import { useSelector } from "react-redux";
+import Footer from "../Footer/Footer"
 
 const Dashboard = () => {
 
   const { t } = useTranslation();
+
+  const authToken = useSelector((state) => state.user.token);
+
+  console.log(authToken)
 
  
   return (
@@ -258,9 +264,11 @@ const Dashboard = () => {
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

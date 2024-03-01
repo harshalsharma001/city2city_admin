@@ -3,13 +3,11 @@ import { useTranslation } from "react-i18next";
 import { Container, Form } from "react-bootstrap";
 import { useForm, Controller } from "react-hook-form";
 import { FaRegEyeSlash, FaRegEye } from "react-icons/fa6";
-import { FaEye } from "react-icons/fa";
-import { FaEyeSlash } from "react-icons/fa";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import OtpInput from "react-otp-input";
 import lock from "../../Assests/Images/key.png";
 
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 //---------function for reset password----------
 function ResetPassword() {

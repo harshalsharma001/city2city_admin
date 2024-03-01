@@ -1,5 +1,11 @@
-import React, { useEffect } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import React, { useEffect,} from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+  Navigate,
+} from "react-router-dom";
 import Dashboard from "../Admin/Dashboard/Dashboard";
 import User from "../Admin/User/User";
 import Jobs from "../Admin/Jobs/Jobs";
@@ -12,16 +18,19 @@ import Metadata from "../Admin/Metadata/Metadata";
 import Driver from "../Admin/Driver/Driver";
 import Commission from "../Admin/Commission/Commission";
 import Login from "../authComponent/LoginPage/LoginPage";
-import Footer from "../Admin/Footer/Footer";
 import UserDetails from "../Admin/User/UserDetails";
 import DriverDetails from "../Admin/Driver/DriverDetails";
 import JobDetails from "../Admin/Jobs/JobDetails";
 import ForgotPassword from "../authComponent/ForgotPassword/ForgotPassword";
 import ResetPassword from "../authComponent/ResetPassword/ResetPassword";
+import { useSelector } from "react-redux";
+import NotFound from "../Admin/NotFound/NotFound";
 
 const Router = () => {
+
   const ScrollToTop = () => {
-  const { pathname } = useLocation();
+    const pathname  = useLocation();
+
 
     useEffect(() => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -30,30 +39,89 @@ const Router = () => {
     return null;
   };
 
+  const isAuthenticated = useSelector((state) => state.user.userToken);
+
+
+  const PublicRoute = ({ children }) => {
+    return !isAuthenticated ? children : <Navigate to="/dashboard" />;
+  };
+
+  const PrivateRoute = ({ children }) => {
+    return isAuthenticated ? children : <Navigate to="/" />;
+  };
+
   return (
-    <BrowserRouter>
-     <ScrollToTop />
+    <React.Fragment>
+    <BrowserRouter basename="/">
+      <ScrollToTop />
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/user" element={<User />} />
-        <Route path="/driver" element={<Driver />} />
-        <Route path="/jobs" element={<Jobs />} />
-        <Route path="/jobs/job-details" element={<JobDetails />} />
-        <Route path="/commission" element={<Commission />} />
-        <Route path="/category" element={<Category />} />
-        <Route path="/livechat" element={<Livechat />} />
-        <Route path="/metadata" element={<Metadata />} />
-        <Route path="/support" element={<Support />} />
-        <Route path="/benquiry" element={<B2Benquiry />} />
-        <Route path="/broadcasting" element={<Broadcasting />} />
-        <Route path="/user/user-details" element={<UserDetails />}/>
-        <Route path="/driver/driver-details" element={<DriverDetails />}/>
+        <Route path="/" element={<PublicRoute>{<Login />}</PublicRoute>} />
+        <Route
+          path="/forgot-password"
+          element={<PublicRoute>{<ForgotPassword />}</PublicRoute>}
+        />
+        <Route
+          path="/reset-password"
+          element={<PublicRoute>{<ResetPassword />}</PublicRoute>}
+        />
+        <Route
+          exact
+          path="/dashboard"
+          element={<PrivateRoute>{<Dashboard />}</PrivateRoute>}
+        />
+        <Route path="/user" element={<PrivateRoute>{<User />}</PrivateRoute>} />
+        <Route
+          path="/driver"
+          element={<PrivateRoute>{<Driver />}</PrivateRoute>}
+        />
+        <Route path="/jobs" element={<PrivateRoute>{<Jobs />}</PrivateRoute>} />
+        <Route
+          path="/jobs/job-details"
+          element={<PrivateRoute>{<JobDetails />}</PrivateRoute>}
+        />
+        <Route
+          path="/commission"
+          element={<PrivateRoute>{<Commission />}</PrivateRoute>}
+        />
+        <Route
+          path="/category"
+          element={<PrivateRoute>{<Category />}</PrivateRoute>}
+        />
+        <Route
+          path="/livechat"
+          element={<PrivateRoute>{<Livechat />}</PrivateRoute>}
+        />
+        <Route
+          path="/metadata"
+          element={<PrivateRoute>{<Metadata />}</PrivateRoute>}
+        />
+        <Route
+          path="/support"
+          element={<PrivateRoute>{<Support />}</PrivateRoute>}
+        />
+        <Route
+          path="/benquiry"
+          element={<PrivateRoute>{<B2Benquiry />}</PrivateRoute>}
+        />
+        <Route
+          path="/broadcasting"
+          element={<PrivateRoute>{<Broadcasting />}</PrivateRoute>}
+        />
+        <Route
+          path="/user/user-details"
+          element={<PrivateRoute>{<UserDetails />}</PrivateRoute>}
+        />
+        <Route
+          path="/driver/driver-details"
+          element={<PrivateRoute>{<DriverDetails />}</PrivateRoute>}
+        />
+          <Route exact path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
+     
+     
     </BrowserRouter>
+    
+    </React.Fragment>
   );
 };
 

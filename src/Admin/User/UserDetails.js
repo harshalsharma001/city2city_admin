@@ -11,6 +11,7 @@ import { Col, Row } from "react-bootstrap";
 import Styles from "../User/UserDetails.module.css";
 import { useNavigate } from "react-router-dom";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const UserDetails = () => {
   const { t } = useTranslation();
@@ -374,6 +375,7 @@ const UserDetails = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

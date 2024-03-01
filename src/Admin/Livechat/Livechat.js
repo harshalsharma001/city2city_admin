@@ -8,6 +8,7 @@ import { Livechatcard } from "../../mockData";
 // import usertable from "../../Assests/Images/Livechat1.png";
 import ProfileImg from "../../Assests/Images/liveChatImg1.png";
 import Form from "react-bootstrap/Form";
+import Footer from "../Footer/Footer";
 
 const Livechat = () => {
   const { t } = useTranslation();
@@ -224,6 +225,7 @@ const Livechat = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

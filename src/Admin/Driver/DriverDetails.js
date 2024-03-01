@@ -18,6 +18,7 @@ import { DocumentTab } from "../../mockData";
 import { ReviewTap } from "../../mockData";
 import Nav from "react-bootstrap/Nav";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const DriverDetails = () => {
   const { t } = useTranslation();
@@ -975,6 +976,7 @@ const DriverDetails = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

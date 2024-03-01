@@ -53,48 +53,10 @@ class SwiftVanApi {
       return err.response;
     }
   }
-
  
-
-  /* ------VERIFY EMAIL API -----*/
-  static async verifyEmail(data) {
-    let res = await this.request(`/verify-email`, data, "post");
-    return res;
-  }
-
   /* ------LOGIN API -----*/
   static async login(data) {
-    let res = await this.request(`/company/login`, data, "post");
-    return res;
-  }
-
-  /* ------CHANGE PASSWORD API -----*/
-  static async changePassword(authToken, data) {
-    let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(`/changePassword`, data, "put", header);
-    return res;
-  }
-
-  /* ------FORGOT PASSWORD API -----*/
-  static async forgotPassword(data) {
-    let res = await this.request(`/company/forgot-password`, data, "post");
-    return res;
-  }
-
-  /* ------RESET PASSWORD API -----*/
-  static async resetPassword(data) {
-    let res = await this.request(`/company/reset-password`, data, "post");
-    return res;
-  }
-
-  /* ------VERIFY FORGOT PASSWORD API -----*/
-  static async verifyForgotPassword(data) {
-    let res = await this.request(`/verify-forgot-password`, data, "post");
-    return res;
-  }
-
-  static async abc() {
-    let res = await this.request(`/verify-forgot-password`, {}, "");
+    let res = await this.request(`/login`, data, "post");
     return res;
   }
 

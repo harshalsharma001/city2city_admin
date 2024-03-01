@@ -8,6 +8,7 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import Styles from "../Support/support.module.css";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const Support = () => {
   const { t } = useTranslation();
@@ -268,6 +269,7 @@ const Support = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

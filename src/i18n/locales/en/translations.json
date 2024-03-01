@@ -9,6 +9,7 @@
     "ALL_RIGHTS_RESERVED_SWIFTVAN":"All Rights Reserved © SwiftVan",
     "COPY_RIGHT_DATE":"2024",
     "LOGIN_SUCCESSFULLY":"Logged in succesfully.",
+    "LOGOUT_SUCCESSFULLY": "Logout successfully.",
     
 
     "CURRENT_JOB":"Current Job",
@@ -167,6 +168,9 @@
     "CUSTOMER_INFO":"Customer info",
     "DRIVER_INFO":"Driver info",
     "AVAILABLE":"Available",
+    "MINIMUM_TIME":"Minimum time",
+    "MINIMUM_TIME_INPUT":"Enter minimum time",
+    "MIN":"MIN",
 
 
     "FORGOT_TEXT":"Enter your E-mail address and we ‘ll send you a link to reset your password",
@@ -175,7 +179,11 @@
      "CONFIRM_PASSWORD":"Confirm Password",
      "CONFIRM_PASS_TEXT":"Confirm Password",
      "PASSWORD_TEXT":"Password",
-     "NEW_PASSWORD":"New Password"
+     "NEW_PASSWORD":"New Password",
+     "INVALID_LOGIN_CREDENTIAL":"Invalid login credentials",
+     "USER_NOT_FOUND":"User not found"
+
+
 
 
  

@@ -7,6 +7,7 @@ import Pagination from "react-bootstrap/Pagination";
 import Table from "react-bootstrap/Table";
 import Styles from "../B2Benquiry/B2benquiry.module.css";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -214,6 +215,7 @@ const Benquiry = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

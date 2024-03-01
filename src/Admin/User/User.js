@@ -12,6 +12,7 @@ import Styles from "../User/User.module.css";
 import UserShowMessage from "./UserShowMessage";
 // import ReactPaginate from "react-paginate";
 import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 
 const User = () => {
@@ -235,6 +236,7 @@ const User = () => {
         </div>
       </div>
       <UserShowMessage target={target} show={show} />
+      <Footer />
     </div>
   );
 };

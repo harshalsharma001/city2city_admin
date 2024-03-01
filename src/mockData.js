@@ -447,6 +447,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
+    Minimum_time:"10 Min"
   },
   {
     Img: VehicleInfo2,
@@ -454,6 +455,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
+    Minimum_time:"8 Min"
   },
   {
     Img: VehicleInfo3,
@@ -461,6 +463,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
+    Minimum_time:"10 Min"
   },
   {
     Img: VehicleInfo4,
@@ -468,6 +471,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
+    Minimum_time:"12 Min"
   },
 ];
 

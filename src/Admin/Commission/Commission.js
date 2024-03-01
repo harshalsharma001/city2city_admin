@@ -4,6 +4,7 @@ import Sidebar from "../Sidebar/Sidebar";
 import { Col, Form, Row } from "react-bootstrap";
 import Styles from "../Commission/Commission.module.css";
 import { useTranslation } from "react-i18next";
+import Footer from "../Footer/Footer";
 
 const Commission = () => {
   const { t } = useTranslation();
@@ -45,6 +46,7 @@ const Commission = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };
