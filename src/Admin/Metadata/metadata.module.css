@@ -23,6 +23,28 @@
   color: #ffffff;
 }
 
+
+/* ---floor--- */
+.floorTable{
+  font-family: Inter;
+font-size: 15px;
+font-weight: 500;
+
+}
+
+
+
+.floorTable button{
+border: 0.5px solid #0f7dff54;
+border-radius: 4px;
+font-family: Inter;
+font-size: 13px;
+font-weight: 500;
+color: #0f7dff;
+padding: 6px 18px;
+background: #0F7DFF21;
+
+}
 /* helper */
 
 .helperMainSection {
@@ -35,6 +57,7 @@
 }
 
 .helperTop {
+
   border-bottom: 0.3px solid #d3d3d3;
 }
 
@@ -52,7 +75,7 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  padding: 10px 15px;
+padding-right: 15px;
   border: 0.3px solid #d3d3d3;
   border-top: none;
 }
@@ -60,6 +83,7 @@
 .helperTableRowt h2 {
   font-family: Inter;
   font-size: 15px;
+  padding: 15px 15px;
   font-weight: 500;
   color: #202020;
   margin-bottom: 0px;
@@ -204,22 +228,35 @@ color: #202020;
   width: 1px;
   height: 25px;
   position: absolute;
-  right: 105px;
+  right: 76px;
   top: 12px;
   z-index: 999;
 }
 .SelectDuration {
   position: absolute;
-  width:100px;
+  width:45px;
   height: 41px;
   border: 0px;
-  right: 5px;
+  right: 25px;
   top: 4px;
   font-family: Inter;
 font-size: 14px;
 font-weight: 500;
 color: #333333;
+display: flex;
+align-items: center;
+padding: 0px 7px;
+}
 
+.SelectDurationInner{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.SelectDurationInner p{
+  margin-bottom: 0px;
 }
 
 @media (max-width: 425px) {

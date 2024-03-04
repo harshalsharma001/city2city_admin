@@ -1128,3 +1128,31 @@ export const BellIconMes = [
  
 ];
 
+
+export const FloorInfo = [
+  {
+   floor:"Basement",
+   Minimum_time:"16 Min"
+  },
+  {
+    floor:"Ground floor",
+    Minimum_time:"10 Min"
+   },
+   {
+    floor:"1st floor",
+    Minimum_time:"15 Min"
+   },
+   {
+    floor:"2nd floor",
+    Minimum_time:"25 Min"
+   },
+   {
+    floor:"3rd floor",
+    Minimum_time:"40 Min"
+   },
+   {
+    floor:"Above 3rd floor",
+    Minimum_time:"1 Hours"
+   },
+  
+];

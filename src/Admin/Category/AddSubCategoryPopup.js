@@ -1,28 +1,25 @@
-import React, { useRef } from 'react'
+import React, { useRef } from "react";
 import Modal from "react-bootstrap/Modal";
-import { Form } from "react-bootstrap";
-import Styles from "../Category/category.module.css"
+import { Col, Form, Row } from "react-bootstrap";
+import Styles from "../Category/category.module.css";
 import FileImg from "../../Assests/Images/FileInput.png";
 import CameraImg from "../../Assests/Images/uploadCamera.png";
 import { useTranslation } from "react-i18next";
 
-
-
 const AddSubCategoryPopup = ({ show, handleClose }) => {
   const { t } = useTranslation();
 
-    const fileInputRef = useRef(null);
-    const handleButtonClick = () => {
-      fileInputRef.current.click();
-      
-    }
-  
-    const handleFileSelection = (event) => {
-      const selectedFile = event.target.files[0]
-    };
+  const fileInputRef = useRef(null);
+  const handleButtonClick = () => {
+    fileInputRef.current.click();
+  };
+
+  const handleFileSelection = (event) => {
+    const selectedFile = event.target.files[0];
+  };
   return (
     <>
-    <Modal show={show} onHide={handleClose}>
+      <Modal show={show} onHide={handleClose}>
         <div className="addVanPopupMain">
           <Modal.Header>
             <Modal.Title>{t("ADD_SUB_CATEGORY")}</Modal.Title>
@@ -47,8 +44,8 @@ const AddSubCategoryPopup = ({ show, handleClose }) => {
 
           <Modal.Body>
             <div className={Styles.addVanUploadBtn}>
-         
-          
+              <Row>
+                <Col lg={12}>
                   <Form.Group className="popupInput">
                     <Form.Label>{t("NAME")}</Form.Label>
                     <Form.Control
@@ -58,56 +55,57 @@ const AddSubCategoryPopup = ({ show, handleClose }) => {
                     />
                     <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
                   </Form.Group>
-             <div className={Styles.AddSubUploadDiv}>
-              <h1>{t("UPLOAD_ICON")} </h1>
-              <div className={Styles.vanUploadBtnInner}>
-                <div className={Styles.vanUploadImgIcon}>
-                  <label htmlFor="fileInput">
-                    <img
-                      src={FileImg}
-                      width="50px"
-                      height="50px"
-                      alt="File Icon"
-                      style={{ cursor: "pointer" }}
+                </Col>
+
+               
+              </Row>
+              <div className={Styles.AddSubUploadDiv}>
+                <h1>{t("UPLOAD_ICON")} </h1>
+                <div className={Styles.vanUploadBtnInner}>
+                  <div className={Styles.vanUploadImgIcon}>
+                    <label htmlFor="fileInput">
+                      <img
+                        src={FileImg}
+                        width="50px"
+                        height="50px"
+                        alt="File Icon"
+                        style={{ cursor: "pointer" }}
+                      />
+                    </label>
+                    <input
+                      type="file"
+                      id="fileInput"
+                      style={{ display: "none" }}
+                      onChange={handleFileSelection}
                     />
-                  </label>
-                  <input
-                    type="file"
-                    id="fileInput"
-                    style={{ display: "none" }}
-                    onChange={handleFileSelection}
-                  />
+                  </div>
+                  <p>{t("UPLOAD_ICON_PNG")}</p>
+                  <div>
+                    {/* Hidden file input element */}
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      style={{ display: "none" }}
+                      onChange={handleFileSelection}
+                    />
+                    {/* Button to trigger file dialog */}
+                    <button type="button" onClick={handleButtonClick}>
+                      <img src={CameraImg} alt="Camera" />
+                      {t("UPLOAD")}
+                    </button>
+                  </div>
                 </div>
-                <p>{t("UPLOAD_ICON_PNG")}</p>
-                <div>
-                  {/* Hidden file input element */}
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    style={{ display: "none" }}
-                    onChange={handleFileSelection}
-                  />
-                  {/* Button to trigger file dialog */}
-                  <button type="button" onClick={handleButtonClick}>
-                    <img src={CameraImg} alt="Camera" />
-                    {t("UPLOAD")}
-                  </button>
-                </div>
-              </div>
               </div>
             </div>
 
-          
-              <div className={Styles.AddVanBtn}>
-                <button type="submit">{t("ADD_SUBCATEGORY")}</button>
-              </div>
-       
+            <div className={Styles.AddVanBtn}>
+              <button type="submit">{t("ADD_SUBCATEGORY")}</button>
+            </div>
           </Modal.Body>
         </div>
       </Modal>
-      
     </>
-  )
-}
+  );
+};
 
-export default AddSubCategoryPopup
+export default AddSubCategoryPopup;

@@ -14,6 +14,7 @@ import { Dropdown } from "react-bootstrap";
 import { useSelector } from "react-redux";
 import Footer from "../Footer/Footer"
 
+
 const Dashboard = () => {
 
   const { t } = useTranslation();
@@ -28,6 +29,7 @@ const Dashboard = () => {
       <div className="adminPageInner">
         <div className="adminPageInner_sidebar">
           <Sidebar />
+
         </div>
         <div className="adminPageInner_rightside">
           <div className="headersection">

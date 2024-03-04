@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 
 const FloorPopup = ({ floorshow, floorClosePopup }) => {
   const { t } = useTranslation();
+
+ 
   return (
     <>
     <Modal show={floorshow} onHide={floorClosePopup}>  
@@ -52,19 +54,24 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
                     <Form.Label>{t("MINIMUM_TIME")}</Form.Label>
                     <div style={{ display: "flex", position: "relative" }}>
                       <div style={{ width: "100%" }}>
-                        <Form.Control type="text" placeholder={`${t("MINIMUM_TIME_INPUT")}`}/>
+                        <Form.Control 
+                        // type="number" 
+           
+          
+            placeholder={`${t("MINIMUM_TIME_INPUT")}`}
+           
+            
+            />
+          
                       </div>
 
                       <div className={Styles.CategoryDevider}></div>
-                      <Form.Select
-                        aria-label="Default select example"
+                      <div
                         className={Styles.SelectDuration}
                       >
-                        <option>{t("MIN")}</option>
-                        <option value="1">10 Min</option>
-                        <option value="2">8 Min</option>
-                        <option value="3">12 Min</option>
-                      </Form.Select>
+                        <div className={Styles.SelectDurationInner}>{t("MIN")}<p></p> </div>
+                 
+                      </div>
                     </div>
                   </Form.Group>
                 </Col>       
