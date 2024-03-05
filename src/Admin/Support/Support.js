@@ -45,6 +45,7 @@ const Support = () => {
                     <div className="tableMainSection">
                       <div className="tableMainInner">
                         <div className="tableBootomScroll">
+                          <div className="SupporTableInner">
                           <div className="UserTableInner">
                             <Table striped responsive="lg">
                               <thead>
@@ -146,6 +147,7 @@ const Support = () => {
                                 })}
                               </tbody>
                             </Table>
+                          </div>
                           </div>
                         </div>
                       </div>

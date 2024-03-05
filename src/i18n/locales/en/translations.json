@@ -180,8 +180,35 @@
      "CONFIRM_PASS_TEXT":"Confirm Password",
      "PASSWORD_TEXT":"Password",
      "NEW_PASSWORD":"New Password",
-     "INVALID_LOGIN_CREDENTIAL":"Invalid login credentials",
-     "USER_NOT_FOUND":"User not found"
+     "RESET_SUCCESFULLY": "Reset code send successfully!",
+     "RESET_PASSWORD_SUCCESFULLY":"Reset successfully!",
+
+
+
+  
+    "HEADER_IS_MISSING": "Header is missing.",
+    "DEVICE_TYPE_NOT_ALLOWED": "Device type not allowed.",
+    "INVALID_API_KEY": "Invalid Api Key.",
+    "TOKEN_REQUIRE_AUTHENTICATION": "A token is required for authentication.",
+    "INVALID_TOKEN": "Invalid Token.",
+    "SERVER_VALIDATION": "Validation error.",
+    "USER_NOT_FOUND": "User not found",
+    "ACCOUNT_BLOCKED": "Your account is currently blocked.",
+    "SOCIAL_USER_NOT_FOUND": "Social user not found",
+    "INTERNAL_SERVER_ERROR": "Internal server error",
+    "INVALID_LOGIN_CREDENTIAL": "Invalid login credentials.",
+    "ACCOUNT_NOT_FOUND": "Account not found, please enter the correct email.",
+    "ACCOUNT_INACTIVE": "Your account is currently inactive.",
+    "ACCOUNT_DELETED": "Your account has been deleted.",
+    "OLD_PASSWORD_DOES_NOT_MATCH": "Old password not match.",
+    "EMAIL_ALREADY_IN_USE": "Email already in use, please use other emails.",
+    "PHONE_NUMBER_EXIST": "Phone number already in use, please use other phone numbers.",
+    "SOCIALID_EXIST": "Social id alredy exists",
+    "CODE_EXIST": "Code already used",
+    "CODE_NOT_MATCH": "Code does not matched",
+    "EMAIL_LINKED_SOCIALUSER": "Email is linked with social user",
+    "EMAIL_LINKED_NORMALUSER": "Email is linked with normal user",
+    "ENAIL_FAIL": "Email send fail"
 
 
 

@@ -21,9 +21,6 @@ const Dashboard = () => {
 
   const authToken = useSelector((state) => state.user.token);
 
-  console.log(authToken)
-
- 
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">

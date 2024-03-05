@@ -10,8 +10,8 @@ import { Validation } from "../../Validation/Validation";
 import Toster from "../../Utils/Toster";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogin } from "../../Redux/Slices/userSlice";
-import Loader from "../../Validation/LoadingSpinner"
-import { STATUS_MSG } from "../../Utils/StatusMsg";
+import Loader from "../../Validation/LoadingSpinner";
+import { STATUS_CODES } from "../../Utils/StatusCode";
 
 const Login = () => {
   const { t } = useTranslation();
@@ -34,13 +34,11 @@ const Login = () => {
 
     dispatch(userLogin(PostData)).then((res) => {
       const response = res.payload;
-      console.log("handle submit CODE", response);
-      const ResponseCode = STATUS_MSG[response.data.code];
-      if (response.code === 200) {
+      const ResponseCode = STATUS_CODES[response.data.code];
+      if (response.code === STATUS_CODES.SUCCESS) {
         Toster(t("LOGIN_SUCCESSFULLY"), "success");
         navigate("/dashboard");
       } else {
-        // alert("error ", response?.data.code);
         Toster(t(ResponseCode), "error");
       }
     });
@@ -89,10 +87,8 @@ const Login = () => {
                       {t("PASSWORD")}
                     </label>
                     <br />
-                    {/* <input  type="password" placeholder={`${t("Enter")} ${t("Password")}`} /> */}
 
                     <input
-                      // className={styles.forgetPasswordInput}
                       type={isVisible ? "text" : "password"}
                       placeholder={`${t("ENTER")} ${t("PASSWORD")}`}
                       name="password"

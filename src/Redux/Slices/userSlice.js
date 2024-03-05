@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import SwiftVanApi from "../../helpers/Api";
-import Toster from "../../Utils/Toster";
+import {STATUS_CODES} from "../../Utils/StatusCode"
+
 
 const initialState = {
   currentUser: {},
@@ -51,15 +52,14 @@ const userSlice = createSlice({
 
       state.isLoading = false;
 
-      if (response.code === 200) {
+      if (response.code === STATUS_CODES.SUCCESS) {
         state.userToken = response.data.token;
         state.currentUser = response.data;
         state.success = true;
-        
-     
       } else {
         state.userToken = null;
         state.success = false;
+
       }
     });
 

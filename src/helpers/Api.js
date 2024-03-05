@@ -60,6 +60,19 @@ class SwiftVanApi {
     return res;
   }
 
+   /* ------FORGOT PASSWORD API -----*/
+   static async forgotPassword(data) {
+    let res = await this.request(`/forgot-password`, data, "post");
+    return res;
+  }
+
+   /* ------RESET PASSWORD API -----*/
+   static async resetPassword(data) {
+    let res = await this.request(`/reset-password`, data, "put");
+    return res;
+  }
+
+
 
 }
 

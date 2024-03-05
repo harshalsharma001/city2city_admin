@@ -136,7 +136,7 @@
   border-radius: 10px;
   overflow: hidden !important;
   box-shadow: 0px 0px 4px 0px #00000026;
-  margin-bottom: 20px;
+  margin-bottom: 0px;
 }
 .tableBootomScroll {
   overflow-x: scroll !important;
@@ -148,7 +148,7 @@
   margin: 0px 10px;
 }
 .tableBootomScroll::-webkit-scrollbar-track {
-  background-color: white;
+  background-color: transparent;
   padding: 0px 10px;
   margin: 0px 5px;
   border-radius: 50px;
@@ -256,6 +256,11 @@
 
 .sidebar-content {
   padding: 0px;
+  height: 100vh;
+}
+
+.fRhOkl{
+  height: 100vh;
   overflow-y: scroll;
 }
 
@@ -362,7 +367,7 @@
     text-decoration: none;
   }
   .sidebarSection ul li{
-    margin: 0px;
+    margin: 10px 0px 10px 0px;
   }
   
   .sidebarSection ul li.toggled {
@@ -453,6 +458,10 @@
 }
 
 /* -----user-table---- */
+.SupporTableInner .UserTableInner{
+  height: 60vh;
+}
+
 .UserTableInner {
   margin-bottom: 50px;
   height: 60vh;
@@ -1029,7 +1038,7 @@
   border-radius: 10px;
   background-color: #fcfcfc;
   box-shadow: 0px 0px 2px 0px #00000026;
-  height: 95vh;
+  height: 80vh;
   overflow: hidden;
   margin-bottom: 20px;
 }
@@ -1152,8 +1161,10 @@
 
 
 /* -----Category----- */
+
+
 .categoryTapLeft .metadataTapLeft {
-  height: 95scrovh;
+  height: 80vh;
 }
 .categoryMinSection .metaDataTitle h1 {
   border-bottom: 0px solid #626262;
