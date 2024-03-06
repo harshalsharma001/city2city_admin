@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import { Col, Row } from "react-bootstrap";
@@ -16,9 +16,18 @@ import EnquiryPopup from "./EnquiryPopup";
 import ColorPopup from "./ColorPopup";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import Loader from "../../Validation/LoadingSpinner";
 
 const Metadata = () => {
+  const dispatch = useDispatch();
   const { t } = useTranslation();
+  const authToken = useSelector((state) => state.user.userToken);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
@@ -43,9 +52,155 @@ const Metadata = () => {
   const [colorshow, setShowColor] = useState(false);
   const colorClosePopup = () => setShowColor(false);
   const colorShowPopup = () => setShowColor(true);
+  const property_types="property_types"
+  const helpers="helpers"
+  const colours="colours"
+  const floors = "floors"
+  const B2B = "B2B"
+
+
+  // ---vehicleType----
+  const [vehicleType, setVehicleType] = useState([])
+
+  const vehicleTypeList = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.vehicleTypeLists(authToken);
+    res.then((data) => {
+
+      if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        setVehicleType(data.data.vehicleList)
+        setIsLoading(false);
+      }
+     
+     
+    });
+  };
+
+  useEffect(() => {
+    vehicleTypeList();
+    masterDataList();
+    colorDataList();
+    helperDataList()
+    floorDataList()
+    enquiryDataList()
+  }, []);
+
+    //----- masterList------
+  const [masterList, setMasterList] = useState([])
+
+  const masterDataList = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.masterDataLists(authToken,property_types);
+    res.then((data) => {
+      if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        setMasterList(data.data.property_types);
+        setIsLoading(false);
+      }
+    });
+  };
+
+    //----- colorList------
+  const [colorList, setColorList] = useState([])
+
+  const colorDataList = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.masterDataLists(authToken,colours);
+    res.then((data) => {
+      if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        setColorList(data.data.colours);
+        setIsLoading(false);
+      }
+      
+     
+  
+    });
+  };
+
+  //----- helpers------
+  const [helpersList, setHelpersList] = useState([])
+
+  const helperDataList = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.masterDataLists(authToken,helpers);
+    res.then((data) => {
+      if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        setHelpersList(data.data.helpers);
+        setIsLoading(false);
+      }
+    
+    });
+  };
+
+   //----- floor------
+   const [floorList, setFloorList] = useState([])
+
+   const floorDataList = () => {
+    setIsLoading(true);
+     let res = SwiftVanApi.masterDataLists(authToken,floors);
+     res.then((data) => {
+      if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        setFloorList(data.data.floors);
+        setIsLoading(false);
+      }
+     });
+   };
+
+     //----- B2B------
+     const [enquiryList, setEnquiryList] = useState([])
+
+     const enquiryDataList = () => {
+      setIsLoading(true);
+       let res = SwiftVanApi.masterDataLists(authToken,B2B);
+       res.then((data) => {
+        if (
+          data.code === STATUS_CODES.INVALID_TOKEN ||
+          data.data.code === STATUS_CODES.INVALID_TOKEN
+        ) {
+          dispatch(userLogoutClear());
+          Toster(t("SESSION_EXPIRED"), "error");
+        } else {
+          setEnquiryList(data.data);
+           console.log("data", data.data);
+          setIsLoading(false);
+        }
+       });
+     };
+ 
+
 
   return (
     <div className="adminPageWrapper">
+        {isLoading ? <Loader /> : null}
       <div className="adminPageInner">
         <div className="adminPageInner_sidebar">
           <Sidebar />
@@ -96,6 +251,10 @@ const Metadata = () => {
                     >
                       {/* ---van--- */}
                       <Tab.Pane eventKey="Van">
+
+                    
+                          
+                  
                         {/* table */}
                         <div className="tableMainSection">
                           <div className="tableMainInner">
@@ -141,7 +300,7 @@ const Metadata = () => {
                                     </tr>
                                   </thead>
                                   <tbody>
-                                    {VehicleInfo.map((item, index) => {
+                                  {vehicleType.map((vehicleListData,index)=>{
                                       return (
                                         <tr
                                           key={index}
@@ -159,7 +318,7 @@ const Metadata = () => {
                                                 width: "77px",
                                                 height: "50px",
                                               }}
-                                              src={item.Img}
+                                              src={vehicleListData.vehicle_image}
                                               alt=""
                                             ></img>
                                           </td>
@@ -167,14 +326,14 @@ const Metadata = () => {
                                             className={Styles.Minimum_time}
                                             style={{ width: "300px" }}
                                           >
-                                            {item.Vehicle_Name}
+                                            {vehicleListData.vehicle_name}
                                           </td>
                                           <td className="tableTdText textDescription">
-                                            {item.Description}
+                                            {vehicleListData.vehicle_description}
                                           </td>
 
                                           <td className={Styles.Minimum_time}>
-                                            {item.Minimum_time}
+                                            {vehicleListData.Minimum_time}
                                           </td>
                                           <td
                                             className="text-center "
@@ -246,6 +405,7 @@ const Metadata = () => {
                             </div>
                           </div>
                         </div>
+                           
                       </Tab.Pane>
 
                       {/* ---Helper--- */}
@@ -255,24 +415,30 @@ const Metadata = () => {
                             <h1>{t("FLOOR")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
-                            <div className={Styles.helperTableRowt}>
-                              <h2>Driving Helper</h2>
+                            {helpersList.map((helperDataList, index)=>{
+                              return(
+
+                            
+                            <div className={Styles.helperTableRowt} key={index}>
+                              <h2>{helperDataList.value_name}</h2>
                             </div>
-                            <div
-                              style={{ backgroundColor: "#F3F3F3" }}
-                              className={Styles.helperTableRowt}
-                            >
-                              <h2>Driving + 1</h2>
-                            </div>
-                            <div className={Styles.helperTableRowt}>
-                              <h2>Driving + 2</h2>
-                            </div>
-                            <div
-                              style={{ backgroundColor: "#F3F3F3" }}
-                              className={Styles.helperTableRowt}
-                            >
-                              <h2>Driving + 2</h2>
-                            </div>
+                            // <div
+                            //   style={{ backgroundColor: "#F3F3F3" }}
+                            //   className={Styles.helperTableRowt}
+                            // >
+                            //   <h2>Driving + 1</h2>
+                            // </div>
+                            // <div className={Styles.helperTableRowt}>
+                            //   <h2>Driving + 2</h2>
+                            // </div>
+                            // <div
+                            //   style={{ backgroundColor: "#F3F3F3" }}
+                            //   className={Styles.helperTableRowt}
+                            // >
+                            //   <h2>Driving + 2</h2>
+                            // </div>
+                              )
+                            })}
                           </div>
 
                           <div className={Styles.vanTabAddVanButtion}>
@@ -342,7 +508,7 @@ const Metadata = () => {
                                     </tr>
                                   </thead>
                                   <tbody>
-                                    {FloorInfo.map((item, index) => {
+                                    {floorList.map((floorDataList, index) => {
                                       return (
                                         <tr
                                           key={index}
@@ -352,12 +518,13 @@ const Metadata = () => {
                                           style={{paddingLeft:"15px"}}
                                             className={Styles.floorTable}
                                           >
-                                              {item.floor}
+                                              {floorDataList.value_name
+}
                                           </td>
                                           <td
                                             className={Styles.floorTable}
                                           >
-                                            {item.Minimum_time}
+                                            16 Min
                                           </td>
                                           <td
                                             className={Styles.floorTable}
@@ -473,28 +640,35 @@ const Metadata = () => {
                             <h1>{t("PROPERTY_TYPE")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
-                            <div className={Styles.helperTableRowt}>
-                              <h2>Room</h2>
+                            {masterList.map((masterDataList,index)=>{
+                              return (
+
+                            
+                            <div className={Styles.helperTableRowt} key={index}>
+                              <h2>{masterDataList.value_name}</h2>
                               <button>{t("REMOVE")}</button>
                             </div>
-                            <div
-                              style={{ backgroundColor: "#F3F3F3" }}
-                              className={Styles.helperTableRowt}
-                            >
-                              <h2>Storage</h2>
-                              <button>{t("REMOVE")}</button>
-                            </div>
-                            <div className={Styles.helperTableRowt}>
-                              <h2>House</h2>
-                              <button>{t("REMOVE")}</button>
-                            </div>
-                            <div
-                              style={{ backgroundColor: "#F3F3F3" }}
-                              className={Styles.helperTableRowt}
-                            >
-                              <h2>Flat</h2>
-                              <button>{t("REMOVE")}</button>
-                            </div>
+                            // <div
+                            //   style={{ backgroundColor: "#F3F3F3" }}
+                            //   className={Styles.helperTableRowt}
+                            // >
+                            //   <h2>Storage</h2>
+                            //   <button>{t("REMOVE")}</button>
+                            // </div>
+                            // <div className={Styles.helperTableRowt}>
+                            //   <h2>House</h2>
+                            //   <button>{t("REMOVE")}</button>
+                            // </div>
+                            // <div
+                            //   style={{ backgroundColor: "#F3F3F3" }}
+                            //   className={Styles.helperTableRowt}
+                            // >
+                            //   <h2>Flat</h2>
+                            //   <button>{t("REMOVE")}</button>
+                            // </div>
+                              )
+
+                            })}
                           </div>
 
                           <div className={Styles.vanTabAddVanButtion}>
@@ -530,32 +704,40 @@ const Metadata = () => {
                       {/* ----Colors----- */}
                       <Tab.Pane eventKey="Colors">
                         <div className={Styles.helperMainSection}>
+                       
+
+                         
                           <div className={Styles.helperTop}>
                             <h1>{t("COLORS")}</h1>
                           </div>
                           <div className={Styles.helperMainTable}>
-                            <div className={Styles.helperTableRowt}>
-                              <h2>Black</h2>
+
+                          {colorList.map((colorDataList,index)=>{
+                            return(
+                         
+                            <div className={Styles.helperTableRowt} key={index}>
+                              <h2>{colorDataList.value_name}</h2>
                               <button>{t("REMOVE")}</button>
                             </div>
-                            <div
-                              style={{ backgroundColor: "#F3F3F3" }}
-                              className={Styles.helperTableRowt}
-                            >
-                              <h2>Red</h2>
-                              <button>{t("REMOVE")}</button>
-                            </div>
-                            <div className={Styles.helperTableRowt}>
-                              <h2>Gray</h2>
-                              <button>{t("REMOVE")}</button>
-                            </div>
-                            <div
-                              style={{ backgroundColor: "#F3F3F3" }}
-                              className={Styles.helperTableRowt}
-                            >
-                              <h2>White</h2>
-                              <button>{t("REMOVE")}</button>
-                            </div>
+                            // <div
+                            //   style={{ backgroundColor: "#F3F3F3" }}
+                            //   className={Styles.helperTableRowt}
+                            // >
+                            //   <h2>Red</h2>
+                            //   <button>{t("REMOVE")}</button>
+                            // </div>
+                            // <div className={Styles.helperTableRowt}>
+                            //   <h2>Gray</h2>
+                            //   <button>{t("REMOVE")}</button>
+                            // </div>
+                            // <div
+                            //   style={{ backgroundColor: "#F3F3F3" }}
+                            //   className={Styles.helperTableRowt}
+                            // >
+                            //   <h2>White</h2>
+                            //   <button>{t("REMOVE")}</button>
+                            // </div>
+                               )})}
                           </div>
 
                           <div className={Styles.vanTabAddVanButtion}>

@@ -12,6 +12,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { userLogin } from "../../Redux/Slices/userSlice";
 import Loader from "../../Validation/LoadingSpinner";
 import { STATUS_CODES } from "../../Utils/StatusCode";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
 
 const Login = () => {
   const { t } = useTranslation();
@@ -34,13 +35,20 @@ const Login = () => {
 
     dispatch(userLogin(PostData)).then((res) => {
       const response = res.payload;
-      const ResponseCode = STATUS_CODES[response.data.code];
+        const msg = response && response.data && response.data.message;
+        const ResponseCode = STATUS_MSG[response && response.data && response.data.code];
+      // const ResponseCode = STATUS_CODES[response.data.code];
       if (response.code === STATUS_CODES.SUCCESS) {
         Toster(t("LOGIN_SUCCESSFULLY"), "success");
         navigate("/dashboard");
       } else {
-        Toster(t(ResponseCode), "error");
+        if (response && response.data && response.data.code === STATUS_CODES.SERVER_VALIDATION) {
+            Toster(msg, "error");
+        } else {
+            Toster(t(ResponseCode), "error");
+        }
       }
+      
     });
   };
 
