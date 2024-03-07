@@ -208,11 +208,15 @@
     "CODE_NOT_MATCH": "Code does not matched",
     "EMAIL_LINKED_SOCIALUSER": "Email is linked with social user",
     "EMAIL_LINKED_NORMALUSER": "Email is linked with normal user",
-    "ENAIL_FAIL": "Email send fail"
+    "ENAIL_FAIL": "Email send fail",
+    "EDIT_BTN":"Edit",
 
 
-
-
+    "ALERT": "Alert",
+    "ARE_YOU_SURE": "Are you sure you want to remove this document",
+    "NO": "No",
+    "YES": "Yes",
+    "SESSION_EXPIRED":"Session expired"
  
 
 

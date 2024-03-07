@@ -93,7 +93,7 @@ class SwiftVanApi {
       return res;
     }
 
-    /* ------VEHICLE-TYPE-----*/
+    /* ------master-data-----*/
     static async masterDataLists(authToken,id) {
       let header = { "access-token": ` ${authToken}` };
       let res = await this.request(`/master-data-list?ref_key=${id}`, {}, "get", header);

@@ -23,4 +23,5 @@ export const STATUS_MSG = {
     123: "ENAIL_FAIL",
     133: "CODE_EXIST",
     134: "CODE_NOT_MATCH"
+    
 }

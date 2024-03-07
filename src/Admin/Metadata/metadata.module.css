@@ -1,5 +1,6 @@
 .MetaDatVanTableInner {
   margin-bottom: 70px;
+
 }
 .vanTabAddVanButtion {
   display: flex;
@@ -183,7 +184,15 @@ padding-right: 15px;
   border-radius: 12px;
   height: 60px;
   margin-bottom: 30px;
+  border: 1px solid #ece6e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
 }
+
 
 .selectedColorBox {
   margin-bottom: 30px;

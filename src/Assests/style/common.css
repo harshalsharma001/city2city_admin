@@ -270,7 +270,7 @@
   width: 0px;
   display: initial;
   border-radius: 100px;
-  margin-right: 12px;
+  margin-right: 14px;
   height: 44px;
 }
 
@@ -1503,7 +1503,7 @@
 .FloorSectionInner {
   width: 100%;
   overflow-y: scroll;
-  height: 50vh;
+  max-height: 50vh;
 }
 
 .FloorSectionInner::-webkit-scrollbar {
@@ -1519,7 +1519,29 @@
 
 /* Handle */
 .FloorSectionInner::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
+}
 
+.helperSectionInner {
+  width: 100%;
+  overflow-y: scroll;
+  max-height: 40vh;
+}
+
+.helperSectionInner::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+/* Track */
+.helperSectionInner::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+/* Handle */
+.helperSectionInner::-webkit-scrollbar-thumb {
   background: rgb(187, 186, 186);
   border-radius: 50px;
 }
@@ -1527,6 +1549,7 @@
 .FloorSection .tableMainSection .tableMainInner {
   border: 0.3px solid #C0C0C0;
   border-radius: 10px;
+  margin-bottom: 15px;
   overflow: hidden !important;
   box-shadow: 0px 0px 4px 0px #00000026;
 }

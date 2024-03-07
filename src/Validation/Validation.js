@@ -54,4 +54,21 @@ export const Validation = {
     },
     ...sanitizeHtmlTags(),
   },
-};
+
+  FloorName :{
+    required :"FLOOR_NAME",
+    maxLength : {
+       value: 30,
+       message : "FLOOR_MUST_6_CH"
+  }
+
+},
+
+  FloorTime :{
+    required :"FLOOR_NAME",
+    maxLength : {
+       value: 30,
+       message : ""
+  }
+}
+}
