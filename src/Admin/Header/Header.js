@@ -36,7 +36,7 @@ const Header = () => {
         </Navbar.Brand>
 
         {/* BUTTOM TO OPEN SIDE BAR */}
-        <Navbar.Toggle aria-controls="responsive-navbar-nav" />
+        {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" /> */}
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav>
           

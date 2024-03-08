@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { Col, Form, Row } from "react-bootstrap";
 import Styles from "../Category/category.module.css";
@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 
 const AddSubCategoryPopup = ({ show, handleClose }) => {
   const { t } = useTranslation();
+  const [image, setImage] = useState("");
 
   const fileInputRef = useRef(null);
   const handleButtonClick = () => {
@@ -17,6 +18,7 @@ const AddSubCategoryPopup = ({ show, handleClose }) => {
   const handleFileSelection = (event) => {
     const selectedFile = event.target.files[0];
   };
+
   return (
     <>
       <Modal show={show} onHide={handleClose}>
@@ -56,8 +58,6 @@ const AddSubCategoryPopup = ({ show, handleClose }) => {
                     <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
                   </Form.Group>
                 </Col>
-
-               
               </Row>
               <div className={Styles.AddSubUploadDiv}>
                 <h1>{t("UPLOAD_ICON")} </h1>

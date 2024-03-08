@@ -112,7 +112,7 @@ const Router = () => {
           element={<PrivateRoute>{<UserDetails />}</PrivateRoute>}
         />
         <Route
-          path="/driver/driver-details"
+          path="/driver/driver-details/:id"
           element={<PrivateRoute>{<DriverDetails />}</PrivateRoute>}
         />
           <Route exact path="*" element={<NotFound />} />

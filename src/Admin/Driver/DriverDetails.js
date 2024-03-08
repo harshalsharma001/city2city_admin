@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import Table from "react-bootstrap/Table";
@@ -19,15 +19,112 @@ import { ReviewTap } from "../../mockData";
 import Nav from "react-bootstrap/Nav";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import Toster from "../../Utils/Toster";
+import { Rating } from "@mui/material";
+import pdf from "../../Assests/Images/pdf.png";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
 
 const DriverDetails = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { userToken } = useSelector((state) => state.user);
+  const { id } = useParams();
 
   const [displayText, setDisplayText] = useState("");
+  const [driverData, setDriverData] = useState("");
+  const [vehicleData, setVehicleData] = useState("");
+  const [documentData, setDocumentData] = useState("");
+
   const showText = (text) => {
     setDisplayText(text);
   };
+
+  // function for get driver details api calling
+  async function getDriverDetails() {
+    let requestData = new FormData();
+    requestData.append("driver_id", id);
+    const details = await SwiftVanApi.driverDetail(requestData, userToken);
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      setDriverData(details && details.data && details.data.driverData);
+      setVehicleData(
+        details &&
+          details.data &&
+          details.data.driverData &&
+          details.data.driverData.user_vehicle
+      );
+      setDocumentData(
+        details &&
+          details.data &&
+          details.data.driverData &&
+          details.data.driverData.user_doc
+      );
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  useEffect(() => {
+    getDriverDetails();
+  }, []);
+
+  // function for change driver status change api calling
+  async function changeDriverStatus(status, id) {
+    let requestData = new FormData();
+    requestData.append("doc_id", id);
+    requestData.append("status", status);
+    const details = await SwiftVanApi.driverDocumentStatus(
+      requestData,
+      userToken
+    );
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      // showText(status == "rejected" ? "Reject" : "Approved");
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
 
   return (
     <div className="adminPageWrapper">
@@ -125,87 +222,22 @@ const DriverDetails = () => {
                             justifyContent: "center",
                           }}
                         >
-                          <div className="userDetailsProfileImg"></div>
+                          <div className="driverDetailsImg">
+                            <img
+                              src={driverData.profile_image}
+                              alt="profile-image"
+                            />
+                          </div>
                         </Col>
 
                         <Col>
                           <div className="ProfileTopInnerRight">
-                            <ul>
-                              <li>
-                                <svg
-                                  width="34"
-                                  height="32"
-                                  viewBox="0 0 34 32"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <path
-                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
-                                    fill="#EBB93A"
-                                  />
-                                </svg>
-                              </li>
-                              <li>
-                                <svg
-                                  width="34"
-                                  height="32"
-                                  viewBox="0 0 34 32"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <path
-                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
-                                    fill="#EBB93A"
-                                  />
-                                </svg>
-                              </li>
-                              <li>
-                                <svg
-                                  width="34"
-                                  height="32"
-                                  viewBox="0 0 34 32"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <path
-                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
-                                    fill="#EBB93A"
-                                  />
-                                </svg>
-                              </li>
-                              <li>
-                                <svg
-                                  width="34"
-                                  height="32"
-                                  viewBox="0 0 34 32"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <path
-                                    d="M6.70801 31.6667L9.41634 19.9583L0.333008 12.0833L12.333 11.0417L16.9997 0L21.6663 11.0417L33.6663 12.0833L24.583 19.9583L27.2913 31.6667L16.9997 25.4583L6.70801 31.6667Z"
-                                    fill="#EBB93A"
-                                  />
-                                </svg>
-                              </li>
-                              <li>
-                                <svg
-                                  width="34"
-                                  height="32"
-                                  viewBox="0 0 36 42"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <path
-                                    d="M9.70801 36.6667L12.4163 24.9583L3.33301 17.0833L15.333 16.0417L19.9997 5L24.6663 16.0417L36.6663 17.0833L27.583 24.9583L30.2913 36.6667L19.9997 30.4583L9.70801 36.6667Z"
-                                    fill="#CBCBCB"
-                                  />
-                                  <path
-                                    d="M9.70898 36.6667L12.4173 24.9583L3.33398 17.0833L15.334 16.0417L20.0007 5V17.0833V28V30.4583L9.70898 36.6667Z"
-                                    fill="#EBB93A"
-                                  />
-                                </svg>
-                              </li>
-                            </ul>
+                            <Rating
+                              name="read-only"
+                              value={4.5}
+                              precision={0.5}
+                              readOnly
+                            />
                             <h5>
                               {t("RATING")} <span>(4.5)</span>
                             </h5>
@@ -215,9 +247,17 @@ const DriverDetails = () => {
                     </Row>
 
                     <div className={Styles.userDetailsHeading}>
-                      <h1>{t("USER_NAME")}</h1>
-                      <p>{t("USER_EMAIL")}</p>
-                      <h5>{t("USER_CONTACT")}</h5>
+                      <h1>
+                        {driverData.first_name} {driverData.last_name}
+                      </h1>
+                      <p>{driverData.email}</p>
+                      <h5>
+                        {driverData.dial_code &&
+                        !driverData.dial_code.includes("+")
+                          ? `+${driverData.dial_code}`
+                          : `${driverData.dial_code}`}{" "}
+                        {driverData.phone_number}
+                      </h5>
                     </div>
                   </div>
                 </div>
@@ -266,13 +306,13 @@ const DriverDetails = () => {
                             {/* -------userDetails---tabs */}
                             <div className="userDetailsTabsMain">
                               <Tabs
-                                defaultActiveKey="home"
+                                defaultActiveKey="joblist"
                                 id="justify-tab-example"
                                 className="mb-3"
                                 justify
                               >
                                 {/* ---tab-joblist--- */}
-                                <Tab eventKey="home" title={t("JOB_LIST")}>
+                                <Tab eventKey="joblist" title={t("JOB_LIST")}>
                                   {/*---search-section---*/}
                                   <div className="topSearchSection">
                                     <div className="topSearchSectionInner">
@@ -487,7 +527,6 @@ const DriverDetails = () => {
                                                         {item.Date}
                                                       </td>
                                                       <td
-                                                    
                                                         style={{
                                                           color: item.Color,
                                                         }}
@@ -612,7 +651,7 @@ const DriverDetails = () => {
 
                                 {/* ---Vehicle Info--- */}
                                 <Tab
-                                  eventKey="profile"
+                                  eventKey="vehicle"
                                   title={t("VEHICLE_INFO")}
                                 >
                                   {/* table */}
@@ -635,7 +674,8 @@ const DriverDetails = () => {
                                                 className="tableThBg"
                                                 style={{ minWidth: "200px" }}
                                               >
-                                                {t("VEHICLE_NAME")}
+                                                {/* {t("VEHICLE_NAME")} */}
+                                                Licence plate number
                                               </th>
                                               <th
                                                 className="tableThBg"
@@ -649,58 +689,72 @@ const DriverDetails = () => {
                                             </tr>
                                           </thead>
                                           <tbody>
-                                            {VehicleInfo.map((item, index) => {
-                                              return (
-                                                <tr
-                                                  key={index}
-                                                  className="align-middle vehicleInfoheight"
-                                                >
-                                                  <td
-                                                    className="tableTdText"
-                                                    style={{
-                                                      width: "200px",
-                                                      padding: "0px 20px",
-                                                    }}
-                                                  >
-                                                    <img
-                                                      style={{
-                                                        width: "77px",
-                                                        height: "50px",
-                                                      }}
-                                                      src={item.Img}
-                                                      alt=""
-                                                    ></img>
-                                                  </td>
-                                                  <td
-                                                    className="tableTdText"
-                                                    style={{ width: "300px" }}
-                                                  >
-                                                    {item.Vehicle_Name}
-                                                  </td>
-                                                  <td className="tableTdText textDescription">
-                                                    {item.Description}
-                                                  </td>
-                                                  <td
-                                                    className="text-center "
-                                                    style={{
-                                                      width: "100px",
-                                                      padding: "0px 20px",
-                                                    }}
-                                                  >
-                                                    {/* {item.Action} */}
-                                                    <div
-                                                      className={Styles.dote}
+                                            {vehicleData &&
+                                              vehicleData.length > 0 &&
+                                              vehicleData.map(
+                                                (vehicle, index) => {
+                                                  return (
+                                                    <tr
+                                                      key={index}
+                                                      className="align-middle vehicleInfoheight"
                                                     >
-                                                      <ul>
-                                                        <li></li>
-                                                        <li></li>
-                                                        <li></li>
-                                                      </ul>
-                                                    </div>
-                                                  </td>
-                                                </tr>
-                                              );
-                                            })}
+                                                      <td
+                                                        className="tableTdText"
+                                                        style={{
+                                                          width: "200px",
+                                                          padding: "0px 20px",
+                                                        }}
+                                                      >
+                                                        <img
+                                                          style={{
+                                                            width: "77px",
+                                                            height: "50px",
+                                                          }}
+                                                          src={
+                                                            vehicle.vehicle_image
+                                                          }
+                                                          alt=""
+                                                        ></img>
+                                                      </td>
+                                                      <td
+                                                        className="tableTdText"
+                                                        style={{
+                                                          width: "300px",
+                                                        }}
+                                                      >
+                                                        {
+                                                          vehicle.licence_plate_number
+                                                        }
+                                                      </td>
+                                                      <td className="tableTdText textDescription">
+                                                        {
+                                                          vehicle.vehicle_description
+                                                        }
+                                                      </td>
+                                                      <td
+                                                        className="text-center "
+                                                        style={{
+                                                          width: "100px",
+                                                          padding: "0px 20px",
+                                                        }}
+                                                      >
+                                                        {/* {item.Action} */}
+                                                        <div
+                                                          className={
+                                                            Styles.dote
+                                                          }
+                                                        >
+                                                          <ul>
+                                                            <li></li>
+                                                            <li></li>
+                                                            <li></li>
+                                                          </ul>
+                                                        </div>
+                                                      </td>
+                                                    </tr>
+                                                  );
+                                                }
+                                              )}
                                           </tbody>
                                         </Table>
                                       </div>
@@ -718,122 +772,186 @@ const DriverDetails = () => {
                                         }
                                       >
                                         {/*  */}
-                                        {DocumentTab.map((item, index) => {
-                                          return (
-                                            <Col
-                                              lg={6}
-                                              md={6}
-                                              className="mb-5"
-                                              key={index}
-                                            >
-                                              <div className="driverDetDocumentTabInner">
-                                                <h4>{item.Title}</h4>
-                                                <div className="driverDetCardImg">
-                                                  <div className="driverDetCardImgOverlay">
-                                                    <img src={item.Img} />
-                                                    <span>
-                                                      <svg
-                                                        width="40"
-                                                        height="40"
-                                                        viewBox="0 0 40 40"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                      >
-                                                        <path
-                                                          d="M20.0003 15C18.6742 15 17.4025 15.5268 16.4648 16.4645C15.5271 17.4021 15.0003 18.6739 15.0003 20C15.0003 21.3261 15.5271 22.5979 16.4648 23.5355C17.4025 24.4732 18.6742 25 20.0003 25C21.3264 25 22.5982 24.4732 23.5359 23.5355C24.4735 22.5979 25.0003 21.3261 25.0003 20C25.0003 18.6739 24.4735 17.4021 23.5359 16.4645C22.5982 15.5268 21.3264 15 20.0003 15ZM20.0003 28.3333C17.7902 28.3333 15.6706 27.4554 14.1078 25.8926C12.545 24.3298 11.667 22.2101 11.667 20C11.667 17.7899 12.545 15.6702 14.1078 14.1074C15.6706 12.5446 17.7902 11.6667 20.0003 11.6667C22.2105 11.6667 24.3301 12.5446 25.8929 14.1074C27.4557 15.6702 28.3337 17.7899 28.3337 20C28.3337 22.2101 27.4557 24.3298 25.8929 25.8926C24.3301 27.4554 22.2105 28.3333 20.0003 28.3333ZM20.0003 7.5C11.667 7.5 4.55033 12.6833 1.66699 20C4.55033 27.3167 11.667 32.5 20.0003 32.5C28.3337 32.5 35.4503 27.3167 38.3337 20C35.4503 12.6833 28.3337 7.5 20.0003 7.5Z"
-                                                          fill="white"
-                                                        />
-                                                      </svg>
-                                                    </span>
-                                                  </div>
-                                                </div>
-                                                <div className="driverDetCardBtn">
-                                                  <Row>
-                                                    <p
-                                                      style={{
-                                                        display: displayText
-                                                          ? "block"
-                                                          : "none",
-                                                        color: " #058321",
-                                                        textAlign: "center",
-                                                        fontSize: "20px",
-                                                        fontWeight: "600",
-                                                      }}
-                                                    >
-                                                      {displayText &&
-                                                        ` ${displayText}`}
-                                                    </p>
+                                        {documentData &&
+                                          documentData.length > 0 &&
+                                          documentData.map(
+                                            (document, index) => {
+                                              return (
+                                                <Col
+                                                  lg={6}
+                                                  md={6}
+                                                  className="mb-5"
+                                                  key={index}
+                                                >
+                                                  <div className="driverDetDocumentTabInner">
+                                                    {document.document_type ==
+                                                      "driving_lincence" && (
+                                                      <h4>Driving License</h4>
+                                                    )}
+                                                    {document.document_type ==
+                                                      "goods_in_transit_insurance" && (
+                                                      <h4>
+                                                        Goods in transit
+                                                        insurance
+                                                      </h4>
+                                                    )}
+                                                    {document.document_type ==
+                                                      "hire_reward_insurance" && (
+                                                      <h4>
+                                                        Hire reward insurance
+                                                      </h4>
+                                                    )}
+                                                    {document.document_type ==
+                                                      "public_liability_insurance" && (
+                                                      <h4>
+                                                        Public liability
+                                                        insurance
+                                                      </h4>
+                                                    )}
+                                                    <div className="driverDetCardImg">
+                                                      <div className="driverDetCardImgOverlay">
+                                                        {document &&
+                                                        document.document_image
+                                                          .split(".")
+                                                          .pop() == "pdf" ? (
+                                                          <img
+                                                            src={pdf}
+                                                            alt="pdf-icon"
+                                                          />
+                                                        ) : (
+                                                          <img
+                                                            src={
+                                                              document.document_image
+                                                            }
+                                                          />
+                                                        )}
+                                                        <span>
+                                                          <svg
+                                                            width="40"
+                                                            height="40"
+                                                            viewBox="0 0 40 40"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              d="M20.0003 15C18.6742 15 17.4025 15.5268 16.4648 16.4645C15.5271 17.4021 15.0003 18.6739 15.0003 20C15.0003 21.3261 15.5271 22.5979 16.4648 23.5355C17.4025 24.4732 18.6742 25 20.0003 25C21.3264 25 22.5982 24.4732 23.5359 23.5355C24.4735 22.5979 25.0003 21.3261 25.0003 20C25.0003 18.6739 24.4735 17.4021 23.5359 16.4645C22.5982 15.5268 21.3264 15 20.0003 15ZM20.0003 28.3333C17.7902 28.3333 15.6706 27.4554 14.1078 25.8926C12.545 24.3298 11.667 22.2101 11.667 20C11.667 17.7899 12.545 15.6702 14.1078 14.1074C15.6706 12.5446 17.7902 11.6667 20.0003 11.6667C22.2105 11.6667 24.3301 12.5446 25.8929 14.1074C27.4557 15.6702 28.3337 17.7899 28.3337 20C28.3337 22.2101 27.4557 24.3298 25.8929 25.8926C24.3301 27.4554 22.2105 28.3333 20.0003 28.3333ZM20.0003 7.5C11.667 7.5 4.55033 12.6833 1.66699 20C4.55033 27.3167 11.667 32.5 20.0003 32.5C28.3337 32.5 35.4503 27.3167 38.3337 20C35.4503 12.6833 28.3337 7.5 20.0003 7.5Z"
+                                                              fill="white"
+                                                            />
+                                                          </svg>
+                                                        </span>
+                                                      </div>
+                                                    </div>
+                                                    {document.status ==
+                                                      "pending" && (
+                                                      <div className="driverDetCardBtn">
+                                                        <Row>
+                                                          <p
+                                                            style={{
+                                                              display:
+                                                                displayText
+                                                                  ? "block"
+                                                                  : "none",
+                                                              color: " #058321",
+                                                              textAlign:
+                                                                "center",
+                                                              fontSize: "20px",
+                                                              fontWeight: "600",
+                                                            }}
+                                                          >
+                                                            {displayText &&
+                                                              ` ${displayText}`}
+                                                          </p>
 
-                                                    <Col>
-                                                      <button
-                                                        className="rejectBtn"
-                                                        onClick={() =>
-                                                          showText("Reject")
-                                                        }
-                                                        style={{
-                                                          display: displayText
-                                                            ? "none"
-                                                            : "",
-                                                        }}
-                                                      >
-                                                        <span>
-                                                          <svg
-                                                            width="21"
-                                                            height="21"
-                                                            viewBox="0 0 21 21"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              d="M6.74967 15.709L10.4997 11.959L14.2497 15.709L15.708 14.2507L11.958 10.5007L15.708 6.75065L14.2497 5.29232L10.4997 9.04232L6.74967 5.29232L5.29134 6.75065L9.04134 10.5007L5.29134 14.2507L6.74967 15.709ZM10.4997 20.9173C9.0587 20.9173 7.70454 20.6437 6.43718 20.0965C5.16981 19.5493 4.06738 18.8073 3.12988 17.8704C2.19238 16.9329 1.45037 15.8305 0.903841 14.5632C0.357314 13.2958 0.0837023 11.9416 0.0830078 10.5007C0.0830078 9.05968 0.356619 7.70551 0.903841 6.43815C1.45106 5.17079 2.19308 4.06836 3.12988 3.13086C4.06738 2.19336 5.16981 1.45135 6.43718 0.904818C7.70454 0.35829 9.0587 0.0846788 10.4997 0.0839844C11.9406 0.0839844 13.2948 0.357596 14.5622 0.904818C15.8295 1.45204 16.932 2.19405 17.8695 3.13086C18.807 4.06836 19.5493 5.17079 20.0965 6.43815C20.6438 7.70551 20.917 9.05968 20.9163 10.5007C20.9163 11.9416 20.6427 13.2958 20.0955 14.5632C19.5483 15.8305 18.8063 16.9329 17.8695 17.8704C16.932 18.8079 15.8295 19.5503 14.5622 20.0975C13.2948 20.6447 11.9406 20.918 10.4997 20.9173Z"
-                                                              fill="#EC3B1E"
-                                                            />
-                                                          </svg>
-                                                        </span>
-                                                        <p>{t("REJECT")}</p>
-                                                      </button>
-                                                    </Col>
-                                                    <Col>
-                                                      <button
-                                                        onClick={() =>
-                                                          showText("Approve")
-                                                        }
-                                                        style={{
-                                                          display: displayText
-                                                            ? "none"
-                                                            : "",
-                                                        }}
-                                                        className="approveBtn"
-                                                        // style={{
-                                                        //   border: "1px solid #058321",
-                                                        //   Color: "#058321",
-                                                        // }}
-                                                      >
-                                                        <span>
-                                                          <svg
-                                                            width="25"
-                                                            height="25"
-                                                            viewBox="0 0 25 25"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              fillRule="evenodd"
-                                                              clipRule="evenodd"
-                                                              d="M12.4997 22.9173C13.8676 22.9173 15.2222 22.6479 16.486 22.1244C17.7498 21.6009 18.8981 20.8336 19.8654 19.8663C20.8326 18.8991 21.5999 17.7507 22.1234 16.4869C22.6469 15.2231 22.9163 13.8686 22.9163 12.5007C22.9163 11.1327 22.6469 9.77817 22.1234 8.51436C21.5999 7.25056 20.8326 6.10223 19.8654 5.13495C18.8981 4.16768 17.7498 3.40039 16.486 2.87691C15.2222 2.35342 13.8676 2.08398 12.4997 2.08398C9.737 2.08398 7.08748 3.18145 5.13398 5.13495C3.18047 7.08846 2.08301 9.73798 2.08301 12.5007C2.08301 15.2633 3.18047 17.9128 5.13398 19.8663C7.08748 21.8198 9.737 22.9173 12.4997 22.9173ZM12.2312 16.7136L18.0182 9.76917L16.2404 8.28769L11.2636 14.2588L8.68833 11.6824L7.05176 13.3189L10.524 16.7912L11.4198 17.687L12.2312 16.7136Z"
-                                                              fill="#058321"
-                                                            />
-                                                          </svg>
-                                                        </span>
-                                                        <p>{t("APPROVE")}</p>
-                                                      </button>
-                                                    </Col>
-                                                  </Row>
-                                                </div>
-                                              </div>
-                                            </Col>
-                                          );
-                                        })}
+                                                          <Col>
+                                                            <button
+                                                              className="rejectBtn"
+                                                              onClick={() => {
+                                                                // showText(
+                                                                //   "Reject"
+                                                                // );
+                                                                changeDriverStatus(
+                                                                  "rejected",
+                                                                  document.id
+                                                                );
+                                                              }}
+                                                              style={{
+                                                                display:
+                                                                  displayText
+                                                                    ? "none"
+                                                                    : "",
+                                                              }}
+                                                            >
+                                                              <span>
+                                                                <svg
+                                                                  width="21"
+                                                                  height="21"
+                                                                  viewBox="0 0 21 21"
+                                                                  fill="none"
+                                                                  xmlns="http://www.w3.org/2000/svg"
+                                                                >
+                                                                  <path
+                                                                    d="M6.74967 15.709L10.4997 11.959L14.2497 15.709L15.708 14.2507L11.958 10.5007L15.708 6.75065L14.2497 5.29232L10.4997 9.04232L6.74967 5.29232L5.29134 6.75065L9.04134 10.5007L5.29134 14.2507L6.74967 15.709ZM10.4997 20.9173C9.0587 20.9173 7.70454 20.6437 6.43718 20.0965C5.16981 19.5493 4.06738 18.8073 3.12988 17.8704C2.19238 16.9329 1.45037 15.8305 0.903841 14.5632C0.357314 13.2958 0.0837023 11.9416 0.0830078 10.5007C0.0830078 9.05968 0.356619 7.70551 0.903841 6.43815C1.45106 5.17079 2.19308 4.06836 3.12988 3.13086C4.06738 2.19336 5.16981 1.45135 6.43718 0.904818C7.70454 0.35829 9.0587 0.0846788 10.4997 0.0839844C11.9406 0.0839844 13.2948 0.357596 14.5622 0.904818C15.8295 1.45204 16.932 2.19405 17.8695 3.13086C18.807 4.06836 19.5493 5.17079 20.0965 6.43815C20.6438 7.70551 20.917 9.05968 20.9163 10.5007C20.9163 11.9416 20.6427 13.2958 20.0955 14.5632C19.5483 15.8305 18.8063 16.9329 17.8695 17.8704C16.932 18.8079 15.8295 19.5503 14.5622 20.0975C13.2948 20.6447 11.9406 20.918 10.4997 20.9173Z"
+                                                                    fill="#EC3B1E"
+                                                                  />
+                                                                </svg>
+                                                              </span>
+                                                              <p>
+                                                                {t("REJECT")}
+                                                              </p>
+                                                            </button>
+                                                          </Col>
+                                                          <Col>
+                                                            <button
+                                                              onClick={() => {
+                                                                // showText(
+                                                                //   "Approve"
+                                                                // );
+                                                                changeDriverStatus(
+                                                                  "approved",
+                                                                  document.id
+                                                                );
+                                                              }}
+                                                              style={{
+                                                                display:
+                                                                  displayText
+                                                                    ? "none"
+                                                                    : "",
+                                                              }}
+                                                              className="approveBtn"
+                                                              // style={{
+                                                              //   border: "1px solid #058321",
+                                                              //   Color: "#058321",
+                                                              // }}
+                                                            >
+                                                              <span>
+                                                                <svg
+                                                                  width="25"
+                                                                  height="25"
+                                                                  viewBox="0 0 25 25"
+                                                                  fill="none"
+                                                                  xmlns="http://www.w3.org/2000/svg"
+                                                                >
+                                                                  <path
+                                                                    fillRule="evenodd"
+                                                                    clipRule="evenodd"
+                                                                    d="M12.4997 22.9173C13.8676 22.9173 15.2222 22.6479 16.486 22.1244C17.7498 21.6009 18.8981 20.8336 19.8654 19.8663C20.8326 18.8991 21.5999 17.7507 22.1234 16.4869C22.6469 15.2231 22.9163 13.8686 22.9163 12.5007C22.9163 11.1327 22.6469 9.77817 22.1234 8.51436C21.5999 7.25056 20.8326 6.10223 19.8654 5.13495C18.8981 4.16768 17.7498 3.40039 16.486 2.87691C15.2222 2.35342 13.8676 2.08398 12.4997 2.08398C9.737 2.08398 7.08748 3.18145 5.13398 5.13495C3.18047 7.08846 2.08301 9.73798 2.08301 12.5007C2.08301 15.2633 3.18047 17.9128 5.13398 19.8663C7.08748 21.8198 9.737 22.9173 12.4997 22.9173ZM12.2312 16.7136L18.0182 9.76917L16.2404 8.28769L11.2636 14.2588L8.68833 11.6824L7.05176 13.3189L10.524 16.7912L11.4198 17.687L12.2312 16.7136Z"
+                                                                    fill="#058321"
+                                                                  />
+                                                                </svg>
+                                                              </span>
+                                                              <p>
+                                                                {t("APPROVE")}
+                                                              </p>
+                                                            </button>
+                                                          </Col>
+                                                        </Row>
+                                                      </div>
+                                                    )}
+                                                  </div>
+                                                </Col>
+                                              );
+                                            }
+                                          )}
                                       </Row>
                                     </div>
                                   </Container>

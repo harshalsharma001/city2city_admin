@@ -26,9 +26,6 @@ import liveChatImg5 from "./Assests/Images/liveChatImg5.png";
 
 import StatusImg from "./Assests/Images/Livechatpin.png";
 
-
-
-
 export const statusCard = [
   {
     icon: "M40 12.5C36.6848 12.5 33.5053 13.817 31.1611 16.1612C28.8169 18.5054 27.5 21.6848 27.5 25C27.5 28.3152 28.8169 31.4946 31.1611 33.8388C33.5053 36.183 36.6848 37.5 40 37.5C43.3152 37.5 46.4946 36.183 48.8388 33.8388C51.183 31.4946 52.5 28.3152 52.5 25C52.5 21.6848 51.183 18.5054 48.8388 16.1612C46.4946 13.817 43.3152 12.5 40 12.5ZM26.6666 44.1667C23.3514 44.1667 20.172 45.4836 17.8278 47.8278C15.4836 50.172 14.1666 53.3515 14.1666 56.6667V60.6267C14.1666 63.14 15.9866 65.28 18.4666 65.6833C32.7266 68.0133 47.2733 68.0133 61.5333 65.6833C62.7335 65.4879 63.8252 64.8719 64.6129 63.9455C65.4007 63.0191 65.8333 61.8427 65.8333 60.6267V56.6667C65.8333 53.3515 64.5163 50.172 62.1721 47.8278C59.8279 45.4836 56.6485 44.1667 53.3333 44.1667H52.2C51.5833 44.1667 50.97 44.2667 50.3866 44.4533L47.5 45.3967C42.6265 46.9874 37.3734 46.9874 32.5 45.3967L29.6133 44.4533C29.0288 44.2631 28.418 44.1664 27.8033 44.1667H26.6666Z",
@@ -67,7 +64,7 @@ export const dashboardTable = [
     Category: "Furniture & Other Items",
     Amount: "£252.00",
     Action: "...",
-    User_id :1
+    User_id: 1,
   },
   {
     SourceLocation:
@@ -85,7 +82,7 @@ export const dashboardTable = [
     Category: "Home Removals",
     Amount: "£252.00",
     Action: "...",
-    User_id :2
+    User_id: 2,
   },
   {
     SourceLocation:
@@ -103,7 +100,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :3
+    User_id: 3,
   },
   {
     SourceLocation:
@@ -121,7 +118,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :4
+    User_id: 4,
   },
   {
     SourceLocation:
@@ -139,7 +136,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :5
+    User_id: 5,
   },
   {
     SourceLocation:
@@ -157,7 +154,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :6
+    User_id: 6,
   },
   {
     SourceLocation:
@@ -175,7 +172,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :7
+    User_id: 7,
   },
   {
     SourceLocation:
@@ -193,7 +190,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :8
+    User_id: 8,
   },
   {
     SourceLocation:
@@ -211,7 +208,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :9
+    User_id: 9,
   },
   {
     SourceLocation:
@@ -229,7 +226,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :10
+    User_id: 10,
   },
   {
     SourceLocation:
@@ -247,7 +244,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :10
+    User_id: 10,
   },
   {
     SourceLocation:
@@ -265,7 +262,7 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :10
+    User_id: 10,
   },
   {
     SourceLocation:
@@ -283,9 +280,8 @@ export const dashboardTable = [
     Category: "Business to Business",
     Amount: "£252.00",
     Action: "...",
-    User_id :10
+    User_id: 10,
   },
-  
 ];
 
 export const UserTable = [
@@ -581,7 +577,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
-    Minimum_time:"10 Min"
+    Minimum_time: "10 Min",
   },
   {
     Img: VehicleInfo2,
@@ -589,7 +585,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
-    Minimum_time:"8 Min"
+    Minimum_time: "8 Min",
   },
   {
     Img: VehicleInfo3,
@@ -597,7 +593,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
-    Minimum_time:"10 Min"
+    Minimum_time: "10 Min",
   },
   {
     Img: VehicleInfo4,
@@ -605,7 +601,7 @@ export const VehicleInfo = [
     Description:
       "Lorem Ipsum is simply dummy text of the printing and Lorem Ipsum is simply typesetting industry.",
     Action: "...",
-    Minimum_time:"12 Min"
+    Minimum_time: "12 Min",
   },
 ];
 
@@ -1130,203 +1126,209 @@ export const BellIconMes = [
   {
     Img: liveChatImg1,
     time: "25 min ago",
-    Sent_amount:"has Sent amount" ,
-    For:"for",
-    Customer_Name:"Nick Jonas",
-    Amount:"£252.00",
-    Driver_Name:"David Thomson",
-    color:"#FFFFFF"
+    Sent_amount: "has Sent amount",
+    For: "for",
+    Customer_Name: "Nick Jonas",
+    Amount: "£252.00",
+    Driver_Name: "David Thomson",
+    color: "#FFFFFF",
   },
   {
     Img: liveChatImg2,
     time: "25 min ago",
-    Order_Accept:"Has Accept " ,
-    Order_KM :"Job request  for 20KM Amount",
-    Amount:"£252.00",
-    color:"#FFFFFF"
-
-
+    Order_Accept: "Has Accept ",
+    Order_KM: "Job request  for 20KM Amount",
+    Amount: "£252.00",
+    color: "#FFFFFF",
   },
   {
     Img: liveChatImg3,
     time: "25 min ago",
-    Driver_Name:"Victor Doom",
-    Order_Successfully_Delivered:"has successfully Delivered",
-    Customer_Name:"Mitchel Marsh",
-    Order:"order",
-    Color:"#EDEDED"
-
+    Driver_Name: "Victor Doom",
+    Order_Successfully_Delivered: "has successfully Delivered",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
-    {
-      Img: liveChatImg4,
-      time: "25 min ago",
-      Driver_Name:"Victor Doom",
-      Order_On_the_way :"is On the way with ",
-      Customer_Name:"Mitchel Marsh",
-      Order:"order",
-      Color:"#EDEDED"
+  {
+    Img: liveChatImg4,
+    time: "25 min ago",
+    Driver_Name: "Victor Doom",
+    Order_On_the_way: "is On the way with ",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg5,
-      time: "25 min ago",
-      Driver_Name:"Victor Doom",
-      Order_On_the_way :"is On the way with ",
-      Customer_Name:"Mitchel Marsh",
-      Order:"order",
-      Color:"#EDEDED"
+    time: "25 min ago",
+    Driver_Name: "Victor Doom",
+    Order_On_the_way: "is On the way with ",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg1,
     time: "25 min ago",
-    Driver_Name:"Victor Doom",
-    Order_Pickup:"is Pickup the",
-    Customer_Name:"Mitchel Marsh",
-    Order:"order",
-    Color:"#EDEDED"
+    Driver_Name: "Victor Doom",
+    Order_Pickup: "is Pickup the",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg1,
     time: "25 min ago",
-    Sent_amount:"has Sent amount" ,
-    For:"for",
-    Customer_Name:"Nick Jonas",
-    Amount:"£252.00",
-    Driver_Name:"David Thomson",
-    Color:"#EDEDED"
+    Sent_amount: "has Sent amount",
+    For: "for",
+    Customer_Name: "Nick Jonas",
+    Amount: "£252.00",
+    Driver_Name: "David Thomson",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg2,
     time: "25 min ago",
-    Order_Accept:"Has Accept " ,
-    Order_KM :"Job request  for 20KM Amount",
-    Amount:"£252.00",
-    Color:"#EDEDED"
-
+    Order_Accept: "Has Accept ",
+    Order_KM: "Job request  for 20KM Amount",
+    Amount: "£252.00",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg3,
     time: "25 min ago",
-    Driver_Name:"Victor Doom",
-    Order_Successfully_Delivered:"has successfully Delivered",
-    Customer_Name:"Mitchel Marsh",
-    Order:"order",
-    Color:"#EDEDED"
-
+    Driver_Name: "Victor Doom",
+    Order_Successfully_Delivered: "has successfully Delivered",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
-    {
-      Img: liveChatImg4,
-      time: "25 min ago",
-      Driver_Name:"Victor Doom",
-      Order_On_the_way :"is On the way with ",
-      Customer_Name:"Mitchel Marsh",
-      Order:"order",
-      Color:"#EDEDED"
+  {
+    Img: liveChatImg4,
+    time: "25 min ago",
+    Driver_Name: "Victor Doom",
+    Order_On_the_way: "is On the way with ",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg5,
-      time: "25 min ago",
-      Driver_Name:"Victor Doom",
-      Order_On_the_way :"is On the way with ",
-      Customer_Name:"Mitchel Marsh",
-      Order:"order",
-      Color:"#EDEDED"
+    time: "25 min ago",
+    Driver_Name: "Victor Doom",
+    Order_On_the_way: "is On the way with ",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg1,
     time: "25 min ago",
-    Driver_Name:"Victor Doom",
-    Order_Pickup:"is Pickup the",
-    Customer_Name:"Mitchel Marsh",
-    Order:"order",
-    Color:"#EDEDED"
+    Driver_Name: "Victor Doom",
+    Order_Pickup: "is Pickup the",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
 
   {
     Img: liveChatImg1,
     time: "25 min ago",
-    Sent_amount:"has Sent amount" ,
-    For:"for",
-    Customer_Name:"Nick Jonas",
-    Amount:"£252.00",
-    Driver_Name:"David Thomson",
-    Color:"#EDEDED"
+    Sent_amount: "has Sent amount",
+    For: "for",
+    Customer_Name: "Nick Jonas",
+    Amount: "£252.00",
+    Driver_Name: "David Thomson",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg2,
     time: "25 min ago",
-    Order_Accept:"Has Accept " ,
-    Order_KM :"Job request  for 20KM Amount",
-    Amount:"£252.00",
-    Color:"#EDEDED"
-
+    Order_Accept: "Has Accept ",
+    Order_KM: "Job request  for 20KM Amount",
+    Amount: "£252.00",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg3,
     time: "25 min ago",
-    Driver_Name:"Victor Doom",
-    Order_Successfully_Delivered:"has successfully Delivered",
-    Customer_Name:"Mitchel Marsh",
-    Order:"order",
-    Color:"#EDEDED"
-
+    Driver_Name: "Victor Doom",
+    Order_Successfully_Delivered: "has successfully Delivered",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
-    {
-      Img: liveChatImg4,
-      time: "25 min ago",
-      Driver_Name:"Victor Doom",
-      Order_On_the_way :"is On the way with ",
-      Customer_Name:"Mitchel Marsh",
-      Order:"order",
-      Color:"#EDEDED"
+  {
+    Img: liveChatImg4,
+    time: "25 min ago",
+    Driver_Name: "Victor Doom",
+    Order_On_the_way: "is On the way with ",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg5,
-      time: "25 min ago",
-      Driver_Name:"Victor Doom",
-      Order_On_the_way :"is On the way with ",
-      Customer_Name:"Mitchel Marsh",
-      Order:"order",
-      Color:"#EDEDED"
+    time: "25 min ago",
+    Driver_Name: "Victor Doom",
+    Order_On_the_way: "is On the way with ",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
   {
     Img: liveChatImg1,
     time: "25 min ago",
-    Driver_Name:"Victor Doom",
-    Order_Pickup:"is Pickup the",
-    Customer_Name:"Mitchel Marsh",
-    Order:"order",
-    Color:"#EDEDED"
+    Driver_Name: "Victor Doom",
+    Order_Pickup: "is Pickup the",
+    Customer_Name: "Mitchel Marsh",
+    Order: "order",
+    Color: "#EDEDED",
   },
-
-
- 
 ];
-
 
 export const FloorInfo = [
   {
-   floor:"Basement",
-   Minimum_time:"16 Min"
+    floor: "Basement",
+    Minimum_time: "16 Min",
   },
   {
-    floor:"Ground floor",
-    Minimum_time:"10 Min"
-   },
-   {
-    floor:"1st floor",
-    Minimum_time:"15 Min"
-   },
-   {
-    floor:"2nd floor",
-    Minimum_time:"25 Min"
-   },
-   {
-    floor:"3rd floor",
-    Minimum_time:"40 Min"
-   },
-   {
-    floor:"Above 3rd floor",
-    Minimum_time:"1 Hours"
-   },
-  
+    floor: "Ground floor",
+    Minimum_time: "10 Min",
+  },
+  {
+    floor: "1st floor",
+    Minimum_time: "15 Min",
+  },
+  {
+    floor: "2nd floor",
+    Minimum_time: "25 Min",
+  },
+  {
+    floor: "3rd floor",
+    Minimum_time: "40 Min",
+  },
+  {
+    floor: "Above 3rd floor",
+    Minimum_time: "1 Hours",
+  },
+];
+
+export const driverStatus = [
+  {
+    id: "1",
+    text: "Approved",
+    value: "approved",
+  },
+  {
+    id: "2",
+    text: "Pending",
+    value: "pending",
+  },
+  {
+    id: "3",
+    text: "Rejected",
+    value: "rejected",
+  },
 ];
