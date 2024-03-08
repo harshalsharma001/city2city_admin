@@ -24,7 +24,7 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import Loader from "../../Validation/LoadingSpinner";
 import Alert from "../../Validation/Alert";
 
-const Metadata = () => {
+const Metadata = ({ handleTimeChange }) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const authToken = useSelector((state) => state.user.userToken);
@@ -65,7 +65,6 @@ const Metadata = () => {
   const [floorList, setFloorList] = useState([]);
   const [enquiryList, setEnquiryList] = useState([]);
 
-
   const property_types = "property_types";
   const helpers = "helpers";
   const colours = "colours";
@@ -73,7 +72,6 @@ const Metadata = () => {
   const B2B = "B2B";
 
   // ---vehicleType----
-
 
   const vehicleTypeList = () => {
     setIsLoading(true);
@@ -92,13 +90,9 @@ const Metadata = () => {
     });
   };
 
-
-
-  //----- masterList------
-
+  //----- property_types------
 
   const masterDataList = () => {
-
     let res = SwiftVanApi.masterDataLists(authToken, property_types);
     res.then((data) => {
       if (
@@ -109,16 +103,13 @@ const Metadata = () => {
         Toster(t("SESSION_EXPIRED"), "error");
       } else {
         setMasterList(data.data.property_types);
-
       }
     });
   };
 
   //----- colorList------
 
-
   const colorDataList = () => {
-
     let res = SwiftVanApi.masterDataLists(authToken, colours);
     res.then((data) => {
       if (
@@ -129,18 +120,13 @@ const Metadata = () => {
         Toster(t("SESSION_EXPIRED"), "error");
       } else {
         setColorList(data.data.colours);
-  
       }
     });
   };
 
-
-
   //----- helpers------
 
-
   const helperDataList = () => {
-
     let res = SwiftVanApi.masterDataLists(authToken, helpers);
     res.then((data) => {
       if (
@@ -151,16 +137,13 @@ const Metadata = () => {
         Toster(t("SESSION_EXPIRED"), "error");
       } else {
         setHelpersList(data.data.helpers);
-
       }
     });
   };
 
   //----- floor------
 
-
   const floorDataList = () => {
-
     let res = SwiftVanApi.masterDataLists(authToken, floors);
     res.then((data) => {
       if (
@@ -171,13 +154,15 @@ const Metadata = () => {
         Toster(t("SESSION_EXPIRED"), "error");
       } else {
         setFloorList(data.data.floors);
- 
+        console.log("floor", data.data.floors);
       }
     });
   };
 
-  //----- B2B------
 
+
+
+  //----- B2B------
   const enquiryDataList = () => {
     let res = SwiftVanApi.masterDataLists(authToken, B2B);
     res.then((data) => {
@@ -189,7 +174,6 @@ const Metadata = () => {
         Toster(t("SESSION_EXPIRED"), "error");
       } else {
         setEnquiryList(data.data.B2B);
-  
       }
     });
   };
@@ -200,277 +184,283 @@ const Metadata = () => {
     helperDataList();
     floorDataList();
     colorDataList();
-    // enquiryDataList()
+    enquiryDataList();
   }, []);
 
   return (
-    <>      
-    {isLoading ? <Loader /> : ""}
-    <div className="adminPageWrapper">
-      <div className="adminPageInner">
-        <div className="adminPageInner_sidebar">
-          <Sidebar />
-        </div>
-        <div className="adminPageInner_rightside">
-          <div className="headersection">
-            <Header />
+    <>
+      {isLoading ? <Loader /> : ""}
+      <div className="adminPageWrapper">
+        <div className="adminPageInner">
+          <div className="adminPageInner_sidebar">
+            <Sidebar />
           </div>
+          <div className="adminPageInner_rightside">
+            <div className="headersection">
+              <Header />
+            </div>
 
-          <div className="adminPageInner_heading">
-            <div className="metadataMinSection">
-              <Tab.Container id="left-tabs-example" defaultActiveKey="Van">
-                <Row>
-                  <Col lg={3} md={6} sm={12}>
-                    <div className="metadataTapLeft">
-                      <Nav variant="pills" className="flex-column">
-                        <div className="metaDataTitle">
-                          <h1>{t("METADATA")}</h1>
-                        </div>
-                        <Nav.Item>
-                          <Nav.Link eventKey="Van">{t("VAN")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                          <Nav.Link eventKey="Helper">{t("HELPER")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                          <Nav.Link eventKey="Floor">{t("FLOOR")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                          <Nav.Link eventKey="Property">
-                            {t("PROPERTY")}
-                          </Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                          <Nav.Link eventKey="Colors">{t("COLORS")}</Nav.Link>
-                        </Nav.Item>
-                        <Nav.Item>
-                          <Nav.Link eventKey="B2B Enquiry">
-                            {t("B2B_ENQUIRY")}
-                          </Nav.Link>
-                        </Nav.Item>
-                      </Nav>
-                    </div>
-                  </Col>
-                  <Col lg={9} md={6} sm={12}>
-                    <Tab.Content
-                      style={{ flexWrap: "wrap", overflow: "hidden" }}
-                    >
-                      {/* ---van--- */}
-                      <Tab.Pane eventKey="Van">
-                        {/* table */}
-                        <div className="tableMainSection">
-                          <div className="tableMainInner">
-                            <div className="tableBootomScroll">
-                              <div className={Styles.MetaDatVanTableInner}>
-                                <Table
-                                  striped
-                                  responsive="lg"
-                                  style={{ marginBottom: "70px" }}
-                                >
-                                  <thead>
-                                    <tr className="align-middle ">
-                                      <th
-                                        className="tableThBg tablethleft"
-                                        style={{
-                                          minWidth: "150px",
-                                          padding: "0px 20px",
-                                        }}
-                                      >
-                                        {t("IMG")}
-                                      </th>
-                                      <th
-                                        className="tableThBg"
-                                        style={{ minWidth: "150px" }}
-                                      >
-                                        {t("VEHICLE_NAME")}
-                                      </th>
-                                      <th
-                                        className="tableThBg"
-                                        style={{ minWidth: "300px" }}
-                                      >
-                                        {t("DESCRIPTION")}
-                                      </th>
-                                      <th
-                                        className="tableThBg"
-                                        style={{ minWidth: "150px" }}
-                                      >
-                                        {t("MINIMUM_TIME")}
-                                      </th>
-                                      <th className="tableThBg tablethRight text-center">
-                                        {t("ACTION")}
-                                      </th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {vehicleType.map(
-                                      (vehicleListData, index) => {
-                                        return (
-                                          <tr
-                                            key={index}
-                                            className="align-middle vehicleInfoheight"
-                                          >
-                                            <td
-                                              className="tableTdText"
-                                              style={{
-                                                width: "200px",
-                                                padding: "0px 20px",
-                                              }}
-                                            >
-                                              <img
-                                                style={{
-                                                  width: "77px",
-                                                  height: "50px",
-                                                }}
-                                                src={
-                                                  vehicleListData.vehicle_image
-                                                }
-                                                alt=""
-                                              ></img>
-                                            </td>
-                                            <td
-                                              className={Styles.Minimum_time}
-                                              style={{ width: "300px" }}
-                                            >
-                                              {vehicleListData.vehicle_name}
-                                            </td>
-                                            <td className="tableTdText textDescription">
-                                              {
-                                                vehicleListData.vehicle_description
-                                              }
-                                            </td>
-
-                                            <td className={Styles.Minimum_time}>
-                                              {vehicleListData.time}
-                                            </td>
-                                            <td
-                                              className="text-center "
-                                              style={{
-                                                width: "100px",
-                                                padding: "0px 20px",
-                                              }}
-                                            >
-                                              {/* {item.Action} */}
-                                              <div className="TableDropdown">
-                                                <Dropdown>
-                                                  <Dropdown.Toggle id="dropdown-basic">
-                                                    <div
-                                                      className={Styles.dote}
-                                                    >
-                                                      <ul>
-                                                        <li></li>
-                                                        <li></li>
-                                                        <li></li>
-                                                      </ul>
-                                                    </div>
-                                                  </Dropdown.Toggle>
-
-                                                  <Dropdown.Menu>
-                                                    <Dropdown.Item href="#/action-1">
-                                                      Edit
-                                                    </Dropdown.Item>
-                                                    <Dropdown.Item
-                                                      onClick={() => {
-                                                        alertHandleShow();
-                                                      }}
-                                                    >
-                                                      Delete
-                                                    </Dropdown.Item>
-                                                    <Dropdown.Item href="#/action-3">
-                                                      View
-                                                    </Dropdown.Item>
-                                                  </Dropdown.Menu>
-                                                </Dropdown>
-                                              </div>
-                                            </td>
-                                          </tr>
-                                        );
-                                      }
-                                    )}
-                                  </tbody>
-                                </Table>
-                              </div>
-                            </div>
-                            <div className={Styles.vanTabAddVanButtion}>
-                              <button
-                                onClick={() => {
-                                  handleShow();
-                                }}
-                              >
-                                <span>
-                                  <svg
-                                    width="12"
-                                    height="12"
-                                    viewBox="0 0 12 12"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
-                                      fill="white"
-                                    />
-                                    <path
-                                      d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
-                                      fill="white"
-                                    />
-                                  </svg>
-                                </span>
-                                {t("ADD_VAN")}
-                              </button>
-                            </div>
+            <div className="adminPageInner_heading">
+              <div className="metadataMinSection">
+                <Tab.Container id="left-tabs-example" defaultActiveKey="Van">
+                  <Row>
+                    <Col lg={3} md={6} sm={12}>
+                      <div className="metadataTapLeft">
+                        <Nav variant="pills" className="flex-column">
+                          <div className="metaDataTitle">
+                            <h1>{t("METADATA")}</h1>
                           </div>
-                        </div>
-                      </Tab.Pane>
-
-                      {/* ---Helper--- */}
-                      <Tab.Pane eventKey="Helper">
-                        <div className="FloorSection">
+                          <Nav.Item>
+                            <Nav.Link eventKey="Van">{t("VAN")}</Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="Helper">{t("HELPER")}</Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="Floor">{t("FLOOR")}</Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="Property">
+                              {t("PROPERTY")}
+                            </Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="Colors">{t("COLORS")}</Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="B2B Enquiry">
+                              {t("B2B_ENQUIRY")}
+                            </Nav.Link>
+                          </Nav.Item>
+                        </Nav>
+                      </div>
+                    </Col>
+                    <Col lg={9} md={6} sm={12}>
+                      <Tab.Content
+                        style={{ flexWrap: "wrap", overflow: "hidden" }}
+                      >
+                        {/* ---van--- */}
+                        <Tab.Pane eventKey="Van">
+                          {/* table */}
                           <div className="tableMainSection">
                             <div className="tableMainInner">
-                              <div className="helperSectionInner">
-                                <div className="tableBootomScroll">
-                                  <div className={Styles.MetaDatVanTableInner}>
-                                    <Table
-                                      striped
-                                      responsive="lg"
-                                      style={{ marginBottom: "70px" }}
-                                    >
-                                      <thead>
-                                        <tr
-                                          style={{ height: "45px" }}
-                                          className="align-middle "
+                              <div className="tableBootomScroll">
+                                <div className={Styles.MetaDatVanTableInner}>
+                                  <Table
+                                    striped
+                                    responsive="lg"
+                                    style={{ marginBottom: "70px" }}
+                                  >
+                                    <thead>
+                                      <tr className="align-middle ">
+                                        <th
+                                          className="tableThBg tablethleft"
+                                          style={{
+                                            minWidth: "150px",
+                                            padding: "0px 20px",
+                                          }}
                                         >
-                                          <th className="leftsidepadding floorTableTitle">
-                                            {t("HELPER")}
-                                          </th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        {helpersList?.map(
-                                          (helperItemList, index) => {
-                                            return (
-                                              <tr
-                                                style={{ height: "45px" }}
-                                                key={index}
-                                                className="align-middle "
+                                          {t("IMG")}
+                                        </th>
+                                        <th
+                                          className="tableThBg"
+                                          style={{ minWidth: "150px" }}
+                                        >
+                                          {t("VEHICLE_NAME")}
+                                        </th>
+                                        <th
+                                          className="tableThBg"
+                                          style={{ minWidth: "300px" }}
+                                        >
+                                          {t("DESCRIPTION")}
+                                        </th>
+                                        <th
+                                          className="tableThBg"
+                                          style={{ minWidth: "150px" }}
+                                        >
+                                          {t("MINIMUM_TIME")}
+                                        </th>
+                                        <th className="tableThBg tablethRight text-center">
+                                          {t("ACTION")}
+                                        </th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      {vehicleType.map(
+                                        (vehicleListData, index) => {
+                                          return (
+                                            <tr
+                                              key={index}
+                                              className="align-middle vehicleInfoheight"
+                                            >
+                                              <td
+                                                className="tableTdText"
+                                                style={{
+                                                  width: "200px",
+                                                  padding: "0px 20px",
+                                                }}
                                               >
-                                                <td
+                                                <img
                                                   style={{
-                                                    paddingLeft: "15px",
+                                                    width: "77px",
+                                                    height: "50px",
                                                   }}
-                                                  className={Styles.floorTable}
-                                                >
-                                                  {helperItemList.value_name}
-                                                </td>
-                                              </tr>
-                                            );
-                                          }
-                                        )}
-                                      </tbody>
-                                    </Table>
-                                  </div>
+                                                  src={
+                                                    vehicleListData.vehicle_image
+                                                  }
+                                                  alt=""
+                                                ></img>
+                                              </td>
+                                              <td
+                                                className={Styles.Minimum_time}
+                                                style={{ width: "300px" }}
+                                              >
+                                                {vehicleListData.vehicle_name}
+                                              </td>
+                                              <td className="tableTdText textDescription">
+                                                {
+                                                  vehicleListData.vehicle_description
+                                                }
+                                              </td>
+
+                                              <td
+                                                className={Styles.Minimum_time}
+                                              >
+                                                {vehicleListData.time}
+                                              </td>
+                                              <td
+                                                className="text-center "
+                                                style={{
+                                                  width: "100px",
+                                                  padding: "0px 20px",
+                                                }}
+                                              >
+                                                {/* {item.Action} */}
+                                                <div className="TableDropdown">
+                                                  <Dropdown>
+                                                    <Dropdown.Toggle id="dropdown-basic">
+                                                      <div
+                                                        className={Styles.dote}
+                                                      >
+                                                        <ul>
+                                                          <li></li>
+                                                          <li></li>
+                                                          <li></li>
+                                                        </ul>
+                                                      </div>
+                                                    </Dropdown.Toggle>
+
+                                                    <Dropdown.Menu>
+                                                      <Dropdown.Item href="#/action-1">
+                                                        {t("EDIT_DROPDOWN")}
+                                                      </Dropdown.Item>
+                                                      <Dropdown.Item
+                                                        onClick={() => {
+                                                          alertHandleShow();
+                                                        }}
+                                                      >
+                                                        {t("DELETE_DROPDOWN")}
+                                                      </Dropdown.Item>
+                                                      <Dropdown.Item href="#/action-3">
+                                                        {t("VIEW_DROPDOWN")}
+                                                      </Dropdown.Item>
+                                                    </Dropdown.Menu>
+                                                  </Dropdown>
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          );
+                                        }
+                                      )}
+                                    </tbody>
+                                  </Table>
                                 </div>
                               </div>
-                              {/* <div className={Styles.vanTabAddVanButtion}>
+                              <div className={Styles.vanTabAddVanButtion}>
+                                <button
+                                  onClick={() => {
+                                    handleShow();
+                                  }}
+                                >
+                                  <span>
+                                    <svg
+                                      width="12"
+                                      height="12"
+                                      viewBox="0 0 12 12"
+                                      fill="none"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <path
+                                        d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                        fill="white"
+                                      />
+                                      <path
+                                        d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                        fill="white"
+                                      />
+                                    </svg>
+                                  </span>
+                                  {t("ADD_VAN")}
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </Tab.Pane>
+
+                        {/* ---Helper--- */}
+                        <Tab.Pane eventKey="Helper">
+                          <div className="FloorSection">
+                            <div className="tableMainSection">
+                              <div className="tableMainInner">
+                                <div className="helperSectionInner">
+                                  <div className="tableBootomScroll">
+                                    <div
+                                      className={Styles.MetaDatVanTableInner}
+                                    >
+                                      <Table
+                                        striped
+                                        responsive="lg"
+                                        style={{ marginBottom: "70px" }}
+                                      >
+                                        <thead>
+                                          <tr
+                                            style={{ height: "45px" }}
+                                            className="align-middle "
+                                          >
+                                            <th className="leftsidepadding floorTableTitle">
+                                              {t("HELPER")}
+                                            </th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {helpersList?.map(
+                                            (helperItemList, index) => {
+                                              return (
+                                                <tr
+                                                  style={{ height: "45px" }}
+                                                  key={index}
+                                                  className="align-middle "
+                                                >
+                                                  <td
+                                                    style={{
+                                                      paddingLeft: "15px",
+                                                    }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    {helperItemList.value_name}
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )}
+                                        </tbody>
+                                      </Table>
+                                    </div>
+                                  </div>
+                                </div>
+                                {/* <div className={Styles.vanTabAddVanButtion}>
                                 <button
                                   onClick={() => {
                                     helperShowPopup();
@@ -497,91 +487,101 @@ const Metadata = () => {
                                   {t("ADD_HELPER")}
                                 </button>
                               </div> */}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </Tab.Pane>
+                        </Tab.Pane>
 
-                      {/* ---floor-- */}
-                      <Tab.Pane eventKey="Floor">
-                        <div className="FloorSection">
-                          <div className="tableMainSection">
-                            <div className="tableMainInner">
-                              <div className="FloorSectionInner">
-                                <div className="tableBootomScroll">
-                                  <div className={Styles.MetaDatVanTableInner}>
-                                    <Table
-                                      striped
-                                      responsive="lg"
-                                      style={{ marginBottom: "70px" }}
+                        {/* ---floor-- */}
+                        <Tab.Pane eventKey="Floor">
+                          <div className="FloorSection">
+                            <div className="tableMainSection">
+                              <div className="tableMainInner">
+                                <div className="FloorSectionInner">
+                                  <div className="tableBootomScroll">
+                                    <div
+                                      className={Styles.MetaDatVanTableInner}
                                     >
-                                      <thead>
-                                        <tr
-                                          style={{ height: "45px" }}
-                                          className="align-middle "
-                                        >
-                                          <th
-                                            className="leftsidepadding floorTableTitle"
-                                            style={{ minWidth: "300px" }}
+                                      <Table
+                                        striped
+                                        responsive="lg"
+                                        style={{ marginBottom: "70px" }}
+                                      >
+                                        <thead>
+                                          <tr
+                                            style={{ height: "45px" }}
+                                            className="align-middle "
                                           >
-                                            {t("FLOOR")}
-                                          </th>
-                                          <th
-                                            className="floorTableTitle"
-                                            style={{ minWidth: "300px" }}
-                                          >
-                                            {t("MINIMUM_TIME")}
-                                          </th>
-                                          <th
-                                            className="floorTableTitle"
-                                            style={{ minWidth: "50px" }}
-                                          ></th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        {floorList.map(
-                                          (floorItemList, index) => {
-                                            return (
-                                              <tr
-                                                style={{ height: "45px" }}
-                                                key={index}
-                                                className="align-middle "
-                                              >
-                                                <td
-                                                  style={{
-                                                    paddingLeft: "15px",
-                                                  }}
-                                                  className={Styles.floorTable}
+                                            <th
+                                              className="leftsidepadding floorTableTitle"
+                                              style={{ minWidth: "300px" }}
+                                            >
+                                              {t("FLOOR")}
+                                            </th>
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{ minWidth: "300px" }}
+                                            >
+                                              {t("MINIMUM_TIME")}
+                                            </th>
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{ minWidth: "50px" }}
+                                            ></th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {floorList.map(
+                                            (floorItemList, index) => {
+                                              return (
+                                                <tr
+                                                  style={{ height: "45px" }}
+                                                  key={index}
+                                                  className="align-middle "
+                                                  id={floorItemList.id}
                                                 >
-                                                  {floorItemList.value_name}
-                                                </td>
-                                                <td
-                                                  className={Styles.floorTable}
-                                                >
-                                                  {floorItemList.time}
-                                                </td>
-                                                <td
-                                                style={{textAlign:"end"}}
-                                                  className={Styles.floorTable}
-                                                >
-                                                  <button
-                                                    onClick={() => {
-                                                      floorShowPopup();
+                                                  <td
+                                                    style={{
+                                                      paddingLeft: "15px",
                                                     }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
                                                   >
-                                                    {t("EDIT_BTN")}
-                                                  </button>
-                                                </td>
-                                              </tr>
-                                            );
-                                          }
-                                        )}
-                                      </tbody>
-                                    </Table>
+                                                    {floorItemList.value_name}
+                                                  </td>
+                                                  <td
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    {floorItemList.time}
+                                                  </td>
+                                                  <td
+                                                    style={{ textAlign: "end" }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    <button
+                                                      onClick={() => {
+                                                        floorShowPopup()
+                                                     
+                                                      }}
+                                                    >
+                                                      {t("EDIT_BTN")}
+                                                    </button>
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )}
+                                        </tbody>
+                                      </Table>
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                              {/* <div className={Styles.vanTabAddVanButtion}>
+                                {/* <div className={Styles.vanTabAddVanButtion}>
                                 <button
                                   onClick={() => {
                                     floorShowPopup();
@@ -608,339 +608,481 @@ const Metadata = () => {
                                   {t("ADD_FlOOR")}
                                 </button>
                               </div> */}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </Tab.Pane>
+                        </Tab.Pane>
 
-                      {/* ----Property----- */}
-                      <Tab.Pane eventKey="Property">
-                        <div className="FloorSection">
-                          <div className="tableMainSection">
-                            <div className="tableMainInner">
-                              <div className="FloorSectionInner">
-                                <div className="tableBootomScroll">
-                                  <div className={Styles.MetaDatVanTableInner}>
-                                    <Table
-                                      striped
-                                      responsive="lg"
-                                      style={{ marginBottom: "70px" }}
+                        {/* ----Property----- */}
+                        <Tab.Pane eventKey="Property">
+                          <div className="FloorSection">
+                            <div className="tableMainSection">
+                              <div className="tableMainInner">
+                                <div className="FloorSectionInner">
+                                  <div className="tableBootomScroll">
+                                    <div
+                                      className={Styles.MetaDatVanTableInner}
                                     >
-                                      <thead>
-                                        <tr
-                                          style={{ height: "45px" }}
-                                          className="align-middle "
-                                        >
-                                          <th
-                                            className="leftsidepadding floorTableTitle"
-                                            style={{ minWidth: "300px" }}
+                                      <Table
+                                        striped
+                                        responsive="lg"
+                                        style={{ marginBottom: "70px" }}
+                                      >
+                                        <thead>
+                                          <tr
+                                            style={{ height: "45px" }}
+                                            className="align-middle "
                                           >
-                                            {t("PROPERTY_TYPE")}
-                                          </th>
+                                            <th
+                                              className="leftsidepadding floorTableTitle"
+                                              style={{ minWidth: "250px" }}
+                                            >
+                                              {t("PROPERTY_TYPE")}
+                                            </th>
 
-                                          <th
-                                            className="floorTableTitle"
-                                            style={{ minWidth: "50px" }}
-                                          ></th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        {masterList.map(
-                                          (masterItemList, index) => {
-                                            return (
-                                              <tr
-                                                style={{ height: "45px" }}
-                                                key={index}
-                                                className="align-middle "
-                                              >
-                                                <td
-                                                  style={{
-                                                    paddingLeft: "15px",
-                                                  }}
-                                                  className={Styles.floorTable}
-                                                >
-                                                  {masterItemList.value_name}
-                                                </td>
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{ minWidth: "250px" }}
+                                            >
+                                              {t("STATUS")}
+                                            </th>
 
-                                                <td
-                                                  style={{ textAlign: "end" }}
-                                                  className={Styles.floorTable}
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{
+                                                minWidth: "50px",
+                                                textAlign: "center",
+                                              }}
+                                            >
+                                              {t("ACTION")}
+                                            </th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {masterList.map(
+                                            (masterItemList, index) => {
+                                              return (
+                                                <tr
+                                                  style={{ height: "45px" }}
+                                                  key={index}
+                                                  className="align-middle "
                                                 >
-                                                  <button>{t("REMOVE")}</button>
-                                                </td>
-                                              </tr>
-                                            );
-                                          }
-                                        )}
-                                      </tbody>
-                                    </Table>
+                                                  <td
+                                                    style={{
+                                                      paddingLeft: "15px",
+                                                    }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    {masterItemList.value_name}
+                                                  </td>
+
+                                                  <td
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    {masterItemList.is_active ===
+                                                    1
+                                                      ? "Active"
+                                                      : " Inactive"}
+                                                  </td>
+
+                                                  <td
+                                                    style={{
+                                                      textAlign: "center",
+                                                    }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    <div className="TableDropdown">
+                                                      <Dropdown>
+                                                        <Dropdown.Toggle id="dropdown-basic">
+                                                          <div
+                                                            className={
+                                                              Styles.dote
+                                                            }
+                                                          >
+                                                            <ul>
+                                                              <li></li>
+                                                              <li></li>
+                                                              <li></li>
+                                                            </ul>
+                                                          </div>
+                                                        </Dropdown.Toggle>
+
+                                                        <Dropdown.Menu>
+                                                          <Dropdown.Item href="#/action-1">
+                                                            {t("EDIT_DROPDOWN")}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item
+                                                            onClick={() => {
+                                                              alertHandleShow();
+                                                            }}
+                                                          >
+                                                            {t(
+                                                              "DELETE_DROPDOWN"
+                                                            )}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item href="#/action-3">
+                                                            {t("VIEW_DROPDOWN")}
+                                                          </Dropdown.Item>
+                                                        </Dropdown.Menu>
+                                                      </Dropdown>
+                                                    </div>
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )}
+                                        </tbody>
+                                      </Table>
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                              <div className={Styles.vanTabAddVanButtion}>
-                                <button
-                                  onClick={() => {
-                                    propertyShowPopup();
-                                  }}
-                                >
-                                  <span>
-                                    <svg
-                                      width="12"
-                                      height="12"
-                                      viewBox="0 0 12 12"
-                                      fill="none"
-                                      xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                      <path
-                                        d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
-                                        fill="white"
-                                      />
-                                      <path
-                                        d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
-                                        fill="white"
-                                      />
-                                    </svg>
-                                  </span>
-                                  {t("ADD_PROPERTY")}
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </Tab.Pane>
-
-                      {/* ----Colors----- */}
-                      <Tab.Pane eventKey="Colors">
-                        <div className="FloorSection">
-                          <div className="tableMainSection">
-                            <div className="tableMainInner">
-                              <div className="FloorSectionInner">
-                                <div className="tableBootomScroll">
-                                  <div className={Styles.MetaDatVanTableInner}>
-                                    <Table
-                                      striped
-                                      responsive="lg"
-                                      style={{ marginBottom: "70px" }}
-                                    >
-                                      <thead>
-                                        <tr
-                                          style={{ height: "45px" }}
-                                          className="align-middle "
-                                        >
-                                          <th
-                                            className="leftsidepadding floorTableTitle"
-                                            style={{ minWidth: "300px" }}
-                                          >
-                                            {t("COLORS")}
-                                          </th>
-
-                                          <th
-                                            className="floorTableTitle"
-                                            style={{ minWidth: "50px" }}
-                                          ></th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        {colorList.map(
-                                          (colorItemList, index) => {
-                                            return (
-                                              <tr
-                                                style={{ height: "45px" }}
-                                                key={index}
-                                                className="align-middle "
-                                              >
-                                                <td
-                                                  style={{
-                                                    paddingLeft: "15px",
-                                                  }}
-                                                  className={Styles.floorTable}
-                                                >
-                                                  {colorItemList.value_name}
-                                                </td>
-
-                                                <td
-                                                  style={{ textAlign: "end" }}
-                                                  className={Styles.floorTable}
-                                                >
-                                                  <button>{t("REMOVE")}</button>
-                                                </td>
-                                              </tr>
-                                            );
-                                          }
-                                        )}
-                                      </tbody>
-                                    </Table>
-                                  </div>
+                                <div className={Styles.vanTabAddVanButtion}>
+                                  <button
+                                    onClick={() => {
+                                      propertyShowPopup();
+                                    }}
+                                  >
+                                    <span>
+                                      <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 12 12"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                      >
+                                        <path
+                                          d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                          fill="white"
+                                        />
+                                        <path
+                                          d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                          fill="white"
+                                        />
+                                      </svg>
+                                    </span>
+                                    {t("ADD_PROPERTY")}
+                                  </button>
                                 </div>
                               </div>
-                              <div className={Styles.vanTabAddVanButtion}>
-                                <button
-                                  onClick={() => {
-                                    colorShowPopup();
-                                  }}
-                                >
-                                  <span>
-                                    <svg
-                                      width="12"
-                                      height="12"
-                                      viewBox="0 0 12 12"
-                                      fill="none"
-                                      xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                      <path
-                                        d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
-                                        fill="white"
-                                      />
-                                      <path
-                                        d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
-                                        fill="white"
-                                      />
-                                    </svg>
-                                  </span>
-                                  {t("ADD_COLOR")}
-                                </button>
-                              </div>
                             </div>
                           </div>
-                        </div>
-                      </Tab.Pane>
+                        </Tab.Pane>
 
-                      {/* ----B2B Enquiry----- */}
-                      <Tab.Pane eventKey="B2B Enquiry">
-                   
-                        <div className="FloorSection">
-                          <div className="tableMainSection">
-                            <div className="tableMainInner">
-                              <div className="FloorSectionInner">
-                                <div className="tableBootomScroll">
-                                  <div className={Styles.MetaDatVanTableInner}>
-                                    <Table
-                                      striped
-                                      responsive="lg"
-                                      style={{ marginBottom: "70px" }}
+                        {/* ----Colors----- */}
+                        <Tab.Pane eventKey="Colors">
+                          <div className="FloorSection">
+                            <div className="tableMainSection">
+                              <div className="tableMainInner">
+                                <div className="FloorSectionInner">
+                                  <div className="tableBootomScroll">
+                                    <div
+                                      className={Styles.MetaDatVanTableInner}
                                     >
-                                      <thead>
-                                        <tr
-                                          style={{ height: "45px" }}
-                                          className="align-middle "
-                                        >
-                                          <th
-                                            className="leftsidepadding floorTableTitle"
-                                            style={{ minWidth: "300px" }}
+                                      <Table
+                                        striped
+                                        responsive="lg"
+                                        style={{ marginBottom: "70px" }}
+                                      >
+                                        <thead>
+                                          <tr
+                                            style={{ height: "45px" }}
+                                            className="align-middle "
                                           >
-                                           {t("B2B_ENQUIRY_CATEGORY")}
-                                          </th>
+                                            <th
+                                              className="leftsidepadding floorTableTitle"
+                                              style={{ minWidth: "300px" }}
+                                            >
+                                              {t("COLORS")}
+                                            </th>
 
-                                          <th
-                                            className="floorTableTitle"
-                                            style={{ minWidth: "50px" }}
-                                          ></th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        {enquiryList.map(
-                                          (enquiryItemList, index) => {
-                                            return (
-                                              <tr
-                                                style={{ height: "45px" }}
-                                                key={index}
-                                                className="align-middle "
-                                              >
-                                                <td
-                                                  style={{
-                                                    paddingLeft: "15px",
-                                                  }}
-                                                  className={Styles.floorTable}
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{ minWidth: "50px" }}
+                                            ></th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {colorList.map(
+                                            (colorItemList, index) => {
+                                              return (
+                                                <tr
+                                                  style={{ height: "45px" }}
+                                                  key={index}
+                                                  className="align-middle "
                                                 >
-                                                  {enquiryItemList.value_name}
-                                                </td>
+                                                  <td
+                                                    style={{
+                                                      paddingLeft: "15px",
+                                                    }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    {colorItemList.value_name}
+                                                  </td>
 
-                                                <td
-                                                  style={{ textAlign: "end" }}
-                                                  className={Styles.floorTable}
-                                                >
-                                                  <button>{t("REMOVE")}</button>
-                                                </td>
-                                              </tr>
-                                            );
-                                          }
-                                        )}
-                                      </tbody>
-                                    </Table>
+                                                  <td
+                                                    style={{ textAlign: "end" }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    <div className="TableDropdown">
+                                                      <Dropdown>
+                                                        <Dropdown.Toggle id="dropdown-basic">
+                                                          <div
+                                                            className={
+                                                              Styles.dote
+                                                            }
+                                                          >
+                                                            <ul>
+                                                              <li></li>
+                                                              <li></li>
+                                                              <li></li>
+                                                            </ul>
+                                                          </div>
+                                                        </Dropdown.Toggle>
+
+                                                        <Dropdown.Menu>
+                                                          <Dropdown.Item href="#/action-1">
+                                                            {t("EDIT_DROPDOWN")}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item
+                                                            onClick={() => {
+                                                              alertHandleShow();
+                                                            }}
+                                                          >
+                                                            {t(
+                                                              "DELETE_DROPDOWN"
+                                                            )}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item href="#/action-3">
+                                                            {t("VIEW_DROPDOWN")}
+                                                          </Dropdown.Item>
+                                                        </Dropdown.Menu>
+                                                      </Dropdown>
+                                                    </div>
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )}
+                                        </tbody>
+                                      </Table>
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                              <div className={Styles.vanTabAddVanButtion}>
-                                <button
-                                   onClick={() => {
-                                    enquiryShowPopup();
-                                  }}
-                                >
-                                  <span>
-                                    <svg
-                                      width="12"
-                                      height="12"
-                                      viewBox="0 0 12 12"
-                                      fill="none"
-                                      xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                      <path
-                                        d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
-                                        fill="white"
-                                      />
-                                      <path
-                                        d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
-                                        fill="white"
-                                      />
-                                    </svg>
-                                  </span>
-                                  {t("ADD_CATEGORY")}
-                                </button>
+                                <div className={Styles.vanTabAddVanButtion}>
+                                  <button
+                                    onClick={() => {
+                                      colorShowPopup();
+                                    }}
+                                  >
+                                    <span>
+                                      <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 12 12"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                      >
+                                        <path
+                                          d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                          fill="white"
+                                        />
+                                        <path
+                                          d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                          fill="white"
+                                        />
+                                      </svg>
+                                    </span>
+                                    {t("ADD_COLOR")}
+                                  </button>
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                        
-                      </Tab.Pane>
-                    </Tab.Content>
-                  </Col>
-                </Row>
-              </Tab.Container>
+                        </Tab.Pane>
 
-              <VanPopup show={show} handleClose={handleClose} />
-              <HelperPopup
-                helpershow={helpershow}
-                helperClosePopup={helperClosePopup}
-              />
-              <FloorPopup
-                floorshow={floorshow}
-                floorClosePopup={floorClosePopup}
-              />
-              <PropertyPopup
-                propertyshow={propertyshow}
-                propertyClosePopup={propertyClosePopup}
-              />
-              <EnquiryPopup
-                enquiryshow={enquiryshow}
-                enquiryClosePopup={enquiryClosePopup}
-              />
-              <ColorPopup
-                colorshow={colorshow}
-                colorClosePopup={colorClosePopup}
-              />
-              <Alert
-                alertShow={alertShow}
-                alertHandleClose={alertHandleClose}
-                alertHandleShow={alertHandleShow}
-              />
+                        {/* ----B2B Enquiry----- */}
+                        <Tab.Pane eventKey="B2B Enquiry">
+                          <div className="FloorSection">
+                            <div className="tableMainSection">
+                              <div className="tableMainInner">
+                                <div className="FloorSectionInner">
+                                  <div className="tableBootomScroll">
+                                    <div
+                                      className={Styles.MetaDatVanTableInner}
+                                    >
+                                      <Table
+                                        striped
+                                        responsive="lg"
+                                        style={{ marginBottom: "70px" }}
+                                      >
+                                        <thead>
+                                          <tr
+                                            style={{ height: "45px" }}
+                                            className="align-middle "
+                                          >
+                                            <th
+                                              className="leftsidepadding floorTableTitle"
+                                              style={{ minWidth: "300px" }}
+                                            >
+                                              {t("B2B_ENQUIRY_CATEGORY")}
+                                            </th>
+
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{ minWidth: "50px" }}
+                                            ></th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          {enquiryList.map(
+                                            (enquiryItemList, index) => {
+                                              return (
+                                                <tr
+                                                  style={{ height: "45px" }}
+                                                  key={index}
+                                                  className="align-middle "
+                                                >
+                                                  <td
+                                                    style={{
+                                                      paddingLeft: "15px",
+                                                    }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    {enquiryItemList.value_name}
+                                                  </td>
+
+                                                  <td
+                                                    style={{ textAlign: "end" }}
+                                                    className={
+                                                      Styles.floorTable
+                                                    }
+                                                  >
+                                                    <div className="TableDropdown">
+                                                      <Dropdown>
+                                                        <Dropdown.Toggle id="dropdown-basic">
+                                                          <div
+                                                            className={
+                                                              Styles.dote
+                                                            }
+                                                          >
+                                                            <ul>
+                                                              <li></li>
+                                                              <li></li>
+                                                              <li></li>
+                                                            </ul>
+                                                          </div>
+                                                        </Dropdown.Toggle>
+
+                                                        <Dropdown.Menu>
+                                                          <Dropdown.Item href="#/action-1">
+                                                            {t("EDIT_DROPDOWN")}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item
+                                                            onClick={() => {
+                                                              alertHandleShow();
+                                                            }}
+                                                          >
+                                                            {t(
+                                                              "DELETE_DROPDOWN"
+                                                            )}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item href="#/action-3">
+                                                            {t("VIEW_DROPDOWN")}
+                                                          </Dropdown.Item>
+                                                        </Dropdown.Menu>
+                                                      </Dropdown>
+                                                    </div>
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )}
+                                        </tbody>
+                                      </Table>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className={Styles.vanTabAddVanButtion}>
+                                  <button
+                                    onClick={() => {
+                                      enquiryShowPopup();
+                                    }}
+                                  >
+                                    <span>
+                                      <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 12 12"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                      >
+                                        <path
+                                          d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
+                                          fill="white"
+                                        />
+                                        <path
+                                          d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
+                                          fill="white"
+                                        />
+                                      </svg>
+                                    </span>
+                                    {t("ADD_CATEGORY")}
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </Tab.Pane>
+                      </Tab.Content>
+                    </Col>
+                  </Row>
+                </Tab.Container>
+
+                <VanPopup show={show} handleClose={handleClose} />
+                <HelperPopup
+                  helpershow={helpershow}
+                  helperClosePopup={helperClosePopup}
+                />
+                <FloorPopup
+                  floorshow={floorshow}
+                  floorClosePopup={floorClosePopup}
+                />
+                <PropertyPopup
+                  propertyshow={propertyshow}
+                  propertyClosePopup={propertyClosePopup}
+                />
+                <EnquiryPopup
+                  enquiryshow={enquiryshow}
+                  enquiryClosePopup={enquiryClosePopup}
+                />
+                <ColorPopup
+                  colorshow={colorshow}
+                  colorClosePopup={colorClosePopup}
+                />
+                <Alert
+                  alertShow={alertShow}
+                  alertHandleClose={alertHandleClose}
+                  alertHandleShow={alertHandleShow}
+                />
+              </div>
             </div>
           </div>
         </div>
+        <Footer />
       </div>
-      <Footer />
-    </div>
     </>
-
   );
 };
 

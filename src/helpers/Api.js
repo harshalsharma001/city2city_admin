@@ -80,11 +80,11 @@ class SwiftVanApi {
     //   return res;
     // }
 
-    static async categoryLists(authToken) {
-      let header = { "access-token": ` ${authToken}` };
-      let res = await this.request(`/category-list`, {}, "get", header);
-      return res;
-    }
+    // static async categoryLists(authToken) {
+    //   let header = { "access-token": ` ${authToken}` };
+    //   let res = await this.request(`/category-list`, {}, "get", header);
+    //   return res;
+    // }
 
  /* ------VEHICLE-TYPE-----*/
     static async vehicleTypeLists(authToken) {
@@ -99,6 +99,13 @@ class SwiftVanApi {
       let res = await this.request(`/master-data-list?ref_key=${id}`, {}, "get", header);
       return res;
     }
+
+     /* ------master-data-update-floor-----*/
+    //  static async masterDataLists(authToken,id) {
+    //   let header = { "access-token": ` ${authToken}` };
+    //   let res = await this.request(`/master-data/update-floor`, {}, "put", header);
+    //   return res;
+    // }
 
 
 }

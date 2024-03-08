@@ -1193,9 +1193,8 @@
 }
 
 .categoryMinSection .metadataTapLeft .nav-pills .nav-link span svg {
-  /* width: 27px;
-  height: 27px; */
   font-size: 28px;
+  margin-right: 10px;
 }
 
 .categoryMinSection .metadataTapLeft .nav-pills .nav-link.active span svg {
@@ -1503,7 +1502,7 @@
 .FloorSectionInner {
   width: 100%;
   overflow-y: scroll;
-  max-height: 50vh;
+  max-height: 70vh;
 }
 
 .FloorSectionInner::-webkit-scrollbar {
@@ -1526,7 +1525,7 @@
 .helperSectionInner {
   width: 100%;
   overflow-y: scroll;
-  max-height: 40vh;
+  max-height: 70vh;
 }
 
 .helperSectionInner::-webkit-scrollbar {

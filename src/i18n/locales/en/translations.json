@@ -216,7 +216,11 @@
     "ARE_YOU_SURE": "Are you sure you want to remove this document",
     "NO": "No",
     "YES": "Yes",
-    "SESSION_EXPIRED":"Session expired"
+    "SESSION_EXPIRED":"Session expired",
+
+    "EDIT_DROPDOWN":"Edit",
+    "DELETE_DROPDOWN":"Delete",
+    "VIEW_DROPDOWN":"View"
  
 
 
