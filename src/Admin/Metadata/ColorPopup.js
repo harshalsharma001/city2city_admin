@@ -15,11 +15,11 @@ const ColorPopup = ({ colorshow, colorClosePopup }) => {
 
   return (
     <>
-      <Modal show={colorshow} onHide={colorClosePopup}>
+      <Modal show={colorshow.show} onHide={colorClosePopup}>
         <div className="colorPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
-              <Modal.Title>{t("ADD_NEW_COLOR")}</Modal.Title>
+              <Modal.Title>{t("ADD_NEW_COLOR")} {colorshow.id}</Modal.Title>
               <span onClick={colorClosePopup}>
                 <svg
                   width="15"

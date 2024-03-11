@@ -17,7 +17,6 @@ const initialState = {
 export const userLogin = createAsyncThunk(  
   "user/userLogin",
   async (data, { rejectWithValue }) => {
-    // console.log("login credential ", data);
     try {
       const response = await SwiftVanApi.login(data);
       return response;
@@ -48,8 +47,7 @@ const userSlice = createSlice({
     builder.addCase(userLogin.fulfilled, (state, action) => {
       const response = action.payload;
       const responseErrorCode = response.data.code;
-      // console.log("response of login => ", response);
-
+     
       state.isLoading = false;
 
       if (response.code === STATUS_CODES.SUCCESS) {

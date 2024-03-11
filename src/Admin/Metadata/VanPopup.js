@@ -1,22 +1,182 @@
-import { useRef} from "react";
+import { useEffect, useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
 import FileImg from "../../Assests/Images/FileInput.png";
 import CameraImg from "../../Assests/Images/uploadCamera.png";
 import { useTranslation } from "react-i18next";
+import { Validation } from "../../Validation/Validation";
+import { Controller, useForm } from "react-hook-form";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
 
-function MetadataPopup({ show, handleClose }) {
+function MetadataPopup({
+  show,
+  handleClose,
+  setShow,
+  vehicleTypeList,
+  vanUpdateId,
+  isUpdate,
+}) {
   const { t } = useTranslation();
-  const fileInputRef = useRef(null);
-  const handleButtonClick = () => {
-    fileInputRef.current.click();
+  const dispatch = useDispatch();
+  const [timeInput, setTimeInput] = useState("");
+  const authToken = useSelector((state) => state.user.userToken);
+
+  const { register, handleSubmit, setValue, formState, reset,control } = useForm({
+    mode: "onChange",
+  });
+
+  useEffect(() => {
+    reset();
+    console.log('vanUpdateIdvanUpdateId',vanUpdateId)
+    if(Object.keys(vanUpdateId).length>0){
+      setPreviewImage(vanUpdateId.vehicle_image);
+      setValue("vehicleName", vanUpdateId.vehicle_name);
+      setValue("vehicleDescription", vanUpdateId.vehicle_description);
+      setValue("minimumTime", vanUpdateId.time);
+      setTimeInput(vanUpdateId.time);
+    }else{
+      setPreviewImage('');
+      setValue("vehicleName", "");
+      setValue("vehicleDescription","");
+      setValue("minimumTime", "");
+      setTimeInput("");
+    }
+  }, [vanUpdateId]);
+  
+  useEffect(() => {
+    reset();
+    
+  }, []);
+  
+
+  const [previewImage, setPreviewImage] = useState(null);
+  const [showPreview, setShowPreview] = useState("");
+
+    // function for apply validation in image field
+    const validateImage = () => {
+      if (!previewImage) {
+        return `${t("IMA_IS_REQUIRED")}`;
+      }
+      return true;
+    };
+
+  //----- image upload-----
+  function handleFileSelection(e) {
+    const selectedFile = e.target.files[0];
+    setShowPreview(selectedFile);
+
+    if (e.target.files.length !== 0) {
+      setPreviewImage(URL.createObjectURL(e.target.files[0]));
+      setShowPreview(e.target.files[0]);
+    }
+  }
+  const VanhHandleClose = () => {
+    setPreviewImage("");
+    setShowPreview("");
   };
 
- 
+  const clearData = () => {
+    setPreviewImage("");
+    setValue("vehicleName", "");
+    setValue("vehicleDescription", "");
+    setTimeInput("");
+  };
 
-  const handleFileSelection = (event) => {
-    // const selectedFile = event.target.files[0]
+  const onSubmit = (data) => {
+    {
+      isUpdate === true ? updateApi(data) : createApi(data);
+    }
+  };
+
+  const updateApi = (data) => {
+    const trimmedVehicleName =
+      data && data.vehicleName && data.vehicleName.trim();
+    const trimmedVehicleDescription =
+      data && data.vehicleDescription && data.vehicleDescription.trim();
+
+    var PostData = new FormData();
+    PostData.append("vehicle_id", vanUpdateId.id ? vanUpdateId.id : "");
+    PostData.append("vehicle_name", trimmedVehicleName);
+    PostData.append("vehicle_description", trimmedVehicleDescription);
+    PostData.append("vehicle_image", showPreview);
+    PostData.append("time", Number(timeInput));
+    let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("UPDATE_VEHICALE_SUCCESSFULLY"), "success");
+        setShow(false);
+        vehicleTypeList();
+        reset();
+        clearData();
+      } else if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+
+  const createApi = (data) => {
+    const trimmedVehicleName =
+      data && data.vehicleName && data.vehicleName.trim();
+    const trimmedVehicleDescription =
+      data && data.vehicleDescription && data.vehicleDescription.trim();
+
+    var PostData = new FormData();
+    PostData.append("vehicle_id", vanUpdateId.id ? vanUpdateId.id : "");
+    PostData.append("vehicle_name", trimmedVehicleName);
+    PostData.append("vehicle_description", trimmedVehicleDescription);
+    PostData.append("vehicle_image", showPreview);
+    PostData.append("time", Number(timeInput));
+    let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("CREATE_VEHICALE_SUCCESSFULLY"), "success");
+        setShow(false);
+        vehicleTypeList();
+        reset();
+        clearData();
+      } else if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
   };
 
   return (
@@ -45,79 +205,161 @@ function MetadataPopup({ show, handleClose }) {
           </Modal.Header>
 
           <Modal.Body>
-            <div className={Styles.addVanUploadBtn}>
-              <h1>{t("IMAGE")}</h1>
-              <div className={Styles.vanUploadBtnInner}>
-                <div className={Styles.vanUploadImgIcon}>
-                  <label htmlFor="fileInput">
-                    <img
-                      src={FileImg}
-                      width="50px"
-                      height="50px"
-                      alt="File Icon"
-                      style={{ cursor: "pointer" }}
-                    />
-                  </label>
-                  <input
-                    type="file"
-                    id="fileInput"
-                    style={{ display: "none" }}
-                    onChange={handleFileSelection}
-                  />
-                </div>
-                <p>{t("UPLOAD_VAN_IMAGE")}</p>
-                <div>
-                  {/* Hidden file input element */}
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    style={{ display: "none" }}
-                    onChange={handleFileSelection}
-                  />
-                  {/* Button to trigger file dialog */}
-                  <button type="button" onClick={handleButtonClick}>
-                    <img src={CameraImg} alt="Camera" />
-                    {t("UPLOAD")}
-                  </button>
-                </div>
-              </div>
-            </div>
+            <form onSubmit={handleSubmit(onSubmit)}>
+              <div className={Styles.addVanUploadBtn}>
+                <h1>{t("IMAGE")}</h1>
 
-            <Form>
+                <div className={Styles.vanUploadBtnInner}>
+                  {previewImage && (
+                    <div className={Styles.addVanPreviewImg}>
+                      <span
+                        className={Styles.previewImageCrossIcon}
+                        onClick={VanhHandleClose}
+                      >
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 15 15"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
+                            stroke="white"
+                            strokeWidth="3.9"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  )}
+
+                  <div className={Styles.vanUploadInnerText}>
+                    {previewImage ? (
+                      <div className={Styles.vanUploadImg}>
+                        <img src={previewImage} />
+                      </div>
+                    ) : (
+                      <>
+                        <div className={Styles.vanUploadImgIcon}>
+                          <img
+                            src={FileImg}
+                            width="50px"
+                            height="50px"
+                            alt="File Icon"
+                            style={{ cursor: "pointer" }}
+                          />
+                        </div>
+                        <p>{t("UPLOAD_VAN_IMAGE")}</p>
+                        
+                      </>
+                    )}
+                    <div>
+                    
+                      <Controller
+                        control={control}
+                        
+                        name="vehicleImage"
+                        render={({ field }) => (
+                          
+                          <input
+                        id="file"
+                        type="file"
+                        style={{ display: "none" }}
+                        accept="image/*"
+                        onChange={(e) => {
+                          handleFileSelection(e);
+                        }}
+                      />
+                        )}
+                        rules={{ validate: validateImage }}
+                      />
+                      <div className={Styles.uploadBtnMain}>
+                        <button type="button">
+                          <label htmlFor="file">
+                            <img src={CameraImg} alt="Camera" />
+                            {t("UPLOAD")}
+                          </label>
+                        </button>
+                      </div>
+                
+                    </div>
+                  </div>
+                 
+                </div>
+              {formState.errors.vehicleImage && (
+                      <p style={{ color: "red" }}>
+                        {t(formState.errors.vehicleImage.message)}
+                      </p>
+                    )}
+              </div>
+
               <Row>
                 <Col lg={12}>
                   <Form.Group className="popupInput">
                     <Form.Label>{t("VAN_NAME")}</Form.Label>
                     <Form.Control
                       type="text"
+                      name="vehicleName"
+                      {...register("vehicleName", Validation.vehicleName)}
+                      onChange={(e) => {
+                        setValue("vehicleName", e.target.value, {
+                          shouldValidate: true,
+                        });
+                      }}
                       placeholder={`${t("ENTER_VEHICLE_NAME")}`}
                       autoComplete="off"
                     />
-                    <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
+                    {formState.errors.vehicleName && (
+                      <p style={{ color: "red" }}>
+                        {t(formState.errors.vehicleName.message)}
+                      </p>
+                    )}
                   </Form.Group>
                 </Col>
                 <Col lg={12}>
-                <Form.Group className="CreateInput">
+                  <Form.Group className="CreateInput">
                     <Form.Label>{t("MINIMUM_TIME")}</Form.Label>
                     <div style={{ display: "flex", position: "relative" }}>
                       <div style={{ width: "100%" }}>
-                        <Form.Control 
-                        // type="number" 
-                        
-          
-            placeholder={`${t("MINIMUM_TIME_INPUT")}`}
-        
-            
-            />
-          
+                        <Form.Control
+                          type="number"
+                          name="minimumTime"
+                          placeholder={`${t("MINIMUM_TIME_INPUT")}`}
+                          value={timeInput}
+                          {...register("minimumTime", Validation.minimumTime)}
+                          onChange={(e) => {
+                            setValue("minimumTime", e.target.value, {
+                              shouldValidate: true,
+                            });
+
+                            const inputValue = e.target.value;
+                            if (
+                              inputValue === "" ||
+                              (/^\d+$/.test(inputValue) &&
+                                inputValue >= 1 &&
+                                inputValue <= 600)
+                            ) {
+                              setTimeInput(inputValue);
+                            }
+                          }}
+                          min={1}
+                          max={600}
+                        />
+                        {formState.errors.minimumTime && (
+                          <p style={{ color: "red" }}>
+                            {t(formState.errors.minimumTime.message)}
+                          </p>
+                        )}
                       </div>
 
                       <div className={Styles.CategoryDevider}></div>
-                      <div
-                        className={Styles.SelectDuration}
-                      >
-                        <div className={Styles.SelectDurationInner}>{t("MIN")}<p></p> </div>
-                 
+                      <div className={Styles.SelectDuration}>
+                        <div className={Styles.SelectDurationInner}>
+                          {t("MIN")}
+                          <p></p>{" "}
+                        </div>
                       </div>
                     </div>
                   </Form.Group>
@@ -129,10 +371,24 @@ function MetadataPopup({ show, handleClose }) {
                     <Form.Control
                       as="textarea"
                       rows={4}
+                      name="vehicleDescription"
                       placeholder={`${t("ENTER_DESCRIPTION")}`}
                       autoComplete="off"
+                      {...register(
+                        "vehicleDescription",
+                        Validation.vehicleDescription
+                      )}
+                      onChange={(e) => {
+                        setValue("vehicleDescription", e.target.value, {
+                          shouldValidate: true,
+                        });
+                      }}
                     />
-                    <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
+                    {formState.errors.vehicleDescription && (
+                      <p style={{ color: "red" }}>
+                        {t(formState.errors.vehicleDescription.message)}
+                      </p>
+                    )}
                   </Form.Group>
                 </Col>
               </Row>
@@ -140,7 +396,7 @@ function MetadataPopup({ show, handleClose }) {
               <div className={Styles.AddVanBtn}>
                 <button type="submit">{t("ADD_VAN")}</button>
               </div>
-            </Form>
+            </form>
           </Modal.Body>
         </div>
       </Modal>

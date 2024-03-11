@@ -3,9 +3,20 @@ import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
 import { useTranslation } from "react-i18next";
+import { useForm } from "react-hook-form";
+import { Validation } from "../../Validation/Validation";
 
 const PropertyPopup = ({propertyshow,propertyClosePopup}) => {
   const { t } = useTranslation();
+  const { register, handleSubmit, setValue, formState } = useForm({
+    mode: "onChange",
+  });
+
+  const onSubmit = (data) => {
+     
+      
+  }
+
   return (
     <>
     <Modal show={propertyshow} onHide={propertyClosePopup}>  
@@ -33,7 +44,7 @@ const PropertyPopup = ({propertyshow,propertyClosePopup}) => {
         </Modal.Header>
 
         <Modal.Body>
-          <Form>
+          <Form   onSubmit={handleSubmit(onSubmit)}>
             <Row>
               <Col lg={12}>
                 <Form.Group className="popupInput">
@@ -42,8 +53,23 @@ const PropertyPopup = ({propertyshow,propertyClosePopup}) => {
                     type="text"
                     placeholder={t("ENTER_PROPERTY_TYPE")}
                     autoComplete="off"
+                    {...register("PropertyTypes", Validation.PropertyTypes)}
+                      onChange={(e) => {
+                        setValue(
+                          "PropertyTypes",
+                          e.target.value.replace(/\s/g, ""),
+                          {
+                            shouldValidate: true,
+                          }
+                        );
+                      }}
                   />
-                  <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
+                  {formState.errors.PropertyTypes && (
+                      <p style={{ color: "red", mb: 1 }}>
+                        {t(formState.errors.PropertyTypes.message)}
+                      </p>
+                    )}
+             
                 </Form.Group>
               </Col>        
             </Row>

@@ -4,8 +4,10 @@ import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
 import { useTranslation } from "react-i18next";
 
-const FloorPopup = ({ floorshow, floorClosePopup }) => {
+const FloorPopup = ({ floorshow, floorClosePopup , floorUpdate }) => {
   const { t } = useTranslation();
+
+  
 
   return (
     <>
@@ -14,7 +16,7 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
           <div className="helperPopupMain">
             <div className="addVanPopupMain">
               <Modal.Header>
-                <Modal.Title>{t("ADD_FlOOR")}</Modal.Title>
+                <Modal.Title>{t("ADD_FlOOR")} {floorUpdate.id}</Modal.Title>
                 <span onClick={floorClosePopup}>
                   <svg
                     width="15"
@@ -44,7 +46,7 @@ const FloorPopup = ({ floorshow, floorClosePopup }) => {
                           type="text"
                           placeholder={`${t("ENTER_FLOOR_NAME")}`}
                           autoComplete="off"
-                          disabled
+                
                         />
                         <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
                       </Form.Group>
