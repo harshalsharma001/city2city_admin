@@ -1,17 +1,22 @@
-import React from 'react'
-import Sidebar from "../Sidebar/Sidebar"
+import React from "react";
+import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import { useTranslation } from "react-i18next";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
-import { Col, Row } from "react-bootstrap";
-import Styles from '../Jobs/jobs.module.css';
+import { Col, NavLink, Row } from "react-bootstrap";
+import Styles from "../Jobs/jobs.module.css";
 import { dashboardTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
+import { useNavigate } from "react-router-dom";
+import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const Jobs = () => {
   const { t } = useTranslation();
+
+  const navigate = useNavigate();
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">
@@ -25,7 +30,6 @@ const Jobs = () => {
 
           <div className="adminPageInner_heading">
             <div className="jobsMainSection">
-
               {/*---search-section---*/}
               <div className="topSearchSection">
                 <div className="topSearchSectionInner">
@@ -41,9 +45,8 @@ const Jobs = () => {
                 </div>
               </div>
 
-
-               {/* ---userDetail---dropdown-dateall */}
-               <div className="UserDetailDropMenu">
+              {/* ---userDetail---dropdown-dateall */}
+              <div className="UserDetailDropMenu">
                 <Row xs={1} sm={2} md={2} lg={3} xl={5}>
                   <Col className="mb-3">
                     <Form.Label>{t("DATE")}</Form.Label>
@@ -108,100 +111,162 @@ const Jobs = () => {
                 </Row>
               </div>
 
-
-               {/* table */}
-            <div className="tableMainSection">
-              <div className="tableMainInner">
-                <div className="DashboardTableInner">
-                  <Table className="tabledashboard" striped responsive="md">
-                    <thead>
-                      <tr className="align-middle">
-                        <th
-                          className="tableThBg tablethleft dashboardTdSource"
-                          style={{ minWidth: "300px" }}
-                        >
-                          {t("SOURCE_LOCATION")}
-                        </th>
-                        <th
-                          className="tableThBg dashboardTdSource"
-                          style={{ minWidth: "300px" }}
-                        >
-                          {t("DESTINATION_LOCATION")}
-                        </th>
-                        <th className="tableThBg" style={{ minWidth: "180px" }}>
-                          {t("CUSTOMER")}
-                        </th>
-                        <th className="tableThBg" style={{ minWidth: "150px" }}>
-                          {t("DRIVER")}
-                        </th>
-                        <th className="tableThBg" style={{ minWidth: "100px" }}>
-                          {t("DATE")}
-                        </th>
-                        <th className="tableThBg" style={{ minWidth: "100px" }}>
-                          {t("PAYMENT_STATUS")}
-                        </th>
-                        <th
-                          className="tableThBg text-center"
-                          style={{ minWidth: "100px" }}
-                        >
-                          {t("STOPS")}
-                        </th>
-                        <th className="tableThBg" style={{ minWidth: "150px" }}>
-                          {t("STATUS")}
-                        </th>
-                        <th className="tableThBg" style={{ minWidth: "250px" }}>
-                          {t("CATEGORYTABLE")}
-                        </th>
-                        <th className="tableThBg" style={{ minWidth: "150px" }}>
-                          {t("AMOUNT")}
-                        </th>
-                        <th className="tableThBg tablethRight">
-                          {t("ACTION")}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {dashboardTable.map((item, index) => {
-                        return (
-                          <tr className="tableDashtd align-middle" key={index}>
-                            <td className="dashboardTdSource">
-                              {item.SourceLocation}
-                            </td>
-                            <td className="dashboardTdSource">
-                              {item.DestinationLocation}
-                            </td>
-                            <td className={Styles.tableDr}>{item.Customer}</td>
-                            <td className={Styles.tableDr}>{item.Driver}</td>
-                            <td
-                              className={Styles.tableDate}
-                              style={{ Color: "#000000" }}
+              {/* table */}
+              <div className="tableMainSection">
+                <div className="tableMainInner">
+                  <div className="tableBootomScroll">
+                    <div className="DashboardTableInner">
+                      <Table className="tabledashboard" striped responsive="md">
+                        <thead>
+                          <tr className="align-middle">
+                            <th
+                              className="tableThBg tablethleft dashboardTdSource leftsidepadding"
+                              style={{ minWidth: "300px" }}
                             >
-                              {item.Date}
-                            </td>
-                            <td style={{ color: item.Color }}>
-                              {item.PaymentStatus}
-                            </td>
-                            <td className="tableTdStops text-center">
-                              {item.Stops}
-                            </td>
-                            <td
-                              style={{ color: item.StatusColor }}
-                              className={Styles.tableStatus}
+                              {t("SOURCE_LOCATION")}
+                            </th>
+                            <th
+                              className="tableThBg dashboardTdSource"
+                              style={{ minWidth: "300px" }}
                             >
-                              {item.Status}
-                            </td>
-                            <td className={Styles.tableCategory}>
-                              {item.Category}
-                            </td>
-                            <td className={Styles.tableAmount}>
-                              {item.Amount}
-                            </td>
-                            <td className="text-center">{item.Action}</td>
+                              {t("DESTINATION_LOCATION")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "180px" }}
+                            >
+                              {t("CUSTOMER")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "150px" }}
+                            >
+                              {t("DRIVER")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "100px" }}
+                            >
+                              {t("DATE")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "100px" }}
+                            >
+                              {t("PAYMENT_STATUS")}
+                            </th>
+                            <th
+                              className="tableThBg text-center"
+                              style={{ minWidth: "100px" }}
+                            >
+                              {t("STOPS")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "150px" }}
+                            >
+                              {t("STATUS")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "250px" }}
+                            >
+                              {t("CATEGORYTABLE")}
+                            </th>
+                            <th
+                              className="tableThBg"
+                              style={{ minWidth: "150px" }}
+                            >
+                              {t("AMOUNT")}
+                            </th>
+                            <th className="tableThBg tablethRight rightsidepadding">
+                              {t("ACTION")}
+                            </th>
                           </tr>
-                        );
-                      })}
-                    </tbody>
-                  </Table>
+                        </thead>
+                        <tbody>
+                          {dashboardTable.map((item, index) => {
+                            return (
+                              <tr
+                                className="tableDashtd align-middle"
+                                key={index}
+                              >
+                                <td className="dashboardTdSource leftsidepadding">
+                                  {item.SourceLocation}
+                                </td>
+                                <td className="dashboardTdSource">
+                                  {item.DestinationLocation}
+                                </td>
+                                <td className={Styles.tableDr}>
+                                  {item.Customer}
+                                </td>
+                                <td className={Styles.tableDr}>
+                                  {item.Driver}
+                                </td>
+                                <td
+                                  className={Styles.tableDate}
+                                  style={{ Color: "#000000" }}
+                                >
+                                  {item.Date}
+                                </td>
+                                <td style={{ color: item.Color }}>
+                                  {item.PaymentStatus}
+                                </td>
+                                <td className="tableTdStops text-center">
+                                  {item.Stops}
+                                </td>
+                                <td
+                                  style={{
+                                    color: item.StatusColor,
+                                    cursor: "pointer",
+                                  }}
+                                  className={Styles.tableStatus}
+                                 
+                                >
+                                  {item.Status}
+                                </td>
+                                <td className={Styles.tableCategory}>
+                                  {item.Category}
+                                </td>
+                                <td className={Styles.tableAmount}>
+                                  {item.Amount}
+                                </td>
+                                <td className="text-center rightsidepadding">
+                                  <div className="TableDropdown">
+                                    <Dropdown>
+                                      <Dropdown.Toggle id="dropdown-basic">
+                                        <div className={Styles.dote}>
+                                          <ul>
+                                            <li></li>
+                                            <li></li>
+                                            <li></li>
+                                          </ul>
+                                        </div>
+                                      </Dropdown.Toggle>
+
+                                      <Dropdown.Menu>
+                                        <Dropdown.Item href="#/action-1">
+                                          Edit
+                                        </Dropdown.Item>
+                                        <Dropdown.Item href="#/action-2">
+                                          Delete
+                                        </Dropdown.Item>
+                                        <Dropdown.Item href="#/view"  onClick={() => {
+                                    navigate("/jobs/job-details");
+                                  }}>
+                                          View
+                                        </Dropdown.Item>
+                                      </Dropdown.Menu>
+                                    </Dropdown>
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </Table>
+                    </div>
+                  </div>
 
                   {/* pagination */}
                   <div className="tablePaginationDash">
@@ -251,14 +316,12 @@ const Jobs = () => {
                 </div>
               </div>
             </div>
-
-              
-            </div>
           </div>
         </div>
       </div>
+      <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default Jobs
+export default Jobs;

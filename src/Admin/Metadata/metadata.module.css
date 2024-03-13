@@ -1,12 +1,13 @@
 .MetaDatVanTableInner {
-  margin-bottom: 75px;
+  margin-bottom: 70px;
+
 }
 .vanTabAddVanButtion {
   display: flex;
   justify-content: end;
   align-items: end;
   margin-bottom: 15px;
-  padding: 0px 10px;
+  padding: 10px 10px;
 }
 .vanTabAddVanButtion button {
   display: flex;
@@ -18,11 +19,33 @@
   background-color: #0f7dff;
   gap: 10px;
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   color: #ffffff;
 }
 
+
+/* ---floor--- */
+.floorTable{
+  font-family: Inter;
+font-size: 15px;
+font-weight: 500;
+
+}
+
+
+
+.floorTable button{
+border: 0.5px solid #0f7dff54;
+border-radius: 4px;
+font-family: Inter;
+font-size: 13px;
+font-weight: 500;
+color: #0f7dff;
+padding: 6px 18px;
+background: #0F7DFF21;
+
+}
 /* helper */
 
 .helperMainSection {
@@ -35,12 +58,13 @@
 }
 
 .helperTop {
+
   border-bottom: 0.3px solid #d3d3d3;
 }
 
 .helperTop h1 {
   font-family: Inter;
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 600;
   color: #333333;
   padding: 15px 15px;
@@ -52,14 +76,15 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  padding: 10px 15px;
+padding-right: 15px;
   border: 0.3px solid #d3d3d3;
   border-top: none;
 }
 
 .helperTableRowt h2 {
   font-family: Inter;
-  font-size: 20px;
+  font-size: 15px;
+  padding: 15px 15px;
   font-weight: 500;
   color: #202020;
   margin-bottom: 0px;
@@ -69,16 +94,12 @@
   border: 0.5px solid #0f7dff54;
   border-radius: 4px;
   font-family: Inter;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
   color: #0f7dff;
   padding: 6px 18px;
-  background: linear-gradient(
-      0deg,
-      rgba(15, 125, 255, 0.33),
-      rgba(15, 125, 255, 0.33)
-    ),
-    linear-gradient(0deg, rgba(15, 125, 255, 0.13), rgba(15, 125, 255, 0.13));
+  background: #0F7DFF21;
+ 
 }
 
 .AddVanBtn button {
@@ -87,7 +108,7 @@
   background: #0f7dff;
   border-radius: 4px;
   font-family: Inter;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
   color: #ffffff;
   border: none;
@@ -141,19 +162,141 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap:10px;
+  gap: 10px;
   border: none;
   padding: 6px 20px;
 }
-.vanUploadBtnInner button  img{
-  width: 18px ;
+.vanUploadBtnInner button img {
+  width: 18px;
   height: 18px;
 }
 
+/* ----color--- */
+.colorPopupMian {
+  display: flex;
+  justify-content: center;
+}
+.colorPopupInner {
+  width: 70%;
+}
+
+.SelectedColorPreview {
+  border-radius: 12px;
+  height: 60px;
+  margin-bottom: 30px;
+  border: 1px solid #ece6e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+.selectedColorBox {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.dote{
+  text-align: start;
+}
+.dote ul {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 3px;
+  padding: 0px;
+  cursor: pointer;
+  margin-bottom: 0px;
+
+}
+.dote ul li{
+  list-style: none;
+  width: 3.11px ;
+  height: 3.11px;
+  border-radius: 50%;
+  background-color: 
+  #333333;
+}
+
+.Minimum_time{
+  font-family: Inter;
+font-size: 13px;
+font-weight: 600;
+color: #202020;
+
+}
+
+/* ----van- */
+.CategoryDevider {
+  background: #333333;
+  width: 1px;
+  height: 25px;
+  position: absolute;
+  right: 76px;
+  top: 12px;
+  z-index: 999;
+}
+.SelectDuration {
+  position: absolute;
+  width:45px;
+  height: 41px;
+  border: 0px;
+  right: 25px;
+  top: 4px;
+  font-family: Inter;
+font-size: 14px;
+font-weight: 500;
+color: #333333;
+display: flex;
+align-items: center;
+padding: 0px 7px;
+}
+
+.SelectDurationInner{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.SelectDurationInner p{
+  margin-bottom: 0px;
+}
+
 @media (max-width: 425px) {
-  .vanUploadBtnInner{
+  .vanUploadBtnInner {
     width: 100%;
-
   }
-
+  .MetaDatVanTableInner {
+    margin-bottom: 0px;
+  }
+  
+  .helperTableRowt h2 {
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 500;
+    color: #202020;
+    margin-bottom: 0px;
+  }
+  
+  .helperTableRowt button {
+    border: 0.5px solid #0f7dff54;
+    border-radius: 4px;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 500;
+    color: #0f7dff;
+    padding: 6px 18px;
+    background: linear-gradient(
+        0deg,
+        rgba(15, 125, 255, 0.33),
+        rgba(15, 125, 255, 0.33)
+      ),
+      linear-gradient(0deg, rgba(15, 125, 255, 0.13), rgba(15, 125, 255, 0.13));
+  }
 }

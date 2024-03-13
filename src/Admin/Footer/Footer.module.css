@@ -16,4 +16,16 @@
     text-align: center;
   }
 
-  
+
+
+@media (max-width: 775px) {
+  .copyrightSection p {
+    font-size: 14px;
+}
+}
+
+@media (max-width: 375px) {
+  .copyrightSection p {
+    font-size: 12px;
+}
+}

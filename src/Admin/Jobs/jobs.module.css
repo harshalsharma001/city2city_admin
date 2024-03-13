@@ -1,40 +1,497 @@
-.userDetailsDate{
-    height: 45px;
-    font-family: "Inter";
-    font-size: 13px;
-    font-weight: 400;
-    background-size: auto;
-    border-radius: 4px;
-    color: #757575;
-    background-repeat: no-repeat;
-    background-position: 90%;
-    /* background-image: url(../../Assests/Images/uiw_date.png); */
-    border: 0.8px solid #d0d0d0;
-    z-index: 1;
+.userDetailsDate {
+  height: 45px;
+  font-family: "Inter";
+  font-size: 13px;
+  font-weight: 400;
+  background-size: auto;
+  border-radius: 4px;
+  color: #757575;
+  background-repeat: no-repeat;
+  background-position: 90%;
+  /* background-image: url(../../Assests/Images/uiw_date.png); */
+  border: 0.8px solid #d0d0d0;
+  z-index: 1;
 }
 .tableDate {
-    color: #000000 !important;
-    font-family: Inter;
-    font-size: 14px;
-    font-weight: 500;
+  color: #000000 !important;
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tableCategory {
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+  color: #202020;
+}
+
+.tableAmount {
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 600;
+  color: #202020;
+}
+
+.tableStatus {
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ----jobDetails---- */
+
+.statusText span {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-right: 10px;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  color: #555555;
+  margin-bottom: 10px;
+}
+
+.statusText span p {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 0px;
+  color: #df7411;
+}
+
+.pickupOrderStatus {
+  padding: 25px;
+  background-color: white;
+  border: 1px solid #dadada;
+  box-shadow: 0px 1px 4px 0px #00000014;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+.furnitureMain {
+  background-color: white;
+  border: 1px solid #dadada;
+  box-shadow: 0px 1px 4px 0px #00000014;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.furnitureinnerTopText h1 {
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333333;
+  padding: 15px;
+  margin-bottom: 0px;
+}
+.jobDetailsline {
+  background: #333333;
+  width: 100%;
+  height: 1px;
+  margin: 15px 0px;
+}
+.paymentStatus {
+  padding: 0px 15px 15px 15px;
+}
+
+.helpertabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px;
+  border: 0.3px solid #e9e9e9;
+  box-shadow: 0px 0px 2px 0px #00000026;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+.helpertabs h1 {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+  margin-bottom: 0px;
+}
+.helpertabs p {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0094f6;
+  margin-bottom: 0px;
+}
+
+.helperRight {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 4px 15px 0px 15px;
+  border: 0.3px solid #e9e9e9;
+  box-shadow: 0px 0px 2px 0px #00000026;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.helperRight h1 {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #202020;
+  margin-bottom: 4px;
+}
+
+.helperRight span {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0094f6;
+  margin-bottom: 0px;
+  text-align: end;
+}
+.helperRight span p {
+  margin-bottom: 4px;
+}
+
+.customerInfo {
+  padding: 15px 15px 0px 15px;
+  border: 0.3px solid #e9e9e9;
+  box-shadow: 0px 0px 2px 0px #00000026;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+.customerInfo h1 {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+.customerInfoInner {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.customerInfoInner span {
+  width: 35px;
+  height: 35px;
+  border-radius: 100%;
+  border: 1px solid #0f7dff80;
+  margin-right: 15px;
+  margin-bottom: 15px;
+}
+.customerInfoInner span img {
+  width: 33px;
+  height: 33px;
+  margin-bottom: 15px;
+}
+.customerText h1 {
+  margin-bottom: 0px;
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 600;
+  color: #202020;
+  margin-bottom: 5px;
+}
+.customerText p {
+  font-family: Inter;
+  font-size: 11px;
+  font-weight: 400;
+  color: #626262;
+  margin-bottom: 0px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.paymentAmount .helpertabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px;
+  border: 0.3px solid #e9e9e9;
+  box-shadow: 0px 0px 2px 0px #00000026;
+  border-radius: 0px;
+  margin-bottom: 0px;
+}
+.paymentAmount .helpertabs h1 {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 0px;
+}
+.paymentAmount .helpertabs p {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 0px;
+  color: #333333;
+}
+
+.statusTextMain .statusText span {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-right: 10px;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  color: #202020;
+  margin-bottom: 5px;
+  margin-top: 20px;
+}
+
+.statusTextMain .statusText span p {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 0px;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fd9700;
+}
+.releasePaymentBtn {
+  padding: 25px 0px;
+  width: 100%;
+}
+
+.releasePaymentBtn button {
+  border: 2px solid #0f7dff;
+  border-radius: 8px;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f7dff;
+  padding: 10px 50px;
+}
+
+/* ----- */
+.MapMainSection {
+  border: 1px solid #dadada;
+  box-shadow: 0px 1px 4px 0px #00000014;
+  border-radius: 8px;
+  background-color: white;
+  margin-bottom: 20px;
+}
+
+.MapMainSectionInner {
+  padding: 15px;
+}
+
+.MapImg {
+  border-radius: 8px;
+  width: 100%;
+  height: 230px;
+  z-index: 99999;
+}
+
+.locationMainDiv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sourseLocation {
+  border: 1px solid #e4e4e4;
+  border-radius: 4px;
+  background-color: #e4e4e4;
+  padding: 15px 10px;
+  margin-bottom: 15px;
+}
+
+.sourseLocation p {
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+  color: #626262;
+  margin-bottom: 5px;
+}
+.sourseLocation h1 {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+  color: #202020;
+  margin-bottom: 10px;
+}
+.floorDetails span {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 500;
+  color: #626262;
+  margin-bottom: 0px;
+}
+.floorDetails span p {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 0px;
+  color: #0f7dff;
+  margin-right: 10px;
+  border-right: 1.8px solid #555555;
+  padding-right: 8px;
+}
+
+.liftAvailableLine {
+  border-right: 1.8px solid transparent !important;
+  color: #ff735c !important;
+}
+.stopsBootom {
+  border-top: 1px solid #d9d9d9;
+}
+
+.stopsBootom h1 {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.stopsBootom p {
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555555;
+  margin-bottom: 0px;
+}
+.stopsBootomInner {
+  padding: 15px;
+}
+
+.stopsBootomLine::after {
+  content: "";
+  display: block;
+  width: 70px;
+  margin-top: 4px;
+  padding-top: 1px;
+  border-bottom: 1px solid transparent;
+  background-color: #0094f6;
+}
+
+.SelectVan {
+  background-color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0.3px solid #e9e9e9;
+  box-shadow: 0px 0px 2px 0px #00000026;
+  border-radius: 5px;
+  padding: 12px 15px;
+  flex-wrap: wrap;
+}
+.SelectVanInner h1 {
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 600;
+  color: #202020;
+  margin-bottom: 10px;
+}
+.SelectVanInner p {
+  font-family: Inter;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4770eb;
+  margin-bottom: 0px;
+}
+.SelectVan span {
+  width: 90px;
+  height: 60px;
+}
+.SelectVan span img {
+  width: 90px;
+  height: 60px;
+}
+
+/* ---locationProgressBar-- */
+.pickupOrderStatusInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.statusInnerPickup {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.statusInnerPickup span {
+  width: 60px;
+  height: 60px;
+  border-radius: 100%;
+  margin-right: 20px;
+  margin-bottom: 10px;
+}
+
+.statusInnerPickup h1 {
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+  margin-bottom: 4px;
+}
+
+.statusInnerPickup p {
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 400;
+  color: #626262;
+  margin-bottom: 10px;
+}
+.statusPickupLeft{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-right: 10px;
+}
+
+/* ------ */
+.dote{
+  text-align: start;
+}
+.dote ul {
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 3px;
+  padding: 0px;
+  cursor: pointer;
+  margin-bottom: 0px;
+
+}
+.dote ul li{
+  list-style: none;
+  width: 3.11px ;
+  height: 3.11px;
+  border-radius: 100%;
+  background-color: 
+  #333333;
+}
+
+@media (max-width: 375px) {
+  .statusText span {
+    font-size: 16px;
   }
-  
-  .tableCategory {
-    font-family: Inter;
-    font-size: 15px;
-    font-weight: 500;
-    color: #202020;
+  .furnitureinnerTopText h1 {
+    font-size: 16px;
   }
-  
-  .tableAmount {
-    font-family: Inter;
-    font-size: 15px;
-    font-weight: 600;
-    color: #202020;
+  .helperRight span {
+    text-align: start;
   }
-  
-  .tableStatus {
-    font-family: Inter;
-    font-size: 15px;
-    font-weight: 500;
+  .statusTextMain .statusText span {
+    font-size: 16px;
   }
+
+  .statusTextMain .statusText span p {
+    font-size: 16px;
+  }
+
+  .releasePaymentBtn button {
+    padding: 10px 30px;
+  }
+}

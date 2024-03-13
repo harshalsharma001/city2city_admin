@@ -7,10 +7,11 @@ import Form from "react-bootstrap/Form";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import { dashboardTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
-import { NavLink } from "react-router-dom";
 import { Col, Row } from "react-bootstrap";
 import Styles from "../User/UserDetails.module.css";
 import { useNavigate } from "react-router-dom";
+import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
 
 const UserDetails = () => {
   const { t } = useTranslation();
@@ -58,10 +59,10 @@ const UserDetails = () => {
                         width="58"
                         height="58"
                         filterUnits="userSpaceOnUse"
-                        color-interpolation-filters="sRGB"
+                        colorInterpolationFilters="sRGB"
                       >
                         <feFlood
-                          flood-opacity="0"
+                          floodOpacity="0"
                           result="BackgroundImageFix"
                         />
                         <feColorMatrix
@@ -189,12 +190,13 @@ const UserDetails = () => {
               {/* table */}
               <div className="tableMainSection">
                 <div className="tableMainInner">
+                <div className="tableBootomScroll">
                   <div className="userDetailsTable">
                     <Table className="tabledashboard" striped responsive="md">
                       <thead>
                         <tr className="align-middle">
                           <th
-                            className="tableThBg tablethleft dashboardTdSource"
+                            className="tableThBg tablethleft dashboardTdSource leftsidepadding"
                             style={{ minWidth: "300px" }}
                           >
                             {t("SOURCE_LOCATION")}
@@ -205,12 +207,7 @@ const UserDetails = () => {
                           >
                             {t("DESTINATION_LOCATION")}
                           </th>
-                          <th
-                            className="tableThBg"
-                            style={{ minWidth: "180px" }}
-                          >
-                            {t("CUSTOMER")}
-                          </th>
+                         
                           <th
                             className="tableThBg"
                             style={{ minWidth: "150px" }}
@@ -247,7 +244,7 @@ const UserDetails = () => {
                           >
                             {t("AMOUNT")}
                           </th>
-                          <th className="tableThBg tablethRight">
+                          <th className="tableThBg tablethRight rightsidepadding">
                             {t("ACTION")}
                           </th>
                         </tr>
@@ -259,15 +256,13 @@ const UserDetails = () => {
                               className="tableDashtd align-middle"
                               key={index}
                             >
-                              <td className="dashboardTdSource">
+                              <td className="dashboardTdSource leftsidepadding">
                                 {item.SourceLocation}
                               </td>
                               <td className="dashboardTdSource">
                                 {item.DestinationLocation}
                               </td>
-                              <td className={Styles.tableDr}>
-                                {item.Customer}
-                              </td>
+                             
                               <td className={Styles.tableDr}>{item.Driver}</td>
                               <td
                                 className={Styles.tableDate}
@@ -275,7 +270,7 @@ const UserDetails = () => {
                               >
                                 {item.Date}
                               </td>
-                              <td style={{ color: item.Color }}>
+                              <td   className={Styles.paymentStatus} style={{ color: item.Color }}>
                                 {item.PaymentStatus}
                               </td>
                               <td className="tableTdStops text-center">
@@ -283,7 +278,7 @@ const UserDetails = () => {
                               </td>
                               <td
                                 style={{ color: item.StatusColor }}
-                                className={Styles.tableStatus}
+                                className={Styles.tableStatu}
                               >
                                 {item.Status}
                               </td>
@@ -291,7 +286,36 @@ const UserDetails = () => {
                               <td className={Styles.tableAmount}>
                                 {item.Amount}
                               </td>
-                              <td className="text-center">{item.Action}</td>
+                              <td className="text-center rightsidepadding">
+                              <div className="TableDropdown">
+                               
+                               <Dropdown>
+                                 <Dropdown.Toggle
+                             
+                                   id="dropdown-basic"
+                                 >
+                                    <div className={Styles.dote}><ul>
+                             <li></li>
+                             <li></li>
+                             <li></li>
+                             </ul></div>
+                                  
+                                 </Dropdown.Toggle>
+
+                                 <Dropdown.Menu>
+                                   <Dropdown.Item href="#/action-1">
+                                     Edit
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/action-2">
+                                    Delete
+                                   </Dropdown.Item>
+                                   <Dropdown.Item href="#/action-3">
+                                     View
+                                   </Dropdown.Item>
+                                 </Dropdown.Menu>
+                               </Dropdown>
+                             </div>
+                                </td>
                             </tr>
                           );
                         })}
@@ -299,6 +323,7 @@ const UserDetails = () => {
                     </Table>
                   </div>
 
+                  </div>
                   {/* pagination */}
                   <div className="tablePaginationDash">
                     <Pagination>
@@ -350,6 +375,7 @@ const UserDetails = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

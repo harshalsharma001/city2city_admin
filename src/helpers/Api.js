@@ -54,48 +54,117 @@ class SwiftVanApi {
     }
   }
 
- 
-
-  /* ------VERIFY EMAIL API -----*/
-  static async verifyEmail(data) {
-    let res = await this.request(`/verify-email`, data, "post");
-    return res;
-  }
-
   /* ------LOGIN API -----*/
   static async login(data) {
-    let res = await this.request(`/company/login`, data, "post");
-    return res;
-  }
-
-  /* ------CHANGE PASSWORD API -----*/
-  static async changePassword(authToken, data) {
-    let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(`/changePassword`, data, "put", header);
+    let res = await this.request(`/login`, data, "post");
     return res;
   }
 
   /* ------FORGOT PASSWORD API -----*/
   static async forgotPassword(data) {
-    let res = await this.request(`/company/forgot-password`, data, "post");
+    let res = await this.request(`/forgot-password`, data, "post");
     return res;
   }
 
   /* ------RESET PASSWORD API -----*/
   static async resetPassword(data) {
-    let res = await this.request(`/company/reset-password`, data, "post");
+    let res = await this.request(`/reset-password`, data, "put");
     return res;
   }
 
-  /* ------VERIFY FORGOT PASSWORD API -----*/
-  static async verifyForgotPassword(data) {
-    let res = await this.request(`/verify-forgot-password`, data, "post");
+  /* ------CATEGORY LIST -----*/
+  // static async categoryLists(authToken) {
+  //   let header = { "access-token": ` ${authToken}` };
+  //   let res = await this.request(`/category-list`, "get", header);
+  //   return res;
+  // }
+
+  // static async categoryLists(authToken) {
+  //   let header = { "access-token": ` ${authToken}` };
+  //   let res = await this.request(`/category-list`, {}, "get", header);
+  //   return res;
+  // }
+
+  /* ------VEHICLE-TYPE-----*/
+  static async vehicleTypeLists(authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/vehicle-type`, {}, "get", header);
     return res;
   }
 
+  /* ------master-data-----*/
+  static async masterDataLists(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/master-data-list?ref_key=${id}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
 
+  /* ------master-data-update-floor-----*/
+  //  static async masterDataLists(authToken,id) {
+  //   let header = { "access-token": ` ${authToken}` };
+  //   let res = await this.request(`/master-data/update-floor`, {}, "put", header);
+  //   return res;
+  // }
 
+  /* -----GET DRIVER LIST -----*/
+  static async getDriverList(authToken, page_no, search, filter_by_doc) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----GET USER LIST -----*/
+  static async getUserList(authToken, page_no, search) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/customer-list?page_no=${page_no}&search=${search}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----GET CATEGORY LIST -----*/
+  static async getCategoryList(authToken, id, is_level) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/category-list?id=${id}&is_level=${is_level}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----DRIVER DETAILS -----*/
+  static async driverDetail(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/driver-details`, data, "post", header);
+    return res;
+  }
+
+  /* -----CHANGE DRIVER DOCUMENT STATUS -----*/
+  static async driverDocumentStatus(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/change-driver-document-status`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;
-

@@ -1,40 +1,48 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import HeaderLogo from "../../Assests/Images/Header_logo.png";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { useNavigate } from "react-router-dom";
 import Toster from "../../Utils/Toster";
 import { useTranslation } from "react-i18next";
+import BellIconMessage from "./BellIconMessage";
+import Styles from "../Header/header.module.css"
+import { useDispatch, useSelector } from "react-redux";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
 
 const Header = () => {
   const { t } = useTranslation();
-  const [isLoggedIn, setLoggedIn] = useState(false);
-  const navigate = useNavigate()
-
-  const handlelogout = (()=>{
-    if (handlelogout) {
-      setLoggedIn(false);
-    } else {
-      Toster(t("LOGIN_SUCCESSFULLY"), "success");
-    navigate("/dashboard");
-    }
- 
-  })
+  const navigate = useNavigate();
   
+
+  const dispatch = useDispatch();
+
+
+  const [show, setShow] = useState(false);
+  const target = useRef(null);
+
+  const handelLogout = () => {
+    dispatch(userLogoutClear());
+    Toster(t("LOGOUT_SUCCESSFULLY"), "success");
+    navigate("/");
+  };
+
+
   return (
     <div className="headersection">
       <Navbar expand="lg" className="bg-body-tertiary">
         <Navbar.Brand href="#home">
-          <img src={HeaderLogo} alt="" /> 
+          <img src={HeaderLogo} alt="" />
         </Navbar.Brand>
 
         {/* BUTTOM TO OPEN SIDE BAR */}
-        <Navbar.Toggle
-          aria-controls="responsive-navbar-nav"
-        />
+        {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" /> */}
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav>
-            <Nav.Link to="/" onClick={handlelogout}  >
+          
+
+            <Nav.Link ref={target} onClick={() => setShow(!show)} >
+              <span className={Styles.headerMessageicon}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="40"
@@ -59,11 +67,13 @@ const Header = () => {
                   </clipPath>
                 </defs>
               </svg>
+              </span>
             </Nav.Link>
-            <Nav.Link onClick={()=>{
-              navigate("/")
-            }}
-            to="/">
+
+            <Nav.Link
+              onClick={() => handelLogout()}
+            >
+                <span className={Styles.headerMessageicon}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="40"
@@ -76,10 +86,13 @@ const Header = () => {
                   fill="#EC3B1E"
                 />
               </svg>
+              </span>
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>
       </Navbar>
+
+    <BellIconMessage target={target} show={show} />
     </div>
   );
 };

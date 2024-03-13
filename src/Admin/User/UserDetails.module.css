@@ -12,3 +12,59 @@
     border: 0.8px solid #d0d0d0;
     z-index: 1;
 }
+
+.tableAmount{
+    font-family: Inter;
+font-size: 13px;
+font-weight: 600;
+color: #202020;
+
+}
+.tableDate{
+    font-family: Inter;
+    font-size: 13px;
+    font-weight: 500;
+    color: #000000;  
+}
+.tableDr{
+  font-family: Inter;
+font-size: 13px;
+font-weight: 400;
+color: #202020;
+}
+
+.paymentStatus{
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 400;
+}
+.tableStatu{
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+/* ------ */
+.dote{
+    text-align: start;
+  }
+  .dote ul {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: 3px;
+    padding: 0px;
+    cursor: pointer;
+    margin-bottom: 0px;
+  
+  }
+  .dote ul li{
+    list-style: none;
+    width: 3.11px ;
+    height: 3.11px;
+    border-radius: 100%;
+    background-color: 
+    #333333;
+  }

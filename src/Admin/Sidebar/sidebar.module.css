@@ -23,24 +23,6 @@
   padding: 20px 0px 20px 20px;
 }
 
-.ull{
-list-style-type: none;
-padding: 0px;
-margin: 0px;
-}
 
-.ull a {
-  color: rgb(255, 255, 255);
-  text-decoration: none;
-}
-.lili{
-  margin: 0px;
-}
-
-.lili.toggled {
-  position: relative;
-  margin-top: 10px;
-  margin-bottom: 0px;
-}
 
 
