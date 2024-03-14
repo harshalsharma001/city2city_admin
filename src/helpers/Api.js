@@ -72,26 +72,6 @@ class SwiftVanApi {
     return res;
   }
 
-  /* ------CATEGORY LIST -----*/
-  // static async categoryLists(authToken) {
-  //   let header = { "access-token": ` ${authToken}` };
-  //   let res = await this.request(`/category-list`, "get", header);
-  //   return res;
-  // }
-
-  // static async categoryLists(authToken) {
-  //   let header = { "access-token": ` ${authToken}` };
-  //   let res = await this.request(`/category-list`, {}, "get", header);
-  //   return res;
-  // }
-
-  /* ------master-data-update-floor-----*/
-  //  static async masterDataLists(authToken,id) {
-  //   let header = { "access-token": ` ${authToken}` };
-  //   let res = await this.request(`/master-data/update-floor`, {}, "put", header);
-  //   return res;
-  // }
-
   /* -----GET DRIVER LIST -----*/
   static async getDriverList(authToken, page_no, search, filter_by_doc) {
     let header = { "access-token": `${authToken}` };
@@ -123,6 +103,13 @@ class SwiftVanApi {
     return res;
   }
 
+  /* --------------GET-VEHICLE-TYPE-----------*/
+  static async vehicleTypeLists(authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/vehicle-type`, "", "get", header);
+    return res;
+  }
+
   // ------------POST-VEHICLE-TYPE------------
   static async postVehicleTypeLists(authToken, data) {
     let header = { "access-token": ` ${authToken}` };
@@ -130,7 +117,7 @@ class SwiftVanApi {
     return res;
   }
 
-  // ------------DELETE -VEHICLE-TYPE-----------
+  // ------------DELETE--VEHICLE-TYPE-----------
   static async deleteVehicleTypeLists(authToken, vehicle_id) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
@@ -142,7 +129,7 @@ class SwiftVanApi {
     return res;
   }
 
-  // ------------update -VEHICLE-TYPE-----------
+  // ------------UPDATE--VEHICLE-TYPE-----------
   static async updateVhicleTypeLists(authToken, vehicle_id) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
@@ -154,7 +141,7 @@ class SwiftVanApi {
     return res;
   }
 
-  /* ------Master-data-----*/
+  /* ---------GET-MASTER--DATA-------------*/
   static async masterDataLists(authToken, id) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
@@ -163,6 +150,13 @@ class SwiftVanApi {
       "get",
       header
     );
+    return res;
+  }
+
+  /* --------POST-MASTER--DATA--------------*/
+  static async postMasterDataList(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/save-master-data`, data, "post", header);
     return res;
   }
 
@@ -241,6 +235,37 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  // ------------UPDATE--MASTER--DATA-----------
+  static async UpdateMasterDataList(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/save-master-data`, data, "post", header);
+    return res;
+  }
+
+  // ------------DELETE--MASTER--DATA-----------
+  static async deleteMasterDataList(authToken, master_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/master-data/${master_id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  //   // ------------STATUS--MASTER--DATA-----------
+  //  static async statusChangeMasterData(master_id, authToken, data) {
+  //   let header = { "access-token": ` ${authToken}` };
+  //   let res = await this.request(
+  //     `/master-data/${master_id}/changeStatus`,
+  //     data,
+  //     "put",
+  //     header
+  //   );
+  //   return res;
+  // }
 }
 
 export default SwiftVanApi;

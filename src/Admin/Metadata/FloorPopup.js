@@ -1,13 +1,93 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
 import { useTranslation } from "react-i18next";
+import { useForm } from "react-hook-form";
+import { Validation } from "../../Validation/Validation";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { useDispatch, useSelector } from "react-redux";
+import SwiftVanApi from "../../helpers/Api";
 
-const FloorPopup = ({ floorshow, floorClosePopup , floorUpdate }) => {
+const FloorPopup = ({
+  floorshow,
+  floorClosePopup,
+  floorUpdate,
+  setShowFloor,
+  floorDataList,
+}) => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const authToken = useSelector((state) => state.user.userToken);
 
-  
+  const { register, handleSubmit, setValue, formState, reset } = useForm({
+    mode: "onChange",
+  });
+
+  const [timeInput, setTimeInput] = useState("");
+
+  useEffect(() => {
+    reset();
+    if (Object.keys(floorUpdate).length > 0) {
+      setValue("floorName", floorUpdate.value_name);
+      setValue("minimumTime", floorUpdate.time);
+      setTimeInput(floorUpdate.time);
+    } else {
+      setValue("floorName", "");
+      setValue("minimumTime", "");
+      setTimeInput("");
+    }
+  }, [floorUpdate]);
+
+  const onSubmit = (data) => {
+    updateApi(data);
+  };
+
+  const updateApi = (data) => {
+    const trimmedFloorName = data && data.floorName && data.floorName.trim();
+
+    var PostData = new FormData();
+    PostData.append("master_id", floorUpdate.id ? floorUpdate.id : "");
+    PostData.append("name", trimmedFloorName);
+    PostData.append("keyName", "floors");
+    PostData.append("time", Number(timeInput));
+    let res = SwiftVanApi.postMasterDataList(authToken, PostData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("UPDATE_FLOOR_SUCCESSFULLY"), "success");
+        setShowFloor(false);
+        floorDataList();
+        reset();
+        clearData();
+      } else if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  const clearData = () => {
+    setValue("floorName", "");
+    setTimeInput("");
+  };
 
   return (
     <>
@@ -16,7 +96,7 @@ const FloorPopup = ({ floorshow, floorClosePopup , floorUpdate }) => {
           <div className="helperPopupMain">
             <div className="addVanPopupMain">
               <Modal.Header>
-                <Modal.Title>{t("ADD_FlOOR")} {floorUpdate.id}</Modal.Title>
+                <Modal.Title>{t("ADD_FlOOR_BTN")}</Modal.Title>
                 <span onClick={floorClosePopup}>
                   <svg
                     width="15"
@@ -37,7 +117,7 @@ const FloorPopup = ({ floorshow, floorClosePopup , floorUpdate }) => {
               </Modal.Header>
 
               <Modal.Body>
-                <Form>
+                <form onSubmit={handleSubmit(onSubmit)}>
                   <Row>
                     <Col lg={12}>
                       <Form.Group className="popupInput">
@@ -46,7 +126,14 @@ const FloorPopup = ({ floorshow, floorClosePopup , floorUpdate }) => {
                           type="text"
                           placeholder={`${t("ENTER_FLOOR_NAME")}`}
                           autoComplete="off"
-                
+                          name="floorName"
+                          disabled
+                          {...register("floorName", Validation.floorName)}
+                          onChange={(e) => {
+                            setValue("floorName", e.target.value, {
+                              shouldValidate: true,
+                            });
+                          }}
                         />
                         <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
                       </Form.Group>
@@ -58,8 +145,36 @@ const FloorPopup = ({ floorshow, floorClosePopup , floorUpdate }) => {
                           <div style={{ width: "100%" }}>
                             <Form.Control
                               type="number"
+                              value={timeInput}
                               placeholder={`${t("MINIMUM_TIME_INPUT")}`}
+                              {...register(
+                                "minimumTime",
+                                Validation.minimumTime
+                              )}
+                              onChange={(e) => {
+                                setValue("minimumTime", e.target.value, {
+                                  shouldValidate: true,
+                                });
+
+                                const inputValue = e.target.value;
+                                if (
+                                  inputValue === "" ||
+                                  (/^\d+$/.test(inputValue) &&
+                                    inputValue >= 0 &&
+                                    inputValue <= 600)
+                                ) {
+                                  setTimeInput(inputValue);
+                                }
+                              }}
+                              min={0}
+                              max={600}
                             />
+
+                            {formState.errors.minimumTime && (
+                              <p style={{ color: "red" }}>
+                                {t(formState.errors.minimumTime.message)}
+                              </p>
+                            )}
                           </div>
 
                           <div className={Styles.CategoryDevider}></div>
@@ -75,9 +190,9 @@ const FloorPopup = ({ floorshow, floorClosePopup , floorUpdate }) => {
                   </Row>
 
                   <div className={Styles.AddVanBtn}>
-                    <button type="submit">{t("ADD_FlOOR")}</button>
+                    <button type="submit">{t("ADD_FlOOR_BTN")}</button>
                   </div>
-                </Form>
+                </form>
               </Modal.Body>
             </div>
           </div>

@@ -27,44 +27,42 @@ function MetadataPopup({
   const [timeInput, setTimeInput] = useState("");
   const authToken = useSelector((state) => state.user.userToken);
 
-  const { register, handleSubmit, setValue, formState, reset,control } = useForm({
-    mode: "onChange",
-  });
+  const { register, handleSubmit, setValue, formState, reset, control } =
+    useForm({
+      mode: "onChange",
+    });
 
   useEffect(() => {
     reset();
-    console.log('vanUpdateIdvanUpdateId',vanUpdateId)
-    if(Object.keys(vanUpdateId).length>0){
+    if (Object.keys(vanUpdateId).length > 0) {
       setPreviewImage(vanUpdateId.vehicle_image);
       setValue("vehicleName", vanUpdateId.vehicle_name);
       setValue("vehicleDescription", vanUpdateId.vehicle_description);
       setValue("minimumTime", vanUpdateId.time);
       setTimeInput(vanUpdateId.time);
-    }else{
-      setPreviewImage('');
+    } else {
+      setPreviewImage("");
       setValue("vehicleName", "");
-      setValue("vehicleDescription","");
+      setValue("vehicleDescription", "");
       setValue("minimumTime", "");
       setTimeInput("");
     }
   }, [vanUpdateId]);
-  
+
   useEffect(() => {
     reset();
-    
   }, []);
-  
 
   const [previewImage, setPreviewImage] = useState(null);
   const [showPreview, setShowPreview] = useState("");
 
-    // function for apply validation in image field
-    const validateImage = () => {
-      if (!previewImage) {
-        return `${t("IMA_IS_REQUIRED")}`;
-      }
-      return true;
-    };
+  // function for apply validation in image field
+  const validateImage = () => {
+    if (!previewImage) {
+      return `${t("IMA_IS_REQUIRED")}`;
+    }
+    return true;
+  };
 
   //----- image upload-----
   function handleFileSelection(e) {
@@ -136,7 +134,6 @@ function MetadataPopup({
     });
   };
 
-
   const createApi = (data) => {
     const trimmedVehicleName =
       data && data.vehicleName && data.vehicleName.trim();
@@ -184,7 +181,12 @@ function MetadataPopup({
       <Modal show={show} onHide={handleClose}>
         <div className="addVanPopupMain">
           <Modal.Header>
-            <Modal.Title>{t("ADD_VAN")}</Modal.Title>
+            {vanUpdateId && vanUpdateId.id ? (
+              <Modal.Title>{t("EDIT_VAN")}</Modal.Title>
+            ) : (
+              <Modal.Title>{t("ADD_VAN")}</Modal.Title>
+            )}
+
             <span onClick={handleClose}>
               <svg
                 width="15"
@@ -252,26 +254,22 @@ function MetadataPopup({
                           />
                         </div>
                         <p>{t("UPLOAD_VAN_IMAGE")}</p>
-                        
                       </>
                     )}
                     <div>
-                    
                       <Controller
                         control={control}
-                        
                         name="vehicleImage"
                         render={({ field }) => (
-                          
                           <input
-                        id="file"
-                        type="file"
-                        style={{ display: "none" }}
-                        accept="image/*"
-                        onChange={(e) => {
-                          handleFileSelection(e);
-                        }}
-                      />
+                            id="file"
+                            type="file"
+                            style={{ display: "none" }}
+                            accept="image/*"
+                            onChange={(e) => {
+                              handleFileSelection(e);
+                            }}
+                          />
                         )}
                         rules={{ validate: validateImage }}
                       />
@@ -283,16 +281,14 @@ function MetadataPopup({
                           </label>
                         </button>
                       </div>
-                
                     </div>
                   </div>
-                 
                 </div>
-              {formState.errors.vehicleImage && (
-                      <p style={{ color: "red" }}>
-                        {t(formState.errors.vehicleImage.message)}
-                      </p>
-                    )}
+                {formState.errors.vehicleImage && (
+                  <p style={{ color: "red" }}>
+                    {t(formState.errors.vehicleImage.message)}
+                  </p>
+                )}
               </div>
 
               <Row>
@@ -394,7 +390,11 @@ function MetadataPopup({
               </Row>
 
               <div className={Styles.AddVanBtn}>
-                <button type="submit">{t("ADD_VAN")}</button>
+                {vanUpdateId && vanUpdateId.id ? (
+                  <button type="submit">{t("EDIT_VAN")}</button>
+                ) : (
+                  <button type="submit">{t("ADD_VAN")}</button>
+                )}
               </div>
             </form>
           </Modal.Body>

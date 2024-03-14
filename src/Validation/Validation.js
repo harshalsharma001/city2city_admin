@@ -55,7 +55,6 @@ export const Validation = {
     ...sanitizeHtmlTags(),
   },
 
-
   PropertyTypes :{
     required :"PROPERTY_TYPES",
     minLength : {
@@ -78,8 +77,7 @@ export const Validation = {
    
   },
 
-
-  coloursName :{
+  ColoursName :{
     required :"MUST_HAVE_REQUIRED_COLOURS_KEYNAME",
     minLength : {
        value: 2,
@@ -87,6 +85,8 @@ export const Validation = {
   },
   ...sanitizeHtmlTags(),
 },
+
+
 
 
 vehicleName :{
@@ -123,11 +123,5 @@ minimumTime:{
   },
   ...sanitizeHtmlTags(),
 },
-
-
-
-
-
-
 }
 

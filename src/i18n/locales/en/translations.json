@@ -258,5 +258,21 @@
   "CATEGORY_ADD": "Category added successfully.",
   "CATEGORY_UPDATE": "Category updated successfully.",
   "CUSTOMER_EXIST": "Users already assosiated with customer",
-  "DRIVER_EXIST": "Users already assosiated with driver"
+  "DRIVER_EXIST": "Users already assosiated with driver",
+  "TIME_IS_REQ_FOR_UPDATE_FLOOR": "Time is required for updated floor",
+  "UPDATE_FLOOR_SUCCESSFULLY": "Update floor successfully",
+  "ADD_FlOOR_BTN": "Update Floor",
+  "INACTIVE": "Inactive",
+  "ACTIVE": "Active",
+  "CREATE_PROPERTY_SUCCESSFULLY": "Create property succesfully",
+  "UPDATE_PROPERTY_SUCCESSFULLY": "Update property succesfully",
+  "DELETE_PROPERTY_TYPE_SUCCESSFULLY": "Delete property succesfully",
+  "UPDATE_COLOR_SUCCESSFULLY": "Update color succesfully",
+  "ARE_YOU_SURE_PROPERTY_TYPE": "Are you sure you want to remove this property type?",
+  "VEHICLE_TYPE_STATUS_ALREADY_EXISTS": "Vehicle type status already exists",
+  "EDIT_VAN": "Update Van",
+  "UPDATE_COLOR": "Update Color",
+  "COLOR_NAME": "Color name",
+  "ENTER_COLOR_NAME": "Enter color name",
+  "UPDATE_PROPERTY_TYPE": "Update property type"
 }
