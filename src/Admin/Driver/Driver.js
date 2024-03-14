@@ -135,11 +135,9 @@ const Driver = () => {
                       </option>
                       {driverStatus.map((item, index) => {
                         return (
-                          <>
-                            <option key={index + 1} value={item.value}>
-                              {item.text}
-                            </option>
-                          </>
+                          <option key={index + 1} value={item.value}>
+                            {item.text}
+                          </option>
                         );
                       })}
                     </Form.Select>

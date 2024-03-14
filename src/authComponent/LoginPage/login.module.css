@@ -1,7 +1,7 @@
 .loginMain {
   width: 100%;
   padding: 101.5px 0px;
-  /* height: 100vh; */
+  height: 100vh;
   background-color: #0094f6;
   display: flex;
   justify-content: center;
@@ -73,11 +73,11 @@
   border: 1px solid #bfbfbf;
   background: #ffffff;
   display: block;
-    width: 100%;
-    padding: 12px 0.75rem;
-    border-radius: 5px;
+  width: 100%;
+  padding: 12px 0.75rem;
+  border-radius: 5px;
 }
-.formGroup input::placeholder{
+.formGroup input::placeholder {
   color: #7a7a7a;
 }
 .loginForm .forgetPasswordInput {
@@ -134,7 +134,7 @@
     width: 140px;
     height: 140px;
   }
-  
+
   .loginLogoIn img {
     width: 98px;
     height: 95px;

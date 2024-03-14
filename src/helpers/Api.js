@@ -85,8 +85,6 @@ class SwiftVanApi {
   //   return res;
   // }
 
- 
-
   /* ------master-data-update-floor-----*/
   //  static async masterDataLists(authToken,id) {
   //   let header = { "access-token": ` ${authToken}` };
@@ -118,16 +116,15 @@ class SwiftVanApi {
     return res;
   }
 
+  /* ------VEHICLE-TYPE-----*/
+  static async vehicleTypeLists(authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/vehicle-type`, "", "get", header);
+    return res;
+  }
 
- /* ------VEHICLE-TYPE-----*/
-    static async vehicleTypeLists(authToken) {
-      let header = { "access-token": ` ${authToken}` };
-      let res = await this.request(`/vehicle-type`, "", "get", header);
-      return res;
-    }
-
-   // ------------POST-VEHICLE-TYPE------------
-   static async postVehicleTypeLists(authToken, data) {
+  // ------------POST-VEHICLE-TYPE------------
+  static async postVehicleTypeLists(authToken, data) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(`/vehicle-type`, data, "post", header);
     return res;
@@ -136,31 +133,45 @@ class SwiftVanApi {
   // ------------DELETE -VEHICLE-TYPE-----------
   static async deleteVehicleTypeLists(authToken, vehicle_id) {
     let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(`/vehicle-type/${vehicle_id}`, undefined, "delete", header);
+    let res = await this.request(
+      `/vehicle-type/${vehicle_id}`,
+      undefined,
+      "delete",
+      header
+    );
     return res;
   }
 
-   // ------------update -VEHICLE-TYPE-----------
-   static async updateVhicleTypeLists(authToken, vehicle_id) {
+  // ------------update -VEHICLE-TYPE-----------
+  static async updateVhicleTypeLists(authToken, vehicle_id) {
     let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(`/vehicle-type/${vehicle_id}`, undefined, "put", header);
+    let res = await this.request(
+      `/vehicle-type/${vehicle_id}`,
+      undefined,
+      "put",
+      header
+    );
     return res;
   }
 
-    /* ------Master-data-----*/
-    static async masterDataLists(authToken,id) {
-      let header = { "access-token": ` ${authToken}` };
-      let res = await this.request(`/master-data-list?ref_key=${id}`, {}, "get", header);
-      return res;
-    }
+  /* ------Master-data-----*/
+  static async masterDataLists(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/master-data-list?ref_key=${id}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
 
-     /* ------update-master-data-----*/
-    static async updateMasterData(authToken){
-      let header = { "access-token": ` ${authToken}` };
-      let res = await this.request(`/save-master-data`, {}, "post", header);
-      return res;
-    }
-
+  /* ------update-master-data-----*/
+  static async updateMasterData(authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/save-master-data`, {}, "post", header);
+    return res;
+  }
 
   /* -----GET CATEGORY LIST -----*/
   static async getCategoryList(authToken, id, is_level) {
@@ -188,6 +199,44 @@ class SwiftVanApi {
       `/change-driver-document-status`,
       data,
       "patch",
+      header
+    );
+    return res;
+  }
+
+  /* -----USER DETAILS -----*/
+  static async userDetails(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/customer-details`, data, "post", header);
+    return res;
+  }
+
+  /* -----GET B2B Enquiry LIST -----*/
+  static async getB2BEnquiry(authToken, page_no, search) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/b2bEnquiry-list?page_no=${page_no}&search=${search}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----ADD CATEGORY-----*/
+  static async addCategory(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/add-category`, data, "post", header);
+    return res;
+  }
+
+  /*  ------------DELETE CATEGORY-----------*/
+  static async deleteCategory(authToken, category_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/delete-category/${category_id}`,
+      undefined,
+      "delete",
       header
     );
     return res;

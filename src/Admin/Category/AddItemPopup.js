@@ -1,12 +1,101 @@
-import React from "react";
+import React, { useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "../Category/category.module.css";
 import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import SwiftVanApi from "../../helpers/Api";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { useForm } from "react-hook-form";
+import { sanitizeHtmlTags } from "../../Utils/sanitizeHtmlTags";
 
-const AddItemPopup = ({ addItemshow, addItemhandleClose }) => {
+const AddItemPopup = ({
+  addItemshow,
+  addItemhandleClose,
+  id,
+  getCategoryList,
+}) => {
   const { t } = useTranslation();
-  
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    control,
+    formState: { errors },
+  } = useForm();
+
+  const [loader, setLoader] = useState(false);
+  const { userToken } = useSelector((state) => state.user);
+  const [timeInput, setTimeInput] = useState("");
+
+  // disable space on key press input
+  const handleKeyPress = (e, t) => {
+    if (e.target.value == " ") setValue(e.target.name, e.target.value.trim());
+  };
+
+  // mange time validation
+  const handleInputChange = (e) => {
+    const inputValue = e.target.value;
+    if (
+      inputValue == "" ||
+      (/^\d+$/.test(inputValue) && inputValue >= 1 && inputValue <= 600)
+    ) {
+      setValue("minimumTime", inputValue, { shouldValidate: true });
+      setTimeInput(inputValue);
+    }
+  };
+  //----- function for add subcategory items-----
+  const onSubmit = async (formdata) => {
+    let requestData = new FormData();
+    requestData.append(
+      "category_name",
+      formdata ? formdata.itemName && formdata.itemName.trim() : ""
+    );
+    requestData.append("parent_id", id);
+    requestData.append("time", Number(timeInput));
+    await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
+      const msg = response && response.data && response.data.message;
+      const ResponseCode =
+        STATUS_MSG[response && response.data && response.data.code];
+      const SuccessCode = STATUS_MSG[response && response.code];
+      if (response && response.code === STATUS_CODES.CATEGORY_ADD) {
+        setLoader(false);
+        addItemhandleClose();
+        Toster(t(SuccessCode), "success");
+        getCategoryList(3, id, "");
+        setValue("itemName", "");
+        setValue("minimumTime", "");
+      } else if (
+        response &&
+        response.data &&
+        response.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        setLoader(false);
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        navigate("/");
+      } else {
+        setLoader(false);
+        if (
+          response &&
+          response.data &&
+          response.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
   return (
     <>
       <Modal show={addItemshow} onHide={addItemhandleClose}>
@@ -34,7 +123,7 @@ const AddItemPopup = ({ addItemshow, addItemhandleClose }) => {
             </Modal.Header>
 
             <Modal.Body>
-              <Form>
+              <Form onSubmit={handleSubmit(onSubmit)}>
                 <Row>
                   <Col lg={12}>
                     <Form.Group className="popupInput mb-3">
@@ -43,8 +132,34 @@ const AddItemPopup = ({ addItemshow, addItemhandleClose }) => {
                         type="text"
                         placeholder={`${t("ENTER_NAME")}`}
                         autoComplete="off"
+                        {...register("itemName", {
+                          onChange: (e) => handleKeyPress(e),
+                          required: {
+                            value: true,
+                            message: "Please enter item name.",
+                          },
+                          minLength: {
+                            value: 2,
+                            message:
+                              "Please enter item name, with a minimum of 2 characters.",
+                          },
+                          maxLength: {
+                            value: 50,
+                            message:
+                              "Please enter item name, with a maximum of 50 characters.",
+                          },
+                          ...sanitizeHtmlTags(),
+                        })}
                       />
-                      <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
+                      {errors.itemName && (
+                        <p
+                          style={{
+                            color: "red",
+                          }}
+                        >
+                          {t(errors.itemName.message)}
+                        </p>
+                      )}
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -53,11 +168,24 @@ const AddItemPopup = ({ addItemshow, addItemhandleClose }) => {
                       <div style={{ display: "flex", position: "relative" }}>
                         <div style={{ width: "100%" }}>
                           <Form.Control
-                            // type="number"
-                          
+                            type="number"
+                            name="minimumTime"
                             placeholder={`${t("MINIMUM_TIME_INPUT")}`}
-                          
+                            {...register("minimumTime", {
+                              required: {
+                                value: true,
+                                message: "Please enter minimum time.",
+                              },
+                            })}
+                            onChange={handleInputChange}
+                            min={1}
+                            max={600}
                           />
+                          {errors.minimumTime && (
+                            <p style={{ color: "red" }}>
+                              {t(errors.minimumTime.message)}
+                            </p>
+                          )}
                         </div>
 
                         <div className={Styles.CategoryDevider}></div>
