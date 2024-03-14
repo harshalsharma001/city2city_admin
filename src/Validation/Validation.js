@@ -55,20 +55,79 @@ export const Validation = {
     ...sanitizeHtmlTags(),
   },
 
-  FloorName :{
-    required :"FLOOR_NAME",
-    maxLength : {
-       value: 30,
-       message : "FLOOR_MUST_6_CH"
-  }
 
+  PropertyTypes :{
+    required :"PROPERTY_TYPES",
+    minLength : {
+       value: 2,
+       message : "PROPERTY_TYPE_MUST_2_CH"
+  },
+  ...sanitizeHtmlTags(),
 },
 
-  FloorTime :{
-    required :"FLOOR_NAME",
-    maxLength : {
-       value: 30,
-       message : ""
-  }
+  PropertyName :{
+    minLength: {
+      value: 2,
+      message: "PROPERTY_NAME_2_CH",
+    },
+    maxLength: {
+      value: 100,
+      message: "PROPERTY_NAME_NOT_MORE_THAN_100_CH",
+    },
+    ...sanitizeHtmlTags(),
+   
+  },
+
+
+  coloursName :{
+    required :"MUST_HAVE_REQUIRED_COLOURS_KEYNAME",
+    minLength : {
+       value: 2,
+       message : "COLOUES_TYPE_MUST_2_CH "
+  },
+  ...sanitizeHtmlTags(),
+},
+
+
+vehicleName :{
+  required:"ENTER_VEHICLE_NANE",
+  minLength:{
+    value:2,
+    message:"VEHICALE_NAME_MUST_2_CH"
+  },
+  maxLength:{
+    value:50,
+    message:"VEHICALE_NAME_MUST_50_CH",
+  },
+  ...sanitizeHtmlTags(),
+},
+
+vehicleDescription :{
+  required:"ENTER_VEHICLE_DESCRIPTION",
+  minLength:{
+    value:2,
+    message:"VEHICLE_DESCRIPTION_MUST_2_CH"
+  },
+  maxLength:{
+    value:300,
+    message:"VEHICLE_DESCRIPTION_MUST_300_CH"
+  },
+  ...sanitizeHtmlTags(),
+},
+
+minimumTime:{
+  required:"ENTER_MINIMUM_TIME",
+  maxLength:{
+    value:600,
+    message:"MINIMUM_TIME_MUST_600_CH"
+  },
+  ...sanitizeHtmlTags(),
+},
+
+
+
+
+
+
 }
-}
+

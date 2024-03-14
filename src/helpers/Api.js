@@ -85,24 +85,7 @@ class SwiftVanApi {
   //   return res;
   // }
 
-  /* ------VEHICLE-TYPE-----*/
-  static async vehicleTypeLists(authToken) {
-    let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(`/vehicle-type`, {}, "get", header);
-    return res;
-  }
-
-  /* ------master-data-----*/
-  static async masterDataLists(authToken, id) {
-    let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(
-      `/master-data-list?ref_key=${id}`,
-      {},
-      "get",
-      header
-    );
-    return res;
-  }
+ 
 
   /* ------master-data-update-floor-----*/
   //  static async masterDataLists(authToken,id) {
@@ -134,6 +117,50 @@ class SwiftVanApi {
     );
     return res;
   }
+
+
+ /* ------VEHICLE-TYPE-----*/
+    static async vehicleTypeLists(authToken) {
+      let header = { "access-token": ` ${authToken}` };
+      let res = await this.request(`/vehicle-type`, "", "get", header);
+      return res;
+    }
+
+   // ------------POST-VEHICLE-TYPE------------
+   static async postVehicleTypeLists(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/vehicle-type`, data, "post", header);
+    return res;
+  }
+
+  // ------------DELETE -VEHICLE-TYPE-----------
+  static async deleteVehicleTypeLists(authToken, vehicle_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/vehicle-type/${vehicle_id}`, undefined, "delete", header);
+    return res;
+  }
+
+   // ------------update -VEHICLE-TYPE-----------
+   static async updateVhicleTypeLists(authToken, vehicle_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/vehicle-type/${vehicle_id}`, undefined, "put", header);
+    return res;
+  }
+
+    /* ------Master-data-----*/
+    static async masterDataLists(authToken,id) {
+      let header = { "access-token": ` ${authToken}` };
+      let res = await this.request(`/master-data-list?ref_key=${id}`, {}, "get", header);
+      return res;
+    }
+
+     /* ------update-master-data-----*/
+    static async updateMasterData(authToken){
+      let header = { "access-token": ` ${authToken}` };
+      let res = await this.request(`/save-master-data`, {}, "post", header);
+      return res;
+    }
+
 
   /* -----GET CATEGORY LIST -----*/
   static async getCategoryList(authToken, id, is_level) {

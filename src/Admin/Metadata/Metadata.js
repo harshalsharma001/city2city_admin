@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import { Col, Row } from "react-bootstrap";
-import { VehicleInfo, FloorInfo } from "../../mockData";
 import Nav from "react-bootstrap/Nav";
 import { useTranslation } from "react-i18next";
 import Tab from "react-bootstrap/Tab";
@@ -23,14 +22,18 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import Loader from "../../Validation/LoadingSpinner";
 import Alert from "../../Validation/Alert";
+import VanDetetePopup from "./VanDetetePopup";
+import { HiOutlineDotsHorizontal } from "react-icons/hi";
 
-const Metadata = ({ handleTimeChange }) => {
+const Metadata = () => {
   const dispatch = useDispatch();
+
   const { t } = useTranslation();
   const authToken = useSelector((state) => state.user.userToken);
   const [isLoading, setIsLoading] = useState(false);
 
   const [show, setShow] = useState(false);
+
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
 
@@ -52,11 +55,21 @@ const Metadata = ({ handleTimeChange }) => {
 
   const [alertShow, setAlertShow] = useState(false);
   const alertHandleClose = () => setAlertShow(false);
-  const alertHandleShow = () => setAlertShow(true);
+  const alertHandleShow = (id) => {
+    setAlertShow(true);
+  };
 
-  const [colorshow, setShowColor] = useState(false);
+  const [vanDeteteShow, SetVanDeteteShow] = useState(false);
+  const vanDeleteHandleClose = () => SetVanDeteteShow(false);
+  const vanDeleteHandleShow = (id) => {
+    SetVanDeteteShow(true);
+  };
+
+  const [colorshow, setShowColor] = useState({ id: "", show: false });
   const colorClosePopup = () => setShowColor(false);
-  const colorShowPopup = () => setShowColor(true);
+  const colorShowPopup = (id) => {
+    setShowColor((pre) => ({ id, show: true }));
+  };
 
   const [colorList, setColorList] = useState([]);
   const [vehicleType, setVehicleType] = useState([]);
@@ -64,6 +77,18 @@ const Metadata = ({ handleTimeChange }) => {
   const [helpersList, setHelpersList] = useState([]);
   const [floorList, setFloorList] = useState([]);
   const [enquiryList, setEnquiryList] = useState([]);
+  const [id, setId] = useState("");
+
+  const [vanUpdateId, setVanUpdateId] = useState("");
+  const [isUpdate, setIsUpdate] = useState(false);
+
+  // --floor
+  const [floorUpdate, setFloorUpdate] = useState("")
+
+  const addVehiclePopup = (id) => {
+    setVanUpdateId("");
+    handleShow();
+  };
 
   const property_types = "property_types";
   const helpers = "helpers";
@@ -71,27 +96,26 @@ const Metadata = ({ handleTimeChange }) => {
   const floors = "floors";
   const B2B = "B2B";
 
-  // ---vehicleType----
 
+  // ---vehicleType----
   const vehicleTypeList = () => {
     setIsLoading(true);
     let res = SwiftVanApi.vehicleTypeLists(authToken);
     res.then((data) => {
-      if (
+      if (data.code === STATUS_CODES.SUCCESS) {
+        setVehicleType(data.data.vehicleList);
+        setIsLoading(false);
+      } else if (
         data.code === STATUS_CODES.INVALID_TOKEN ||
         data.data.code === STATUS_CODES.INVALID_TOKEN
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-      } else {
-        setVehicleType(data.data.vehicleList);
-        setIsLoading(false);
       }
     });
   };
 
   //----- property_types------
-
   const masterDataList = () => {
     let res = SwiftVanApi.masterDataLists(authToken, property_types);
     res.then((data) => {
@@ -142,7 +166,6 @@ const Metadata = ({ handleTimeChange }) => {
   };
 
   //----- floor------
-
   const floorDataList = () => {
     let res = SwiftVanApi.masterDataLists(authToken, floors);
     res.then((data) => {
@@ -154,13 +177,9 @@ const Metadata = ({ handleTimeChange }) => {
         Toster(t("SESSION_EXPIRED"), "error");
       } else {
         setFloorList(data.data.floors);
-        console.log("floor", data.data.floors);
       }
     });
   };
-
-
-
 
   //----- B2B------
   const enquiryDataList = () => {
@@ -189,7 +208,7 @@ const Metadata = ({ handleTimeChange }) => {
 
   return (
     <>
-      {isLoading ? <Loader /> : ""}
+      {/* {isLoading ? <Loader /> : ""} */}
       <div className="adminPageWrapper">
         <div className="adminPageInner">
           <div className="adminPageInner_sidebar">
@@ -241,145 +260,158 @@ const Metadata = ({ handleTimeChange }) => {
                       >
                         {/* ---van--- */}
                         <Tab.Pane eventKey="Van">
-                          {/* table */}
+                     
                           <div className="tableMainSection">
                             <div className="tableMainInner">
-                              <div className="tableBootomScroll">
-                                <div className={Styles.MetaDatVanTableInner}>
-                                  <Table
-                                    striped
-                                    responsive="lg"
-                                    style={{ marginBottom: "70px" }}
-                                  >
-                                    <thead>
-                                      <tr className="align-middle ">
-                                        <th
-                                          className="tableThBg tablethleft"
-                                          style={{
-                                            minWidth: "150px",
-                                            padding: "0px 20px",
-                                          }}
-                                        >
-                                          {t("IMG")}
-                                        </th>
-                                        <th
-                                          className="tableThBg"
-                                          style={{ minWidth: "150px" }}
-                                        >
-                                          {t("VEHICLE_NAME")}
-                                        </th>
-                                        <th
-                                          className="tableThBg"
-                                          style={{ minWidth: "300px" }}
-                                        >
-                                          {t("DESCRIPTION")}
-                                        </th>
-                                        <th
-                                          className="tableThBg"
-                                          style={{ minWidth: "150px" }}
-                                        >
-                                          {t("MINIMUM_TIME")}
-                                        </th>
-                                        <th className="tableThBg tablethRight text-center">
-                                          {t("ACTION")}
-                                        </th>
-                                      </tr>
-                                    </thead>
-                                    <tbody>
-                                      {vehicleType.map(
-                                        (vehicleListData, index) => {
-                                          return (
-                                            <tr
-                                              key={index}
-                                              className="align-middle vehicleInfoheight"
-                                            >
-                                              <td
-                                                className="tableTdText"
-                                                style={{
-                                                  width: "200px",
-                                                  padding: "0px 20px",
-                                                }}
+                              <div className="vanDatatable">
+                                <div className="tableBootomScroll">
+                                  <div className={Styles.MetaDatVanTableInner}>
+                                    <Table
+                                      striped
+                                      responsive="lg"
+                                      style={{ marginBottom: "70px" }}
+                                    >
+                                      <thead className="text-left">
+                                        <tr className="align-middle ">
+                                          <th
+                                            className="tableThBg tablethleft"
+                                            style={{
+                                              minWidth: "150px",
+                                              padding: "0px 20px",
+                                            }}
+                                          >
+                                            {t("IMG")}
+                                          </th>
+                                          <th
+                                            className="tableThBg"
+                                            style={{ minWidth: "150px" }}
+                                          >
+                                            {t("VEHICLE_NAME")}
+                                          </th>
+                                          <th
+                                            className="tableThBg "
+                                            style={{ minWidth: "300px" }}
+                                          >
+                                            {t("DESCRIPTION")}
+                                          </th>
+                                          <th
+                                            className="tableThBg"
+                                            style={{ minWidth: "150px" }}
+                                          >
+                                            {t("MINIMUM_TIME")}
+                                          </th>
+                                          <th className="tableThBg tablethRight text-center">
+                                            {t("ACTION")}
+                                          </th>
+                                        </tr>
+                                      </thead>
+                                      <tbody className="text-left">
+                                        {vehicleType.map(
+                                          (vehicleListData, index) => {
+                                            return (
+                                              <tr
+                                                key={index}
+                                                className="align-middle vehicleInfoheight"
                                               >
-                                                <img
+                                                <td
+                                                  className="tableTdText"
                                                   style={{
-                                                    width: "77px",
-                                                    height: "50px",
+                                                    width: "200px",
+                                                    padding: "0px 20px",
                                                   }}
-                                                  src={
-                                                    vehicleListData.vehicle_image
+                                                >
+                                                  <img
+                                                    style={{
+                                                      width: "77px",
+                                                      height: "50px",
+                                                    }}
+                                                    src={
+                                                      vehicleListData.vehicle_image
+                                                    }
+                                                    alt=""
+                                                  ></img>
+                                                </td>
+                                                <td
+                                                  className={
+                                                    Styles.Minimum_time
                                                   }
-                                                  alt=""
-                                                ></img>
-                                              </td>
-                                              <td
-                                                className={Styles.Minimum_time}
-                                                style={{ width: "300px" }}
-                                              >
-                                                {vehicleListData.vehicle_name}
-                                              </td>
-                                              <td className="tableTdText textDescription">
-                                                {
-                                                  vehicleListData.vehicle_description
-                                                }
-                                              </td>
+                                                  style={{ width: "300px" }}
+                                                >
+                                                  {vehicleListData.vehicle_name}
+                                                </td>
+                                                <td className="tableTdText textDescription ">
+                                                  {
+                                                    vehicleListData.vehicle_description
+                                                  }
+                                                </td>
 
-                                              <td
-                                                className={Styles.Minimum_time}
-                                              >
-                                                {vehicleListData.time}
-                                              </td>
-                                              <td
-                                                className="text-center "
-                                                style={{
-                                                  width: "100px",
-                                                  padding: "0px 20px",
-                                                }}
-                                              >
-                                                {/* {item.Action} */}
-                                                <div className="TableDropdown">
-                                                  <Dropdown>
-                                                    <Dropdown.Toggle id="dropdown-basic">
+                                                <td
+                                                  className={
+                                                    Styles.Minimum_time
+                                                  }
+                                                >
+                                                  {vehicleListData.time}
+                                                </td>
+                                                <td
+                                                  className="text-center "
+                                                  style={{
+                                                    width: "100px",
+                                                    padding: "0px 20px",
+                                                  }}
+                                                >
+                                                  <div className="TableDropdown">
+                                                    <Dropdown>
+                                                      <Dropdown.Toggle id="dropdown-basic">
                                                       <div
-                                                        className={Styles.dote}
-                                                      >
-                                                        <ul>
-                                                          <li></li>
-                                                          <li></li>
-                                                          <li></li>
-                                                        </ul>
-                                                      </div>
-                                                    </Dropdown.Toggle>
+                                                          className={
+                                                            Styles.theredotHorizontal
+                                                          }
+                                                        >
+                                                         <HiOutlineDotsHorizontal />
+                                                        </div>
+                                                      </Dropdown.Toggle>
 
-                                                    <Dropdown.Menu>
-                                                      <Dropdown.Item href="#/action-1">
-                                                        {t("EDIT_DROPDOWN")}
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item
-                                                        onClick={() => {
-                                                          alertHandleShow();
-                                                        }}
-                                                      >
-                                                        {t("DELETE_DROPDOWN")}
-                                                      </Dropdown.Item>
-                                                      <Dropdown.Item href="#/action-3">
-                                                        {t("VIEW_DROPDOWN")}
-                                                      </Dropdown.Item>
-                                                    </Dropdown.Menu>
-                                                  </Dropdown>
-                                                </div>
-                                              </td>
-                                            </tr>
-                                          );
-                                        }
-                                      )}
-                                    </tbody>
-                                  </Table>
+                                                      <Dropdown.Menu>
+                                                        <Dropdown.Item
+                                                          onClick={() => {
+                                                            handleShow();
+                                                            setVanUpdateId(
+                                                              vehicleListData
+                                                            );setIsUpdate(true)
+                                                          }}
+                                                        >
+                                                          {t("EDIT_DROPDOWN")}
+                                                        </Dropdown.Item>
+                                                        <Dropdown.Item
+                                                          onClick={() => {
+                                                            vanDeleteHandleShow();
+                                                            setId(
+                                                              vehicleListData.id
+                                                            );
+                                                          }}
+                                                        >
+                                                          {t("DELETE_DROPDOWN")}
+                                                        </Dropdown.Item>
+                                                        <Dropdown.Item >
+                                                          {t("VIEW_DROPDOWN")}
+                                                        </Dropdown.Item>
+                                                      </Dropdown.Menu>
+                                                    </Dropdown>
+                                                  </div>
+                                                </td>
+                                              </tr>
+                                            );
+                                          }
+                                        )}
+                                      </tbody>
+                                    </Table>
+                                  </div>
                                 </div>
                               </div>
                               <div className={Styles.vanTabAddVanButtion}>
                                 <button
                                   onClick={() => {
-                                    handleShow();
+                                    addVehiclePopup();setIsUpdate(false)
                                   }}
                                 >
                                   <span>
@@ -460,33 +492,6 @@ const Metadata = ({ handleTimeChange }) => {
                                     </div>
                                   </div>
                                 </div>
-                                {/* <div className={Styles.vanTabAddVanButtion}>
-                                <button
-                                  onClick={() => {
-                                    helperShowPopup();
-                                  }}
-                                >
-                                  <span>
-                                    <svg
-                                      width="12"
-                                      height="12"
-                                      viewBox="0 0 12 12"
-                                      fill="none"
-                                      xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                      <path
-                                        d="M1 7C0.734784 7 0.48043 6.89464 0.292893 6.70711C0.105357 6.51957 0 6.26522 0 6C0 5.73478 0.105357 5.48043 0.292893 5.29289C0.48043 5.10536 0.734784 5 1 5H11C11.2652 5 11.5196 5.10536 11.7071 5.29289C11.8946 5.48043 12 5.73478 12 6C12 6.26522 11.8946 6.51957 11.7071 6.70711C11.5196 6.89464 11.2652 7 11 7H1Z"
-                                        fill="white"
-                                      />
-                                      <path
-                                        d="M5 1C5 0.734784 5.10536 0.48043 5.29289 0.292893C5.48043 0.105357 5.73478 0 6 0C6.26522 0 6.51957 0.105357 6.70711 0.292893C6.89464 0.48043 7 0.734784 7 1V11C7 11.2652 6.89464 11.5196 6.70711 11.7071C6.51957 11.8946 6.26522 12 6 12C5.73478 12 5.48043 11.8946 5.29289 11.7071C5.10536 11.5196 5 11.2652 5 11V1Z"
-                                        fill="white"
-                                      />
-                                    </svg>
-                                  </span>
-                                  {t("ADD_HELPER")}
-                                </button>
-                              </div> */}
                               </div>
                             </div>
                           </div>
@@ -565,8 +570,8 @@ const Metadata = ({ handleTimeChange }) => {
                                                   >
                                                     <button
                                                       onClick={() => {
-                                                        floorShowPopup()
-                                                     
+                                                        floorShowPopup();
+                                                        setFloorUpdate(floorItemList)
                                                       }}
                                                     >
                                                       {t("EDIT_BTN")}
@@ -659,7 +664,7 @@ const Metadata = ({ handleTimeChange }) => {
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {masterList.map(
+                                          { masterList.map(
                                             (masterItemList, index) => {
                                               return (
                                                 <tr
@@ -700,21 +705,21 @@ const Metadata = ({ handleTimeChange }) => {
                                                     <div className="TableDropdown">
                                                       <Dropdown>
                                                         <Dropdown.Toggle id="dropdown-basic">
-                                                          <div
-                                                            className={
-                                                              Styles.dote
-                                                            }
-                                                          >
-                                                            <ul>
-                                                              <li></li>
-                                                              <li></li>
-                                                              <li></li>
-                                                            </ul>
-                                                          </div>
+                                                        <div
+                                                          className={
+                                                            Styles.theredotHorizontal
+                                                          }
+                                                        >
+                                                         <HiOutlineDotsHorizontal />
+                                                        </div>
                                                         </Dropdown.Toggle>
 
                                                         <Dropdown.Menu>
-                                                          <Dropdown.Item href="#/action-1">
+                                                          <Dropdown.Item
+                                                            onClick={() => {
+                                                              propertyShowPopup();
+                                                            }}
+                                                          >
                                                             {t("EDIT_DROPDOWN")}
                                                           </Dropdown.Item>
                                                           <Dropdown.Item
@@ -808,7 +813,7 @@ const Metadata = ({ handleTimeChange }) => {
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {colorList.map(
+                                          {colorList && colorList.length>0 && colorList.map(
                                             (colorItemList, index) => {
                                               return (
                                                 <tr
@@ -836,34 +841,25 @@ const Metadata = ({ handleTimeChange }) => {
                                                     <div className="TableDropdown">
                                                       <Dropdown>
                                                         <Dropdown.Toggle id="dropdown-basic">
-                                                          <div
-                                                            className={
-                                                              Styles.dote
-                                                            }
-                                                          >
-                                                            <ul>
-                                                              <li></li>
-                                                              <li></li>
-                                                              <li></li>
-                                                            </ul>
-                                                          </div>
+                                                        <div
+                                                          className={
+                                                            Styles.theredotHorizontal
+                                                          }
+                                                        >
+                                                         <HiOutlineDotsHorizontal />
+                                                        </div>
                                                         </Dropdown.Toggle>
 
                                                         <Dropdown.Menu>
-                                                          <Dropdown.Item href="#/action-1">
-                                                            {t("EDIT_DROPDOWN")}
-                                                          </Dropdown.Item>
                                                           <Dropdown.Item
+                                                            href=""
                                                             onClick={() => {
-                                                              alertHandleShow();
+                                                              colorShowPopup(
+                                                                colorItemList.id
+                                                              );
                                                             }}
                                                           >
-                                                            {t(
-                                                              "DELETE_DROPDOWN"
-                                                            )}
-                                                          </Dropdown.Item>
-                                                          <Dropdown.Item href="#/action-3">
-                                                            {t("VIEW_DROPDOWN")}
+                                                            {t("EDIT_DROPDOWN")}
                                                           </Dropdown.Item>
                                                         </Dropdown.Menu>
                                                       </Dropdown>
@@ -880,9 +876,9 @@ const Metadata = ({ handleTimeChange }) => {
                                 </div>
                                 <div className={Styles.vanTabAddVanButtion}>
                                   <button
-                                    onClick={() => {
-                                      colorShowPopup();
-                                    }}
+                                  onClick={() => {
+                                    colorShowPopup();
+                                  }}
                                   >
                                     <span>
                                       <svg
@@ -944,7 +940,7 @@ const Metadata = ({ handleTimeChange }) => {
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {enquiryList.map(
+                                          {enquiryList && enquiryList.length>0 &&enquiryList.map(
                                             (enquiryItemList, index) => {
                                               return (
                                                 <tr
@@ -972,17 +968,13 @@ const Metadata = ({ handleTimeChange }) => {
                                                     <div className="TableDropdown">
                                                       <Dropdown>
                                                         <Dropdown.Toggle id="dropdown-basic">
-                                                          <div
-                                                            className={
-                                                              Styles.dote
-                                                            }
-                                                          >
-                                                            <ul>
-                                                              <li></li>
-                                                              <li></li>
-                                                              <li></li>
-                                                            </ul>
-                                                          </div>
+                                                        <div
+                                                          className={
+                                                            Styles.theredotHorizontal
+                                                          }
+                                                        >
+                                                         <HiOutlineDotsHorizontal />
+                                                        </div>
                                                         </Dropdown.Toggle>
 
                                                         <Dropdown.Menu>
@@ -1050,7 +1042,14 @@ const Metadata = ({ handleTimeChange }) => {
                   </Row>
                 </Tab.Container>
 
-                <VanPopup show={show} handleClose={handleClose} />
+                <VanPopup
+                  show={show}
+                  handleClose={handleClose}
+                  setShow={setShow}
+                  vehicleTypeList={vehicleTypeList}
+                  vanUpdateId={vanUpdateId}
+                  isUpdate={isUpdate}
+                />
                 <HelperPopup
                   helpershow={helpershow}
                   helperClosePopup={helperClosePopup}
@@ -1058,6 +1057,7 @@ const Metadata = ({ handleTimeChange }) => {
                 <FloorPopup
                   floorshow={floorshow}
                   floorClosePopup={floorClosePopup}
+                  floorUpdate={floorUpdate}
                 />
                 <PropertyPopup
                   propertyshow={propertyshow}
@@ -1075,6 +1075,13 @@ const Metadata = ({ handleTimeChange }) => {
                   alertShow={alertShow}
                   alertHandleClose={alertHandleClose}
                   alertHandleShow={alertHandleShow}
+                />
+                <VanDetetePopup
+                  vanDeteteShow={vanDeteteShow}
+                  vanDeleteHandleClose={vanDeleteHandleClose}
+                  vanDeleteHandleShow={vanDeleteHandleShow}
+                  id={id}
+                  vehicleTypeList={vehicleTypeList}
                 />
               </div>
             </div>

@@ -1121,6 +1121,30 @@
 .helperPopupMain .popupInput {
   margin-bottom: 50px;
 }
+
+
+.vanDatatable {
+  max-height: 60vh;
+  overflow-y: scroll;
+}
+
+.vanDatatable::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+/* Track */
+.vanDatatable::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+/* Handle */
+.vanDatatable::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
+}
+
 /* ------VAN-min--- */
 .CreateInput {
   text-align: start;

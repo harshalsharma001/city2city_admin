@@ -24,6 +24,7 @@ const Login = () => {
     mode: "onChange",
   });
 
+  
   const onSubmit = (data) => {
     const trimmedEmail = data.email.trim();
     const trimmedPassword = data.password.trim();
