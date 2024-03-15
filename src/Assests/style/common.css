@@ -1039,9 +1039,9 @@
   border-radius: 10px;
   background-color: #fcfcfc;
   box-shadow: 0px 0px 2px 0px #00000026;
-  height: 80vh;
   overflow: hidden;
   margin-bottom: 20px;
+  padding: 15px 15px 0px 15px;
 }
 .metaDataTitle h1 {
   font-family: Inter;
@@ -1122,7 +1122,6 @@
   margin-bottom: 50px;
 }
 
-
 .vanDatatable {
   max-height: 60vh;
   overflow-y: scroll;
@@ -1185,9 +1184,6 @@
 
 /* -----Category----- */
 
-.categoryTapLeft .metadataTapLeft {
-  height: 80vh;
-}
 .categoryMinSection .metaDataTitle h1 {
   border-bottom: 0px solid #626262;
   font-size: 20px;
@@ -1202,6 +1198,8 @@
   align-items: center;
   flex-wrap: wrap;
   padding: 10px 10px;
+  border: 1px solid #dbdbdb;
+  border-radius: 4px;
 }
 
 .categoryMinSection .metadataTapLeft .nav-pills .nav-link span svg {
@@ -1604,10 +1602,6 @@
     display: none;
   }
 
-  .categoryTapLeft .metadataTapLeft {
-    height: 50vh;
-  }
-
   /* --new--- */
   .topSearchSectionInner h1 {
     font-size: 21px;
@@ -1922,4 +1916,28 @@
 
 .page-link:focus {
   box-shadow: unset !important;
+}
+
+/* category list responsive css */
+@media (max-width: 340px) {
+  .categoryMinSection .metadataTapLeft .nav-pills .nav-link img {
+    margin-right: 5px;
+    width: 30px;
+    height: 30px;
+  }
+  .categoryMinSection .nav-item .nav-link p {
+    font-size: 10px;
+  }
+  .categoryMinSection .nav-item .nav-link {
+    padding: 10px 5px;
+  }
+}
+
+@media only screen and (min-width: 341px) and (max-width: 450px) {
+  .categoryMinSection .metadataTapLeft .nav-pills .nav-link img {
+    margin-right: 5px;
+  }
+  .categoryMinSection .nav-item .nav-link p {
+    font-size: 13px;
+  }
 }

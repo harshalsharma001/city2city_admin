@@ -164,7 +164,9 @@ const User = () => {
                                   <td className="text-center">
                                     <MdRemoveRedEye
                                       onClick={() => {
-                                        navigate("/user/user-details");
+                                        navigate(
+                                          `/user/user-details/${item.id}`
+                                        );
                                       }}
                                     />
                                   </td>

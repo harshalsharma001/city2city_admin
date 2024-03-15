@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import { useTranslation } from "react-i18next";
@@ -8,9 +8,55 @@ import Table from "react-bootstrap/Table";
 import Styles from "../B2Benquiry/B2benquiry.module.css";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { useNavigate } from "react-router-dom";
+import { STATUS_CODES } from "../../Utils/StatusCode";
 
 const Benquiry = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { userToken } = useSelector((state) => state.user);
+
+  const [totalRecords, setTotalRecords] = useState();
+  const [pageNumber, setPageNumber] = useState(1);
+  const [search, setSearch] = useState(" ");
+  const [bToBList, setBTOBList] = useState("");
+
+  const handlePageChange = (selectedPage) => {
+    const newPageNumber = selectedPage.selected + 1;
+    setPageNumber(newPageNumber);
+  };
+
+  // function for get B2B Enquiry list api calling
+  useEffect(() => {
+    async function getBtoBListEnquiry(pageNumber) {
+      const details = await SwiftVanApi.getB2BEnquiry(
+        userToken,
+        pageNumber,
+        search
+      );
+      if (details && details.code === STATUS_CODES.SUCCESS) {
+        setBTOBList(details && details.data && details.data.b2bEnquiryList);
+        setTotalRecords(
+          details && details.data && details.data.b2bEnquiryCount
+        );
+      } else if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        navigate("/");
+      }
+    }
+    getBtoBListEnquiry(pageNumber);
+  }, [pageNumber, search]);
+
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">
