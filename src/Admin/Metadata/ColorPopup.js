@@ -5,10 +5,11 @@ import Styles from "./metadata.module.css";
 import { SketchPicker } from "react-color";
 import { useTranslation } from "react-i18next";
 
+
 const ColorPopup = ({ colorshow, colorClosePopup }) => {
   const { t } = useTranslation();
-  const [selectedColor, setSelectedColor] = useState(""); // Initial color
 
+  const [selectedColor, setSelectedColor] = useState(""); // Initial color
   const handleColorChange = (color) => {
     setSelectedColor(color.hex);
   };
@@ -40,7 +41,7 @@ const ColorPopup = ({ colorshow, colorClosePopup }) => {
             </Modal.Header>
 
             <Modal.Body>
-              <Form>
+              <form >
                 <div className={Styles.colorPopupMian}>
                   <div className={Styles.colorPopupInner}>
                     <div
@@ -61,7 +62,7 @@ const ColorPopup = ({ colorshow, colorClosePopup }) => {
                     </div>
                   </div>
                 </div>
-              </Form>
+              </form>
             </Modal.Body>
           </div>
         </div>
