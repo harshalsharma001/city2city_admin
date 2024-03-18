@@ -499,9 +499,9 @@
   border: none;
   height: 48px;
   position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  z-index: 1;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
 }
 .tableMainInner .tableTdText {
   font-family: Inter;
@@ -1034,6 +1034,10 @@
   height: 100%;
 }
 
+.categoryTapLeft .metadataTapLeft{
+  padding: 15px 15px 0px 15px;
+}
+
 .metadataTapLeft {
   border: 1px solid #dfdfdf;
   border-radius: 10px;
@@ -1041,7 +1045,7 @@
   box-shadow: 0px 0px 2px 0px #00000026;
   overflow: hidden;
   margin-bottom: 20px;
-  padding: 15px 15px 0px 15px;
+  padding: 15px 0px 15px 0px;
 }
 .metaDataTitle h1 {
   font-family: Inter;

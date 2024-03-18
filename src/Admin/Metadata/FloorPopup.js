@@ -144,7 +144,7 @@ const FloorPopup = ({
                         <div style={{ display: "flex", position: "relative" }}>
                           <div style={{ width: "100%" }}>
                             <Form.Control
-                              type="number"
+                              type="text"
                               value={timeInput}
                               placeholder={`${t("MINIMUM_TIME_INPUT")}`}
                               {...register(

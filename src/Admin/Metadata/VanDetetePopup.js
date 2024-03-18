@@ -10,14 +10,11 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { useState } from "react";
 
-
 function VanDetetePopup(props) {
-
   const authToken = useSelector((state) => state.user.userToken);
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
-
 
   // ----------- function for manage checkbox----------------
   const deleteVehicleTypeLists = (id) => {
@@ -30,23 +27,25 @@ function VanDetetePopup(props) {
         Toster(t("DELETE_VEHICALE_SUCCESSFULLY"), "success");
         props.vanDeleteHandleClose();
         setIsLoading(false);
-        props.vehicleTypeList()
+        props.vehicleTypeList();
       } else if (
         data.code === STATUS_CODES.INVALID_TOKEN ||
         data.data.code === STATUS_CODES.INVALID_TOKEN
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-      }
-        else {
-          if (data && data.data && data.data.code === STATUS_CODES.SERVER_VALIDATION) {
-            Toster(msg, "error");
+      } else {
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
         } else {
-            Toster(t(ResponseCode), "error");
+          Toster(t(ResponseCode), "error");
         }
       }
     });
-
   };
 
   return (
@@ -54,7 +53,7 @@ function VanDetetePopup(props) {
       <Modal show={props.vanDeteteShow} onHide={props.vanDeleteHandleClose}>
         <div className={styles.MainBox}>
           <div className={styles.header}>
-            <p>{t("ALERT")}</p>
+            <p>{t("DELETE_TITLE")}</p>
             <img src={AlertCross} onClick={props.vanDeleteHandleClose}></img>
           </div>
 
@@ -86,4 +85,3 @@ function VanDetetePopup(props) {
 }
 
 export default VanDetetePopup;
-
