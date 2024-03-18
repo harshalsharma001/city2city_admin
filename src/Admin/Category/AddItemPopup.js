@@ -12,6 +12,7 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useForm } from "react-hook-form";
 import { sanitizeHtmlTags } from "../../Utils/sanitizeHtmlTags";
+import Loader from "../../Validation/LoadingSpinner";
 
 const AddItemPopup = ({
   addItemshow,
@@ -60,6 +61,7 @@ const AddItemPopup = ({
     );
     requestData.append("parent_id", id);
     requestData.append("time", Number(timeInput));
+    setLoader(true);
     await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
       const msg = response && response.data && response.data.message;
       const ResponseCode =
@@ -98,6 +100,7 @@ const AddItemPopup = ({
 
   return (
     <>
+      {loader && <Loader />}
       <Modal show={addItemshow} onHide={addItemhandleClose}>
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
@@ -136,17 +139,15 @@ const AddItemPopup = ({
                           onChange: (e) => handleKeyPress(e),
                           required: {
                             value: true,
-                            message: "Please enter item name.",
+                            message: `${t("ITEM_NAME_ENTER")}`,
                           },
                           minLength: {
                             value: 2,
-                            message:
-                              "Please enter item name, with a minimum of 2 characters.",
+                            message: `${t("ITEM_MINLENGTH")}`,
                           },
                           maxLength: {
                             value: 50,
-                            message:
-                              "Please enter item name, with a maximum of 50 characters.",
+                            message: `${t("ITEM_MAXLENGTH")}`,
                           },
                           ...sanitizeHtmlTags(),
                         })}
@@ -168,13 +169,14 @@ const AddItemPopup = ({
                       <div style={{ display: "flex", position: "relative" }}>
                         <div style={{ width: "100%" }}>
                           <Form.Control
-                            type="number"
+                            type="text"
                             name="minimumTime"
+                            value={timeInput}
                             placeholder={`${t("MINIMUM_TIME_INPUT")}`}
                             {...register("minimumTime", {
                               required: {
                                 value: true,
-                                message: "Please enter minimum time.",
+                                message: `${t("ENTER_MINIMUM_TIME")}`,
                               },
                             })}
                             onChange={handleInputChange}
