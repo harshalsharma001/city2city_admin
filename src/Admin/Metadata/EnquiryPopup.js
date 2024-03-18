@@ -3,62 +3,130 @@ import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
 import { useTranslation } from "react-i18next";
+import { Validation } from "../../Validation/Validation";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import { useForm } from "react-hook-form";
 
-
-const EnquiryPopup = ({enquiryshow,enquiryClosePopup}) => {
+const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList }) => {
   const { t } = useTranslation();
+
+  const dispatch = useDispatch();
+  const authToken = useSelector((state) => state.user.userToken);
+  const { register, handleSubmit, setValue, formState, reset } = useForm({
+    mode: "onChange",
+  });
+
+  const onSubmit = (data) => {
+    createApi(data);
+  };
+
+  const createApi = (data) => {
+    const trimmedEnquiryCategory =
+      data && data.EnquiryCategory && data.EnquiryCategory.trim();
+
+    var PostData = new FormData();
+    PostData.append("master_id", "");
+    PostData.append("name", trimmedEnquiryCategory);
+    PostData.append("keyName", "B2B");
+    let res = SwiftVanApi.postMasterDataList(authToken, PostData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("CREATE_PROPERTY_SUCCESSFULLY"), "success");
+        enquiryDataList();
+        reset();
+      } else if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
   return (
     <>
-    <Modal show={enquiryshow} onHide={enquiryClosePopup}>  
-    <div className="helperPopupMain">
-      <div className="addVanPopupMain">
-        <Modal.Header>
-          <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
-          <span onClick={enquiryClosePopup}>            
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 15 15"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
-                stroke="white"
-                strokeWidth="3.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-        </Modal.Header>
-
-        <Modal.Body>
-          <Form>
-            <Row>
-              <Col lg={12}>
-                <Form.Group className="popupInput">
-                  <Form.Label>{t("CATEGORY")}</Form.Label>
-                  <Form.Control
-                    type="text"
-                    placeholder={t("ENTER_PROPERTY_TYPE")}
-                    autoComplete="off"
+      <Modal show={enquiryshow} onHide={enquiryClosePopup}>
+        <div className="helperPopupMain">
+          <div className="addVanPopupMain">
+            <Modal.Header>
+              <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
+              <span onClick={enquiryClosePopup}>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 15 15"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
+                    stroke="white"
+                    strokeWidth="3.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
-                  <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
-                </Form.Group>
-              </Col>        
-            </Row>
+                </svg>
+              </span>
+            </Modal.Header>
 
-            <div className={Styles.AddVanBtn}>
-              <button type="submit">{t("ADD_CATEGORY")}</button>
-            </div>
-          </Form>
-        </Modal.Body>
-      </div>
-      </div>
-    </Modal>
-  </>
-  )
-}
+            <Modal.Body>
+              <form onSubmit={handleSubmit(onSubmit)}>
+                <Row>
+                  <Col lg={12}>
+                    <Form.Group className="popupInput">
+                      <Form.Label>{t("CATEGORY")}</Form.Label>
+                      <Form.Control
+                        type="text"
+                        name="EnquiryCategory"
+                        {...register(
+                          "EnquiryCategory",
+                          Validation.EnquiryCategory
+                        )}
+                        onChange={(e) => {
+                          setValue("EnquiryCategory", e.target.value, {
+                            shouldValidate: true,
+                          });
+                        }}
+                        placeholder={t("ENTER_CATEGORY_TYPE")}
+                        autoComplete="off"
+                      />
+                      {formState.errors.EnquiryCategory && (
+                        <p style={{ color: "red", mb: 1 }}>
+                          {t(formState.errors.EnquiryCategory.message)}
+                        </p>
+                      )}
+                    </Form.Group>
+                  </Col>
+                </Row>
 
-export default EnquiryPopup
+                <div className={Styles.AddVanBtn}>
+                  <button type="submit">{t("ADD_CATEGORY")}</button>
+                </div>
+              </form>
+            </Modal.Body>
+          </div>
+        </div>
+      </Modal>
+    </>
+  );
+};
+
+export default EnquiryPopup;

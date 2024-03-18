@@ -56,7 +56,7 @@ function PropertyDelete(props) {
       >
         <div className={styles.MainBox}>
           <div className={styles.header}>
-            <p>{t("ALERT")}</p>
+            <p>{t("DELETE_TITLE")}</p>
             <img
               src={AlertCross}
               onClick={props.propertyDeleteHandleClose}

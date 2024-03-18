@@ -76,7 +76,7 @@
   "FURNITURE_OTHER_ITEMS": "Furniture & other items",
   "HOME_REMOVALS": "Home removals",
   "BUSINESS_TO_BUSSINESS": "Business to business",
-  "VEHICLE_NAME": "Vehicle Name",
+  "VEHICLE_NAME": "Van Name",
   "DESCRIPTION": "Description",
   "REJECT": "Reject",
   "APPROVE": "Approve",
@@ -125,7 +125,7 @@
   "UPLOAD_VAN_IMAGE": "Upload Van Image",
   "UPLOAD": "Upload",
   "VAN_NAME": "Van name",
-  "ENTER_VEHICLE_NAME": "Enter vehicle name",
+  "ENTER_VEHICLE_NAME": "Enter van name",
   "ENTER_DESCRIPTION": "Enter description",
   "TITLE": "Title",
   "ENTER_TITLE": "Enter title",
@@ -167,7 +167,7 @@
   "CUSTOMER_INFO": "Customer info",
   "DRIVER_INFO": "Driver info",
   "AVAILABLE": "Available",
-  "MINIMUM_TIME": "Minimum time",
+  "MINIMUM_TIME": "Minimum time / Min",
   "MINIMUM_TIME_INPUT": "Enter minimum time",
   "MIN": "MIN",
 
@@ -208,7 +208,7 @@
 
   "ALERT": "Alert",
   "ARE_YOU_SURE": "Are you sure you want to remove this document",
-  "ARE_YOU_SURE_VEHICLE": "Are you sure you want to remove this vehicle?",
+  "ARE_YOU_SURE_VEHICLE": "Are you sure you want to remove this van?",
   "NO": "No",
   "YES": "Yes",
   "SESSION_EXPIRED": "Session expired",
@@ -220,11 +220,11 @@
   "MUST_HAVE_REQUIRED_COLOURS_KEYNAME": "Must have required colors Name",
   "COLOUES_TYPE_MUST_2_CH": "Colors enter must be at least 2 character",
 
-  "ENTER_VEHICLE_NANE": "Enter vehicle name",
-  "VEHICALE_NAME_MUST_2_CH": "Vehicle name must be at least 2 character",
-  "VEHICALE_NAME_MUST_50_CH": "Vehicle name must be less than 50 characters",
+  "ENTER_VEHICLE_NANE": "Enter van name",
+  "VEHICALE_NAME_MUST_2_CH": "Van name must be at least 2 character",
+  "VEHICALE_NAME_MUST_50_CH": "Van name must be less than 50 characters",
 
-  "ENTER_VEHICLE_DESCRIPTION": "Enter vehicle name",
+  "ENTER_VEHICLE_DESCRIPTION": "Enter description",
   "VEHICLE_DESCRIPTION_MUST_2_CH": "Description must be at least 2 character",
   "VEHICLE_DESCRIPTION_MUST_300_CH": "Description must be less than 300 characters",
 
@@ -233,10 +233,10 @@
 
   "THIS_VEHICLE_TYPE_CAN_NOT_DELETED": "This vehicle type can not deleted",
   "INVALID_VEHICLE_ID": "Invalid vehicle id ",
-  "VEHICLE_IMG_MAX_SIZE_10_MB": "Vehicle image max size 10 mb",
-  "DELETE_VEHICALE_SUCCESSFULLY": "Delete list successfully",
-  "CREATE_VEHICALE_SUCCESSFULLY": "Create list  successfully",
-  "UPDATE_VEHICALE_SUCCESSFULLY": "Update list  successfully",
+  "VEHICLE_IMG_MAX_SIZE_10_MB": "Van image max size 10 mb",
+  "DELETE_VEHICALE_SUCCESSFULLY": "Delete van successfully",
+  "CREATE_VEHICALE_SUCCESSFULLY": "Create van  successfully",
+  "UPDATE_VEHICALE_SUCCESSFULLY": "Update van  successfully",
   "VEHICLE_IMG_REQ": "Vehicle image is required ",
 
   "DRIVER_DOCUMENT_ALREDAY_REJECTED": "Driver document already rejected",
@@ -284,5 +284,18 @@
   "CATEGORY_MAXLENGTH":"Please enter category name, with a maximum of 50 characters.",
   "ITEM_NAME_ENTER":"Please enter item name.",
   "ITEM_MINLENGTH":"Please enter item name, with a minimum of 2 characters.",
-  "ITEM_MAXLENGTH":"Please enter item name, with a maximum of 50 characters."
+  "ITEM_MAXLENGTH":"Please enter item name, with a maximum of 50 characters.",
+
+  "ENTER_CATEGORY_TYPE":"Enter category",
+  "ENTER_ENQUIRY_CATEGORY_NANE":"Enter category name",
+  "ENQUIRY_CATEGORY_NAME_MUST_2_CH":"Category name must be at least 2 character",
+  "ENQUIRY_CATEGORY_NAME_MUST_50_CH":"Category name must be less than 50 characters",
+  "UPDATE_PROPERTY_BTN": "Update Property",
+  "ADD_PROPERTY_BTN":"Add Property",
+  "STATUS_ITEM":"Status",
+  "MASTER_DATA_NAME_ALREADY_EXISTS":"Master data name already exists",
+  "ARE_YOU_SURE_DELETE_ENQUIRY":"Are you sure you want to remove this enquiry category?",
+  "INVALID_MASTER_DATA_ID":"Invalid master data id",
+  "DELETE_ENQUIRY_SUCCESSFULLY":"Delete enquiry succesfully",
+  "DELETE_TITLE":"Delete"
 }
