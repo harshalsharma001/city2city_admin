@@ -5,8 +5,8 @@
   padding: 15px 15px 0px 15px;
   border-radius: 10px;
   margin-bottom: 20px;
-  /* overflow: scroll;
-  height: 203px;
+  /* max-height: 240px;
+  overflow-y: auto;
   overflow-x: hidden; */
 }
 .furnitureMainTop {
@@ -20,6 +20,7 @@
   font-weight: 600;
   color: #000000;
   margin-bottom: 15px;
+  text-transform: capitalize;
 }
 
 .furnitureMainTop button {
@@ -53,6 +54,13 @@
   border: 1px solid #0f7dff;
   transition: 0.3s ease-out;
   color: #0094f6;
+}
+
+.furnitureDiv {
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  cursor: pointer;
 }
 
 .furnitureDiv p:hover {
@@ -314,10 +322,12 @@
   right: 0;
 }
 
-/* .itemScroll {
-   overflow: scroll;
-  height: 203px;
-  overflow-x: hidden; 
-  max-height: 60vh;
-  overflow-y: scroll;
-} */
+.itemScroll {
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.itemScrollSpace {
+  padding: 7px 0px;
+}

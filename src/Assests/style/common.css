@@ -1941,3 +1941,12 @@
     font-size: 13px;
   }
 }
+
+.activeCls {
+  border: 1px solid #0f7dff !important;
+}
+
+.activeCls p {
+  color: #0094f6 !important;
+  transition: 0.3s ease-out;
+}

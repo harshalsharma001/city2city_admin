@@ -274,5 +274,15 @@
   "UPDATE_COLOR": "Update Color",
   "COLOR_NAME": "Color name",
   "ENTER_COLOR_NAME": "Enter color name",
-  "UPDATE_PROPERTY_TYPE": "Update property type"
+  "UPDATE_PROPERTY_TYPE": "Update property type",
+  "VEHICLE_TYPE_STATUS": "Vehicle type status already exists",
+  "INVALID_CATEGORY_ID": "Invalid / inactive category id",
+  "CATEGORY_DELET": "Category deleted successfully",
+  "REMOVE_CATEGORY": "Are you sure you want to remove this category?",
+  "CATEGORY_NAME_REQUIRED":"Please enter category name.",
+  "CATEGORY_MINLENGTH":"Please enter category name, with a minimum of 2 characters.",
+  "CATEGORY_MAXLENGTH":"Please enter category name, with a maximum of 50 characters.",
+  "ITEM_NAME_ENTER":"Please enter item name.",
+  "ITEM_MINLENGTH":"Please enter item name, with a minimum of 2 characters.",
+  "ITEM_MAXLENGTH":"Please enter item name, with a maximum of 50 characters."
 }

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { Col, Form, Row } from "react-bootstrap";
 import Styles from "../Category/category.module.css";
@@ -26,7 +26,7 @@ const AddSubCategoryPopup = ({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [previewImage, setPreviewImage] = useState(null);
+  const [previewImage, setPreviewImage] = useState("");
   const [showImage, setShowImage] = useState("");
   const [loader, setLoader] = useState(false);
   const { userToken } = useSelector((state) => state.user);
@@ -36,6 +36,7 @@ const AddSubCategoryPopup = ({
     handleSubmit,
     setValue,
     control,
+    clearErrors,
     formState: { errors },
   } = useForm();
 
@@ -78,6 +79,7 @@ const AddSubCategoryPopup = ({
     );
     requestData.append("parent_id", eventKeyValue);
     requestData.append("category_icon", showImage);
+    setLoader(true);
     await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
       const msg = response && response.data && response.data.message;
       const ResponseCode =
@@ -87,7 +89,7 @@ const AddSubCategoryPopup = ({
         setLoader(false);
         handleClose();
         Toster(t(SuccessCode), "success");
-        getCategoryList(2,eventKeyValue,"");
+        getCategoryList(2, eventKeyValue, "");
         setValue("categoryName", "");
         setPreviewImage("");
         setShowImage("");
@@ -156,17 +158,15 @@ const AddSubCategoryPopup = ({
                           onChange: (e) => handleKeyPress(e),
                           required: {
                             value: true,
-                            message: "Please enter category name.",
+                            message: `${t("CATEGORY_NAME_REQUIRED")}`,
                           },
                           minLength: {
                             value: 2,
-                            message:
-                              "Please enter category name, with a minimum of 2 characters.",
+                            message: `${t("CATEGORY_MINLENGTH")}`,
                           },
                           maxLength: {
                             value: 50,
-                            message:
-                              "Please enter category name, with a maximum of 50 characters.",
+                            message: `${t("CATEGORY_MAXLENGTH")}`,
                           },
                           ...sanitizeHtmlTags(),
                         })}
@@ -198,6 +198,7 @@ const AddSubCategoryPopup = ({
                           onChange={(e) => {
                             onImageUpload(e);
                             field.onChange(e);
+                            clearErrors("categoryImage", "");
                           }}
                         />
                       )}
