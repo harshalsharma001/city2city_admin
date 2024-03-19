@@ -138,6 +138,22 @@ EnquiryCategory:{
   },
   ...sanitizeHtmlTags(),
 },
+
+ColourCodeName:{
+  required:"ENTER_COLOUR_CODE_NAME",
+  minLength:{
+    value:2,
+    message:"COLOUR_CODE_NAME_MUST_2_CH",
+  },
+  maxLength:{
+    value:100,
+    message:"COLOUR_CODE_NAME_MUST_100_CH",
+  },
+  ...sanitizeHtmlTags(),
+}
+
+
+
 }
 
 

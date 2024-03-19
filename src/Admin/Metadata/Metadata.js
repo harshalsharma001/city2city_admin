@@ -54,7 +54,7 @@ const Metadata = () => {
 
   const [propertyDeteteShow, SetPropertyDeteteShow] = useState(false);
   const propertyDeleteHandleClose = () => SetPropertyDeteteShow(false);
-  const propertyDeleteHandleShow = (id) => {
+  const propertyDeleteHandleShow = () => {
     SetPropertyDeteteShow(true);
   };
 
@@ -64,26 +64,26 @@ const Metadata = () => {
 
   const [enquiryDeteteShow, SetEnquiryDeteteShow] = useState(false);
   const enquiryDeleteHandleClose = () => SetEnquiryDeteteShow(false);
-  const enquiryDeleteHandleShow = (id) => {
+  const enquiryDeleteHandleShow = () => {
     SetEnquiryDeteteShow(true);
   };
 
   const [alertShow, setAlertShow] = useState(false);
   const alertHandleClose = () => setAlertShow(false);
-  const alertHandleShow = (id) => {
+  const alertHandleShow = () => {
     setAlertShow(true);
   };
 
   const [vanDeteteShow, SetVanDeteteShow] = useState(false);
   const vanDeleteHandleClose = () => SetVanDeteteShow(false);
-  const vanDeleteHandleShow = (id) => {
+  const vanDeleteHandleShow = () => {
     SetVanDeteteShow(true);
   };
 
-  const [colorshow, setShowColor] = useState({ id: "", show: false });
+  const [colorshow, setShowColor] = useState(false);
   const colorClosePopup = () => setShowColor(false);
-  const colorShowPopup = (id) => {
-    setShowColor((pre) => ({ id, show: true }));
+  const colorShowPopup = () => {
+    setShowColor(true);
   };
 
   const [colorEditshow, setShowEditColor] = useState(false);
@@ -99,13 +99,13 @@ const Metadata = () => {
   const [statusChange, setStatusChange] = useState([]);
   const [id, setId] = useState("");
 
+  // update
   const [vanUpdateId, setVanUpdateId] = useState("");
   const [isUpdate, setIsUpdate] = useState(false);
   const [floorUpdate, setFloorUpdate] = useState("");
   const [propertyUpdate, setPropertyUpdate] = useState("");
-  const [changeStatusProperty, setChangeStatusProperty] = useState([]);
   const [colorNameUpdate, setColorNameUpdate] = useState("");
-  // const [enquiryUpdate, setEnquiryUpdate] = useState("");
+  const [enquiryUpdate, setEnquiryUpdate] = useState("");
 
   const addVehiclePopup = (id) => {
     setVanUpdateId("");
@@ -115,6 +115,11 @@ const Metadata = () => {
   const editPropertyPopup = (propertyListData) => {
     setPropertyUpdate(propertyListData);
     propertyShowPopup();
+  };
+
+  const editenquiryShowPopup = (enquiryDataList) => {
+    setEnquiryUpdate(enquiryDataList);
+    enquiryShowPopup();
   };
 
   const property_types = "property_types";
@@ -155,6 +160,7 @@ const Metadata = () => {
     });
   };
 
+  // ---vehicleChangeStatus---
   const changeStatus = (id, status) => {
     setIsLoading(true);
     let requestData = new FormData();
@@ -282,6 +288,7 @@ const Metadata = () => {
     });
   };
 
+  // ---allTabsChangeStatus---
   const changeStatusMasterDataAll = (id, status) => {
     setIsLoading(true);
     let requestData = new FormData();
@@ -440,7 +447,7 @@ const Metadata = () => {
                         </Nav>
                       </div>
                     </Col>
-                    <Col lg={9} md={6} sm={12}>
+                    <Col style={{ marginBottom: "25px" }} lg={9} md={6} sm={12}>
                       <Tab.Content
                         style={{ flexWrap: "wrap", overflow: "hidden" }}
                       >
@@ -538,9 +545,15 @@ const Metadata = () => {
 
                                                 <td className="tableTdText">
                                                   {vehicleListData.is_active ===
-                                                  1
-                                                    ? `${t("ACTIVE")}`
-                                                    : `${t("INACTIVE")}`}
+                                                  1 ? (
+                                                    <div className="activeClass">
+                                                      {t("ACTIVE")}
+                                                    </div>
+                                                  ) : (
+                                                    <div className="InactiveClass">
+                                                      {t("INACTIVE")}
+                                                    </div>
+                                                  )}
                                                 </td>
 
                                                 <td
@@ -595,7 +608,7 @@ const Metadata = () => {
                                                           onClick={() =>
                                                             changeStatus(
                                                               vehicleListData.id,
-                                                              vehicleListData.is_active ==
+                                                              vehicleListData.is_active ===
                                                                 1
                                                                 ? 0
                                                                 : 1
@@ -721,9 +734,15 @@ const Metadata = () => {
                                                     }
                                                   >
                                                     {helperItemList.is_active ===
-                                                    1
-                                                      ? `${t("ACTIVE")}`
-                                                      : `${t("INACTIVE")}`}
+                                                    1 ? (
+                                                      <div className="activeClass">
+                                                        {t("ACTIVE")}
+                                                      </div>
+                                                    ) : (
+                                                      <div className="InactiveClass">
+                                                        {t("INACTIVE")}
+                                                      </div>
+                                                    )}
                                                   </td>
 
                                                   <td
@@ -751,7 +770,7 @@ const Metadata = () => {
                                                             onClick={() =>
                                                               changeStatusMasterDataAll(
                                                                 helperItemList.id,
-                                                                helperItemList.is_active ==
+                                                                helperItemList.is_active ===
                                                                   1
                                                                   ? 0
                                                                   : 1
@@ -861,9 +880,15 @@ const Metadata = () => {
                                                     }
                                                   >
                                                     {floorItemList.is_active ===
-                                                    1
-                                                      ? `${t("ACTIVE")}`
-                                                      : `${t("INACTIVE")}`}
+                                                    1 ? (
+                                                      <div className="activeClass">
+                                                        {t("ACTIVE")}
+                                                      </div>
+                                                    ) : (
+                                                      <div className="InactiveClass">
+                                                        {t("INACTIVE")}
+                                                      </div>
+                                                    )}
                                                   </td>
                                                   <td
                                                     className={
@@ -908,7 +933,7 @@ const Metadata = () => {
                                                             onClick={() =>
                                                               changeStatusMasterDataAll(
                                                                 floorItemList.id,
-                                                                floorItemList.is_active ==
+                                                                floorItemList.is_active ===
                                                                   1
                                                                   ? 0
                                                                   : 1
@@ -1031,9 +1056,15 @@ const Metadata = () => {
                                                     }
                                                   >
                                                     {masterItemList.is_active ===
-                                                    1
-                                                      ? `${t("ACTIVE")}`
-                                                      : `${t("INACTIVE")}`}
+                                                    1 ? (
+                                                      <div className="activeClass">
+                                                        {t("ACTIVE")}
+                                                      </div>
+                                                    ) : (
+                                                      <div className="InactiveClass">
+                                                        {t("INACTIVE")}
+                                                      </div>
+                                                    )}
                                                   </td>
 
                                                   <td
@@ -1082,7 +1113,7 @@ const Metadata = () => {
                                                             onClick={() =>
                                                               changeStatusMasterDataAll(
                                                                 masterItemList.id,
-                                                                masterItemList.is_active ==
+                                                                masterItemList.is_active ===
                                                                   1
                                                                   ? 0
                                                                   : 1
@@ -1217,9 +1248,15 @@ const Metadata = () => {
                                                       }
                                                     >
                                                       {colorItemList.is_active ===
-                                                      1
-                                                        ? `${t("ACTIVE")}`
-                                                        : `${t("INACTIVE")}`}
+                                                      1 ? (
+                                                        <div className="activeClass">
+                                                          {t("ACTIVE")}
+                                                        </div>
+                                                      ) : (
+                                                        <div className="InactiveClass">
+                                                          {t("INACTIVE")}
+                                                        </div>
+                                                      )}
                                                     </td>
 
                                                     <td
@@ -1259,7 +1296,7 @@ const Metadata = () => {
                                                               onClick={() =>
                                                                 changeStatusMasterDataAll(
                                                                   colorItemList.id,
-                                                                  colorItemList.is_active ==
+                                                                  colorItemList.is_active ===
                                                                     1
                                                                     ? 0
                                                                     : 1
@@ -1396,9 +1433,15 @@ const Metadata = () => {
                                                       }
                                                     >
                                                       {enquiryItemList.is_active ===
-                                                      1
-                                                        ? `${t("ACTIVE")}`
-                                                        : `${t("INACTIVE")}`}
+                                                      1 ? (
+                                                        <div className="activeClass">
+                                                          {t("ACTIVE")}
+                                                        </div>
+                                                      ) : (
+                                                        <div className="InactiveClass">
+                                                          {t("INACTIVE")}
+                                                        </div>
+                                                      )}
                                                     </td>
 
                                                     <td
@@ -1422,7 +1465,13 @@ const Metadata = () => {
                                                           </Dropdown.Toggle>
 
                                                           <Dropdown.Menu>
-                                                            <Dropdown.Item >
+                                                            <Dropdown.Item
+                                                              onClick={() => {
+                                                                editenquiryShowPopup(
+                                                                  enquiryItemList
+                                                                );
+                                                              }}
+                                                            >
                                                               {t(
                                                                 "EDIT_DROPDOWN"
                                                               )}
@@ -1443,7 +1492,7 @@ const Metadata = () => {
                                                               onClick={() =>
                                                                 changeStatusMasterDataAll(
                                                                   enquiryItemList.id,
-                                                                  enquiryItemList.is_active ==
+                                                                  enquiryItemList.is_active ===
                                                                     1
                                                                     ? 0
                                                                     : 1
@@ -1475,7 +1524,8 @@ const Metadata = () => {
                                 <div className={Styles.vanTabAddVanButtion}>
                                   <button
                                     onClick={() => {
-                                      enquiryShowPopup();
+                                      editenquiryShowPopup("");
+                                      setIsUpdate(false);
                                     }}
                                   >
                                     <span>
@@ -1539,18 +1589,21 @@ const Metadata = () => {
                   enquiryshow={enquiryshow}
                   enquiryClosePopup={enquiryClosePopup}
                   enquiryDataList={enquiryDataList}
-               
-                  
+                  enquiryUpdate={enquiryUpdate}
+                  isUpdate={isUpdate}
                 />
-                <EnquiryDeletePopup 
-                enquiryDeleteHandleClose={enquiryDeleteHandleClose}
-                enquiryDeteteShow={enquiryDeteteShow}
-                enquiryDataList={enquiryDataList}
-                id={id}
+                <EnquiryDeletePopup
+                  enquiryDeleteHandleClose={enquiryDeleteHandleClose}
+                  enquiryDeteteShow={enquiryDeteteShow}
+                  enquiryDataList={enquiryDataList}
+                  id={id}
                 />
                 <ColorPopup
                   colorshow={colorshow}
                   colorClosePopup={colorClosePopup}
+                  colorDataList={colorDataList}
+                  colorNameUpdate={colorNameUpdate}
+                  colorList={colorList}
                 />
                 <Alert
                   alertShow={alertShow}

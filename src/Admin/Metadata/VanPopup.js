@@ -74,6 +74,8 @@ function MetadataPopup({
       setShowPreview(e.target.files[0]);
     }
   }
+
+  
   const VanhHandleClose = () => {
     setPreviewImage("");
     setShowPreview("");
