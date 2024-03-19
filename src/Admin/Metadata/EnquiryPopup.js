@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
@@ -12,7 +12,7 @@ import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
-const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList }) => {
+const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpdate,enquiryUpdate}) => {
   const { t } = useTranslation();
 
   const dispatch = useDispatch();
@@ -21,8 +21,21 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList }) => {
     mode: "onChange",
   });
 
+  const clearData = () => {
+    setValue("EnquiryCategory", "");
+  };
+
+  useEffect(() => {
+    reset();
+    if (Object.keys(enquiryUpdate).length > 0) {
+      setValue("EnquiryCategory", enquiryUpdate.value_name);
+    } else {
+      setValue("EnquiryCategory", "");
+    }
+  }, [enquiryUpdate]);
+
   const onSubmit = (data) => {
-    createApi(data);
+    isUpdate === true ? updateApi(data) : createApi(data);
   };
 
   const createApi = (data) => {
@@ -30,7 +43,7 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList }) => {
       data && data.EnquiryCategory && data.EnquiryCategory.trim();
 
     var PostData = new FormData();
-    PostData.append("master_id", "");
+    PostData.append("master_id", enquiryUpdate.id ? enquiryUpdate.id : "");
     PostData.append("name", trimmedEnquiryCategory);
     PostData.append("keyName", "B2B");
     let res = SwiftVanApi.postMasterDataList(authToken, PostData);
@@ -38,8 +51,48 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList }) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        Toster(t("CREATE_PROPERTY_SUCCESSFULLY"), "success");
+        Toster(t("CREATE_ENQUIRY_SUCCESSFULLY"), "success");
         enquiryDataList();
+        enquiryClosePopup()
+        clearData()
+        reset();
+      } else if (
+        data.code === STATUS_CODES.INVALID_TOKEN ||
+        data.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+      } else {
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  const updateApi = (data) => {
+    const trimmedEnquiryCategory =
+      data && data.EnquiryCategory && data.EnquiryCategory.trim();
+
+    var PostData = new FormData();
+    PostData.append("master_id", enquiryUpdate.id ? enquiryUpdate.id :"");
+    PostData.append("name", trimmedEnquiryCategory);
+    PostData.append("keyName", "B2B");
+    let res = SwiftVanApi.UpdateMasterDataList(authToken, PostData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("CREATE_ENQUIRY_UPDATE_SUCCESSFULLY"), "success");
+        enquiryDataList();
+        enquiryClosePopup()
+        clearData()
         reset();
       } else if (
         data.code === STATUS_CODES.INVALID_TOKEN ||
@@ -67,7 +120,12 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList }) => {
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
-              <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
+            {enquiryUpdate && enquiryUpdate.id ? (
+                    <Modal.Title>{t("UPDATE_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
+                  ) : (
+                    <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
+                  )}
+              
               <span onClick={enquiryClosePopup}>
                 <svg
                   width="15"
@@ -118,7 +176,12 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList }) => {
                 </Row>
 
                 <div className={Styles.AddVanBtn}>
-                  <button type="submit">{t("ADD_CATEGORY")}</button>
+                {enquiryUpdate && enquiryUpdate.id ? (
+                    <button type="submit">{t("UPDATE_CATEGORY_BTN")}</button>
+                  ) : (
+                    <button type="submit">{t("ADD_CATEGORY")}</button>
+                  )}
+                
                 </div>
               </form>
             </Modal.Body>

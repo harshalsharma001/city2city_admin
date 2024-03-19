@@ -1,7 +1,24 @@
 .MetaDatVanTableInner {
   margin-bottom: 70px;
-
+  max-height: 60vh;
+  overflow-y: scroll;
 }
+
+.MetaDatVanTableInner::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+.MetaDatVanTableInner::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+.MetaDatVanTableInner::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
+}
+
 .vanTabAddVanButtion {
   display: flex;
   justify-content: end;
@@ -219,7 +236,10 @@ padding-right: 15px;
   color: black;
 }
 
-
+.SketchPicker{
+  width: 100% !important;
+  padding: 10px !important;
+}
 
 .Minimum_time{
   font-family: Inter;
@@ -293,6 +313,9 @@ padding: 0px 7px;
   height: 100%;
 }
 @media (max-width: 425px) {
+  .colorPopupInner {
+    width: 100%;
+  }
   .vanUploadBtnInner {
     width: 100%;
   }
