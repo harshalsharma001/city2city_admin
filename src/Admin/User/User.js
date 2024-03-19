@@ -5,10 +5,7 @@ import Sidebar from "../Sidebar/Sidebar";
 import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
 import InputSearch from "../../Assests/Images/uil_search.png";
-import { UserTable } from "../../mockData";
-import Pagination from "react-bootstrap/Pagination";
-import { NavLink, useNavigate } from "react-router-dom";
-import Styles from "../User/User.module.css";
+import { useNavigate } from "react-router-dom";
 import UserShowMessage from "./UserShowMessage";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
@@ -18,9 +15,9 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import Toster from "../../Utils/Toster";
 import ReactPaginate from "react-paginate";
-import { IoIosArrowBack } from "react-icons/io";
 import { PAGE } from "../../Utils/Constant";
 import { MdRemoveRedEye } from "react-icons/md";
+import { SlOptions } from "react-icons/sl";
 
 const User = () => {
   const { t } = useTranslation();
@@ -30,18 +27,18 @@ const User = () => {
   const dispatch = useDispatch();
   const { userToken } = useSelector((state) => state.user);
   const [userList, setUserList] = useState("");
-
   const itemsPerPage = PAGE.PAGE_COUNT;
-
   const [totalRecords, setTotalRecords] = useState();
   const [pageNumber, setPageNumber] = useState(1);
   const [search, setSearch] = useState(" ");
 
+  // function for handle pagination
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
 
+  // function for handle search
   const hadleSearch = (e) => {
     setSearch(e.target.value);
   };
@@ -174,30 +171,18 @@ const User = () => {
                                     <div className="TableDropdown">
                                       <Dropdown>
                                         <Dropdown.Toggle id="dropdown-basic">
-                                          <div className={Styles.dote}>
-                                            <ul>
-                                              <li></li>
-                                              <li></li>
-                                              <li></li>
-                                            </ul>
+                                          <div className="optionList">
+                                            <SlOptions />
                                           </div>
                                         </Dropdown.Toggle>
 
                                         <Dropdown.Menu>
                                           <Dropdown.Item href="#/action-1">
-                                            Edit
+                                            {t("EDIT_DROPDOWN")}
                                           </Dropdown.Item>
                                           <Dropdown.Item href="#/action-2">
-                                            Delete
+                                            {t("DELETE_DROPDOWN")}
                                           </Dropdown.Item>
-                                          {/* <Dropdown.Item
-                                            href="#/action-3"
-                                            onClick={() => {
-                                              navigate("/user/user-details");
-                                            }}
-                                          >
-                                            View
-                                          </Dropdown.Item> */}
                                         </Dropdown.Menu>
                                       </Dropdown>
                                     </div>

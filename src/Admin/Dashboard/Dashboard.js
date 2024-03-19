@@ -8,17 +8,14 @@ import Table from "react-bootstrap/Table";
 import { useTranslation } from "react-i18next";
 import { dashboardTable } from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
-// import ReactPaginate from "react-paginate";
 import Sidebar from "../Sidebar/Sidebar";
 import { Dropdown } from "react-bootstrap";
 import { useSelector } from "react-redux";
-import Footer from "../Footer/Footer"
-
+import Footer from "../Footer/Footer";
+import { SlOptions } from "react-icons/sl";
 
 const Dashboard = () => {
-
   const { t } = useTranslation();
-
   const authToken = useSelector((state) => state.user.token);
 
   return (
@@ -26,7 +23,6 @@ const Dashboard = () => {
       <div className="adminPageInner">
         <div className="adminPageInner_sidebar">
           <Sidebar />
-
         </div>
         <div className="adminPageInner_rightside">
           <div className="headersection">
@@ -181,29 +177,22 @@ const Dashboard = () => {
                               </td>
                               <td className="text-center rightsidepadding">
                                 <div className="TableDropdown">
-                               
                                   <Dropdown>
-                                    <Dropdown.Toggle
-                                
-                                      id="dropdown-basic"
-                                    >
-                                       <div className={Styles.dote}><ul>
-                                <li></li>
-                                <li></li>
-                                <li></li>
-                                </ul></div>
-                                     
+                                    <Dropdown.Toggle id="dropdown-basic">
+                                      <div className="optionList">
+                                        <SlOptions />
+                                      </div>
                                     </Dropdown.Toggle>
 
                                     <Dropdown.Menu>
                                       <Dropdown.Item href="#/action-1">
-                                        Edit
+                                        {t("EDIT_DROPDOWN")}
                                       </Dropdown.Item>
                                       <Dropdown.Item href="#/action-2">
-                                       Delete
+                                        {t("DELETE_DROPDOWN")}
                                       </Dropdown.Item>
                                       <Dropdown.Item href="#/action-3">
-                                        View
+                                        {t("VIEW_DROPDOWN")}
                                       </Dropdown.Item>
                                     </Dropdown.Menu>
                                   </Dropdown>
@@ -263,7 +252,6 @@ const Dashboard = () => {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
