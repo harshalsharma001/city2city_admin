@@ -503,6 +503,7 @@
   top: 0 !important;
   z-index: 1 !important;
 }
+
 .tableMainInner .tableTdText {
   font-family: Inter;
   font-size: 13px;
@@ -1045,7 +1046,7 @@
   box-shadow: 0px 0px 2px 0px #00000026;
   overflow: hidden;
   margin-bottom: 20px;
-  padding: 15px 0px 15px 0px;
+  padding: 0px 0px 15px 0px;
 }
 .metaDataTitle h1 {
   font-family: Inter;
@@ -1126,27 +1127,27 @@
   margin-bottom: 50px;
 }
 
-.vanDatatable {
+/* .vanDatatable {
   max-height: 60vh;
   overflow-y: scroll;
-}
+} */
 
-.vanDatatable::-webkit-scrollbar {
+/* .vanDatatable::-webkit-scrollbar {
   width: 5px;
   height: 9px;
 }
 
-/* Track */
+
 .vanDatatable::-webkit-scrollbar-track {
   background: transparent;
   border-radius: 50px;
 }
 
-/* Handle */
+
 .vanDatatable::-webkit-scrollbar-thumb {
   background: rgb(187, 186, 186);
   border-radius: 50px;
-}
+} */
 
 /* ------VAN-min--- */
 .CreateInput {
@@ -1519,28 +1520,28 @@
 }
 
 /* ---floor--- */
-.FloorSectionInner {
+/* .FloorSectionInner {
   width: 100%;
   overflow-y: scroll;
   max-height: 70vh;
-}
+} */
 
-.FloorSectionInner::-webkit-scrollbar {
+/* .FloorSectionInner::-webkit-scrollbar {
   width: 5px;
   height: 9px;
-}
+} */
 
 /* Track */
-.FloorSectionInner::-webkit-scrollbar-track {
+/* .FloorSectionInner::-webkit-scrollbar-track {
   background: transparent;
   border-radius: 50px;
-}
+} */
 
 /* Handle */
-.FloorSectionInner::-webkit-scrollbar-thumb {
+/* .FloorSectionInner::-webkit-scrollbar-thumb {
   background: rgb(187, 186, 186);
   border-radius: 50px;
-}
+} */
 
 .helperSectionInner {
   width: 100%;
@@ -1578,6 +1579,9 @@
   font-size: 16px;
   font-weight: 600;
   background: #333333;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 @media (max-width: 1024px) {
@@ -1830,6 +1834,7 @@
     height: 32px;
   }
 
+
   .driverDetailsProfil .userDetailsProfileInner {
     padding: 60px 10px 10px 10px;
   }
@@ -1904,6 +1909,8 @@
   .driverDetailsProfil .ProfileTopInnerRight h5 {
     font-size: 13px;
   }
+
+
 }
 
 @media (max-width: 991.98px) {
@@ -1956,4 +1963,12 @@
 
 .optionList svg {
   color: #333333;
+}
+.activeClass{
+  color: green !important;
+}
+
+.InactiveClass{
+  color: red !important;
+  
 }

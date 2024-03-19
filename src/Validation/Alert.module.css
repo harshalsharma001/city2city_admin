@@ -1,6 +1,6 @@
 .MainBox {
     width: 480px;
-    height: 270px;
+    /* height: 270px; */
     flex-shrink: 0;
     border-radius: 20px;
     background: #fff;
@@ -85,10 +85,9 @@
     margin-left: 20px;
   }
   
-  @media (min-width: 320px) and (max-width: 575px) {
+  @media (max-width: 575px) {
     .MainBox {
       width: 100% !important;
-      height: 220px;
       flex-shrink: 0;
       border-radius: 20px;
       background: #fff;
@@ -128,7 +127,6 @@
   
     .buttonNo {
       border: 0.5px solid #6c757d;
-      background: #6c757d;
       color: #fff;
   
       width: 120px;
@@ -144,7 +142,6 @@
   
     .buttonYes {
       border: 0.5px solid #3270a0;
-      background: #3270a0;
       color: #fff;
   
       width: 120px;

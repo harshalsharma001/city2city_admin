@@ -29,9 +29,9 @@ const ColorEditPopup = ({
   useEffect(() => {
     reset();
     if (Object.keys(colorNameUpdate).length > 0) {
-      setValue("ColoursName", colorNameUpdate.value_name);
+      setValue("ColourCodeName", colorNameUpdate.value_name);
     } else {
-      setValue("ColoursName", "");
+      setValue("ColourCodeName", "");
     }
   }, [colorNameUpdate]);
 
@@ -40,12 +40,12 @@ const ColorEditPopup = ({
   };
 
   const updateApi = (data) => {
-    const trimmedColoursName =
-      data && data.ColoursName && data.ColoursName.trim();
+    const trimmedColourName =
+      data && data.ColourCodeName && data.ColourCodeName.trim();
 
     var PostData = new FormData();
     PostData.append("master_id", colorNameUpdate.id ? colorNameUpdate.id : "");
-    PostData.append("name", trimmedColoursName);
+    PostData.append("name", trimmedColourName);
     PostData.append("keyName", "colours");
     let res = SwiftVanApi.UpdateMasterDataList(authToken, PostData);
     res.then((data) => {
@@ -78,7 +78,7 @@ const ColorEditPopup = ({
   };
 
   const clearData = () => {
-    setValue("ColoursName", "");
+    setValue("ColourCodeName", "");
   };
 
   return (
@@ -117,17 +117,17 @@ const ColorEditPopup = ({
                         type="text"
                         placeholder={t("ENTER_COLOR_NAME")}
                         autoComplete="off"
-                        name="ColoursName"
-                        {...register("ColoursName", Validation.ColoursName)}
+                        name="ColourCodeName"
+                        {...register("ColourCodeName", Validation.ColourCodeName)}
                         onChange={(e) => {
-                          setValue("ColoursName", e.target.value, {
+                          setValue("ColourCodeName", e.target.value, {
                             shouldValidate: true,
                           });
                         }}
                       />
-                      {formState.errors.coloursName && (
+                      {formState.errors.ColourCodeName && (
                         <p style={{ color: "red", mb: 1 }}>
-                          {t(formState.errors.coloursName.message)}
+                          {t(formState.errors.ColourCodeName.message)}
                         </p>
                       )}
                     </Form.Group>

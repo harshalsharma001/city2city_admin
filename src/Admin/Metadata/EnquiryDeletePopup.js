@@ -10,14 +10,11 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { useState } from "react";
 
-
 function EnquiryDeletePopup(props) {
-
   const authToken = useSelector((state) => state.user.userToken);
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
-
 
   // ----------- function for manage checkbox----------------
   const deleteEnquiryTypeLists = (id) => {
@@ -30,32 +27,41 @@ function EnquiryDeletePopup(props) {
         Toster(t("DELETE_ENQUIRY_SUCCESSFULLY"), "success");
         props.enquiryDeleteHandleClose();
         setIsLoading(false);
-        props.enquiryDataList()
+        props.enquiryDataList();
       } else if (
         data.code === STATUS_CODES.INVALID_TOKEN ||
         data.data.code === STATUS_CODES.INVALID_TOKEN
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-      }
-        else {
-          if (data && data.data && data.data.code === STATUS_CODES.SERVER_VALIDATION) {
-            Toster(msg, "error");
+      } else {
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
         } else {
-            Toster(t(ResponseCode), "error");
+          Toster(t(ResponseCode), "error");
         }
       }
     });
-
   };
 
   return (
     <>
-      <Modal show={props.enquiryDeteteShow} onHide={props.enquiryDeleteHandleClose}>
+     
+      <Modal
+        show={props.enquiryDeteteShow}
+        onHide={props.enquiryDeleteHandleClose}
+      >
         <div className={styles.MainBox}>
           <div className={styles.header}>
             <p>{t("DELETE_TITLE")}</p>
-            <img src={AlertCross} onClick={props.enquiryDeleteHandleClose}></img>
+            <img
+              src={AlertCross}
+              onClick={props.enquiryDeleteHandleClose}
+            ></img>
           </div>
 
           <div className={styles.devider}></div>
@@ -86,7 +92,3 @@ function EnquiryDeletePopup(props) {
 }
 
 export default EnquiryDeletePopup;
-
-
-
-
