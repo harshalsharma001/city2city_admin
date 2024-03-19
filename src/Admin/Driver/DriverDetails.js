@@ -25,6 +25,7 @@ import Toster from "../../Utils/Toster";
 import { Rating } from "@mui/material";
 import pdf from "../../Assests/Images/pdf.png";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
+import { SlOptions } from "react-icons/sl";
 
 const DriverDetails = () => {
   const { t } = useTranslation();
@@ -32,7 +33,6 @@ const DriverDetails = () => {
   const dispatch = useDispatch();
   const { userToken } = useSelector((state) => state.user);
   const { id } = useParams();
-
   const [displayText, setDisplayText] = useState("");
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
@@ -563,28 +563,26 @@ const DriverDetails = () => {
                                                         <div className="TableDropdown">
                                                           <Dropdown>
                                                             <Dropdown.Toggle id="dropdown-basic">
-                                                              <div
-                                                                className={
-                                                                  Styles.dote
-                                                                }
-                                                              >
-                                                                <ul>
-                                                                  <li></li>
-                                                                  <li></li>
-                                                                  <li></li>
-                                                                </ul>
+                                                              <div className="optionList">
+                                                                <SlOptions />
                                                               </div>
                                                             </Dropdown.Toggle>
 
                                                             <Dropdown.Menu>
                                                               <Dropdown.Item href="#/action-1">
-                                                                Edit
+                                                                {t(
+                                                                  "EDIT_DROPDOWN"
+                                                                )}
                                                               </Dropdown.Item>
                                                               <Dropdown.Item href="#/action-2">
-                                                                Delete
+                                                                {t(
+                                                                  "DELETE_DROPDOWN"
+                                                                )}
                                                               </Dropdown.Item>
                                                               <Dropdown.Item href="#/action-3">
-                                                                View
+                                                                {t(
+                                                                  "VIEW_DROPDOWN"
+                                                                )}
                                                               </Dropdown.Item>
                                                             </Dropdown.Menu>
                                                           </Dropdown>
@@ -672,8 +670,7 @@ const DriverDetails = () => {
                                                 className="tableThBg"
                                                 style={{ minWidth: "200px" }}
                                               >
-                                                {/* {t("VEHICLE_NAME")} */}
-                                                Licence plate number
+                                                {t("PLATE_NUMBER")}
                                               </th>
                                               <th
                                                 className="tableThBg"
@@ -736,17 +733,8 @@ const DriverDetails = () => {
                                                           padding: "0px 20px",
                                                         }}
                                                       >
-                                                        {/* {item.Action} */}
-                                                        <div
-                                                          className={
-                                                            Styles.dote
-                                                          }
-                                                        >
-                                                          <ul>
-                                                            <li></li>
-                                                            <li></li>
-                                                            <li></li>
-                                                          </ul>
+                                                        <div className="optionList">
+                                                          <SlOptions />
                                                         </div>
                                                       </td>
                                                     </tr>
@@ -784,26 +772,26 @@ const DriverDetails = () => {
                                                   <div className="driverDetDocumentTabInner">
                                                     {document.document_type ==
                                                       "driving_lincence" && (
-                                                      <h4>Driving License</h4>
+                                                      <h4>
+                                                        {t("DRIVING_LICENCE")}
+                                                      </h4>
                                                     )}
                                                     {document.document_type ==
                                                       "goods_in_transit_insurance" && (
                                                       <h4>
-                                                        Goods in transit
-                                                        insurance
+                                                        {t("GT_INSURANCE")}{" "}
                                                       </h4>
                                                     )}
                                                     {document.document_type ==
                                                       "hire_reward_insurance" && (
                                                       <h4>
-                                                        Hire reward insurance
+                                                        {t("HR_INSURANCE")}{" "}
                                                       </h4>
                                                     )}
                                                     {document.document_type ==
                                                       "public_liability_insurance" && (
                                                       <h4>
-                                                        Public liability
-                                                        insurance
+                                                        {t("PL_INSURANCE")}{" "}
                                                       </h4>
                                                     )}
                                                     <div className="driverDetCardImg">
@@ -916,10 +904,6 @@ const DriverDetails = () => {
                                                                     : "",
                                                               }}
                                                               className="approveBtn"
-                                                              // style={{
-                                                              //   border: "1px solid #058321",
-                                                              //   Color: "#058321",
-                                                              // }}
                                                             >
                                                               <span>
                                                                 <svg

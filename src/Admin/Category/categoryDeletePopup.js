@@ -16,8 +16,14 @@ function CategoryDeletePopup({
   categoryModal,
   setCategoryModal,
   deleteCategoryId,
-  getCategoryList,
   level,
+  subCategory,
+  setSubCategory,
+  categoryItems,
+  setCategoryItems,
+  getCategoryList,
+  setName,
+  setSubEventKeyValue,
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -35,7 +41,17 @@ function CategoryDeletePopup({
       if (response && response.code === STATUS_CODES.SUCCESS) {
         Toster(t("CATEGORY_DELET"), "success");
         setCategoryModal(false);
-        getCategoryList();
+        if (level === 2) {
+          setSubCategory(
+            subCategory.filter((item) => item.id !== deleteCategoryId)
+          );
+          setCategoryItems("");
+          setName("");
+        } else if (level === 3) {
+          setCategoryItems(
+            categoryItems.filter((item) => item.id !== deleteCategoryId)
+          );
+        }
         setLoader(false);
       } else if (
         response &&

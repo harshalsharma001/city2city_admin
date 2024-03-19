@@ -37,11 +37,20 @@ const AddSubCategoryPopup = ({
     setValue,
     control,
     clearErrors,
+    reset,
     formState: { errors },
   } = useForm();
 
+  useEffect(() => {
+    reset();
+    clearErrors();
+    setValue("categoryName", "");
+    setPreviewImage("");
+    setShowImage("");
+  }, []);
+
   // function for apply validation in image field
-  const validateImage = () => {
+  const validateImage = (previewImage) => {
     if (!previewImage) {
       return `${t("IMA_IS_REQUIRED")}`;
     }
@@ -55,9 +64,6 @@ const AddSubCategoryPopup = ({
 
   //----- image upload-----
   function onImageUpload(e) {
-    const selectedFile = e.target.files[0];
-    setShowImage(selectedFile);
-
     if (e.target.files.length !== 0) {
       setPreviewImage(URL.createObjectURL(e.target.files[0]));
       setShowImage(e.target.files[0]);
@@ -198,11 +204,13 @@ const AddSubCategoryPopup = ({
                           onChange={(e) => {
                             onImageUpload(e);
                             field.onChange(e);
-                            clearErrors("categoryImage", "");
+                            if (e.target.files.length > 0) {
+                              clearErrors("categoryImage");
+                            }
                           }}
                         />
                       )}
-                      rules={{ validate: validateImage }}
+                      rules={{ validate: () => validateImage(previewImage) }}
                     />
                     <div className={Styles.cancelIcon}>
                       {previewImage && (

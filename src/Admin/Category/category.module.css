@@ -5,9 +5,6 @@
   padding: 15px 15px 0px 15px;
   border-radius: 10px;
   margin-bottom: 20px;
-  /* max-height: 240px;
-  overflow-y: auto;
-  overflow-x: hidden; */
 }
 .furnitureMainTop {
   display: flex;
@@ -59,6 +56,7 @@
 .furnitureDiv {
   padding: 10px;
   margin: 5px;
+  margin-top: 10px;
   border: 1px solid #ccc;
   cursor: pointer;
 }
@@ -221,6 +219,13 @@
     width: 100%;
     padding: 10px 0px;
   }
+  .furnitureMainTop h1 {
+    font-size: 14px !important;
+  }
+
+  .furnitureMainTop button {
+    padding: 6px 8px;
+  }
 }
 
 .furnitureDiv img {
@@ -326,8 +331,37 @@
   max-height: 200px;
   overflow-y: auto;
   overflow-x: hidden;
+  padding: 7px 11px;
+}
+
+.itemScroll::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+.itemScroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+.itemScroll::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
 }
 
 .itemScrollSpace {
-  padding: 7px 0px;
+  padding: 7px 11px;
+}
+
+@media (max-width: 768px) {
+  .furnitureDiv img {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media (max-width: 360px) {
+  .furnitureMainSection {
+    padding: 15px 7px 0px 7px;
+  }
 }
