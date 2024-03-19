@@ -1,3 +1,5 @@
+import EnquiryPopup from "../Admin/Metadata/EnquiryPopup";
+
 export const sanitizeHtmlTags = () => ({
   validate: (value) =>
     !/<(\/)?[a-z][\s\S]*>/i.test(value) || "HTML tags are not allowed.",
@@ -123,5 +125,20 @@ minimumTime:{
   },
   ...sanitizeHtmlTags(),
 },
+
+EnquiryCategory:{
+  required:"ENTER_ENQUIRY_CATEGORY_NANE",
+  minLength:{
+    value:2,
+    message:"ENQUIRY_CATEGORY_NAME_MUST_2_CH",
+  },
+  maxLength:{
+    value:50,
+    message:"ENQUIRY_CATEGORY_NAME_MUST_50_CH",
+  },
+  ...sanitizeHtmlTags(),
+},
 }
+
+
 

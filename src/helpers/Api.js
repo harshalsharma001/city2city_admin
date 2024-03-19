@@ -255,17 +255,29 @@ class SwiftVanApi {
     return res;
   }
 
-  //   // ------------STATUS--MASTER--DATA-----------
-  //  static async statusChangeMasterData(master_id, authToken, data) {
-  //   let header = { "access-token": ` ${authToken}` };
-  //   let res = await this.request(
-  //     `/master-data/${master_id}/changeStatus`,
-  //     data,
-  //     "put",
-  //     header
-  //   );
-  //   return res;
-  // }
+      // ------------STATUS-CHANGE-VHICLE--TYPE-----------
+   static async statusVhicleTypeLists(vehicle_id, authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/vehicle-type/${vehicle_id}/changeStatus`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
+
+    // ------------STATUS-CHANGE-MASTER--DATA-----------
+   static async statusChangeMasterData(master_id, authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/master-data/${master_id}/changeStatus`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

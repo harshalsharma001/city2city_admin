@@ -40,7 +40,6 @@ const PropertyPopup = ({
     }
   }, [propertyUpdate]);
 
-
   const onSubmit = (data) => {
     isUpdate === true ? updateApi(data) : createApi(data);
   };
@@ -131,7 +130,12 @@ const PropertyPopup = ({
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
-              <Modal.Title>{t("ADD_PROPERTY_TYPE")} </Modal.Title>
+              {propertyUpdate && propertyUpdate.id ? (
+                <Modal.Title>{t("UPDATE_PROPERTY_TYPE")} </Modal.Title>
+              ) : (
+                <Modal.Title>{t("ADD_PROPERTY_TYPE")} </Modal.Title>
+              )}
+
               <span onClick={propertyClosePopup}>
                 <svg
                   width="15"
@@ -180,9 +184,9 @@ const PropertyPopup = ({
 
                 <div className={Styles.AddVanBtn}>
                   {propertyUpdate && propertyUpdate.id ? (
-                    <button type="submit">{t("UPDATE_PROPERTY_TYPE")}</button>
+                    <button type="submit">{t("UPDATE_PROPERTY_BTN")}</button>
                   ) : (
-                    <button type="submit">{t("ADD_PROPERTY_TYPE")}</button>
+                    <button type="submit">{t("ADD_PROPERTY_BTN")}</button>
                   )}
                 </div>
               </Form>
