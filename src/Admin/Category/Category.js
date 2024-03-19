@@ -26,7 +26,6 @@ const Category = () => {
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
-
   const [addItemshow, setAddItemshow] = useState(false);
   const addItemhandleClose = () => setAddItemshow(false);
   const addItemhandleShow = () => setAddItemshow(true);
@@ -118,6 +117,7 @@ const Category = () => {
                               onSelect={(value) => {
                                 setEventKeyValue(value);
                                 setCategoryItems("");
+                                setName("");
                               }}
                             >
                               <div className="metaDataTitle">
@@ -272,7 +272,9 @@ const Category = () => {
                                           >
                                             <div>
                                               <p>{item1.name}</p>
-                                              <p>{item1.time} min</p>
+                                              <p>
+                                                {item1.time} {t("MINS")}
+                                              </p>
                                             </div>
                                             <span>
                                               {" "}
@@ -324,6 +326,12 @@ const Category = () => {
                     deleteCategoryId={deleteCategoryId}
                     getCategoryList={getCategoryList}
                     level={level}
+                    subCategory={subCategory}
+                    setSubCategory={setSubCategory}
+                    categoryItems={categoryItems}
+                    setCategoryItems={setCategoryItems}
+                    setName={setName}
+                    setSubEventKeyValue={setSubEventKeyValue}
                   />
                 </div>
               </div>

@@ -18,13 +18,13 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import ReactPaginate from "react-paginate";
 import Toster from "../../Utils/Toster";
 import { PAGE } from "../../Utils/Constant";
+import { SlOptions } from "react-icons/sl";
 
 const Driver = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const itemsPerPage = PAGE.PAGE_COUNT;
-
   const { userToken } = useSelector((state) => state.user);
   const [driverList, setDriverList] = useState();
   const [totalRecords, setTotalRecords] = useState();
@@ -32,15 +32,18 @@ const Driver = () => {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
 
+  // function for change document status
   const statusChange = (e) => {
     setStatus(e.target.value);
   };
 
+  // function for handle pagination
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
 
+  // function for handle search
   const hadleSearch = (e) => {
     setSearch(e.target.value);
   };
@@ -131,7 +134,7 @@ const Driver = () => {
                       onChange={(value) => statusChange(value)}
                     >
                       <option key={0} hidden>
-                        Select
+                        {t("SELECT")}
                       </option>
                       {driverStatus.map((item, index) => {
                         return (
@@ -262,21 +265,17 @@ const Driver = () => {
                                     <div className="TableDropdown">
                                       <Dropdown>
                                         <Dropdown.Toggle id="dropdown-basic">
-                                          <div className={Styles.dote}>
-                                            <ul>
-                                              <li></li>
-                                              <li></li>
-                                              <li></li>
-                                            </ul>
+                                          <div className="optionList">
+                                            <SlOptions />
                                           </div>
                                         </Dropdown.Toggle>
 
                                         <Dropdown.Menu>
                                           <Dropdown.Item href="#/action-1">
-                                            Edit
+                                            {t("EDIT_DROPDOWN")}
                                           </Dropdown.Item>
                                           <Dropdown.Item href="#/action-2">
-                                            Delete
+                                            {t("DELETE_DROPDOWN")}
                                           </Dropdown.Item>
                                           <Dropdown.Item
                                             onClick={() => {
@@ -285,7 +284,7 @@ const Driver = () => {
                                               );
                                             }}
                                           >
-                                            View
+                                            {t("VIEW_DROPDOWN")}
                                           </Dropdown.Item>
                                         </Dropdown.Menu>
                                       </Dropdown>

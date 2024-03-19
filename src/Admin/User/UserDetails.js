@@ -18,6 +18,7 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { useDispatch, useSelector } from "react-redux";
+import { SlOptions } from "react-icons/sl";
 
 const UserDetails = () => {
   const { t } = useTranslation();
@@ -348,24 +349,20 @@ const UserDetails = () => {
                                   <div className="TableDropdown">
                                     <Dropdown>
                                       <Dropdown.Toggle id="dropdown-basic">
-                                        <div className={Styles.dote}>
-                                          <ul>
-                                            <li></li>
-                                            <li></li>
-                                            <li></li>
-                                          </ul>
+                                        <div className="optionList">
+                                          <SlOptions />
                                         </div>
                                       </Dropdown.Toggle>
 
                                       <Dropdown.Menu>
                                         <Dropdown.Item href="#/action-1">
-                                          Edit
+                                          {t("EDIT_DROPDOWN")}
                                         </Dropdown.Item>
                                         <Dropdown.Item href="#/action-2">
-                                          Delete
+                                          {t("DELETE_DROPDOWN")}
                                         </Dropdown.Item>
                                         <Dropdown.Item href="#/action-3">
-                                          View
+                                          {t("VIEW_DROPDOWN")}
                                         </Dropdown.Item>
                                       </Dropdown.Menu>
                                     </Dropdown>

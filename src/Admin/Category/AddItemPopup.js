@@ -28,7 +28,6 @@ const AddItemPopup = ({
     register,
     handleSubmit,
     setValue,
-    control,
     formState: { errors },
   } = useForm();
 
@@ -52,6 +51,7 @@ const AddItemPopup = ({
       setTimeInput(inputValue);
     }
   };
+  
   //----- function for add subcategory items-----
   const onSubmit = async (formdata) => {
     let requestData = new FormData();
@@ -74,6 +74,7 @@ const AddItemPopup = ({
         getCategoryList(3, id, "");
         setValue("itemName", "");
         setValue("minimumTime", "");
+        setTimeInput("")
       } else if (
         response &&
         response.data &&
