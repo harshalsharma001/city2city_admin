@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
@@ -11,6 +11,7 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import SwiftVanApi from "../../helpers/Api";
+import { SketchPicker } from "react-color";
 
 const ColorEditPopup = ({
   colorEditshow,
@@ -18,20 +19,29 @@ const ColorEditPopup = ({
   colorNameUpdate,
   setShowEditColor,
   colorDataList,
+  selectedColor,
+  handleColorChange
 }) => {
   const { t } = useTranslation();
+
+  const [color, setcolor] = useState("")
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
   const { register, handleSubmit, setValue, formState, reset } = useForm({
     mode: "onChange",
   });
 
+  
+
+
   useEffect(() => {
     reset();
     if (Object.keys(colorNameUpdate).length > 0) {
-      setValue("ColourCodeName", colorNameUpdate.value_name);
+      setValue("ColourName", colorNameUpdate.value_name);
+      setValue("ColourCode", colorNameUpdate.value_code);
     } else {
-      setValue("ColourCodeName", "");
+      setValue("ColourName", "");
+      setValue("ColourCode", "");
     }
   }, [colorNameUpdate]);
 
@@ -41,12 +51,13 @@ const ColorEditPopup = ({
 
   const updateApi = (data) => {
     const trimmedColourName =
-      data && data.ColourCodeName && data.ColourCodeName.trim();
+      data && data.ColourName && data.ColourName.trim();
 
     var PostData = new FormData();
     PostData.append("master_id", colorNameUpdate.id ? colorNameUpdate.id : "");
     PostData.append("name", trimmedColourName);
     PostData.append("keyName", "colours");
+    // PostData.append("value_code")
     let res = SwiftVanApi.UpdateMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
@@ -79,11 +90,13 @@ const ColorEditPopup = ({
 
   const clearData = () => {
     setValue("ColourCodeName", "");
+    setValue("ColourCode", "");
   };
 
   return (
     <>
       <Modal show={colorEditshow} onHide={colorEditClosePopup}>
+        <div className="ColorEditPopup">
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
@@ -107,30 +120,104 @@ const ColorEditPopup = ({
               </span>
             </Modal.Header>
 
-            <Modal.Body>
-              <Form onSubmit={handleSubmit(onSubmit)}>
-                <Row>
-                  <Col lg={12}>
+            <Modal.Body >
+              <Form onSubmit={handleSubmit(onSubmit)} >
+                <Row style={{display:"flex",justifyContent:"center",alignItems:"center", flexDirection:"column"}} >
+                  <Col lg={9} md={10} sm={12} >
                     <Form.Group className="popupInput">
                       <Form.Label>{t("COLOR_NAME")}</Form.Label>
                       <Form.Control
                         type="text"
-                        placeholder={t("ENTER_COLOR_NAME")}
+                        placeholder={t("ENTER_COLOUR_NAME")}
                         autoComplete="off"
-                        name="ColourCodeName"
-                        {...register("ColourCodeName", Validation.ColourCodeName)}
+                        name="ColourName"
+                        {...register("ColourName", Validation.ColourName)}
                         onChange={(e) => {
-                          setValue("ColourCodeName", e.target.value, {
+                          setValue("ColourName", e.target.value, {
                             shouldValidate: true,
                           });
                         }}
                       />
-                      {formState.errors.ColourCodeName && (
+                      {formState.errors.ColourName && (
                         <p style={{ color: "red", mb: 1 }}>
-                          {t(formState.errors.ColourCodeName.message)}
+                          {t(formState.errors.ColourName.message)}
                         </p>
                       )}
                     </Form.Group>
+                  </Col>
+                  <Col lg={9} md={10} sm={12}>
+                  {/* <Form.Group className="popupInput">
+                      <Form.Label>{t("COLOR_CODE_NAME")}</Form.Label>
+                      <Form.Control
+                        type="text"
+                        placeholder={t("ENTER_COLOUR_CODE")}
+                        autoComplete="off"
+                     
+                        name="ColourCode"
+                        {...register("ColourCode", Validation.ColourCode)}
+                        onChange={(e) => {
+                          setValue("ColourCode", e.target.value, {
+                            shouldValidate: true,
+                          });
+                        }}
+                      />
+                      {formState.errors.ColourCode && (
+                        <p style={{ color: "red", mb: 1 }}>
+                          {t(formState.errors.ColourCode.message)}
+                        </p>
+                      )}
+                    </Form.Group> */}
+                  {/* <Form.Group className="popupInput">
+                      <Form.Label>{t("COLOR_CODE_NAME")}</Form.Label>
+                      <div
+                      className={Styles.SelectedColorPreview}
+                      style={{ backgroundColor: selectedColor }}
+                    >
+                      {selectedColor}
+                    </div>
+                      <div className={Styles.selectedColorBox}>
+                        
+                       <SketchPicker
+                           className={Styles.SketchPicker} 
+                          color={selectedColor}
+                          onChange={handleColorChange}
+                        />
+                      </div>
+                    </Form.Group> */}
+                    <Form.Group className="popupInput">
+  <Form.Label>{t("COLOR_CODE_NAME")}</Form.Label>
+  <div className={Styles.SelectedColorPreview} style={{ backgroundColor: selectedColor }}>
+    {selectedColor}
+  </div>
+  <div className={Styles.selectedColorBox}>
+    <SketchPicker
+      className={Styles.SketchPicker} 
+      color={selectedColor}
+      onChange={handleColorChange}
+    />
+  </div>
+  <Form.Control
+    type="text"
+    placeholder={t("ENTER_COLOUR_CODE")}
+    autoComplete="off"
+    value={selectedColor} // Use selectedColor as the value
+    name="ColourCode"
+    {...register("ColourCode", Validation.ColourCode)}
+    onChange={(e) => {
+      setValue("ColourCode", e.target.value, {
+        shouldValidate: true,
+      });
+    }}
+    style={{display:"none"}}
+  />
+  {formState.errors.ColourCode && (
+    <p style={{ color: "red", marginBottom: 1 }}>
+      {t(formState.errors.ColourCode.message)}
+    </p>
+  )}
+</Form.Group>
+                    
+                   
                   </Col>
                 </Row>
 
@@ -140,6 +227,7 @@ const ColorEditPopup = ({
               </Form>
             </Modal.Body>
           </div>
+        </div>
         </div>
       </Modal>
     </>

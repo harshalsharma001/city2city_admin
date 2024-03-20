@@ -57,16 +57,20 @@ export const Validation = {
     ...sanitizeHtmlTags(),
   },
 
-  PropertyTypes :{
-    required :"PROPERTY_TYPES",
-    minLength : {
-       value: 2,
-       message : "PROPERTY_TYPE_MUST_2_CH"
+  PropertyTypes: {
+    required: "PROPERTY_TYPES",
+    minLength: {
+      value: 2,
+      message: "PROPERTY_TYPE_MUST_2_CH",
+    },
+    maxLength: {
+      value: 50,
+      message: "PROPERTY_TYPE_MUST_50_CH",
+    },
+    ...sanitizeHtmlTags(),
   },
-  ...sanitizeHtmlTags(),
-},
 
-  PropertyName :{
+  PropertyName: {
     minLength: {
       value: 2,
       message: "PROPERTY_NAME_2_CH",
@@ -76,85 +80,79 @@ export const Validation = {
       message: "PROPERTY_NAME_NOT_MORE_THAN_100_CH",
     },
     ...sanitizeHtmlTags(),
-   
   },
 
-  ColoursName :{
-    required :"MUST_HAVE_REQUIRED_COLOURS_KEYNAME",
-    minLength : {
-       value: 2,
-       message : "COLOUES_TYPE_MUST_2_CH "
+  vehicleName: {
+    required: "ENTER_VEHICLE_NANE",
+    minLength: {
+      value: 2,
+      message: "VEHICALE_NAME_MUST_2_CH",
+    },
+    maxLength: {
+      value: 50,
+      message: "VEHICALE_NAME_MUST_50_CH",
+    },
+    ...sanitizeHtmlTags(),
   },
-  ...sanitizeHtmlTags(),
-},
 
-
-
-
-vehicleName :{
-  required:"ENTER_VEHICLE_NANE",
-  minLength:{
-    value:2,
-    message:"VEHICALE_NAME_MUST_2_CH"
+  vehicleDescription: {
+    required: "ENTER_VEHICLE_DESCRIPTION",
+    minLength: {
+      value: 2,
+      message: "VEHICLE_DESCRIPTION_MUST_2_CH",
+    },
+    maxLength: {
+      value: 300,
+      message: "VEHICLE_DESCRIPTION_MUST_300_CH",
+    },
+    ...sanitizeHtmlTags(),
   },
-  maxLength:{
-    value:50,
-    message:"VEHICALE_NAME_MUST_50_CH",
+
+  minimumTime: {
+    required: "ENTER_MINIMUM_TIME",
+    maxLength: {
+      value: 600,
+      message: "MINIMUM_TIME_MUST_600_CH",
+    },
+    ...sanitizeHtmlTags(),
   },
-  ...sanitizeHtmlTags(),
-},
 
-vehicleDescription :{
-  required:"ENTER_VEHICLE_DESCRIPTION",
-  minLength:{
-    value:2,
-    message:"VEHICLE_DESCRIPTION_MUST_2_CH"
+  EnquiryCategory: {
+    required: "ENTER_ENQUIRY_CATEGORY_NANE",
+    minLength: {
+      value: 2,
+      message: "ENQUIRY_CATEGORY_NAME_MUST_2_CH",
+    },
+    maxLength: {
+      value: 50,
+      message: "ENQUIRY_CATEGORY_NAME_MUST_100_CH",
+    },
+    ...sanitizeHtmlTags(),
   },
-  maxLength:{
-    value:300,
-    message:"VEHICLE_DESCRIPTION_MUST_300_CH"
+
+  ColourName: {
+    required: "ENTER_COLOUR_NAME",
+    minLength: {
+      value: 2,
+      message: "COLOUR_NAME_MUST_2_CH",
+    },
+    maxLength: {
+      value: 100,
+      message: "COLOUR_NAME_MUST_100_CH",
+    },
+    ...sanitizeHtmlTags(),
   },
-  ...sanitizeHtmlTags(),
-},
 
-minimumTime:{
-  required:"ENTER_MINIMUM_TIME",
-  maxLength:{
-    value:600,
-    message:"MINIMUM_TIME_MUST_600_CH"
+  ColourCode: {
+    required: "ENTER_COLOUR_CODE",
+    minLength: {
+      value: 2,
+      message: "COLOUR_CODE_MUST_2_CH",
+    },
+    maxLength: {
+      value: 100,
+      message: "COLOUR_CODE_MUST_100_CH",
+    },
+    ...sanitizeHtmlTags(),
   },
-  ...sanitizeHtmlTags(),
-},
-
-EnquiryCategory:{
-  required:"ENTER_ENQUIRY_CATEGORY_NANE",
-  minLength:{
-    value:2,
-    message:"ENQUIRY_CATEGORY_NAME_MUST_2_CH",
-  },
-  maxLength:{
-    value:50,
-    message:"ENQUIRY_CATEGORY_NAME_MUST_50_CH",
-  },
-  ...sanitizeHtmlTags(),
-},
-
-ColourCodeName:{
-  required:"ENTER_COLOUR_CODE_NAME",
-  minLength:{
-    value:2,
-    message:"COLOUR_CODE_NAME_MUST_2_CH",
-  },
-  maxLength:{
-    value:100,
-    message:"COLOUR_CODE_NAME_MUST_100_CH",
-  },
-  ...sanitizeHtmlTags(),
-}
-
-
-
-}
-
-
-
+};

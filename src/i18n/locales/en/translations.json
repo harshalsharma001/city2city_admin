@@ -48,7 +48,7 @@
   "NAME": "Name",
 
   "PROPERTY_TYPES": "Please enter property.",
-  "PROPERTY_TYPE_MUST_2_CH": "Property type enter must be at least 2 character",
+  "PROPERTY_TYPE_MUST_2_CH": "Please enter property type must be at least 2 character.",
 
   "JOB_LIST": "Job List",
   "SEARCH_BY_NAME_EMAIL": "Search by name, email...",
@@ -220,13 +220,13 @@
   "MUST_HAVE_REQUIRED_COLOURS_KEYNAME": "Must have required colors Name",
   "COLOUES_TYPE_MUST_2_CH": "Colors enter must be at least 2 character",
 
-  "ENTER_VEHICLE_NANE": "Enter van name",
-  "VEHICALE_NAME_MUST_2_CH": "Van name must be at least 2 character",
-  "VEHICALE_NAME_MUST_50_CH": "Van name must be less than 50 characters",
+  "ENTER_VEHICLE_NANE": "Please enter van name.",
+  "VEHICALE_NAME_MUST_2_CH": "Please enter van name must be at least 2 character.",
+  "VEHICALE_NAME_MUST_50_CH": "Please enter van name must be less than 50 characters.",
 
-  "ENTER_VEHICLE_DESCRIPTION": "Enter description",
-  "VEHICLE_DESCRIPTION_MUST_2_CH": "Description must be at least 2 character",
-  "VEHICLE_DESCRIPTION_MUST_300_CH": "Description must be less than 300 characters",
+  "ENTER_VEHICLE_DESCRIPTION": "Please enter description.",
+  "VEHICLE_DESCRIPTION_MUST_2_CH": "Please enter description must be at least 2 character.",
+  "VEHICLE_DESCRIPTION_MUST_300_CH": "Please enter description must be less than 300 characters.",
 
   "ENTER_MINIMUM_TIME": "Please enter minimum time.",
   "MINIMUM_TIME_MUST_600_CH": "Minimum time must be less than 600",
@@ -243,7 +243,7 @@
   "DRIVER_DOCUMENT_ALREDAY_APPROVED": "Driver document already approved",
   "DRIVER_DOCUMENT_ID_INVALID": "Driver document id invalid",
 
-  "IMA_IS_REQUIRED": "Image is required",
+  "IMA_IS_REQUIRED": "Please select image.",
 
   "ESTIMATE_WEIGHT_ID": "Invalid estimated weight id",
   "INVALID_JOB_TEMP_ID": "Invalid job temp id",
@@ -344,10 +344,10 @@
   "GT_INSURANCE": "Goods in transit insurance",
   "HR_INSURANCE": "Hire reward insurance",
   "PL_INSURANCE": "Public liability insurance",
-  "ENTER_CATEGORY_TYPE": "Enter category",
-  "ENTER_ENQUIRY_CATEGORY_NANE": "Enter category name",
-  "ENQUIRY_CATEGORY_NAME_MUST_2_CH": "Category name must be at least 2 character",
-  "ENQUIRY_CATEGORY_NAME_MUST_50_CH": "Category name must be less than 50 characters",
+  "ENTER_CATEGORY_TYPE":"Enter category",
+  "ENTER_ENQUIRY_CATEGORY_NANE":"Please enter category name.",
+  "ENQUIRY_CATEGORY_NAME_MUST_2_CH":"Please enter category name must be at least 2 character.",
+  "ENQUIRY_CATEGORY_NAME_MUST_100_CH":"Please enter category name must be less than 100 characters.",
   "UPDATE_PROPERTY_BTN": "Update Property",
   "ADD_PROPERTY_BTN": "Add Property",
   "STATUS_ITEM": "Status",
@@ -358,12 +358,21 @@
   "CREATE_ENQUIRY_UPDATE_SUCCESSFULLY": "Update enquiry category succesfully",
   "UPDATE_CATEGORY_BTN": "Update Category",
   "UPDATE_B2B_ENQUIRY_CATEGORY": "Update B2B Enquiry Category",
-  "CREATE_COLOR_SUCCESSFULLY": "Create color succesfully",
   "COLOUR_CODE_NAME_MUST_2_CH": "Color code name must be at least 2 character",
   "COLOUR_CODE_NAME_MUST_100_CH": "Color code name must be less than 100 characters",
-  "COLOUR": "Color",
-  "COLOR_CODE_NAME": "Color code",
   "ENTER_COLOUR_CODE_NAME": "Enter color name",
   "PENDING": "Pending",
-  "APPROVED": "Approved"
+  "APPROVED": "Approved",
+  "CREATE_COLOR_SUCCESSFULLY":"Create color succesfully",
+  "COLOUR_NAME_MUST_2_CH":"Please enter color name must be at least 2 character.",
+  "COLOUR_NAME_MUST_100_CH":"Please enter color name must be less than 100 characters.",
+  "COLOUR":"Color",
+  "COLOR_CODE_NAME":"Color code",
+  "ENTER_COLOUR_NAME":"Please enter color name.",
+  "ENTER_COLOUR_CODE":"Please enter color code.",
+  "COLOUR_CODE_MUST_2_CH":"Please enter color code must be at least 2 character.",
+  "COLOUR_CODE_MUST_100_CH":"Please enter color code must be less than 100 characters.",
+  "PROPERTY_TYPE_MUST_50_CH":"Please enter property must be less than 100 characters.",
+  "ENTER_COLOUR_NAME_INPUT":"Enter color name",
+  "UPDATE_NEW_COLOR": "Update New Color"
 }
