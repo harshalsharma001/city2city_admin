@@ -1035,7 +1035,7 @@
   height: 100%;
 }
 
-.categoryTapLeft .metadataTapLeft{
+.categoryTapLeft .metadataTapLeft {
   padding: 15px 15px 0px 15px;
 }
 
@@ -1834,7 +1834,6 @@
     height: 32px;
   }
 
-
   .driverDetailsProfil .userDetailsProfileInner {
     padding: 60px 10px 10px 10px;
   }
@@ -1909,8 +1908,6 @@
   .driverDetailsProfil .ProfileTopInnerRight h5 {
     font-size: 13px;
   }
-
-
 }
 
 @media (max-width: 991.98px) {
@@ -1964,11 +1961,27 @@
 .optionList svg {
   color: #333333;
 }
-.activeClass{
+.activeClass {
   color: green !important;
 }
 
-.InactiveClass{
+.InactiveClass {
   color: red !important;
-  
+}
+
+.eyeIcon {
+  cursor: pointer;
+}
+
+.inputDrop :focus {
+  border: 0.8px solid #d0d0d0;
+  box-shadow: unset !important;
+}
+.form-select:focus {
+  border-color: #d0d0d0;
+  box-shadow: unset !important;
+}
+
+.PendingClass {
+  color: #fd9700;
 }

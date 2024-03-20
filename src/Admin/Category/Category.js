@@ -36,7 +36,6 @@ const Category = () => {
   );
   const [subCategory, setSubCategory] = useState("");
   const [categoryItems, setCategoryItems] = useState("");
-  const [id, setId] = useState("");
   const [name, setName] = useState();
   const [level, setLevel] = useState();
   const [categoryModal, setCategoryModal] = useState(false);
@@ -199,7 +198,6 @@ const Category = () => {
                                             }`}
                                             onClick={() => {
                                               getCategoryList(3, item1.id, "");
-                                              setId(item1.id);
                                               setName(item1.name);
                                               setSubEventKeyValue(item1.id);
                                             }}
@@ -317,7 +315,7 @@ const Category = () => {
                   <AddItemPopup
                     addItemshow={addItemshow}
                     addItemhandleClose={addItemhandleClose}
-                    id={id}
+                    subEventKeyValue={subEventKeyValue}
                     getCategoryList={getCategoryList}
                   />
                   <CategoryDeletePopup
@@ -331,7 +329,7 @@ const Category = () => {
                     categoryItems={categoryItems}
                     setCategoryItems={setCategoryItems}
                     setName={setName}
-                    setSubEventKeyValue={setSubEventKeyValue}
+                    subEventKeyValue={subEventKeyValue}
                   />
                 </div>
               </div>
