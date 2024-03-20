@@ -41,21 +41,21 @@ const AddSubCategoryPopup = ({
     formState: { errors },
   } = useForm();
 
+  // function for apply validation in image field
+  const validateImage = () => {
+    if (!previewImage) {
+      return `${t("IMA_IS_REQUIRED")}`;
+    }
+    return true;
+  };
+
   useEffect(() => {
     reset();
     clearErrors();
     setValue("categoryName", "");
     setPreviewImage("");
     setShowImage("");
-  }, []);
-
-  // function for apply validation in image field
-  const validateImage = (previewImage) => {
-    if (!previewImage) {
-      return `${t("IMA_IS_REQUIRED")}`;
-    }
-    return true;
-  };
+  }, [show]);
 
   // disable space on key press input
   const handleKeyPress = (e, t) => {
@@ -204,13 +204,10 @@ const AddSubCategoryPopup = ({
                           onChange={(e) => {
                             onImageUpload(e);
                             field.onChange(e);
-                            if (e.target.files.length > 0) {
-                              clearErrors("categoryImage");
-                            }
                           }}
                         />
                       )}
-                      rules={{ validate: () => validateImage(previewImage) }}
+                      rules={{ validate: () => validateImage() }}
                     />
                     <div className={Styles.cancelIcon}>
                       {previewImage && (
@@ -240,7 +237,7 @@ const AddSubCategoryPopup = ({
                       </label>
                     </div>
                   </div>
-                  {errors.categoryImage && (
+                  {!previewImage && errors.categoryImage && (
                     <p
                       style={{
                         color: "red",

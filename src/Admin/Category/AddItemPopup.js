@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "../Category/category.module.css";
@@ -17,7 +17,7 @@ import Loader from "../../Validation/LoadingSpinner";
 const AddItemPopup = ({
   addItemshow,
   addItemhandleClose,
-  id,
+  subEventKeyValue,
   getCategoryList,
 }) => {
   const { t } = useTranslation();
@@ -28,12 +28,20 @@ const AddItemPopup = ({
     register,
     handleSubmit,
     setValue,
+    reset,
+    clearErrors,
     formState: { errors },
   } = useForm();
 
   const [loader, setLoader] = useState(false);
   const { userToken } = useSelector((state) => state.user);
   const [timeInput, setTimeInput] = useState("");
+
+  useEffect(() => {
+    reset();
+    clearErrors();
+    setTimeInput("");
+  }, [addItemshow]);
 
   // disable space on key press input
   const handleKeyPress = (e, t) => {
@@ -51,7 +59,7 @@ const AddItemPopup = ({
       setTimeInput(inputValue);
     }
   };
-  
+
   //----- function for add subcategory items-----
   const onSubmit = async (formdata) => {
     let requestData = new FormData();
@@ -59,7 +67,7 @@ const AddItemPopup = ({
       "category_name",
       formdata ? formdata.itemName && formdata.itemName.trim() : ""
     );
-    requestData.append("parent_id", id);
+    requestData.append("parent_id", subEventKeyValue);
     requestData.append("time", Number(timeInput));
     setLoader(true);
     await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
@@ -71,10 +79,10 @@ const AddItemPopup = ({
         setLoader(false);
         addItemhandleClose();
         Toster(t(SuccessCode), "success");
-        getCategoryList(3, id, "");
+        getCategoryList(3, subEventKeyValue, "");
         setValue("itemName", "");
         setValue("minimumTime", "");
-        setTimeInput("")
+        setTimeInput("");
       } else if (
         response &&
         response.data &&

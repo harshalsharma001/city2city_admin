@@ -73,10 +73,17 @@ class SwiftVanApi {
   }
 
   /* -----GET DRIVER LIST -----*/
-  static async getDriverList(authToken, page_no, search, filter_by_doc) {
+  static async getDriverList(
+    authToken,
+    page_no,
+    search,
+    filter_by_doc,
+    rating_from,
+    rating_to
+  ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}`,
+      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}&rating_to=${rating_to}`,
       "",
       "get",
       header
@@ -255,8 +262,8 @@ class SwiftVanApi {
     return res;
   }
 
-      // ------------STATUS-CHANGE-VHICLE--TYPE-----------
-   static async statusVhicleTypeLists(vehicle_id, authToken, data) {
+  // ------------STATUS-CHANGE-VHICLE--TYPE-----------
+  static async statusVhicleTypeLists(vehicle_id, authToken, data) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
       `/vehicle-type/${vehicle_id}/changeStatus`,
@@ -267,8 +274,8 @@ class SwiftVanApi {
     return res;
   }
 
-    // ------------STATUS-CHANGE-MASTER--DATA-----------
-   static async statusChangeMasterData(master_id, authToken, data) {
+  // ------------STATUS-CHANGE-MASTER--DATA-----------
+  static async statusChangeMasterData(master_id, authToken, data) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
       `/master-data/${master_id}/changeStatus`,
@@ -276,6 +283,13 @@ class SwiftVanApi {
       "put",
       header
     );
+    return res;
+  }
+
+  // ------------CHANGE USER STATUS-----------
+  static async changeUserStatus(data, authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/change-user-status`, data, "patch", header);
     return res;
   }
 }

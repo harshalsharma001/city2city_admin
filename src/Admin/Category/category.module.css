@@ -195,13 +195,6 @@
   padding: 0px 7px;
 }
 
-.SelectDurationInner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
 .SelectDurationInner p {
   margin-bottom: 0px;
 }
@@ -363,5 +356,23 @@
 @media (max-width: 360px) {
   .furnitureMainSection {
     padding: 15px 7px 0px 7px;
+  }
+}
+
+@media only screen and (min-width: 350px) and (max-width: 400px) {
+  .SelectDuration {
+    right: 0px;
+  }
+  .CategoryDevider {
+    right: 42px;
+  }
+}
+
+@media (max-width: 349px) {
+  .CategoryDevider {
+    display: none;
+  }
+  .SelectDurationInner {
+    display: none;
   }
 }

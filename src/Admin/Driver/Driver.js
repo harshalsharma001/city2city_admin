@@ -5,7 +5,7 @@ import InputSearch from "../../Assests/Images/uil_search.png";
 import { useTranslation } from "react-i18next";
 import Form from "react-bootstrap/Form";
 import { Col, Row } from "react-bootstrap";
-import { driverStatus } from "../../mockData";
+import { driverStatus, ratingStatus } from "../../mockData";
 import Table from "react-bootstrap/Table";
 import { useNavigate } from "react-router-dom";
 import Styles from "../Driver/Driver.module.css";
@@ -19,6 +19,8 @@ import ReactPaginate from "react-paginate";
 import Toster from "../../Utils/Toster";
 import { PAGE } from "../../Utils/Constant";
 import { SlOptions } from "react-icons/sl";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import "../../Assests/style/common.css";
 
 const Driver = () => {
   const { t } = useTranslation();
@@ -31,6 +33,7 @@ const Driver = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
+  const [rating, setRating] = useState("");
 
   // function for change document status
   const statusChange = (e) => {
@@ -54,7 +57,9 @@ const Driver = () => {
       userToken,
       pageNumber,
       search,
-      reset == true ? "" : status
+      reset == true ? "" : status,
+      1,
+      reset == true ? "" : rating
     );
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
@@ -78,6 +83,38 @@ const Driver = () => {
     setStatus("");
     setSearch("");
     getDriverList(true);
+    setRating("");
+  }
+
+  // function for change user status api calling
+  async function changeUserStatus(id) {
+    let requestData = new FormData();
+    requestData.append("user_id", id);
+    const details = await SwiftVanApi.changeUserStatus(requestData, userToken);
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      getDriverList(true);
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
   }
 
   return (
@@ -117,11 +154,19 @@ const Driver = () => {
                     <Form.Select
                       aria-label="Default select example"
                       className="inputDrop"
+                      value={rating}
+                      onChange={(e) => setRating(e.target.value)}
                     >
-                      <option>{t("SELECT_RATING")}</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
+                      <option key={0} hidden>
+                        {t("SELECT_RATING")}
+                      </option>
+                      {ratingStatus.map((item, index) => {
+                        return (
+                          <option key={index + 1} value={item.value}>
+                            {item.text}
+                          </option>
+                        );
+                      })}
                     </Form.Select>
                   </Col>
 
@@ -251,14 +296,22 @@ const Driver = () => {
                                   <td className="tableTdText">
                                     {item.rating.average_rating}
                                   </td>
-                                  <td
-                                    className="tableTdText"
-                                    style={{
-                                      color: item.Color,
-                                      cursor: "pointer",
-                                    }}
-                                  >
-                                    {item.user_doc_status}
+                                  <td className="tableTdText">
+                                    {item.user_doc_status == "pending" && (
+                                      <div className="PendingClass">
+                                        {t("PENDING")}
+                                      </div>
+                                    )}
+                                    {item.user_doc_status == "rejected" && (
+                                      <div className="InactiveClass">
+                                        {t("REJECT")}
+                                      </div>
+                                    )}
+                                    {item.user_doc_status == "approved" && (
+                                      <div className="activeClass">
+                                        {t("APPROVED")}
+                                      </div>
+                                    )}
                                   </td>
 
                                   <td className="text-center">
@@ -285,6 +338,15 @@ const Driver = () => {
                                             }}
                                           >
                                             {t("VIEW_DROPDOWN")}
+                                          </Dropdown.Item>
+                                          <Dropdown.Item
+                                            onClick={() =>
+                                              changeUserStatus(item.id)
+                                            }
+                                          >
+                                            {item.is_active === 1
+                                              ? `${t("INACTIVE")}`
+                                              : `${t("ACTIVE")}`}
                                           </Dropdown.Item>
                                         </Dropdown.Menu>
                                       </Dropdown>
