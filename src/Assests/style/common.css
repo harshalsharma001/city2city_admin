@@ -1985,3 +1985,7 @@
 .PendingClass {
   color: #fd9700;
 }
+
+.ColorEditPopup .popupInput{
+  margin-bottom: 20px;
+}
