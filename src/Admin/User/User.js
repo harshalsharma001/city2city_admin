@@ -159,7 +159,7 @@ const User = () => {
                                     {item.jobs_count}
                                   </td>
                                   <td className="text-center">
-                                    <MdRemoveRedEye
+                                    <MdRemoveRedEye className="eyeIcon"
                                       onClick={() => {
                                         navigate(
                                           `/user/user-details/${item.id}`
