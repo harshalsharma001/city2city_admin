@@ -82,13 +82,11 @@ const Metadata = () => {
 
   const [colorshow, setShowColor] = useState(false);
   const colorClosePopup = () => setShowColor(false);
-  const colorShowPopup = () => {
-    setShowColor(true);
-  };
+  const colorShowPopup = () => setShowColor(true);
 
-  const [colorEditshow, setShowEditColor] = useState(false);
-  const colorEditClosePopup = () => setShowEditColor(false);
-  const colorEditshowPopup = () => setShowEditColor(true);
+  // const [colorEditshow, setShowEditColor] = useState(false);
+  // const colorEditClosePopup = () => setShowEditColor(false);
+  // const colorEditshowPopup = () => setShowEditColor(true);
 
   const [colorList, setColorList] = useState([]);
   const [vehicleType, setVehicleType] = useState([]);
@@ -121,6 +119,13 @@ const Metadata = () => {
     setEnquiryUpdate(enquiryDataList);
     enquiryShowPopup();
   };
+
+  const editcolorShowPopup = (colorDataList) => {
+    setColorNameUpdate(colorDataList);
+    colorShowPopup();
+  };
+
+
 
   const property_types = "property_types";
   const helpers = "helpers";
@@ -461,7 +466,7 @@ const Metadata = () => {
                                     <Table
                                       striped
                                       responsive="lg"
-                                      style={{ marginBottom: "70px" }}
+                                      style={{ marginBottom: "10px" }}
                                     >
                                       <thead className="text-left">
                                         <tr className="align-middle ">
@@ -522,6 +527,7 @@ const Metadata = () => {
                                                     style={{
                                                       width: "77px",
                                                       height: "50px",
+                                                      objectFit: "cover",
                                                     }}
                                                     src={
                                                       vehicleListData.vehicle_image
@@ -678,7 +684,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -817,7 +823,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -998,7 +1004,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -1188,7 +1194,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -1197,13 +1203,19 @@ const Metadata = () => {
                                           >
                                             <th
                                               className="leftsidepadding floorTableTitle"
-                                              style={{ minWidth: "300px" }}
+                                              style={{ minWidth: "200px" }}
                                             >
                                               {t("COLORS")}
                                             </th>
                                             <th
-                                              className="leftsidepadding floorTableTitle"
-                                              style={{ minWidth: "300px" }}
+                                              className=" floorTableTitle"
+                                              style={{ minWidth: "200px" }}
+                                            >
+                                              {t("COLOR_CODE_NAME")}
+                                            </th>
+                                            <th
+                                              className=" floorTableTitle"
+                                              style={{ minWidth: "200px" }}
                                             >
                                               {t("STATUS_ITEM")}
                                             </th>
@@ -1240,9 +1252,13 @@ const Metadata = () => {
                                                       {colorItemList.value_name}
                                                     </td>
                                                     <td
-                                                      style={{
-                                                        paddingLeft: "15px",
-                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {colorItemList.value_code}
+                                                    </td>
+                                                    <td
                                                       className={
                                                         Styles.floorTable
                                                       }
@@ -1282,8 +1298,7 @@ const Metadata = () => {
                                                             <Dropdown.Item
                                                               href=""
                                                               onClick={() => {
-                                                                colorEditshowPopup();
-                                                                setColorNameUpdate(
+                                                                editcolorShowPopup(
                                                                   colorItemList
                                                                 );
                                                               }}
@@ -1328,7 +1343,8 @@ const Metadata = () => {
                                 <div className={Styles.vanTabAddVanButtion}>
                                   <button
                                     onClick={() => {
-                                      colorShowPopup();
+                                      editcolorShowPopup("");
+                                      setIsUpdate(false);
                                     }}
                                   >
                                     <span>
@@ -1370,7 +1386,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -1604,6 +1620,7 @@ const Metadata = () => {
                   colorDataList={colorDataList}
                   colorNameUpdate={colorNameUpdate}
                   colorList={colorList}
+                  isUpdate={isUpdate}
                 />
                 <Alert
                   alertShow={alertShow}
@@ -1618,14 +1635,17 @@ const Metadata = () => {
                   vehicleTypeList={vehicleTypeList}
                 />
 
-                <ColorEditPopup
+                {/* <ColorEditPopup
                   colorEditshow={colorEditshow}
                   colorEditClosePopup={colorEditClosePopup}
                   propertyUpdate={propertyUpdate}
                   colorNameUpdate={colorNameUpdate}
                   setShowEditColor={setShowEditColor}
                   colorDataList={colorDataList}
-                />
+                  selectedColor={selectedColor}
+                  handleColorChange={handleColorChange}
+                  setSelectedColor={setSelectedColor}
+                /> */}
 
                 <PropertyDelete
                   propertyDeteteShow={propertyDeteteShow}
