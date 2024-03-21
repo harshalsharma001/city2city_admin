@@ -1,11 +1,9 @@
 import Modal from "react-bootstrap/Modal";
 import styles from "./Alert.module.css";
-import AlertCross from "../../src/Assests/Images/AlertCross.svg";
 import { useTranslation } from "react-i18next";
-
+import { MdCancel } from "react-icons/md";
 
 function Alert(props) {
-
   const { t } = useTranslation();
 
   return (
@@ -14,7 +12,9 @@ function Alert(props) {
         <div className={styles.MainBox}>
           <div className={styles.header}>
             <p>{t("ALERT")}</p>
-            <img src={AlertCross} onClick={props.alertHandleClose}></img>
+            <span className={styles.alertCross}>
+              <MdCancel onClick={props.alertHandleClose} />
+            </span>
           </div>
 
           <div className={styles.devider}></div>
@@ -30,12 +30,7 @@ function Alert(props) {
               >
                 {t("NO")}
               </button>
-              <button
-                className={styles.buttonYes}
-              
-              >
-                {t("YES")}
-              </button>
+              <button className={styles.buttonYes}>{t("YES")}</button>
             </div>
           </div>
         </div>

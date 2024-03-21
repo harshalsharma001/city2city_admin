@@ -1,6 +1,5 @@
 .MainBox {
   width: 480px;
-  /* height: 270px; */
   flex-shrink: 0;
   border-radius: 20px;
   background: #fff;
@@ -73,8 +72,7 @@
   height: 50px;
   flex-shrink: 0;
   border-radius: 5px;
-  border: 0.5px solid #3270a0;
-  /* background: #3270a0; */
+  border: 0.5px solid #0f7dff;
   background: #0f7dff;
 
   color: #fff;
@@ -91,9 +89,7 @@
     flex-shrink: 0;
     border-radius: 20px;
     background: #fff;
-    padding-left: 3%;
-    padding-top: 2%;
-    /* padding-right: %; */
+    padding: 10px;
   }
 
   .header p {

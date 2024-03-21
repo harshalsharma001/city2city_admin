@@ -39,7 +39,7 @@ const Login = () => {
         const msg = response && response.data && response.data.message;
         const ResponseCode = STATUS_MSG[response && response.data && response.data.code];
       // const ResponseCode = STATUS_CODES[response.data.code];
-      if (response.code === STATUS_CODES.SUCCESS) {
+      if (response && response.code === STATUS_CODES.SUCCESS) {
         Toster(t("LOGIN_SUCCESSFULLY"), "success");
         navigate("/dashboard");
       } else {
@@ -144,7 +144,7 @@ const Login = () => {
           </div>
         </Container>
       </div>
-      {userDetails.isLoading && <Loader />}
+      {/* {userDetails.isLoading && <Loader />} */}
     </>
   );
 };
