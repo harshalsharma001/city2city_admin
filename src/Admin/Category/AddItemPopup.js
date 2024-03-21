@@ -19,6 +19,8 @@ const AddItemPopup = ({
   addItemhandleClose,
   subEventKeyValue,
   getCategoryList,
+  isUpdate,
+  itemList,
 }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -38,10 +40,24 @@ const AddItemPopup = ({
   const [timeInput, setTimeInput] = useState("");
 
   useEffect(() => {
-    reset();
-    clearErrors();
-    setTimeInput("");
+    if (isUpdate === false) {
+      reset();
+      clearErrors();
+      setTimeInput("");
+    }
   }, [addItemshow]);
+
+  useEffect(() => {
+    reset();
+    if (Object.keys(itemList).length > 0) {
+      setValue("itemName", itemList.name);
+      setTimeInput(itemList.time);
+    } else {
+      reset();
+      clearErrors();
+      setTimeInput("");
+    }
+  }, [itemList]);
 
   // disable space on key press input
   const handleKeyPress = (e, t) => {
@@ -60,8 +76,59 @@ const AddItemPopup = ({
     }
   };
 
+  const onSubmit = (formdata) => {
+    {
+      isUpdate === true ? updateApi(formdata) : createApi(formdata);
+    }
+  };
+
+  //----- function for edit subcategory items-----
+  const updateApi = async (formdata) => {
+    let requestData = new FormData();
+    requestData.append("category_id", itemList ? itemList.id : "");
+    requestData.append(
+      "category_name",
+      formdata ? formdata.itemName && formdata.itemName.trim() : ""
+    );
+    requestData.append("parent_id", subEventKeyValue);
+    requestData.append("time", Number(timeInput));
+    setLoader(true);
+    await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
+      const msg = response && response.data && response.data.message;
+      const ResponseCode =
+        STATUS_MSG[response && response.data && response.data.code];
+      const SuccessCode = STATUS_MSG[response && response.code];
+      if (response && response.code === STATUS_CODES.CATEGORY_UPDATE) {
+        setLoader(false);
+        addItemhandleClose();
+        Toster(t(SuccessCode), "success");
+        getCategoryList(3, subEventKeyValue, "");
+      } else if (
+        response &&
+        response.data &&
+        response.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        setLoader(false);
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        navigate("/");
+      } else {
+        setLoader(false);
+        if (
+          response &&
+          response.data &&
+          response.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
   //----- function for add subcategory items-----
-  const onSubmit = async (formdata) => {
+  const createApi = async (formdata) => {
     let requestData = new FormData();
     requestData.append(
       "category_name",
@@ -114,7 +181,11 @@ const AddItemPopup = ({
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
-              <Modal.Title>{t("ADD_ITEM")} </Modal.Title>
+              {itemList && itemList.id ? (
+                <Modal.Title>{t("Update Item")} </Modal.Title>
+              ) : (
+                <Modal.Title>{t("ADD_ITEM")} </Modal.Title>
+              )}
               <span onClick={addItemhandleClose}>
                 <svg
                   width="15"
@@ -198,12 +269,13 @@ const AddItemPopup = ({
                             </p>
                           )}
                         </div>
-
-                        <div className={Styles.CategoryDevider}></div>
-                        <div className={Styles.SelectDuration}>
-                          <div className={Styles.SelectDurationInner}>
-                            {t("MIN")}
-                            <p></p>{" "}
+                        <div className={Styles.minTimeInput}>
+                          <div className={Styles.CategoryDevider}></div>
+                          <div className={Styles.SelectDuration}>
+                            <div className={Styles.SelectDurationInner}>
+                              {t("MIN")}
+                              <p></p>{" "}
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -212,7 +284,11 @@ const AddItemPopup = ({
                 </Row>
 
                 <div className={Styles.AddVanBtn}>
-                  <button type="submit">{t("ADD_ITEM")}</button>
+                  {itemList && itemList.id ? (
+                    <button type="submit">{t("Update Item")}</button>
+                  ) : (
+                    <button type="submit">{t("ADD_ITEM")}</button>
+                  )}
                 </div>
               </Form>
             </Modal.Body>

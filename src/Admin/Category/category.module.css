@@ -85,16 +85,19 @@
   margin-left: 16px;
 }
 
-.furnitureDiv h5 {
+/* .furnitureDiv h5 {
   position: absolute;
   top: -14px;
   right: -7px;
-}
-.furnitureDiv h5 svg {
+} */
+.furnitureDiv svg {
   color: red;
   font-size: 25px;
   font-weight: bold;
   background: white;
+  position: absolute;
+  top: -14px;
+  right: -7px;
 }
 
 .furnitureBottom {
@@ -107,6 +110,8 @@
   border-radius: 4px;
   padding: 12px;
   margin-bottom: 15px;
+  position: relative;
+  margin-top: 5px;
 }
 .furnitureBottom p {
   margin-bottom: 0px;
@@ -115,15 +120,26 @@
   font-weight: 500;
   color: #333333;
 }
-.furnitureBottom span {
-  width: 19px;
-  height: 19px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.furnitureBottom span svg {
+  width: 19px !important;
+  height: 19px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  cursor: pointer;
+  color: #202020 !important;
+  position: unset !important;
+}
+.furnitureBottom svg {
+  color: red;
+  font-size: 25px;
+  font-weight: bold;
+  background: white;
+  position: absolute;
+  top: -14px;
+  right: -7px;
   cursor: pointer;
 }
-
 .furnitureUpdate {
   display: flex;
   justify-content: end;
@@ -175,7 +191,7 @@
   width: 1px;
   height: 25px;
   position: absolute;
-  right: 76px;
+  right: 56px;
   top: 12px;
   z-index: 999;
 }
@@ -184,7 +200,7 @@
   width: 45px;
   height: 41px;
   border: 0px;
-  right: 25px;
+  right: 4px;
   top: 4px;
   font-family: Inter;
   font-size: 14px;
@@ -359,20 +375,12 @@
   }
 }
 
-@media only screen and (min-width: 350px) and (max-width: 400px) {
-  .SelectDuration {
-    right: 0px;
-  }
-  .CategoryDevider {
-    right: 42px;
-  }
-}
-
-@media (max-width: 349px) {
-  .CategoryDevider {
-    display: none;
-  }
-  .SelectDurationInner {
-    display: none;
-  }
+.minTimeInput {
+  background-color: #ffffff !important;
+  width: 66px;
+  height: 46px;
+  top: 2%;
+  position: absolute;
+  right: 1%;
+  z-index: 9999;
 }

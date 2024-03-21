@@ -22,6 +22,7 @@ import { SlOptions } from "react-icons/sl";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import "../../Assests/style/common.css";
 
+//---function for driver list------
 const Driver = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -58,8 +59,8 @@ const Driver = () => {
       pageNumber,
       search,
       reset == true ? "" : status,
-      1,
-      reset == true ? "" : rating
+      "",
+      ""
     );
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
@@ -257,6 +258,12 @@ const Driver = () => {
                             </th>
                             <th
                               className="tableThBg"
+                              style={{ minWidth: "80px" }}
+                            >
+                              {t("STATUS_ITEM")}
+                            </th>
+                            <th
+                              className="tableThBg"
                               style={{ minWidth: "180px" }}
                             >
                               {t("DOCUMENT_VERIFICATION")}
@@ -295,6 +302,17 @@ const Driver = () => {
                                   </td>
                                   <td className="tableTdText">
                                     {item.rating.average_rating}
+                                  </td>
+                                  <td className="tableTdText">
+                                    {item.is_active === 1 ? (
+                                      <div className="activeClass">
+                                        {t("ACTIVE")}
+                                      </div>
+                                    ) : (
+                                      <div className="InactiveClass">
+                                        {t("INACTIVE")}
+                                      </div>
+                                    )}
                                   </td>
                                   <td className="tableTdText">
                                     {item.user_doc_status == "pending" && (

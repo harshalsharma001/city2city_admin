@@ -18,7 +18,9 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { MdCancel } from "react-icons/md";
 import CategoryDeletePopup from "./categoryDeletePopup";
 import "../../Assests/style/common.css";
+import { FaEdit } from "react-icons/fa";
 
+//---------function for category list--------
 const Category = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -43,6 +45,8 @@ const Category = () => {
   const [subEventKeyValue, setSubEventKeyValue] = useState(
     subCategory && subCategory.length > 0 ? subCategory[0].id : null
   );
+  const [itemList, setItemList] = useState("");
+  const [isUpdate, setIsUpdate] = useState(false);
 
   useEffect(() => {
     setEventKeyValue(category && category.length > 0 ? category[0].id : null);
@@ -53,6 +57,11 @@ const Category = () => {
       subCategory && subCategory.length > 0 ? subCategory[0].id : null
     );
   }, [subCategory]);
+
+  const addItemhandlePopup = (item) => {
+    setItemList(item);
+    addItemhandleShow();
+  };
 
   // function for get category list api calling
   async function getCategoryList(category = 1, id = "", level = "") {
@@ -206,16 +215,16 @@ const Category = () => {
                                             <p>
                                               {subEventKeyValue && item1.name}
                                             </p>
-                                            <h5>
-                                              <MdCancel
-                                                className="svgCls"
-                                                onClick={() => {
-                                                  setCategoryModal(true);
-                                                  setDeleteCategoryId(item1.id);
-                                                  setLevel(2);
-                                                }}
-                                              />
-                                              {/* <div className="TableDropdown">
+                                            {/* <h5> */}
+                                            <MdCancel
+                                              className="svgCls"
+                                              onClick={() => {
+                                                setCategoryModal(true);
+                                                setDeleteCategoryId(item1.id);
+                                                setLevel(2);
+                                              }}
+                                            />
+                                            {/* <div className="TableDropdown">
                                             <Dropdown>
                                               <Dropdown.Toggle id="dropdown-basic">
                                                 <MdCancel className="svgCls" />
@@ -231,7 +240,7 @@ const Category = () => {
                                               </Dropdown.Menu>
                                             </Dropdown>
                                           </div> */}
-                                            </h5>
+                                            {/* </h5> */}
                                           </div>
                                         </Col>
                                       );
@@ -245,13 +254,16 @@ const Category = () => {
                                 <h1>{name}</h1>
                                 <button
                                   onClick={() => {
-                                    addItemhandleShow();
+                                    addItemhandlePopup("");
+                                    setIsUpdate(false);
                                   }}
                                 >
                                   {t("ADD_MORE")}
                                 </button>
                               </div>
-                              <div className={Styles.itemScroll}>
+                              <div
+                                className={`${Styles.itemScroll} ${Styles.itemScrollSpace}`}
+                              >
                                 <Row>
                                   {subEventKeyValue &&
                                     categoryItems &&
@@ -268,6 +280,13 @@ const Category = () => {
                                           <div
                                             className={Styles.furnitureBottom}
                                           >
+                                            <MdCancel
+                                              onClick={() => {
+                                                setCategoryModal(true);
+                                                setDeleteCategoryId(item1.id);
+                                                setLevel(3);
+                                              }}
+                                            />
                                             <div>
                                               <p>{item1.name}</p>
                                               <p>
@@ -275,24 +294,12 @@ const Category = () => {
                                               </p>
                                             </div>
                                             <span>
-                                              {" "}
-                                              <svg
-                                                width="21"
-                                                height="21"
-                                                viewBox="0 0 21 21"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg"
+                                              <FaEdit
                                                 onClick={() => {
-                                                  setCategoryModal(true);
-                                                  setDeleteCategoryId(item1.id);
-                                                  setLevel(3);
+                                                  addItemhandlePopup(item1);
+                                                  setIsUpdate(true);
                                                 }}
-                                              >
-                                                <path
-                                                  d="M6.74967 15.709L10.4997 11.959L14.2497 15.709L15.708 14.2507L11.958 10.5007L15.708 6.75065L14.2497 5.29232L10.4997 9.04232L6.74967 5.29232L5.29134 6.75065L9.04134 10.5007L5.29134 14.2507L6.74967 15.709ZM10.4997 20.9173C9.0587 20.9173 7.70454 20.6437 6.43718 20.0965C5.16981 19.5493 4.06738 18.8073 3.12988 17.8704C2.19238 16.9329 1.45037 15.8305 0.903841 14.5632C0.357314 13.2958 0.0837023 11.9416 0.0830078 10.5007C0.0830078 9.05968 0.356619 7.70551 0.903841 6.43815C1.45106 5.17079 2.19308 4.06836 3.12988 3.13086C4.06738 2.19336 5.16981 1.45135 6.43718 0.904818C7.70454 0.35829 9.0587 0.0846788 10.4997 0.0839844C11.9406 0.0839844 13.2948 0.357596 14.5622 0.904818C15.8295 1.45204 16.932 2.19405 17.8695 3.13086C18.807 4.06836 19.5493 5.17079 20.0965 6.43815C20.6438 7.70551 20.917 9.05968 20.9163 10.5007C20.9163 11.9416 20.6427 13.2958 20.0955 14.5632C19.5483 15.8305 18.8063 16.9329 17.8695 17.8704C16.932 18.8079 15.8295 19.5503 14.5622 20.0975C13.2948 20.6447 11.9406 20.918 10.4997 20.9173Z"
-                                                  fill="#EC3B1E"
-                                                />
-                                              </svg>
+                                              />
                                             </span>
                                           </div>
                                         </Col>
@@ -317,6 +324,8 @@ const Category = () => {
                     addItemhandleClose={addItemhandleClose}
                     subEventKeyValue={subEventKeyValue}
                     getCategoryList={getCategoryList}
+                    isUpdate={isUpdate}
+                    itemList={itemList}
                   />
                   <CategoryDeletePopup
                     categoryModal={categoryModal}
