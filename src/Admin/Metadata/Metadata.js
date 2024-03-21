@@ -8,7 +8,6 @@ import Tab from "react-bootstrap/Tab";
 import Table from "react-bootstrap/Table";
 import Styles from "../Metadata/metadata.module.css";
 import VanPopup from "./VanPopup";
-import HelperPopup from "./HelperPopup";
 import FloorPopup from "./FloorPopup";
 import PropertyPopup from "./PropertyPopup";
 import EnquiryPopup from "./EnquiryPopup";
@@ -25,7 +24,6 @@ import Loader from "../../Validation/LoadingSpinner";
 import Alert from "../../Validation/Alert";
 import VanDetetePopup from "./VanDetetePopup";
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
-import ColorEditPopup from "./ColorEditPopup";
 import PropertyDelete from "./PropertyDelete";
 import EnquiryDeletePopup from "./EnquiryDeletePopup";
 
@@ -39,10 +37,6 @@ const Metadata = () => {
   const [show, setShow] = useState(false);
   const handleShow = () => setShow(true);
   const handleClose = () => setShow(false);
-
-  const [helpershow, setShowHelper] = useState(false);
-  const helperClosePopup = () => setShowHelper(false);
-  const helperShowPopup = () => setShowHelper(true);
 
   const [floorshow, setShowFloor] = useState(false);
   const floorClosePopup = () => setShowFloor(false);
@@ -84,17 +78,12 @@ const Metadata = () => {
   const colorClosePopup = () => setShowColor(false);
   const colorShowPopup = () => setShowColor(true);
 
-  // const [colorEditshow, setShowEditColor] = useState(false);
-  // const colorEditClosePopup = () => setShowEditColor(false);
-  // const colorEditshowPopup = () => setShowEditColor(true);
-
   const [colorList, setColorList] = useState([]);
   const [vehicleType, setVehicleType] = useState([]);
   const [masterList, setMasterList] = useState([]);
   const [helpersList, setHelpersList] = useState([]);
   const [floorList, setFloorList] = useState([]);
   const [enquiryList, setEnquiryList] = useState([]);
-  const [statusChange, setStatusChange] = useState([]);
   const [id, setId] = useState("");
 
   // update
@@ -125,8 +114,6 @@ const Metadata = () => {
     colorShowPopup();
   };
 
-
-
   const property_types = "property_types";
   const helpers = "helpers";
   const colours = "colours";
@@ -140,17 +127,18 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setVehicleType(data.data.vehicleList);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -159,7 +147,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -174,18 +161,18 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
-        setStatusChange(data.data);
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         vehicleTypeList();
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -194,7 +181,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -206,17 +192,18 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setMasterList(data.data.property_types);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -225,7 +212,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -237,17 +223,18 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setColorList(data.data.colours);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -256,7 +243,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -268,17 +254,18 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setHelpersList(data.data.helpers);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -287,7 +274,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -302,8 +288,7 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
-        setStatusChange(data.data);
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         helperDataList();
         propertyDataList();
         colorDataList();
@@ -311,13 +296,14 @@ const Metadata = () => {
         enquiryDataList();
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -326,7 +312,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -339,17 +324,18 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setFloorList(data.data.floors);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -358,7 +344,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -370,17 +355,18 @@ const Metadata = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setEnquiryList(data.data.B2B);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -389,7 +375,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -465,15 +450,19 @@ const Metadata = () => {
                                   <div className={Styles.MetaDatVanTableInner}>
                                     <Table
                                       striped
+                                      borderless
                                       responsive="lg"
                                       style={{ marginBottom: "10px" }}
                                     >
                                       <thead className="text-left">
-                                        <tr className="align-middle ">
+                                        <tr
+                                          className="align-middle "
+                                          style={{ backgroundColor: "#555555" }}
+                                        >
                                           <th
                                             className="tableThBg tablethleft"
                                             style={{
-                                              minWidth: "150px",
+                                              minWidth: "120px",
                                               padding: "0px 20px",
                                             }}
                                           >
@@ -481,29 +470,32 @@ const Metadata = () => {
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "150px" }}
+                                            style={{ minWidth: "140px" }}
                                           >
                                             {t("VEHICLE_NAME")}
                                           </th>
                                           <th
                                             className="tableThBg "
-                                            style={{ minWidth: "250px" }}
+                                            style={{ minWidth: "230px" }}
                                           >
                                             {t("DESCRIPTION")}
                                           </th>
                                           <th
                                             className="tableThBg "
-                                            style={{ minWidth: "80px" }}
+                                            style={{ minWidth: "100px" }}
                                           >
                                             {t("STATUS_ITEM")}
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "150px" }}
+                                            style={{ minWidth: "100px" }}
                                           >
-                                            {t("MINIMUM_TIME")}
+                                            {t("MINIMUM_TIME_Table")}
                                           </th>
-                                          <th className="tableThBg tablethRight text-center">
+                                          <th
+                                            style={{ minWidth: "80px" }}
+                                            className="tableThBg tablethRight text-center"
+                                          >
                                             {t("ACTION")}
                                           </th>
                                         </tr>
@@ -519,7 +511,7 @@ const Metadata = () => {
                                                 <td
                                                   className="tableTdText"
                                                   style={{
-                                                    width: "200px",
+                                                    minWidth: "130px",
                                                     padding: "0px 20px",
                                                   }}
                                                 >
@@ -539,17 +531,23 @@ const Metadata = () => {
                                                   className={
                                                     Styles.Minimum_time
                                                   }
-                                                  style={{ width: "300px" }}
+                                                  style={{ minWidth: "140px" }}
                                                 >
                                                   {vehicleListData.vehicle_name}
                                                 </td>
-                                                <td className="tableTdText textDescription ">
+                                                <td
+                                                  className="tableTdText textDescription "
+                                                  style={{ minWidth: "230px" }}
+                                                >
                                                   {
                                                     vehicleListData.vehicle_description
                                                   }
                                                 </td>
 
-                                                <td className="tableTdText">
+                                                <td
+                                                  className="tableTdText"
+                                                  style={{ minWidth: "100px" }}
+                                                >
                                                   {vehicleListData.is_active ===
                                                   1 ? (
                                                     <div className="activeClass">
@@ -566,13 +564,14 @@ const Metadata = () => {
                                                   className={
                                                     Styles.Minimum_time
                                                   }
+                                                  style={{ minWidth: "100px" }}
                                                 >
                                                   {vehicleListData.time}
                                                 </td>
                                                 <td
                                                   className="text-center "
                                                   style={{
-                                                    width: "100px",
+                                                    minWidth: "80px",
                                                     padding: "0px 20px",
                                                   }}
                                                 >
@@ -690,11 +689,13 @@ const Metadata = () => {
                                           <tr
                                             style={{
                                               height: "45px",
-                                              minWidth: "130px",
                                             }}
                                             className="align-middle "
                                           >
-                                            <th className="leftsidepadding floorTableTitle">
+                                            <th
+                                              style={{ minWidth: "150px" }}
+                                              className="leftsidepadding floorTableTitle"
+                                            >
                                               {t("HELPER")}
                                             </th>
                                             <th
@@ -707,7 +708,7 @@ const Metadata = () => {
                                             <th
                                               className="floorTableTitle"
                                               style={{
-                                                minWidth: "40px",
+                                                minWidth: "80px",
                                                 textAlign: "end",
                                               }}
                                             >
@@ -726,6 +727,7 @@ const Metadata = () => {
                                                 >
                                                   <td
                                                     style={{
+                                                      minWidth: "",
                                                       paddingLeft: "15px",
                                                     }}
                                                     className={
@@ -738,6 +740,9 @@ const Metadata = () => {
                                                     className={
                                                       Styles.floorTable
                                                     }
+                                                    style={{
+                                                      minWidth: "100px",
+                                                    }}
                                                   >
                                                     {helperItemList.is_active ===
                                                     1 ? (
@@ -818,7 +823,9 @@ const Metadata = () => {
                                 <div className="FloorSectionInner">
                                   <div className="tableBootomScroll">
                                     <div
-                                      className={Styles.MetaDatVanTableInner}
+                                      className={
+                                        Styles.MetaDatVanTableInner_floor
+                                      }
                                     >
                                       <Table
                                         striped
@@ -846,7 +853,7 @@ const Metadata = () => {
                                               className="floorTableTitle"
                                               style={{ minWidth: "230px" }}
                                             >
-                                              {t("MINIMUM_TIME")}
+                                              {t("MINIMUM_TIME_Table")}
                                             </th>
                                             <th
                                               className="floorTableTitle"
@@ -1099,6 +1106,7 @@ const Metadata = () => {
                                                               editPropertyPopup(
                                                                 masterItemList
                                                               );
+                                                              setIsUpdate(true);
                                                             }}
                                                           >
                                                             {t("EDIT_DROPDOWN")}
@@ -1301,6 +1309,9 @@ const Metadata = () => {
                                                                 editcolorShowPopup(
                                                                   colorItemList
                                                                 );
+                                                                setIsUpdate(
+                                                                  true
+                                                                );
                                                               }}
                                                             >
                                                               {t(
@@ -1486,6 +1497,9 @@ const Metadata = () => {
                                                                 editenquiryShowPopup(
                                                                   enquiryItemList
                                                                 );
+                                                                setIsUpdate(
+                                                                  true
+                                                                );
                                                               }}
                                                             >
                                                               {t(
@@ -1582,10 +1596,7 @@ const Metadata = () => {
                   vanUpdateId={vanUpdateId}
                   isUpdate={isUpdate}
                 />
-                <HelperPopup
-                  helpershow={helpershow}
-                  helperClosePopup={helperClosePopup}
-                />
+
                 <FloorPopup
                   floorshow={floorshow}
                   floorClosePopup={floorClosePopup}
@@ -1634,18 +1645,6 @@ const Metadata = () => {
                   id={id}
                   vehicleTypeList={vehicleTypeList}
                 />
-
-                {/* <ColorEditPopup
-                  colorEditshow={colorEditshow}
-                  colorEditClosePopup={colorEditClosePopup}
-                  propertyUpdate={propertyUpdate}
-                  colorNameUpdate={colorNameUpdate}
-                  setShowEditColor={setShowEditColor}
-                  colorDataList={colorDataList}
-                  selectedColor={selectedColor}
-                  handleColorChange={handleColorChange}
-                  setSelectedColor={setSelectedColor}
-                /> */}
 
                 <PropertyDelete
                   propertyDeteteShow={propertyDeteteShow}

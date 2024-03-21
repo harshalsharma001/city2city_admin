@@ -57,8 +57,8 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpda
         clearData()
         reset();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        data && data.code === STATUS_CODES.INVALID_TOKEN ||
+        data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
@@ -95,8 +95,8 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpda
         clearData()
         reset();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        data && data.code === STATUS_CODES.INVALID_TOKEN ||
+        data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
