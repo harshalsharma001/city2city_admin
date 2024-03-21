@@ -26,21 +26,18 @@ import { Rating } from "@mui/material";
 import pdf from "../../Assests/Images/pdf.png";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { SlOptions } from "react-icons/sl";
+import { IoMdEye } from "react-icons/io";
 
+//-----function for driver details-------
 const DriverDetails = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { userToken } = useSelector((state) => state.user);
   const { id } = useParams();
-  const [displayText, setDisplayText] = useState("");
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
   const [documentData, setDocumentData] = useState("");
-
-  const showText = (text) => {
-    setDisplayText(text);
-  };
 
   // function for get driver details api calling
   async function getDriverDetails() {
@@ -89,7 +86,7 @@ const DriverDetails = () => {
     getDriverDetails();
   }, []);
 
-  // function for change driver status change api calling
+  // function for change driver status api calling
   async function changeDriverStatus(status, id) {
     let requestData = new FormData();
     requestData.append("doc_id", id);
@@ -102,7 +99,8 @@ const DriverDetails = () => {
     const ResponseCode =
       STATUS_MSG[details && details.data && details.data.code];
     if (details && details.code === STATUS_CODES.SUCCESS) {
-      // showText(status == "rejected" ? "Reject" : "Approved");
+      Toster(t("DRIVER_STATUS"), "success");
+      getDriverDetails();
     } else if (
       details &&
       details.data &&
@@ -270,7 +268,6 @@ const DriverDetails = () => {
                         <div className="driverDetaildTabBtn">
                           <Nav.Item>
                             <Nav.Link className="categorybtn ">
-                              {" "}
                               {t("CATEGORY")}
                             </Nav.Link>
                           </Nav.Item>
@@ -278,7 +275,6 @@ const DriverDetails = () => {
                           <div className="driverDetaildTabBtn_Right">
                             <Nav.Item>
                               <Nav.Link eventKey="first">
-                                {" "}
                                 {t("FURNITURE_OTHER_ITEMS")}
                               </Nav.Link>
                             </Nav.Item>
@@ -290,7 +286,7 @@ const DriverDetails = () => {
                             </Nav.Item>
 
                             <Nav.Item>
-                              <Nav.Link eventKey="there">
+                              <Nav.Link eventKey="three">
                                 {t("BUSINESS_TO_BUSSINESS")}
                               </Nav.Link>
                             </Nav.Item>
@@ -757,7 +753,6 @@ const DriverDetails = () => {
                                           Styles.driverDetDocumentTabRow
                                         }
                                       >
-                                        {/*  */}
                                         {documentData &&
                                           documentData.length > 0 &&
                                           documentData.map(
@@ -812,59 +807,29 @@ const DriverDetails = () => {
                                                           />
                                                         )}
                                                         <span>
-                                                          <svg
-                                                            width="40"
-                                                            height="40"
-                                                            viewBox="0 0 40 40"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              d="M20.0003 15C18.6742 15 17.4025 15.5268 16.4648 16.4645C15.5271 17.4021 15.0003 18.6739 15.0003 20C15.0003 21.3261 15.5271 22.5979 16.4648 23.5355C17.4025 24.4732 18.6742 25 20.0003 25C21.3264 25 22.5982 24.4732 23.5359 23.5355C24.4735 22.5979 25.0003 21.3261 25.0003 20C25.0003 18.6739 24.4735 17.4021 23.5359 16.4645C22.5982 15.5268 21.3264 15 20.0003 15ZM20.0003 28.3333C17.7902 28.3333 15.6706 27.4554 14.1078 25.8926C12.545 24.3298 11.667 22.2101 11.667 20C11.667 17.7899 12.545 15.6702 14.1078 14.1074C15.6706 12.5446 17.7902 11.6667 20.0003 11.6667C22.2105 11.6667 24.3301 12.5446 25.8929 14.1074C27.4557 15.6702 28.3337 17.7899 28.3337 20C28.3337 22.2101 27.4557 24.3298 25.8929 25.8926C24.3301 27.4554 22.2105 28.3333 20.0003 28.3333ZM20.0003 7.5C11.667 7.5 4.55033 12.6833 1.66699 20C4.55033 27.3167 11.667 32.5 20.0003 32.5C28.3337 32.5 35.4503 27.3167 38.3337 20C35.4503 12.6833 28.3337 7.5 20.0003 7.5Z"
-                                                              fill="white"
-                                                            />
-                                                          </svg>
+                                                          <IoMdEye
+                                                            onClick={() =>
+                                                              window.open(
+                                                                document.document_image
+                                                              )
+                                                            }
+                                                          />
                                                         </span>
                                                       </div>
                                                     </div>
+
                                                     {document.status ==
                                                       "pending" && (
                                                       <div className="driverDetCardBtn">
                                                         <Row>
-                                                          <p
-                                                            style={{
-                                                              display:
-                                                                displayText
-                                                                  ? "block"
-                                                                  : "none",
-                                                              color: " #058321",
-                                                              textAlign:
-                                                                "center",
-                                                              fontSize: "20px",
-                                                              fontWeight: "600",
-                                                            }}
-                                                          >
-                                                            {displayText &&
-                                                              ` ${displayText}`}
-                                                          </p>
-
                                                           <Col>
                                                             <button
                                                               className="rejectBtn"
                                                               onClick={() => {
-                                                                // showText(
-                                                                //   "Reject"
-                                                                // );
                                                                 changeDriverStatus(
                                                                   "rejected",
                                                                   document.id
                                                                 );
-                                                              }}
-                                                              style={{
-                                                                display:
-                                                                  displayText
-                                                                    ? "none"
-                                                                    : "",
                                                               }}
                                                             >
                                                               <span>
@@ -889,19 +854,10 @@ const DriverDetails = () => {
                                                           <Col>
                                                             <button
                                                               onClick={() => {
-                                                                // showText(
-                                                                //   "Approve"
-                                                                // );
                                                                 changeDriverStatus(
                                                                   "approved",
                                                                   document.id
                                                                 );
-                                                              }}
-                                                              style={{
-                                                                display:
-                                                                  displayText
-                                                                    ? "none"
-                                                                    : "",
                                                               }}
                                                               className="approveBtn"
                                                             >
@@ -927,6 +883,32 @@ const DriverDetails = () => {
                                                             </button>
                                                           </Col>
                                                         </Row>
+                                                      </div>
+                                                    )}
+                                                    {document.status ==
+                                                      "rejected" && (
+                                                      <div
+                                                        className="InactiveClass"
+                                                        style={{
+                                                          textAlign: "center",
+                                                          fontSize: "20px",
+                                                          fontWeight: "600",
+                                                        }}
+                                                      >
+                                                        {t("REJECT")}
+                                                      </div>
+                                                    )}
+                                                    {document.status ==
+                                                      "approved" && (
+                                                      <div
+                                                        className="activeClass"
+                                                        style={{
+                                                          textAlign: "center",
+                                                          fontSize: "20px",
+                                                          fontWeight: "600",
+                                                        }}
+                                                      >
+                                                        {t("APPROVED")}
                                                       </div>
                                                     )}
                                                   </div>

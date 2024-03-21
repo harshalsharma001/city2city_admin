@@ -949,7 +949,6 @@
 
 .driverDetCardImgOverlay span {
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
-  z-index: 9999;
   position: absolute;
   top: 0%;
   left: 0%;
@@ -959,6 +958,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  font-size: 36px;
+  cursor: pointer;
 }
 .driverDetCardImgOverlay span path {
   fill: white;
@@ -994,7 +995,7 @@
   justify-content: start;
   align-items: center;
   gap: 13px;
-  border: 1px solid #ec3b1e;
+  border: 1px solid #058321;
   border-radius: 3px;
   padding: 7px;
   width: 100%;
@@ -1126,28 +1127,6 @@
 .helperPopupMain .popupInput {
   margin-bottom: 50px;
 }
-
-/* .vanDatatable {
-  max-height: 60vh;
-  overflow-y: scroll;
-} */
-
-/* .vanDatatable::-webkit-scrollbar {
-  width: 5px;
-  height: 9px;
-}
-
-
-.vanDatatable::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 50px;
-}
-
-
-.vanDatatable::-webkit-scrollbar-thumb {
-  background: rgb(187, 186, 186);
-  border-radius: 50px;
-} */
 
 /* ------VAN-min--- */
 .CreateInput {
@@ -1519,30 +1498,6 @@
   color: white;
 }
 
-/* ---floor--- */
-/* .FloorSectionInner {
-  width: 100%;
-  overflow-y: scroll;
-  max-height: 70vh;
-} */
-
-/* .FloorSectionInner::-webkit-scrollbar {
-  width: 5px;
-  height: 9px;
-} */
-
-/* Track */
-/* .FloorSectionInner::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 50px;
-} */
-
-/* Handle */
-/* .FloorSectionInner::-webkit-scrollbar-thumb {
-  background: rgb(187, 186, 186);
-  border-radius: 50px;
-} */
-
 .helperSectionInner {
   width: 100%;
   overflow-y: scroll;
@@ -1680,18 +1635,15 @@
     font-size: 15px !important;
     margin-bottom: 12px;
   }
-  .driverDetaildCategory .nav-pills .nav-link {
+  /* .driverDetaildCategory .nav-pills .nav-link {
     font-size: 13px;
-  }
+  } */
 
   .UserDetailDropMenu .form-label {
     font-size: 13px;
   }
 }
 @media (max-width: 768px) {
-  /* .adminPageInner_heading {
-    height: 120vh;
-  } */
   .userDetailsBackBtn h1 {
     font-size: 18px;
   }
@@ -1743,19 +1695,9 @@
   .driverDetaildTabBtn_Right {
     gap: 10px;
   }
-  .driverDetaildCategory .nav-pills .nav-link {
+  /* .driverDetaildCategory .nav-pills .nav-link {
     font-size: 15px;
-  }
-  .userDetailsTabsMain .nav.nav-tabs.nav-justified {
-    flex-direction: column;
-  }
-  .userDetailsTabsMain .nav-tabs .nav-link {
-    border-right: 0px solid #555555;
-  }
-  .userDetailsTabsMain .nav-tabs .nav-link.active {
-    background-color: #eae5e5;
-    box-shadow: 0px 0px 1px 0px #000000;
-  }
+  } */
 
   .userProfileTop {
     flex-direction: column;
@@ -1766,9 +1708,11 @@
   }
   .ProfileTopInnerLeft {
     text-align: center;
+    margin-top: 10px;
   }
   .ProfileTopInnerRight {
     align-items: center;
+    margin-top: 9px;
   }
 
   .footerSection .navbar-brand img {
@@ -1840,10 +1784,6 @@
   .ProfileTopInnerLeft h1 {
     font-size: 16px;
   }
-
-  /* .adminPageInner_heading {
-    height: 100vh;
-  } */
 
   .userDetailsProfileInner h1 {
     font-size: 20px;
@@ -1986,6 +1926,60 @@
   color: #fd9700;
 }
 
-.ColorEditPopup .popupInput{
+.ColorEditPopup .popupInput {
   margin-bottom: 20px;
+}
+
+@media (min-width: 767px) and (max-width: 800px) {
+  .driverDetDocumentTabInner h4 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .driverDetCardImg {
+    text-align: center;
+  }
+  .driverDetCardImg img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .driverDetCardImgOverlay span {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .driverDetDocumentTab {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    margin: 0px auto;
+  }
+
+  .userDetailsTabsMain .nav.nav-tabs.nav-justified {
+    flex-direction: column;
+  }
+  .userDetailsTabsMain .nav-tabs .nav-link {
+    border-right: 0px solid #555555;
+    text-align: left;
+    padding: 8px;
+  }
+  .userDetailsTabsMain .nav-tabs .nav-link.active {
+    background-color: #eae5e5;
+    box-shadow: 0px 0px 1px 0px #000000;
+  }
+  .driverDetaildCategory .nav-pills .nav-link {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 756px) and (max-width: 880px) {
+  .driverDetaildCategory .nav-pills .nav-link {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
 }

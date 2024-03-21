@@ -1,6 +1,5 @@
 import Modal from "react-bootstrap/Modal";
 import styles from "../../Validation/Alert.module.css";
-import AlertCross from "../../Assests/Images/AlertCross.svg";
 import { useTranslation } from "react-i18next";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,6 +10,7 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Loader from "../../Validation/LoadingSpinner";
+import { MdCancel } from "react-icons/md";
 
 function CategoryDeletePopup({
   categoryModal,
@@ -46,25 +46,22 @@ function CategoryDeletePopup({
           setSubCategory(
             subCategory.filter((item) => item.id !== deleteCategoryId)
           );
-          if(subEventKeyValue==deleteCategoryId){
+          if (subEventKeyValue == deleteCategoryId) {
             setCategoryItems("");
             setName("");
-          
-            if(subCategoryArr.length>1){
-            
-              if(subCategoryArr[0].id!=deleteCategoryId){
+
+            if (subCategoryArr.length > 1) {
+              if (subCategoryArr[0].id != deleteCategoryId) {
                 getCategoryList(3, subCategoryArr[0].id, "");
                 setName(subCategoryArr[0].name);
-              }else{
+              } else {
                 getCategoryList(3, subCategoryArr[1].id, "");
                 setName(subCategoryArr[1].name);
               }
-              
-            }else{
+            } else {
               setName("");
             }
-            
-          }else{
+          } else {
             setName("");
           }
         } else if (level === 3) {
@@ -109,12 +106,13 @@ function CategoryDeletePopup({
         <div className={styles.MainBox}>
           <div className={styles.header}>
             <p>{t("ALERT")}</p>
-            <img
-              src={AlertCross}
-              onClick={() => {
-                setCategoryModal(false);
-              }}
-            ></img>
+            <span className={styles.alertCross}>
+              <MdCancel
+                onClick={() => {
+                  setCategoryModal(false);
+                }}
+              />
+            </span>
           </div>
 
           <div className={styles.devider}></div>
