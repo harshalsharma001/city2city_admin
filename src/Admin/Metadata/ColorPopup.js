@@ -50,8 +50,8 @@ const ColorPopup = ({
   };
 
   const createApi = (data) => {
-    if (selectedColor == "") {
-      Toster(t("Please select color."), "error");
+    if (selectedColor === "") {
+      Toster(t("PLEASE_SELECT_CO_CODE"), "error");
     } else {
       const trimmedColourCodeName =
         data && data.ColourName && data.ColourName.trim();
@@ -74,8 +74,8 @@ const ColorPopup = ({
           colorClosePopup();
           reset();
         } else if (
-          data.code === STATUS_CODES.INVALID_TOKEN ||
-          data.data.code === STATUS_CODES.INVALID_TOKEN
+          data && data.code === STATUS_CODES.INVALID_TOKEN ||
+          data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN
         ) {
           dispatch(userLogoutClear());
           Toster(t("SESSION_EXPIRED"), "error");

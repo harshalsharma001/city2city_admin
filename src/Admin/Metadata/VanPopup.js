@@ -75,7 +75,6 @@ function MetadataPopup({
     }
   }
 
-  
   const VanhHandleClose = () => {
     setPreviewImage("");
     setShowPreview("");
@@ -117,8 +116,8 @@ function MetadataPopup({
         reset();
         clearData();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
@@ -159,8 +158,8 @@ function MetadataPopup({
         reset();
         clearData();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
@@ -252,41 +251,44 @@ function MetadataPopup({
                             width="50px"
                             height="50px"
                             alt="File Icon"
-                            style={{ cursor: "pointer" }}
                           />
                         </div>
                         <p>{t("UPLOAD_VAN_IMAGE")}</p>
+
+                        <div>
+                          <Controller
+                            control={control}
+                            name="vehicleImage"
+                            render={({ field }) => (
+                              <input
+                                id="file"
+                                type="file"
+                                style={{ display: "none" }}
+                                accept="image/*"
+                                onChange={(e) => {
+                                  handleFileSelection(e);
+                                }}
+                              />
+                            )}
+                            rules={{ validate: validateImage }}
+                          />
+                          <div className={Styles.uploadBtnMain}>
+                            <button type="button">
+                              <label
+                                style={{ cursor: "pointer" }}
+                                htmlFor="file"
+                              >
+                                <img src={CameraImg} alt="Camera" />
+                                {t("UPLOAD")}
+                              </label>
+                            </button>
+                          </div>
+                        </div>
                       </>
                     )}
-                    <div>
-                      <Controller
-                        control={control}
-                        name="vehicleImage"
-                        render={({ field }) => (
-                          <input
-                            id="file"
-                            type="file"
-                            style={{ display: "none" }}
-                            accept="image/*"
-                            onChange={(e) => {
-                              handleFileSelection(e);
-                            }}
-                          />
-                        )}
-                        rules={{ validate: validateImage }}
-                      />
-                      <div className={Styles.uploadBtnMain}>
-                        <button type="button">
-                          <label htmlFor="file">
-                            <img src={CameraImg} alt="Camera" />
-                            {t("UPLOAD")}
-                          </label>
-                        </button>
-                      </div>
-                    </div>
                   </div>
                 </div>
-                {formState.errors.vehicleImage && (
+                {!previewImage && formState.errors.vehicleImage && (
                   <p style={{ color: "red" }}>
                     {t(formState.errors.vehicleImage.message)}
                   </p>
@@ -352,11 +354,13 @@ function MetadataPopup({
                         )}
                       </div>
 
-                      <div className={Styles.CategoryDevider}></div>
-                      <div className={Styles.SelectDuration}>
-                        <div className={Styles.SelectDurationInner}>
-                          {t("MIN")}
-                          <p></p>{" "}
+                      <div className={Styles.minTimeInput}>
+                        <div className={Styles.CategoryDevider}></div>
+                        <div className={Styles.SelectDuration}>
+                          <div className={Styles.SelectDurationInner}>
+                            {t("MIN")}
+                            <p></p>{" "}
+                          </div>
                         </div>
                       </div>
                     </div>

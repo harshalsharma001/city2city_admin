@@ -65,8 +65,8 @@ const FloorPopup = ({
         reset();
         clearData();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
@@ -177,11 +177,13 @@ const FloorPopup = ({
                             )}
                           </div>
 
-                          <div className={Styles.CategoryDevider}></div>
-                          <div className={Styles.SelectDuration}>
-                            <div className={Styles.SelectDurationInner}>
-                              {t("MIN")}
-                              <p></p>{" "}
+                          <div className={Styles.minTimeInput}>
+                            <div className={Styles.CategoryDevider}></div>
+                            <div className={Styles.SelectDuration}>
+                              <div className={Styles.SelectDurationInner}>
+                                {t("MIN")}
+                                <p></p>{" "}
+                              </div>
                             </div>
                           </div>
                         </div>
