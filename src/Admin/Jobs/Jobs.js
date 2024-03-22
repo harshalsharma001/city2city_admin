@@ -33,10 +33,10 @@ const Jobs = () => {
   const [totalRecords, setTotalRecords] = useState();
   const [search, setSearch] = useState("");
   const [listFor, setListFor] = useState("");
-  const [filterByDate, SetFilterByDate] = useState("");
-  const [filterByCategory, SetFilterByCategory] = useState("");
-  const [filterByJobStatus, SetFilterByJobStatus] = useState("");
-  const [filterByTrackJob, SetFilterByTrackJob] = useState("");
+  const [filterByDate, setFilterByDate] = useState("");
+  const [filterByCategory, setFilterByCategory] = useState("");
+  const [filterByJobStatus, setFilterByJobStatus] = useState("");
+  const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [status, setStatus] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
 
@@ -47,7 +47,7 @@ const Jobs = () => {
 
   // function for change category
   const ChangeCategory = (e) => {
-    SetFilterByCategory(e.target.value);
+    setFilterByCategory(e.target.value);
   };
 
   // function for change status
@@ -57,7 +57,7 @@ const Jobs = () => {
 
   // function for payment status
   const PaymentStatus = (e) => {
-    SetFilterByJobStatus(e.target.value);
+    setFilterByJobStatus(e.target.value);
   };
 
   // function for handle search
