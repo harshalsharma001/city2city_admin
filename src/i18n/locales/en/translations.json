@@ -167,7 +167,7 @@
   "CUSTOMER_INFO": "Customer info",
   "DRIVER_INFO": "Driver info",
   "AVAILABLE": "Available",
-  "MINIMUM_TIME": "Minimum time( Min )",
+  "MINIMUM_TIME": "Minimum time (Min)",
   "MINIMUM_TIME_INPUT": "Please enter minimum time.",
   "MIN": "MIN",
 
@@ -376,6 +376,10 @@
   "ENTER_COLOUR_NAME_INPUT":"Enter color name",
   "UPDATE_NEW_COLOR": "Update New Color",
   "DRIVER_STATUS": "Driver status updated successfully",
-  "MINIMUM_TIME_Table":"Time( Min )",
-  "PLEASE_SELECT_CO_CODE":"Please select color code."
+  "MINIMUM_TIME_Table":"Time (Min)",
+  "PLEASE_SELECT_CO_CODE":"Please select color code.",
+
+  "CUSTOMER_NAME":"Customer Name",
+  "SUCCESS":"Success"
+
 }
