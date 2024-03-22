@@ -146,11 +146,17 @@ const User = () => {
                                     className="tableTdText"
                                     style={{ minWidth: "180px" }}
                                   >
-                                    {item.dial_code &&
-                                    !item.dial_code.includes("+")
-                                      ? `+${item.dial_code}`
-                                      : `${item.dial_code}`}{" "}
-                                    {item.phone_number}
+                                    {item.phone_number ? (
+                                      <>
+                                        {item.dial_code &&
+                                        !item.dial_code.includes("+")
+                                          ? `+${item.dial_code}`
+                                          : `${item.dial_code}`}{" "}
+                                        {item.phone_number}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
                                   </td>
                                   <td
                                     className="tableTdText"
@@ -159,7 +165,8 @@ const User = () => {
                                     {item.jobs_count}
                                   </td>
                                   <td className="text-center">
-                                    <MdRemoveRedEye className="eyeIcon"
+                                    <MdRemoveRedEye
+                                      className="eyeIcon"
                                       onClick={() => {
                                         navigate(
                                           `/user/user-details/${item.id}`
