@@ -291,11 +291,17 @@ const Driver = () => {
                                     {item.email ? item.email : "NA"}
                                   </td>
                                   <td className="tableTdText">
-                                    {item.dial_code &&
-                                    !item.dial_code.includes("+")
-                                      ? `+${item.dial_code}`
-                                      : `${item.dial_code}`}{" "}
-                                    {item.phone_number}
+                                    {item.phone_number ? (
+                                      <>
+                                        {item.dial_code &&
+                                        !item.dial_code.includes("+")
+                                          ? `+${item.dial_code}`
+                                          : `${item.dial_code}`}{" "}
+                                        {item.phone_number}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
                                   </td>
                                   <td className="tableTdText">
                                     {item.jobs_count}
