@@ -10,7 +10,12 @@ import Styles from "../Driver/Driver.module.css";
 import Form from "react-bootstrap/Form";
 import { Col, Row } from "react-bootstrap";
 import InputSearch from "../../Assests/Images/uil_search.png";
-import { dashboardTable } from "../../mockData";
+import {
+  dashboardTable,
+  jobCategory,
+  jobPaymentStatus,
+  jobStatus,
+} from "../../mockData";
 import Pagination from "react-bootstrap/Pagination";
 import Container from "react-bootstrap/Container";
 import { ReviewTap } from "../../mockData";
@@ -38,6 +43,24 @@ const DriverDetails = () => {
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
   const [documentData, setDocumentData] = useState("");
+  const [status, setStatus] = useState("");
+  const [filterByCategory, setFilterByCategory] = useState("");
+  const [filterByJobStatus, setFilterByJobStatus] = useState("");
+
+  // function for change category
+  const ChangeCategory = (e) => {
+    setFilterByCategory(e.target.value);
+  };
+
+  // function for change status
+  const statusChange = (e) => {
+    setStatus(e.target.value);
+  };
+
+  // function for payment status
+  const PaymentStatus = (e) => {
+    setFilterByJobStatus(e.target.value);
+  };
 
   // function for get driver details api calling
   async function getDriverDetails() {
@@ -346,16 +369,28 @@ const DriverDetails = () => {
 
                                       <Col className="mb-3">
                                         <Form.Label>{t("STATUS")}</Form.Label>
-
                                         <Form.Select
                                           className="inputDrop"
                                           aria-label="Default select example"
                                           type="date"
+                                          value={status}
+                                          onChange={(value) =>
+                                            statusChange(value)
+                                          }
                                         >
-                                          <option>{t("SELECT_STATUS")} </option>
-                                          <option value="1">One</option>
-                                          <option value="2">Two</option>
-                                          <option value="3">Three</option>
+                                          <option key={0} hidden>
+                                            {t("SELECT_STATUS")}{" "}
+                                          </option>
+                                          {jobStatus.map((item, index) => {
+                                            return (
+                                              <option
+                                                key={index + 1}
+                                                value={item.value}
+                                              >
+                                                {item.text}
+                                              </option>
+                                            );
+                                          })}
                                         </Form.Select>
                                       </Col>
 
@@ -366,13 +401,26 @@ const DriverDetails = () => {
                                         <Form.Select
                                           aria-label="Default select example"
                                           className="inputDrop"
+                                          value={filterByJobStatus}
+                                          onChange={(value) =>
+                                            PaymentStatus(value)
+                                          }
                                         >
-                                          <option>
+                                          <option key={0} hidden>
                                             {t("SELECT_PAYMENT_STATUS")}
                                           </option>
-                                          <option value="1">One</option>
-                                          <option value="2">Two</option>
-                                          <option value="3">Three</option>
+                                          {jobPaymentStatus.map(
+                                            (item, index) => {
+                                              return (
+                                                <option
+                                                  key={index + 1}
+                                                  value={item.value}
+                                                >
+                                                  {item.text}
+                                                </option>
+                                              );
+                                            }
+                                          )}
                                         </Form.Select>
                                       </Col>
 
@@ -381,13 +429,24 @@ const DriverDetails = () => {
                                         <Form.Select
                                           aria-label="Default select example"
                                           className="inputDrop"
+                                          value={filterByCategory}
+                                          onChange={(value) =>
+                                            ChangeCategory(value)
+                                          }
                                         >
-                                          <option>
+                                          <option key={0} hidden>
                                             {t("SELECT_CATEGORY")}
                                           </option>
-                                          <option value="1">One</option>
-                                          <option value="2">Two</option>
-                                          <option value="3">Three</option>
+                                          {jobCategory.map((item, index) => {
+                                            return (
+                                              <option
+                                                key={index + 1}
+                                                value={item.value}
+                                              >
+                                                {item.text}
+                                              </option>
+                                            );
+                                          })}
                                         </Form.Select>
                                       </Col>
 
