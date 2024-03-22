@@ -223,6 +223,7 @@ class SwiftVanApi {
     );
     return res;
   }
+  
 
   /* -----ADD CATEGORY-----*/
   static async addCategory(data, authToken) {
@@ -299,6 +300,31 @@ class SwiftVanApi {
     let res = await this.request(`/dashboard-data`, "", "get", header);
     return res;
   }
+ 
+  // ----------GET_JOB_LIST-------------------
+  static async getJobList(
+    authToken,
+    page_no,
+    search,
+    list_for,
+    filter_by_date,
+    filter_by_category,
+    filter_by_job_status,
+    filter_by_track_job
+  ) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&filter_by_date=${filter_by_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+
+
+
 }
 
 export default SwiftVanApi;
