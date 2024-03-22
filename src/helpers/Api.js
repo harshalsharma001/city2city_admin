@@ -292,6 +292,13 @@ class SwiftVanApi {
     let res = await this.request(`/change-user-status`, data, "patch", header);
     return res;
   }
+
+  /* -----GET DASHBOARD DATA -----*/
+  static async getDashboardData(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/dashboard-data`, "", "get", header);
+    return res;
+  }
 }
 
 export default SwiftVanApi;
