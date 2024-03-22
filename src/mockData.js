@@ -1338,3 +1338,52 @@ export const ratingStatus = [
     value: "5",
   },
 ];
+
+export const jobPaymentStatus = [
+  {
+    id: "1",
+    text: "Success",
+    value: "success",
+  },
+  {
+    id: "2",
+    text: "Pending",
+    value: "pending",
+  },
+];
+
+export const jobCategory = [
+  {
+    id: "1",
+    text: "Furniture & Other Items",
+    value: "Furniture & Other Items",
+  },
+  {
+    id: "2",
+    text: "Home Removals",
+    value: "Home Removals",
+  },
+  {
+    id: "3",
+    text: "Business to Business",
+    value: "Business to Business",
+  },
+];
+
+export const jobStatus = [
+  {
+    id: "1",
+    text: "On the Way",
+    value: "On the Way",
+  },
+  {
+    id: "2",
+    text: "Delivered",
+    value: "Delivered",
+  },
+  {
+    id: "3",
+    text: "Pickup",
+    value: "Pickup",
+  },
+];
