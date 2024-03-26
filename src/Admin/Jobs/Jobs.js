@@ -7,7 +7,6 @@ import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
 import { Col, Row } from "react-bootstrap";
 import Styles from "../Jobs/jobs.module.css";
-import Pagination from "react-bootstrap/Pagination";
 import { useNavigate } from "react-router-dom";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
@@ -17,7 +16,7 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import Toster from "../../Utils/Toster";
-import { jobPaymentStatus, jobCategory, jobStatus } from "../../mockData";
+import { jobStatus, jobTrackingStatus } from "../../mockData";
 import { PiCurrencyGbpBold } from "react-icons/pi";
 import { PAGE } from "../../Utils/Constant";
 import ReactPaginate from "react-paginate";
@@ -27,17 +26,15 @@ const Jobs = () => {
   const { userToken } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
   const [jobList, setJobList] = useState();
   const [pageNumber, setPageNumber] = useState(1);
   const [totalRecords, setTotalRecords] = useState();
   const [search, setSearch] = useState("");
-  const [listFor, setListFor] = useState("");
   const [filterByDate, setFilterByDate] = useState("");
-  const [filterByCategory, setFilterByCategory] = useState("");
-  const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
-  const [status, setStatus] = useState("");
+  const [filterByJobStatus, setFilterByJobStatus] = useState("");
+  const [filterByCategory, setFilterByCategory] = useState("");
+  const [categegory, setCategegory] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
 
   const handlePageChange = (selectedPage) => {
@@ -45,18 +42,23 @@ const Jobs = () => {
     setPageNumber(newPageNumber);
   };
 
+  // function for set date
+  const handleDateChange = (e) => {
+    setFilterByDate(e.target.value);
+  };
+
   // function for change category
   const ChangeCategory = (e) => {
     setFilterByCategory(e.target.value);
   };
 
-  // function for change status
-  const statusChange = (e) => {
-    setStatus(e.target.value);
+  // function for change tracking status
+  const trackingStatus = (e) => {
+    setFilterByTrackJob(e.target.value);
   };
 
-  // function for payment status
-  const PaymentStatus = (e) => {
+  // function for change job status
+  const JobStatus = (e) => {
     setFilterByJobStatus(e.target.value);
   };
 
@@ -65,16 +67,38 @@ const Jobs = () => {
     setSearch(e.target.value);
   };
 
-  async function getJobLists() {
+  // function for get category list
+  useEffect(() => {
+    async function getCategoryList(id = "", level = "") {
+      const details = await SwiftVanApi.getCategoryList(userToken, id, level);
+      if (details && details.code === STATUS_CODES.SUCCESS) {
+        setCategegory(details && details.data);
+      } else if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        navigate("/");
+      }
+    }
+    getCategoryList();
+  }, []);
+
+  // function for get job list
+  async function getJobLists(reset = false) {
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
       search,
-      listFor,
-      filterByDate,
-      filterByCategory,
-      filterByJobStatus,
-      filterByTrackJob
+      "",
+      "",
+      "",
+      reset == true ? "" : filterByDate,
+      reset == true ? "" : filterByCategory,
+      reset == true ? "" : filterByJobStatus,
+      reset == true ? "" : filterByTrackJob
     );
     if (data && data.code === STATUS_CODES.SUCCESS) {
       setJobList(data && data.data && data.data.jobList);
@@ -93,6 +117,14 @@ const Jobs = () => {
   useEffect(() => {
     getJobLists();
   }, [pageNumber, search]);
+
+  function resetJobList() {
+    setFilterByDate("");
+    setFilterByTrackJob("");
+    setFilterByJobStatus("");
+    setFilterByCategory("");
+    getJobLists(true);
+  }
 
   return (
     <div className="adminPageWrapper">
@@ -114,9 +146,9 @@ const Jobs = () => {
                   <div className="topSearchMain">
                     <img src={InputSearch} />
                     <Form.Control
-                      placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                      aria-label="Username"
-                      aria-describedby="basic-addon1"
+                      type="search"
+                      placeholder={`${t("SEARCH_FOR_JOBS")}`}
+                      value={search}
                       onChange={(e) => hadleSearch(e)}
                     />
                   </div>
@@ -132,6 +164,8 @@ const Jobs = () => {
                       <Form.Control
                         type="date"
                         name="order"
+                        value={filterByDate}
+                        onChange={handleDateChange}
                         className={Styles.userDetailsDate}
                         placeholder={t("SELECT_DELIVERY_DATE")}
                         autoComplete="off"
@@ -140,19 +174,18 @@ const Jobs = () => {
                   </Col>
 
                   <Col className="mb-3">
-                    <Form.Label>{t("STATUS")}</Form.Label>
-
+                    <Form.Label>{t("JOB_TRACK")}</Form.Label>
                     <Form.Select
                       className="inputDrop"
                       aria-label="Default select example"
                       type="date"
-                      value={status}
-                      onChange={(value) => statusChange(value)}
+                      value={filterByTrackJob}
+                      onChange={(value) => trackingStatus(value)}
                     >
                       <option key={0} hidden>
                         {t("SELECT_STATUS")}{" "}
                       </option>
-                      {jobStatus.map((item, index) => {
+                      {jobTrackingStatus.map((item, index) => {
                         return (
                           <option key={index + 1} value={item.value}>
                             {item.text}
@@ -168,12 +201,12 @@ const Jobs = () => {
                       aria-label="Default select example"
                       className="inputDrop"
                       value={filterByJobStatus}
-                      onChange={(value) => PaymentStatus(value)}
+                      onChange={(value) => JobStatus(value)}
                     >
                       <option key={0} hidden>
                         {t("SELECT_PAYMENT_STATUS")}
                       </option>
-                      {jobPaymentStatus.map((item, index) => {
+                      {jobStatus.map((item, index) => {
                         return (
                           <option key={index + 1} value={item.value}>
                             {" "}
@@ -195,20 +228,32 @@ const Jobs = () => {
                       <option key={0} hidden>
                         {t("SELECT_CATEGORY")}
                       </option>
-                      {jobCategory.map((item, index) => {
-                        return (
-                          <option key={index + 1} value={item.value}>
-                            {item.text}
-                          </option>
-                        );
-                      })}
+                      {categegory &&
+                        categegory.length > 0 &&
+                        categegory.map((item, index) => {
+                          return (
+                            <option key={index + 1} value={item.id}>
+                              {item.name}
+                            </option>
+                          );
+                        })}
                     </Form.Select>
                   </Col>
 
                   <Col className="mb-3">
                     <div className="userDetailsBtn">
-                      <button className="filterBtn">{t("APPLY_FILTER")}</button>
-                      <button className="resetBtn">{t("RESET")}</button>
+                      <button
+                        className="filterBtn"
+                        onClick={() => getJobLists()}
+                      >
+                        {t("APPLY_FILTER")}
+                      </button>
+                      <button
+                        className="resetBtn"
+                        onClick={() => resetJobList()}
+                      >
+                        {t("RESET")}
+                      </button>
                     </div>
                   </Col>
                 </Row>
@@ -268,7 +313,7 @@ const Jobs = () => {
                               className="tableThBg"
                               style={{ minWidth: "100px" }}
                             >
-                              {t("STATUS")}
+                              {t("JOB_TRACK")}
                             </th>
                             <th
                               className="tableThBg"
@@ -317,7 +362,7 @@ const Jobs = () => {
                                     {item.date}
                                   </td>
                                   <td style={{ color: item.Color }}>
-                                    {item.payment_status == "pending" && (
+                                    {/* {item.payment_status == "pending" && (
                                       <div className="PendingClass">
                                         {t("PENDING")}
                                       </div>
@@ -326,7 +371,8 @@ const Jobs = () => {
                                       <div className="activeClass">
                                         {t("SUCCESS")}
                                       </div>
-                                    )}
+                                    )} */}
+                                    {item.payment_status}
                                   </td>
                                   <td className="tableTdStops text-center">
                                     {item.stops}

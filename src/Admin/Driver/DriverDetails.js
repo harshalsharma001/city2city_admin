@@ -10,13 +10,7 @@ import Styles from "../Driver/Driver.module.css";
 import Form from "react-bootstrap/Form";
 import { Col, Row } from "react-bootstrap";
 import InputSearch from "../../Assests/Images/uil_search.png";
-import {
-  dashboardTable,
-  jobCategory,
-  jobPaymentStatus,
-  jobStatus,
-} from "../../mockData";
-import Pagination from "react-bootstrap/Pagination";
+import { jobStatus, jobTrackingStatus } from "../../mockData";
 import Container from "react-bootstrap/Container";
 import { ReviewTap } from "../../mockData";
 import Nav from "react-bootstrap/Nav";
@@ -32,6 +26,9 @@ import pdf from "../../Assests/Images/pdf.png";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { SlOptions } from "react-icons/sl";
 import { IoMdEye } from "react-icons/io";
+import { LIST_FOR, PAGE } from "../../Utils/Constant";
+import { PiCurrencyGbpBold } from "react-icons/pi";
+import ReactPaginate from "react-paginate";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -43,23 +40,45 @@ const DriverDetails = () => {
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
   const [documentData, setDocumentData] = useState("");
-  const [status, setStatus] = useState("");
-  const [filterByCategory, setFilterByCategory] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const [totalRecords, setTotalRecords] = useState();
+  const [jobList, setJobList] = useState();
+  const [search, setSearch] = useState("");
+  const [filterByDate, setFilterByDate] = useState("");
+  const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
+  const [filterByCategory, setFilterByCategory] = useState("");
+  const [categegory, setCategegory] = useState("");
+  const itemsPerPage = PAGE.PAGE_COUNT;
+
+  const handlePageChange = (selectedPage) => {
+    const newPageNumber = selectedPage.selected + 1;
+    setPageNumber(newPageNumber);
+  };
+
+  // function for set date
+  const handleDateChange = (e) => {
+    setFilterByDate(e.target.value);
+  };
 
   // function for change category
   const ChangeCategory = (e) => {
     setFilterByCategory(e.target.value);
   };
 
-  // function for change status
-  const statusChange = (e) => {
-    setStatus(e.target.value);
+  // function for change tracking status
+  const trackingStatus = (e) => {
+    setFilterByTrackJob(e.target.value);
   };
 
-  // function for payment status
-  const PaymentStatus = (e) => {
+  // function for change job status
+  const JobStatus = (e) => {
     setFilterByJobStatus(e.target.value);
+  };
+
+  // function for handle search
+  const hadleSearch = (e) => {
+    setSearch(e.target.value);
   };
 
   // function for get driver details api calling
@@ -143,6 +162,65 @@ const DriverDetails = () => {
         Toster(t(ResponseCode), "error");
       }
     }
+  }
+
+  // function for get category list
+  useEffect(() => {
+    async function getCategoryList(id = "", level = "") {
+      const details = await SwiftVanApi.getCategoryList(userToken, id, level);
+      if (details && details.code === STATUS_CODES.SUCCESS) {
+        setCategegory(details && details.data);
+      } else if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        navigate("/");
+      }
+    }
+    getCategoryList();
+  }, []);
+
+  // function for get job list
+  async function getJobLists(reset = false) {
+    const data = await SwiftVanApi.getJobList(
+      userToken,
+      pageNumber,
+      search,
+      LIST_FOR.DRIVER,
+      id,
+      "",
+      reset == true ? "" : filterByDate,
+      reset == true ? "" : filterByCategory,
+      reset == true ? "" : filterByJobStatus,
+      reset == true ? "" : filterByTrackJob
+    );
+    if (data && data.code === STATUS_CODES.SUCCESS) {
+      setJobList(data && data.data && data.data.jobList);
+      setTotalRecords(data && data.data && data.data.jobListCount);
+    } else if (
+      data &&
+      data.data &&
+      data.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    }
+  }
+
+  useEffect(() => {
+    getJobLists();
+  }, [pageNumber, search]);
+
+  function resetJobList() {
+    setFilterByDate("");
+    setFilterByTrackJob("");
+    setFilterByJobStatus("");
+    setFilterByCategory("");
+    getJobLists(true);
   }
 
   return (
@@ -231,7 +309,7 @@ const DriverDetails = () => {
                         <Col>
                           <div className="ProfileTopInnerLeft">
                             <p>{t("DOCUMENT_VERIFICATION")}</p>
-                            <h1>{t("VERIFIED")}</h1>
+                            <h1>{driverData.user_doc_status}</h1>
                           </div>
                         </Col>
                         <Col
@@ -253,12 +331,21 @@ const DriverDetails = () => {
                           <div className="ProfileTopInnerRight">
                             <Rating
                               name="read-only"
-                              value={4.5}
+                              value={
+                                driverData &&
+                                driverData.rating &&
+                                driverData.rating.average_rating
+                              }
                               precision={0.5}
                               readOnly
                             />
                             <h5>
-                              {t("RATING")} <span>(4.5)</span>
+                              {t("RATING")}{" "}
+                              <span>
+                                {driverData &&
+                                  driverData.rating &&
+                                  driverData.rating.average_rating}
+                              </span>
                             </h5>
                           </div>
                         </Col>
@@ -339,11 +426,12 @@ const DriverDetails = () => {
                                       <div className="topSearchMain">
                                         <img src={InputSearch} alt="" />
                                         <Form.Control
+                                          type="search"
                                           placeholder={`${t(
-                                            "SEARCH_BY_NAME_EMAIL"
+                                            "SEARCH_FOR_DRIVER"
                                           )}`}
-                                          aria-label="Username"
-                                          aria-describedby="basic-addon1"
+                                          value={search}
+                                          onChange={(e) => hadleSearch(e)}
                                         />
                                       </div>
                                     </div>
@@ -358,6 +446,8 @@ const DriverDetails = () => {
                                           <Form.Control
                                             type="date"
                                             name="order"
+                                            value={filterByDate}
+                                            onChange={handleDateChange}
                                             className={Styles.driverDetailsDate}
                                             placeholder={t(
                                               "SELECT_DELIVERY_DATE"
@@ -368,48 +458,22 @@ const DriverDetails = () => {
                                       </Col>
 
                                       <Col className="mb-3">
-                                        <Form.Label>{t("STATUS")}</Form.Label>
+                                        <Form.Label>
+                                          {t("JOB_TRACK")}
+                                        </Form.Label>
                                         <Form.Select
                                           className="inputDrop"
                                           aria-label="Default select example"
                                           type="date"
-                                          value={status}
+                                          value={filterByTrackJob}
                                           onChange={(value) =>
-                                            statusChange(value)
+                                            trackingStatus(value)
                                           }
                                         >
                                           <option key={0} hidden>
                                             {t("SELECT_STATUS")}{" "}
                                           </option>
-                                          {jobStatus.map((item, index) => {
-                                            return (
-                                              <option
-                                                key={index + 1}
-                                                value={item.value}
-                                              >
-                                                {item.text}
-                                              </option>
-                                            );
-                                          })}
-                                        </Form.Select>
-                                      </Col>
-
-                                      <Col className="mb-3">
-                                        <Form.Label>
-                                          {t("PAYMENT_STATUS")}
-                                        </Form.Label>
-                                        <Form.Select
-                                          aria-label="Default select example"
-                                          className="inputDrop"
-                                          value={filterByJobStatus}
-                                          onChange={(value) =>
-                                            PaymentStatus(value)
-                                          }
-                                        >
-                                          <option key={0} hidden>
-                                            {t("SELECT_PAYMENT_STATUS")}
-                                          </option>
-                                          {jobPaymentStatus.map(
+                                          {jobTrackingStatus.map(
                                             (item, index) => {
                                               return (
                                                 <option
@@ -421,6 +485,32 @@ const DriverDetails = () => {
                                               );
                                             }
                                           )}
+                                        </Form.Select>
+                                      </Col>
+
+                                      <Col className="mb-3">
+                                        <Form.Label>
+                                          {t("PAYMENT_STATUS")}
+                                        </Form.Label>
+                                        <Form.Select
+                                          aria-label="Default select example"
+                                          className="inputDrop"
+                                          value={filterByJobStatus}
+                                          onChange={(value) => JobStatus(value)}
+                                        >
+                                          <option key={0} hidden>
+                                            {t("SELECT_PAYMENT_STATUS")}
+                                          </option>
+                                          {jobStatus.map((item, index) => {
+                                            return (
+                                              <option
+                                                key={index + 1}
+                                                value={item.value}
+                                              >
+                                                {item.text}
+                                              </option>
+                                            );
+                                          })}
                                         </Form.Select>
                                       </Col>
 
@@ -437,25 +527,33 @@ const DriverDetails = () => {
                                           <option key={0} hidden>
                                             {t("SELECT_CATEGORY")}
                                           </option>
-                                          {jobCategory.map((item, index) => {
-                                            return (
-                                              <option
-                                                key={index + 1}
-                                                value={item.value}
-                                              >
-                                                {item.text}
-                                              </option>
-                                            );
-                                          })}
+                                          {categegory &&
+                                            categegory.length > 0 &&
+                                            categegory.map((item, index) => {
+                                              return (
+                                                <option
+                                                  key={index + 1}
+                                                  value={item.id}
+                                                >
+                                                  {item.name}
+                                                </option>
+                                              );
+                                            })}
                                         </Form.Select>
                                       </Col>
 
                                       <Col className="mb-3">
                                         <div className="userDetailsBtn">
-                                          <button className="filterBtn">
+                                          <button
+                                            className="filterBtn"
+                                            onClick={() => getJobLists()}
+                                          >
                                             {t("APPLY_FILTER")}
                                           </button>
-                                          <button className="resetBtn">
+                                          <button
+                                            className="resetBtn"
+                                            onClick={() => resetJobList()}
+                                          >
                                             {t("RESET")}
                                           </button>
                                         </div>
@@ -494,12 +592,6 @@ const DriverDetails = () => {
                                                 </th>
                                                 <th
                                                   className="tableThBg"
-                                                  style={{ minWidth: "150px" }}
-                                                >
-                                                  {t("DRIVER")}
-                                                </th>
-                                                <th
-                                                  className="tableThBg"
                                                   style={{ minWidth: "100px" }}
                                                 >
                                                   {t("DATE")}
@@ -520,7 +612,7 @@ const DriverDetails = () => {
                                                   className="tableThBg"
                                                   style={{ minWidth: "150px" }}
                                                 >
-                                                  {t("STATUS")}
+                                                  {t("JOB_TRACK")}
                                                 </th>
                                                 <th
                                                   className="tableThBg"
@@ -540,19 +632,20 @@ const DriverDetails = () => {
                                               </tr>
                                             </thead>
                                             <tbody>
-                                              {dashboardTable.map(
-                                                (item, index) => {
+                                              {jobList &&
+                                                jobList.length > 0 &&
+                                                jobList.map((item, index) => {
                                                   return (
                                                     <tr
                                                       className="tableDashtd align-middle"
                                                       key={index}
                                                     >
                                                       <td className="dashboardTdSource leftsidepadding">
-                                                        {item.SourceLocation}
+                                                        {item.source_location}
                                                       </td>
                                                       <td className="dashboardTdSource">
                                                         {
-                                                          item.DestinationLocation
+                                                          item.destination_location
                                                         }
                                                       </td>
                                                       <td
@@ -560,14 +653,13 @@ const DriverDetails = () => {
                                                           Styles.tableDr
                                                         }
                                                       >
-                                                        {item.Customer}
-                                                      </td>
-                                                      <td
-                                                        className={
-                                                          Styles.tableDr
+                                                        {
+                                                          item.customer_first_name
                                                         }
-                                                      >
-                                                        {item.Driver}
+                                                        &nbsp;
+                                                        {
+                                                          item.customer_last_name
+                                                        }
                                                       </td>
                                                       <td
                                                         className={
@@ -577,17 +669,17 @@ const DriverDetails = () => {
                                                           Color: "#000000",
                                                         }}
                                                       >
-                                                        {item.Date}
+                                                        {item.date}
                                                       </td>
                                                       <td
                                                         style={{
                                                           color: item.Color,
                                                         }}
                                                       >
-                                                        {item.PaymentStatus}
+                                                        {item.payment_status}
                                                       </td>
                                                       <td className="tableTdStops text-center">
-                                                        {item.Stops}
+                                                        {item.stops}
                                                       </td>
                                                       <td
                                                         style={{
@@ -598,21 +690,30 @@ const DriverDetails = () => {
                                                           Styles.tableStatus
                                                         }
                                                       >
-                                                        {item.Status}
+                                                        {item.track_status
+                                                          ? item.track_status
+                                                          : "NA"}
                                                       </td>
                                                       <td
                                                         className={
                                                           Styles.tableCategory
                                                         }
                                                       >
-                                                        {item.Category}
+                                                        {item.name}
                                                       </td>
                                                       <td
                                                         className={
                                                           Styles.tableAmount
                                                         }
                                                       >
-                                                        {item.Amount}
+                                                        {item.amount ? (
+                                                          <span>
+                                                            <PiCurrencyGbpBold />
+                                                            {item.amount}
+                                                          </span>
+                                                        ) : (
+                                                          "NA"
+                                                        )}
                                                       </td>
                                                       <td className="text-center rightsidepadding">
                                                         <div className="TableDropdown">
@@ -645,56 +746,33 @@ const DriverDetails = () => {
                                                       </td>
                                                     </tr>
                                                   );
-                                                }
-                                              )}
+                                                })}
                                             </tbody>
                                           </Table>
                                         </div>
                                       </div>
                                       {/* pagination */}
                                       <div className="tablePaginationDash">
-                                        <Pagination>
-                                          <div className="paginationPrev">
-                                            <span>
-                                              <svg
-                                                width="22"
-                                                height="22"
-                                                viewBox="0 0 22 22"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                              >
-                                                <path
-                                                  d="M14.7221 2.25024C14.9799 2.50809 15.1247 2.85776 15.1247 3.22236C15.1247 3.58696 14.9799 3.93664 14.7221 4.19449L7.91588 11.0007L14.7221 17.807C14.9726 18.0663 15.1112 18.4136 15.1081 18.7742C15.1049 19.1347 14.9603 19.4796 14.7054 19.7345C14.4504 19.9894 14.1056 20.134 13.7451 20.1372C13.3845 20.1403 13.0372 20.0017 12.7779 19.7512L4.99951 11.9729C4.74173 11.715 4.59692 11.3653 4.59692 11.0007C4.59692 10.6361 4.74173 10.2865 4.99951 10.0286L12.7779 2.25024C13.0357 1.99246 13.3854 1.84766 13.75 1.84766C14.1146 1.84766 14.4643 1.99246 14.7221 2.25024Z"
-                                                  fill="white"
-                                                />
-                                              </svg>
-                                            </span>
-                                          </div>
-                                          {/* <Pagination.Prev /> */}
-                                          <div className="PaginationDashInner">
-                                            <p>
-                                              1<span>/8</span>
-                                            </p>
-                                          </div>
-                                          {/* <Pagination.Item active>{1}</Pagination.Item> */}
-                                          <div className="paginationNext">
-                                            <span>
-                                              <svg
-                                                width="22"
-                                                height="22"
-                                                viewBox="0 0 22 22"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                              >
-                                                <path
-                                                  d="M7.27787 19.7498C7.0201 19.4919 6.87529 19.1422 6.87529 18.7776C6.87529 18.413 7.0201 18.0634 7.27787 17.8055L14.0841 10.9993L7.27787 4.19301C7.0274 3.93368 6.88881 3.58636 6.89194 3.22583C6.89508 2.86531 7.03968 2.52045 7.29462 2.26551C7.54956 2.01057 7.89442 1.86597 8.25494 1.86283C8.61546 1.8597 8.96279 1.99829 9.22212 2.24876L17.0005 10.0271C17.2583 10.285 17.4031 10.6347 17.4031 10.9993C17.4031 11.3639 17.2583 11.7135 17.0005 11.9714L9.22212 19.7498C8.96427 20.0075 8.6146 20.1523 8.25 20.1523C7.88539 20.1523 7.53572 20.0075 7.27787 19.7498Z"
-                                                  fill="white"
-                                                />
-                                              </svg>
-                                            </span>
-                                          </div>
-                                          {/* <Pagination.Next /> */}
-                                        </Pagination>
+                                        {totalRecords > itemsPerPage && (
+                                          <ReactPaginate
+                                            previousLabel="Previous"
+                                            nextLabel="Next"
+                                            pageClassName="page-item"
+                                            pageLinkClassName="page-link"
+                                            previousLinkClassName="page-link"
+                                            nextLinkClassName="page-link"
+                                            breakLabel="..."
+                                            breakLinkClassName="page-link"
+                                            containerClassName="pagination"
+                                            activeClassName="active"
+                                            pageCount={Math.ceil(
+                                              totalRecords / itemsPerPage
+                                            )}
+                                            marginPagesDisplayed={2}
+                                            pageRangeDisplayed={5}
+                                            onPageChange={handlePageChange}
+                                          />
+                                        )}
                                       </div>
                                     </div>
                                   </div>
