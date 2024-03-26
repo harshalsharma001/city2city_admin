@@ -78,12 +78,11 @@ class SwiftVanApi {
     page_no,
     search,
     filter_by_doc,
-    rating_from,
-    rating_to
+    rating_from
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}&rating_to=${rating_to}`,
+      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}`,
       "",
       "get",
       header
@@ -223,7 +222,6 @@ class SwiftVanApi {
     );
     return res;
   }
-  
 
   /* -----ADD CATEGORY-----*/
   static async addCategory(data, authToken) {
@@ -300,13 +298,15 @@ class SwiftVanApi {
     let res = await this.request(`/dashboard-data`, "", "get", header);
     return res;
   }
- 
+
   // ----------GET_JOB_LIST-------------------
   static async getJobList(
     authToken,
     page_no,
     search,
     list_for,
+    driver_id,
+    customer_id,
     filter_by_date,
     filter_by_category,
     filter_by_job_status,
@@ -314,17 +314,13 @@ class SwiftVanApi {
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&filter_by_date=${filter_by_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
+      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_date=${filter_by_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
       "",
       "get",
       header
     );
     return res;
   }
-
-
-
-
 }
 
 export default SwiftVanApi;
