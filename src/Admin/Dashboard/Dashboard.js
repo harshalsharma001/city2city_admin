@@ -186,7 +186,7 @@ const Dashboard = () => {
                             className="tableThBg"
                             style={{ minWidth: "150px" }}
                           >
-                            {t("STATUS")}
+                            {t("JOB_TRACK")}
                           </th>
                           <th
                             className="tableThBg"

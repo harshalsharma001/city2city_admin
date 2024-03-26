@@ -24,6 +24,7 @@ import liveChatImg3 from "./Assests/Images/liveChatImg3.png";
 import liveChatImg4 from "./Assests/Images/liveChatImg4.png";
 import liveChatImg5 from "./Assests/Images/liveChatImg5.png";
 import StatusImg from "./Assests/Images/Livechatpin.png";
+import { FaStar } from "react-icons/fa6";
 
 export const dashboardTable = [
   {
@@ -1314,41 +1315,55 @@ export const driverStatus = [
 export const ratingStatus = [
   {
     id: "1",
-    text: "1",
+    text: (
+      <span>
+        1 <FaStar /> & above
+      </span>
+    ),
     value: "1",
   },
   {
     id: "2",
-    text: "2",
+    text: "2 & above",
     value: "2",
   },
   {
     id: "3",
-    text: "3",
+    text: "3 & above",
     value: "3",
   },
   {
     id: "4",
-    text: "4",
+    text: "4 & above",
     value: "4",
-  },
-  {
-    id: "5",
-    text: "5",
-    value: "5",
   },
 ];
 
-export const jobPaymentStatus = [
+export const jobStatus = [
   {
     id: "1",
-    text: "Success",
-    value: "success",
+    text: "Pending",
+    value: "pending",
   },
   {
     id: "2",
-    text: "Pending",
-    value: "pending",
+    text: "Inprogress",
+    value: "inprogress",
+  },
+  {
+    id: "3",
+    text: "Complete",
+    value: "complete",
+  },
+  {
+    id: "4",
+    text: "Cancel Driver",
+    value: "cancel_driver",
+  },
+  {
+    id: "5",
+    text: "Cancel Customer",
+    value: "cancel_customer",
   },
 ];
 
@@ -1370,20 +1385,30 @@ export const jobCategory = [
   },
 ];
 
-export const jobStatus = [
+export const jobTrackingStatus = [
   {
     id: "1",
-    text: "On the Way",
-    value: "On the Way",
+    text: "Start",
+    value: "start",
   },
   {
     id: "2",
-    text: "Delivered",
-    value: "Delivered",
+    text: "Pickup",
+    value: "pickup",
   },
   {
     id: "3",
-    text: "Pickup",
-    value: "Pickup",
+    text: "On the Way",
+    value: "on-the-way",
+  },
+  {
+    id: "4",
+    text: "Reached",
+    value: "reached",
+  },
+  {
+    id: "5",
+    text: "Delivered",
+    value: "delivered",
   },
 ];

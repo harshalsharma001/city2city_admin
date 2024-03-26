@@ -30,7 +30,7 @@ const User = () => {
   const itemsPerPage = PAGE.PAGE_COUNT;
   const [totalRecords, setTotalRecords] = useState();
   const [pageNumber, setPageNumber] = useState(1);
-  const [search, setSearch] = useState(" ");
+  const [search, setSearch] = useState("");
 
   // function for handle pagination
   const handlePageChange = (selectedPage) => {
@@ -87,9 +87,9 @@ const User = () => {
                   <div className="topSearchMain">
                     <img src={InputSearch} />
                     <Form.Control
+                      type="search"
                       placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                      aria-label="Username"
-                      aria-describedby="basic-addon1"
+                      value={search}
                       onChange={(e) => hadleSearch(e)}
                     />
                   </div>

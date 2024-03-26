@@ -59,8 +59,7 @@ const Driver = () => {
       pageNumber,
       search,
       reset == true ? "" : status,
-      "",
-      ""
+      reset == true ? "" : rating
     );
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
@@ -82,9 +81,8 @@ const Driver = () => {
 
   function resetDriverList() {
     setStatus("");
-    setSearch("");
-    getDriverList(true);
     setRating("");
+    getDriverList(true);
   }
 
   // function for change user status api calling
@@ -138,9 +136,9 @@ const Driver = () => {
                   <div className="topSearchMain">
                     <img src={InputSearch} alt="" />
                     <Form.Control
+                      type="search"
                       placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                      aria-label="Username"
-                      aria-describedby="basic-addon1"
+                      value={search}
                       onChange={(e) => hadleSearch(e)}
                     />
                   </div>
