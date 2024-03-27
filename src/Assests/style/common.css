@@ -1983,3 +1983,7 @@
     font-size: 12px;
   }
 }
+
+.textUpperLatter{
+  text-transform: capitalize;
+}

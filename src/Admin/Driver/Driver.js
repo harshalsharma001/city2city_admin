@@ -282,7 +282,7 @@ const Driver = () => {
                                       <img src={item.profile_image} alt="" />
                                     </span>
                                   </td>
-                                  <td className="tableTdText">
+                                  <td className="tableTdText textUpperLatter">
                                     {item.first_name} {item.last_name}
                                   </td>
                                   <td className="tableTdText">

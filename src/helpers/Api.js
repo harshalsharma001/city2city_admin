@@ -321,6 +321,13 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* -----JOB DETAILS -----*/
+  static async jobDetails(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/job-detail`, data, "post", header);
+    return res;
+  }
 }
 
 export default SwiftVanApi;

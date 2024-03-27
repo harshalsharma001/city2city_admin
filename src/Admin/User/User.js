@@ -119,85 +119,88 @@ const User = () => {
                             </th>
                           </tr>
                         </thead>
-                        <tbody>
-                          {userList &&
-                            userList.length > 0 &&
-                            userList.map((item, index) => {
-                              return (
-                                <tr key={index} className="align-middle">
-                                  <td className="tableTdText text-center tableImgMain ">
-                                    <span>
-                                      <img src={item.profile_image} alt="img" />
-                                    </span>
-                                  </td>
-                                  <td
-                                    className="tableTdText "
-                                    style={{ minWidth: "180px" }}
-                                  >
-                                    {item.first_name} {item.last_name}
-                                  </td>
-                                  <td
-                                    className="tableTdText"
-                                    style={{ minWidth: "200px" }}
-                                  >
-                                    {item.email ? item.email : "NA"}
-                                  </td>
-                                  <td
-                                    className="tableTdText"
-                                    style={{ minWidth: "180px" }}
-                                  >
-                                    {item.phone_number ? (
-                                      <>
-                                        {item.dial_code &&
-                                        !item.dial_code.includes("+")
-                                          ? `+${item.dial_code}`
-                                          : `${item.dial_code}`}{" "}
-                                        {item.phone_number}
-                                      </>
-                                    ) : (
-                                      "NA"
-                                    )}
-                                  </td>
-                                  <td
-                                    className="tableTdText"
-                                    style={{ minWidth: "120px" }}
-                                  >
-                                    {item.jobs_count}
-                                  </td>
-                                  <td className="text-center">
-                                    <MdRemoveRedEye
-                                      className="eyeIcon"
-                                      onClick={() => {
-                                        navigate(
-                                          `/user/user-details/${item.id}`
-                                        );
-                                      }}
-                                    />
-                                  </td>
-                                  <td className="text-center">
-                                    <div className="TableDropdown">
-                                      <Dropdown>
-                                        <Dropdown.Toggle id="dropdown-basic">
-                                          <div className="optionList">
-                                            <SlOptions />
-                                          </div>
-                                        </Dropdown.Toggle>
+                          <tbody>
+                            {userList &&
+                              userList.length > 0 &&
+                              userList.map((item, index) => {
+                                return (
+                                  <tr key={index} className="align-middle">
+                                    <td className="tableTdText text-center tableImgMain ">
+                                      <span>
+                                        <img
+                                          src={item.profile_image}
+                                          alt="img"
+                                        />
+                                      </span>
+                                    </td>
+                                    <td
+                                      className="tableTdText textUpperLatter"
+                                      style={{ minWidth: "180px" }}
+                                    >
+                                      {item.first_name} {item.last_name}
+                                    </td>
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "200px" }}
+                                    >
+                                      {item.email ? item.email : "NA"}
+                                    </td>
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "180px" }}
+                                    >
+                                      {item.phone_number ? (
+                                        <>
+                                          {item.dial_code &&
+                                          !item.dial_code.includes("+")
+                                            ? `+${item.dial_code}`
+                                            : `${item.dial_code}`}{" "}
+                                          {item.phone_number}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "120px" }}
+                                    >
+                                      {item.jobs_count}
+                                    </td>
+                                    <td className="text-center">
+                                      <MdRemoveRedEye
+                                        className="eyeIcon"
+                                        onClick={() => {
+                                          navigate(
+                                            `/user/user-details/${item.id}`
+                                          );
+                                        }}
+                                      />
+                                    </td>
+                                    <td className="text-center">
+                                      <div className="TableDropdown">
+                                        <Dropdown>
+                                          <Dropdown.Toggle id="dropdown-basic">
+                                            <div className="optionList">
+                                              <SlOptions />
+                                            </div>
+                                          </Dropdown.Toggle>
 
-                                        <Dropdown.Menu>
-                                          <Dropdown.Item href="#/action-1">
-                                            {t("EDIT_DROPDOWN")}
-                                          </Dropdown.Item>
-                                          <Dropdown.Item href="#/action-2">
-                                            {t("DELETE_DROPDOWN")}
-                                          </Dropdown.Item>
-                                        </Dropdown.Menu>
-                                      </Dropdown>
-                                    </div>
-                                  </td>
-                                </tr>
-                              );
-                            })}
-                        </tbody>
+                                          <Dropdown.Menu>
+                                            <Dropdown.Item href="#/action-1">
+                                              {t("EDIT_DROPDOWN")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item href="#/action-2">
+                                              {t("DELETE_DROPDOWN")}
+                                            </Dropdown.Item>
+                                          </Dropdown.Menu>
+                                        </Dropdown>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                          </tbody>
                       </Table>
                     </div>
                   </div>
