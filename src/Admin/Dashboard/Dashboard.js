@@ -18,6 +18,7 @@ import Toster from "../../Utils/Toster";
 import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
 import { PAGE } from "../../Utils/Constant";
+import moment from "moment";
 
 
 const Dashboard = () => {
@@ -280,7 +281,8 @@ const Dashboard = () => {
                                   className={Styles.tableDate}
                                   style={{ Color: "#000000" }}
                                 >
-                                  {item.date}
+                                  {moment(item.date).format("DD/MM/YY")}
+                              
                                 </td>
                                 <td>
                                   {item.job_status == "pending" && (
