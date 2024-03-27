@@ -1,15 +1,11 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Styles from "../Jobs/jobs.module.css";
 import { Col, Row } from "react-bootstrap";
 import Table from "react-bootstrap/Table";
-import { FurnitureTable } from "../../mockData";
-import userImage from "../../Assests/Images/UserTable3.png";
-import VanSelect from "../../Assests/Images/userSelectvan.png";
-// import ProgressBar from "react-bootstrap/ProgressBar";
 import { ProgressBar } from "react-bootstrap";
 import LocationCom from "./LocationCom";
 import PickupOrderImg1 from "../../Assests/Images/progress_1Icon.png";
@@ -17,11 +13,62 @@ import PickupOrderImg2 from "../../Assests/Images/progress_2Icon.png";
 import PickupOrderImg3 from "../../Assests/Images/progress_3Icon.png";
 import PickupOrderImg4 from "../../Assests/Images/progress_4Icon.png";
 import Footer from "../Footer/Footer";
+import SwiftVanApi from "../../helpers/Api";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import { PiCurrencyGbpBold } from "react-icons/pi";
+import { Rating } from "@mui/material";
+import moment from "moment";
 
+//----function for job details page-----------
 const JobDetails = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { id } = useParams();
   const now = 100;
+  const { userToken } = useSelector((state) => state.user);
+  const [jobData, setJobData] = useState("");
+  console.log("jobData", jobData);
+
+  // function for get job details api calling
+  async function jobDetails() {
+    let requestData = new FormData();
+    requestData.append("job_id", id);
+    const details = await SwiftVanApi.jobDetails(requestData, userToken);
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      setJobData(details && details.data);
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  useEffect(() => {
+    jobDetails();
+  }, []);
+
   return (
     <div className="adminPageWrapper">
       <div className="adminPageInner">
@@ -67,10 +114,7 @@ const JobDetails = () => {
                         filterUnits="userSpaceOnUse"
                         colorInterpolationFilters="sRGB"
                       >
-                        <feFlood
-                          floodOpacity="0"
-                          result="BackgroundImageFix"
-                        />
+                        <feFlood floodOpacity="0" result="BackgroundImageFix" />
                         <feColorMatrix
                           in="SourceAlpha"
                           type="matrix"
@@ -106,7 +150,7 @@ const JobDetails = () => {
                 {/* --Status-- */}
                 <div className={Styles.statusText}>
                   <span>
-                    {t("STATUS")}&nbsp;:&nbsp;<p>On The Way</p>
+                    {t("STATUS")}&nbsp;:&nbsp;<p>{jobData.job_status}</p>
                   </span>
                 </div>
 
@@ -162,7 +206,7 @@ const JobDetails = () => {
                   <Col lg={8}>
                     <div className={Styles.furnitureMain}>
                       <div className={Styles.furnitureinnerTopText}>
-                        <h1>{t("FURNITURE_OTHER_ITEMS")}</h1>
+                        <h1>{jobData.name}</h1>
                       </div>
 
                       <div>
@@ -196,54 +240,64 @@ const JobDetails = () => {
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  {FurnitureTable.map((item, index) => {
-                                    return (
-                                      <tr key={index} className="align-middle">
-                                        <td
-                                          className="jobDettabletableTdText  subCategoryPadding"
-                                          style={{ minWidth: "150px" }}
+                                  {jobData &&
+                                    jobData.items &&
+                                    jobData.items.length > 0 &&
+                                    jobData.items.map((item, index) => {
+                                      return (
+                                        <tr
+                                          key={index}
+                                          className="align-middle"
                                         >
-                                          {item.Sub_Category}
-                                        </td>
-                                        <td
-                                          className="jobDettabletableTdText"
-                                          style={{ minWidth: "150px" }}
-                                        >
-                                          {item.Item_Name}
-                                        </td>
-                                        <td
-                                          className="jobDettabletableTdText"
-                                          style={{ minWidth: "60px" }}
-                                        >
-                                          {item.Width}
-                                        </td>
-                                        <td
-                                          className="jobDettabletableTdText"
-                                          style={{ minWidth: "60px" }}
-                                        >
-                                          {item.Height}
-                                        </td>
-                                        <td
-                                          className="jobDettabletableTdText"
-                                          style={{ minWidth: "60px" }}
-                                        >
-                                          {item.Depth}
-                                        </td>
-                                        <td
-                                          className="jobDettabletableTdText"
-                                          style={{ minWidth: "60px" }}
-                                        >
-                                          {item.Weighte}
-                                        </td>
-                                        <td
-                                          className="jobDettabletableTdText text-center"
-                                          style={{ minWidth: "50px" }}
-                                        >
-                                          {item.Quantity}
-                                        </td>
-                                      </tr>
-                                    );
-                                  })}
+                                          <td
+                                            className="jobDettabletableTdText  subCategoryPadding"
+                                            style={{ minWidth: "150px" }}
+                                          >
+                                            {item.category_name}
+                                          </td>
+                                          <td
+                                            className="jobDettabletableTdText"
+                                            style={{ minWidth: "150px" }}
+                                          >
+                                            {item.item}
+                                          </td>
+                                          <td
+                                            className="jobDettabletableTdText"
+                                            style={{ minWidth: "60px" }}
+                                          >
+                                            {item.width}
+                                            {item.unit}
+                                          </td>
+                                          <td
+                                            className="jobDettabletableTdText"
+                                            style={{ minWidth: "60px" }}
+                                          >
+                                            {item.height}
+                                            {item.unit}
+                                          </td>
+                                          <td
+                                            className="jobDettabletableTdText"
+                                            style={{ minWidth: "60px" }}
+                                          >
+                                            {item.depth}
+                                            {item.unit}
+                                          </td>
+                                          <td
+                                            className="jobDettabletableTdText"
+                                            style={{ minWidth: "60px" }}
+                                          >
+                                            {item.estimated_weight}
+                                            {item.weight_unit}
+                                          </td>
+                                          <td
+                                            className="jobDettabletableTdText text-center"
+                                            style={{ minWidth: "50px" }}
+                                          >
+                                            {item.quantity}
+                                          </td>
+                                        </tr>
+                                      );
+                                    })}
                                 </tbody>
                               </Table>
                             </div>
@@ -255,16 +309,23 @@ const JobDetails = () => {
                         <Row>
                           <Col lg={6}>
                             <div className={Styles.helpertabs}>
-                              <h1>Helper</h1>
-                              <p>Driver + 1</p>
+                              <h1>{t("HELPER")}</h1>
+                              <p>{jobData.helper_type}</p>
                             </div>
                           </Col>
                           <Col lg={6}>
                             <div className={Styles.helperRight}>
-                              <h1>Availability</h1>
+                              <h1>{t("AVAILABLITY")}</h1>
                               <span>
-                                25 Dec 2023
-                                <p>12:10PM - 02:25PM</p>
+                                {moment(jobData.availability_date)
+                                  .subtract(1, "year")
+                                  .format("DD MMM YYYY")}
+                                <p>
+                                  {moment(
+                                    jobData.availability_time,
+                                    "HH:mm:ss"
+                                  ).format("hh:mmA")}
+                                </p>
                               </span>
                             </div>
                           </Col>
@@ -273,11 +334,14 @@ const JobDetails = () => {
                               <h1>{t("CUSTOMER_INFO")}</h1>
                               <div className={Styles.customerInfoInner}>
                                 <span>
-                                  <img src={userImage} />
+                                  <img src={jobData.customer_profile_image} />
                                 </span>
                                 <div className={Styles.customerText}>
-                                  <h1>Naitali Portman </h1>
-                                  <p>naitali.poetman@gmail.com</p>
+                                  <h1>
+                                    {jobData.customer_first_name}{" "}
+                                    {jobData.customer_last_name}
+                                  </h1>
+                                  <p>test@mailinator.com</p>
                                 </div>
                               </div>
                             </div>
@@ -287,10 +351,13 @@ const JobDetails = () => {
                               <h1>{t("DRIVER_INFO")}</h1>
                               <div className={Styles.customerInfoInner}>
                                 <span>
-                                  <img src={userImage} />
+                                  <img src={jobData.driver_profile_image} />
                                 </span>
                                 <div className={Styles.customerText}>
-                                  <h1>Jonathan Major </h1>
+                                  <h1>
+                                    {jobData.driver_first_name}{" "}
+                                    {jobData.driver_last_name}
+                                  </h1>
                                   <p>naitali.poetman@gmail.com</p>
                                 </div>
                               </div>
@@ -301,7 +368,14 @@ const JobDetails = () => {
                             <div className={Styles.paymentAmount}>
                               <div className={Styles.helpertabs}>
                                 <h1>{t("AMOUNT")}</h1>
-                                <p>£238.00</p>
+                                {jobData.amount ? (
+                                  <p>
+                                    <PiCurrencyGbpBold />
+                                    {parseFloat(jobData.amount).toFixed(2)}
+                                  </p>
+                                ) : (
+                                  "NA"
+                                )}
                               </div>
                             </div>
                           </Col>
@@ -309,7 +383,14 @@ const JobDetails = () => {
                             <div className={Styles.paymentAmount}>
                               <div className={Styles.helpertabs}>
                                 <h1>{t("TOTAL_AMOUNT")}</h1>
-                                <p>£238.00</p>
+                                {jobData.amount ? (
+                                  <p>
+                                    <PiCurrencyGbpBold />
+                                    {parseFloat(jobData.amount).toFixed(2)}
+                                  </p>
+                                ) : (
+                                  "NA"
+                                )}
                               </div>
                             </div>
                           </Col>
@@ -318,8 +399,8 @@ const JobDetails = () => {
                         <div className={Styles.statusTextMain}>
                           <div className={Styles.statusText}>
                             <span>
-                              {t("PAYMENT_STATUS")}&nbsp;:&nbsp;
-                              <p>On The Way</p>
+                              {t("PAYMENT")}&nbsp;:&nbsp;
+                              <p>{jobData.payment_status}</p>
                             </span>
                           </div>
                         </div>
@@ -338,7 +419,6 @@ const JobDetails = () => {
                         <Row>
                           <Col className="mb-3">
                             <div className={Styles.MapImg}>
-                              {/* <img src={MapImg} /> */}
                               <LocationCom />
                             </div>
                           </Col>
@@ -355,31 +435,68 @@ const JobDetails = () => {
                           <div className={Styles.allLocationMainDiv}>
                             <div className={Styles.sourseLocation}>
                               <p>{t("SOURCE_LOCATION")}</p>
-                              <h1>
-                                2885 Coburn Hollow Road North Pekin 61554
-                                Illinois, south Avenue USA
-                              </h1>
+                              <h1>{jobData.source_location}</h1>
                               <div className={Styles.floorDetails}>
                                 <span>
-                                  {t("PROPERTY")}&nbsp;:&nbsp;<p>Flat</p>
-                                  {t("FLOOR")}&nbsp;:&nbsp;<p>2nd floor</p>Lift
+                                  {jobData.source_property && (
+                                    <>
+                                      {t("PROPERTY")}&nbsp;:&nbsp;
+                                      <p>{jobData.source_property}</p>
+                                    </>
+                                  )}
+                                  {jobData.source_floor_name && (
+                                    <>
+                                      {t("FLOOR")}&nbsp;:&nbsp;
+                                      <p>{jobData.source_floor_name}</p>
+                                    </>
+                                  )}
+                                  {t("LIFT")}
                                   {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>No</p>
+                                  <p className={Styles.liftAvailableLine}>
+                                    {jobData.is_source_lift == 0 ? (
+                                      <span className="InactiveClass">
+                                        {t("NO")}
+                                      </span>
+                                    ) : (
+                                      <span className="activeClass">
+                                        {t("YES")}
+                                      </span>
+                                    )}
+                                  </p>
                                 </span>
                               </div>
                             </div>
                             <div className={Styles.sourseLocation}>
                               <p>{t("DESTINATION_LOCATION")}</p>
-                              <h1>
-                                2885 Coburn Hollow Road North Pekin 61554
-                                Illinois, south Avenue USA
-                              </h1>
+                              <h1>{jobData.destination_location}</h1>
                               <div className={Styles.floorDetails}>
                                 <span>
-                                  {t("PROPERTY")}&nbsp;:&nbsp;<p>Flat</p>
-                                  {t("FLOOR")}&nbsp;:&nbsp;<p>2nd floor</p>Lift
+                                  {jobData.destination_property && (
+                                    <>
+                                      {t("PROPERTY")}&nbsp;:&nbsp;
+                                      <p>{jobData.destination_property}</p>
+                                    </>
+                                  )}
+                                  {jobData.destination_floor_name && (
+                                    <>
+                                      {t("FLOOR")}&nbsp;:&nbsp;
+                                      <p>{jobData.destination_floor_name}</p>
+                                    </>
+                                  )}
+                                  {t("LIFT")}
                                   {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>No</p>
+                                  <p className={Styles.liftAvailableLine}>
+                                    {" "}
+                                    {jobData.is_destination_lift == 0 ? (
+                                      <span className="InactiveClass">
+                                        {t("NO")}
+                                      </span>
+                                    ) : (
+                                      <span className="activeClass">
+                                        {t("YES")}
+                                      </span>
+                                    )}
+                                  </p>
                                 </span>
                               </div>
                             </div>
@@ -387,35 +504,53 @@ const JobDetails = () => {
                           </div>
                         </div>
                       </div>
-
-                      <div className={Styles.stopsBootom}>
-                        <div className={Styles.stopsBootomInner}>
+                      {jobData && jobData.stops && jobData.stops.length > 0 && (
+                        <div className={Styles.stopsBootom}>
                           <h1>{t("STOPS")}</h1>
-
-                          <p>
-                            2885 Coburn Hollow Road North Pekin 61554 Illinois,
-                            south Avenue USA
-                          </p>
+                          {jobData &&
+                            jobData.stops &&
+                            jobData.stops.length > 0 &&
+                            jobData.stops.map((item, index) => {
+                              return (
+                                <div key={index}>
+                                  {index !== 0 && (
+                                    <span className={Styles.stopsBootomLine} />
+                                  )}
+                                  <div className={Styles.stopsBootomInner}>
+                                    <p>{item.location}</p>
+                                  </div>
+                                </div>
+                              );
+                            })}
                         </div>
-                        <span className={Styles.stopsBootomLine} />
-                        <div className={Styles.stopsBootomInner}>
-                          <p>
-                            2885 Coburn Hollow Road North Pekin 61554 Illinois,
-                            south Avenue USA
-                          </p>
-                        </div>
-                      </div>
+                      )}
                     </div>
 
                     <div className={Styles.SelectVan}>
                       <div className={Styles.SelectVanInner}>
-                        <h1>LUTON VAN</h1>
+                        <h1>{jobData.vehicle_name}</h1>
                         <p>TF U 157</p>
                       </div>
                       <span>
-                        <img src={VanSelect} />
+                        <img src={jobData.vehicle_image} />
                       </span>
                     </div>
+
+                    {jobData && jobData.rating && jobData.rating.length > 0 && (
+                      <div className={Styles.ratingSection}>
+                        <Rating
+                          name="read-only"
+                          value={4.5}
+                          precision={0.5}
+                          readOnly
+                        />{" "}
+                        <h5>4.5</h5>
+                        <p>
+                          Lorem Ipsum is simply dummy text of the printing and
+                          typesetting industry.
+                        </p>
+                      </div>
+                    )}
                   </Col>
                 </Row>
               </div>

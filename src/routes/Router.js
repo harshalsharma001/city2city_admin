@@ -76,7 +76,7 @@ const Router = () => {
         />
         <Route path="/jobs" element={<PrivateRoute>{<Jobs />}</PrivateRoute>} />
         <Route
-          path="/jobs/job-details"
+          path="/jobs/job-details/:id"
           element={<PrivateRoute>{<JobDetails />}</PrivateRoute>}
         />
         <Route

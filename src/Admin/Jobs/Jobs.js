@@ -20,6 +20,7 @@ import { jobStatus, jobTrackingStatus } from "../../mockData";
 import { PiCurrencyGbpBold } from "react-icons/pi";
 import { PAGE } from "../../Utils/Constant";
 import ReactPaginate from "react-paginate";
+import moment from "moment";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -347,11 +348,11 @@ const Jobs = () => {
                                   <td className="dashboardTdSource">
                                     {item.destination_location}
                                   </td>
-                                  <td className={Styles.tableDr}>
+                                  <td className="textUpperLatter">
                                     {item.customer_first_name}&nbsp;
                                     {item.customer_last_name}
                                   </td>
-                                  <td className={Styles.tableDr}>
+                                  <td className="textUpperLatter">
                                     {item.driver_first_name}&nbsp;
                                     {item.driver_last_name}
                                   </td>
@@ -359,9 +360,12 @@ const Jobs = () => {
                                     className={Styles.tableDate}
                                     style={{ Color: "#000000" }}
                                   >
-                                    {item.date}
+                                    {moment(item.date).format("DD/MM/YY")}
                                   </td>
-                                  <td style={{ color: item.Color }}>
+                                  <td
+                                    style={{ color: item.Color }}
+                                    className="textUpperLatter"
+                                  >
                                     {/* {item.payment_status == "pending" && (
                                       <div className="PendingClass">
                                         {t("PENDING")}
@@ -382,7 +386,7 @@ const Jobs = () => {
                                       color: item.StatusColor,
                                       cursor: "pointer",
                                     }}
-                                    className={Styles.tableStatus}
+                                    className={`${Styles.tableStatus} textUpperLatter`}
                                   >
                                     {/* {item.track_status == "On the Way" && (
                                       <div className="PendingClass">
@@ -410,7 +414,7 @@ const Jobs = () => {
                                     {item.amount ? (
                                       <span>
                                         <PiCurrencyGbpBold />
-                                        {item.amount}
+                                        {parseFloat(item.amount).toFixed(2)}
                                       </span>
                                     ) : (
                                       "NA"
@@ -426,16 +430,17 @@ const Jobs = () => {
                                         </Dropdown.Toggle>
 
                                         <Dropdown.Menu>
-                                          <Dropdown.Item href="#/action-1">
+                                          <Dropdown.Item>
                                             {t("EDIT_DROPDOWN")}
                                           </Dropdown.Item>
-                                          <Dropdown.Item href="#/action-2">
+                                          <Dropdown.Item>
                                             {t("DELETE_DROPDOWN")}
                                           </Dropdown.Item>
                                           <Dropdown.Item
-                                            href="#/view"
                                             onClick={() => {
-                                              navigate("/jobs/job-details");
+                                              navigate(
+                                                `/jobs/job-details/${item.id}`
+                                              );
                                             }}
                                           >
                                             {t("VIEW_DROPDOWN")}

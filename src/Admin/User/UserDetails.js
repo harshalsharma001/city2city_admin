@@ -5,12 +5,7 @@ import Sidebar from "../Sidebar/Sidebar";
 import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
 import InputSearch from "../../Assests/Images/uil_search.png";
-import {
-  dashboardTable,
-  jobCategory,
-  jobStatus,
-  jobTrackingStatus,
-} from "../../mockData";
+import { jobStatus, jobTrackingStatus } from "../../mockData";
 import { Col, Row } from "react-bootstrap";
 import Styles from "../User/UserDetails.module.css";
 import { useNavigate, useParams } from "react-router-dom";
@@ -26,6 +21,7 @@ import { SlOptions } from "react-icons/sl";
 import { LIST_FOR, PAGE } from "../../Utils/Constant";
 import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
+import moment from "moment";
 
 //-----function for user details-------
 const UserDetails = () => {
@@ -470,7 +466,9 @@ const UserDetails = () => {
                                     {item.destination_location}
                                   </td>
 
-                                  <td className={Styles.tableDr}>
+                                  <td
+                                    className={`${Styles.tableDr} textUpperLatter`}
+                                  >
                                     {item.driver_first_name}
                                     &nbsp;
                                     {item.driver_last_name}
@@ -479,10 +477,10 @@ const UserDetails = () => {
                                     className={Styles.tableDate}
                                     style={{ Color: "#000000" }}
                                   >
-                                    {item.date}
+                                    {moment(item.date).format("DD/MM/YY")}
                                   </td>
                                   <td
-                                    className={Styles.paymentStatus}
+                                    className={`${Styles.paymentStatus} textUpperLatter`}
                                     style={{ color: item.Color }}
                                   >
                                     {item.payment_status}
@@ -492,7 +490,7 @@ const UserDetails = () => {
                                   </td>
                                   <td
                                     style={{ color: item.StatusColor }}
-                                    className={Styles.tableStatu}
+                                    className={`${Styles.tableStatu} textUpperLatter`}
                                   >
                                     {item.track_status
                                       ? item.track_status
@@ -503,7 +501,7 @@ const UserDetails = () => {
                                     {item.amount ? (
                                       <span>
                                         <PiCurrencyGbpBold />
-                                        {item.amount}
+                                        {parseFloat(item.amount).toFixed(2)}
                                       </span>
                                     ) : (
                                       "NA"
