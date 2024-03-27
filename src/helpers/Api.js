@@ -328,6 +328,17 @@ class SwiftVanApi {
     let res = await this.request(`/job-detail`, data, "post", header);
     return res;
   }
+  // ----------DELETE_B2BNQUIRY_LIST-------------------
+  static async deleteB2bEnquiry(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/delete-b2bEnquiry/${id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

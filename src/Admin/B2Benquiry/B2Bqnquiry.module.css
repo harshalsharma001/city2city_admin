@@ -1,0 +1,49 @@
+.vanTabAddVanButtion {
+  display: flex !important;
+  justify-content: end;
+  align-items: end;
+  margin-bottom: 10px;
+  padding: 10px 0px;
+}
+.vanTabAddVanButtion button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 27px;
+  border: 0.5px solid #0f7dff54;
+  border-radius: 4px;
+  background-color: #0f7dff;
+  gap: 10px;
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.b2bEnquiryTopTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.b2bEnquiryTopTitle h5 {
+  font-family: Inter;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 991px) {
+  .b2bEnquiryTopTitle h5 {
+    font-size: 21px;
+  }
+  .vanTabAddVanButtion button {
+    padding: 6px 21px;
+  }
+}
+@media (max-width: 768px) {
+  .b2bEnquiryTopTitle h5 {
+    font-size: 18px;
+  }
+}
