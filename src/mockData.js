@@ -26,8 +26,6 @@ import liveChatImg5 from "./Assests/Images/liveChatImg5.png";
 import StatusImg from "./Assests/Images/Livechatpin.png";
 import { FaStar } from "react-icons/fa6";
 
-
-
 export const UserTable = [
   {
     Img: UserTable1,
@@ -1129,24 +1127,6 @@ export const jobStatus = [
     id: "5",
     text: "Cancel Customer",
     value: "cancel_customer",
-  },
-];
-
-export const jobCategory = [
-  {
-    id: "1",
-    text: "Furniture & Other Items",
-    value: "Furniture & Other Items",
-  },
-  {
-    id: "2",
-    text: "Home Removals",
-    value: "Home Removals",
-  },
-  {
-    id: "3",
-    text: "Business to Business",
-    value: "Business to Business",
   },
 ];
 
