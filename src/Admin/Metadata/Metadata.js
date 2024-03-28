@@ -26,6 +26,7 @@ import VanDetetePopup from "./VanDetetePopup";
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import PropertyDelete from "./PropertyDelete";
 import EnquiryDeletePopup from "./EnquiryDeletePopup";
+import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 
 const Metadata = () => {
   const dispatch = useDispatch();
@@ -501,7 +502,8 @@ const Metadata = () => {
                                         </tr>
                                       </thead>
                                       <tbody className="text-left">
-                                        {vehicleType.map(
+                                        {vehicleType && vehicleType.length > 0 ? (
+                                           vehicleType.map(
                                           (vehicleListData, index) => {
                                             return (
                                               <tr
@@ -528,9 +530,7 @@ const Metadata = () => {
                                                   ></img>
                                                 </td>
                                                 <td
-                                                  className={
-                                                    Styles.Minimum_time
-                                                  }
+                                                  className={`${ Styles.Minimum_time} textUpperLatter`}
                                                   style={{ minWidth: "140px" }}
                                                 >
                                                   {vehicleListData.vehicle_name}
@@ -540,7 +540,7 @@ const Metadata = () => {
                                                   style={{ minWidth: "230px" }}
                                                 >
                                                   {
-                                                    vehicleListData.vehicle_description
+                                                    capitalizeFirstLetter(vehicleListData.vehicle_description)
                                                   }
                                                 </td>
 
@@ -632,7 +632,17 @@ const Metadata = () => {
                                               </tr>
                                             );
                                           }
-                                        )}
+                                        )
+                                      ):(
+                                        <tr>
+                                        <td colSpan="7" className="centeredCell">
+                                          <div className="dataRecord">
+                                            {t("NO_REC_FOUND")}
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      )
+                                    }
                                       </tbody>
                                     </Table>
                                   </div>
@@ -717,7 +727,7 @@ const Metadata = () => {
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {helpersList?.map(
+                                          {helpersList && helpersList.length > 0 ? (helpersList.map(
                                             (helperItemList, index) => {
                                               return (
                                                 <tr
@@ -730,9 +740,9 @@ const Metadata = () => {
                                                       minWidth: "",
                                                       paddingLeft: "15px",
                                                     }}
-                                                    className={
+                                                    className={`${
                                                       Styles.floorTable
-                                                    }
+                                                    } textUpperLatter`}
                                                   >
                                                     {helperItemList.value_name}
                                                   </td>
@@ -804,7 +814,17 @@ const Metadata = () => {
                                                 </tr>
                                               );
                                             }
-                                          )}
+                                          )
+                                        ):(
+                                          <tr>
+                                          <td colSpan="7" className="centeredCell">
+                                            <div className="dataRecord">
+                                              {t("NO_REC_FOUND")}
+                                            </div>
+                                          </td>
+                                        </tr>
+                                        )
+                                      }
                                         </tbody>
                                       </Table>
                                     </div>
@@ -867,7 +887,7 @@ const Metadata = () => {
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {floorList.map(
+                                          {floorList && floorList.length > 0 ? (floorList.map(
                                             (floorItemList, index) => {
                                               return (
                                                 <tr
@@ -884,7 +904,7 @@ const Metadata = () => {
                                                       Styles.floorTable
                                                     }
                                                   >
-                                                    {floorItemList.value_name}
+                                                    {capitalizeFirstLetter(floorItemList.value_name)}
                                                   </td>
 
                                                   <td
@@ -987,7 +1007,17 @@ const Metadata = () => {
                                                 </tr>
                                               );
                                             }
-                                          )}
+                                          )
+                                        ):(
+                                          <tr>
+                                          <td colSpan="7" className="centeredCell">
+                                            <div className="dataRecord">
+                                              {t("NO_REC_FOUND")}
+                                            </div>
+                                          </td>
+                                        </tr>
+                                        )
+                                      }
                                         </tbody>
                                       </Table>
                                     </div>
@@ -1044,7 +1074,7 @@ const Metadata = () => {
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {masterList.map(
+                                          {masterList && masterList.length > 0 ? (masterList.map(
                                             (masterItemList, index) => {
                                               return (
                                                 <tr
@@ -1064,9 +1094,9 @@ const Metadata = () => {
                                                   </td>
 
                                                   <td
-                                                    className={
+                                                    className={`${
                                                       Styles.floorTable
-                                                    }
+                                                    } textUpperLatter`}
                                                   >
                                                     {masterItemList.is_active ===
                                                     1 ? (
@@ -1150,7 +1180,16 @@ const Metadata = () => {
                                                 </tr>
                                               );
                                             }
-                                          )}
+                                          )
+                                        ):(
+                                          <tr>
+                                          <td colSpan="7" className="centeredCell">
+                                            <div className="dataRecord">
+                                              {t("NO_REC_FOUND")}
+                                            </div>
+                                          </td>
+                                        </tr>
+                                        )}
                                         </tbody>
                                       </Table>
                                     </div>
@@ -1240,7 +1279,7 @@ const Metadata = () => {
                                         </thead>
                                         <tbody>
                                           {colorList &&
-                                            colorList.length > 0 &&
+                                            colorList.length > 0 ? (
                                             colorList.map(
                                               (colorItemList, index) => {
                                                 return (
@@ -1253,8 +1292,7 @@ const Metadata = () => {
                                                       style={{
                                                         paddingLeft: "15px",
                                                       }}
-                                                      className={
-                                                        Styles.floorTable
+                                                      className={`${Styles.floorTable} textUpperLatter`
                                                       }
                                                     >
                                                       {colorItemList.value_name}
@@ -1343,9 +1381,19 @@ const Metadata = () => {
                                                       </div>
                                                     </td>
                                                   </tr>
-                                                );
+                                                )
                                               }
-                                            )}
+                                            )
+                                            ):(
+                                              <tr>
+                                              <td colSpan="7" className="centeredCell">
+                                                <div className="dataRecord">
+                                                  {t("NO_REC_FOUND")}
+                                                </div>
+                                              </td>
+                                            </tr>
+                                            )
+                                          }
                                         </tbody>
                                       </Table>
                                     </div>
@@ -1430,7 +1478,7 @@ const Metadata = () => {
                                         </thead>
                                         <tbody>
                                           {enquiryList &&
-                                            enquiryList.length > 0 &&
+                                            enquiryList.length > 0 ? (
                                             enquiryList.map(
                                               (enquiryItemList, index) => {
                                                 return (
@@ -1443,8 +1491,8 @@ const Metadata = () => {
                                                       style={{
                                                         paddingLeft: "15px",
                                                       }}
-                                                      className={
-                                                        Styles.floorTable
+                                                      className={`${
+                                                        Styles.floorTable} textUpperLatter`
                                                       }
                                                     >
                                                       {
@@ -1545,7 +1593,17 @@ const Metadata = () => {
                                                   </tr>
                                                 );
                                               }
-                                            )}
+                                            )
+                                          ):(
+                                             <tr>
+                                              <td colSpan="7" className="centeredCell">
+                                                <div className="dataRecord">
+                                                  {t("NO_REC_FOUND")}
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          )
+                                        }
                                         </tbody>
                                       </Table>
                                     </div>

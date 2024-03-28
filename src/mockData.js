@@ -24,7 +24,8 @@ import liveChatImg3 from "./Assests/Images/liveChatImg3.png";
 import liveChatImg4 from "./Assests/Images/liveChatImg4.png";
 import liveChatImg5 from "./Assests/Images/liveChatImg5.png";
 import StatusImg from "./Assests/Images/Livechatpin.png";
-import { FaStar } from "react-icons/fa6";
+
+
 
 export const UserTable = [
   {
@@ -393,138 +394,7 @@ export const ReviewTap = [
   },
 ];
 
-export const B2BEnquiryTable = [
-  {
-    Img: UserTable1,
-    Name: "Toby Maghwair",
-    Email: "toby.maghwair@gmail.com",
-    SMALL_BOX: "1",
-    MEDIUM_BOX: "1",
-    LARGE_BOX: "1",
-    WEIGHT: "1",
-    MILES: "215",
-    Category: "Prescription & medicinal Delivery Service",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable3,
-    Name: "Natasha Romanoff",
-    Email: "natasha.romanoff@gmail.com",
-    SMALL_BOX: 4,
-    MEDIUM_BOX: 4,
-    LARGE_BOX: 4,
-    WEIGHT: 4,
-    MILES: "85",
-    Category: "White Glooves Service",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable3,
-    Name: "Nick Admiur",
-    Email: "nick.admiur@gmail.com",
-    SMALL_BOX: 3,
-    MEDIUM_BOX: 3,
-    LARGE_BOX: 3,
-    WEIGHT: 3,
-    MILES: "346",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable2,
-    Name: "Mitchal Johanson",
-    Email: "mitchal.johanson@gmail.com",
-    SMALL_BOX: 2,
-    MEDIUM_BOX: 2,
-    LARGE_BOX: 2,
-    WEIGHT: 2,
-    MILES: "145",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable4,
-    Name: "Adam Graiy",
-    Email: "toby.maghwair@gmail.com",
-    SMALL_BOX: 3,
-    MEDIUM_BOX: 3,
-    LARGE_BOX: 3,
-    WEIGHT: 3,
-    MILES: "287",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable5,
-    Name: "Tom Hidalston",
-    Email: "tom.hidalston@gmail.com",
-    SMALL_BOX: "1",
-    MEDIUM_BOX: "1",
-    LARGE_BOX: "1",
-    WEIGHT: "1",
-    MILES: "127",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable1,
-    Name: "Mantusha Mighty",
-    Email: "mantusha.mighty@gmail.com",
-    SMALL_BOX: "1",
-    MEDIUM_BOX: "1",
-    LARGE_BOX: "1",
-    WEIGHT: "1",
-    MILES: "215",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable3,
-    Name: "Nick Fury",
-    Email: "nick.fury@gmail.com",
-    SMALL_BOX: 2,
-    MEDIUM_BOX: 2,
-    LARGE_BOX: 2,
-    WEIGHT: 2,
-    MILES: "85",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable2,
-    Name: "Tom Holend",
-    Email: "tom.holend@gmail.com",
-    SMALL_BOX: 3,
-    MEDIUM_BOX: 3,
-    LARGE_BOX: 3,
-    WEIGHT: 3,
-    MILES: "346",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-  {
-    Img: UserTable5,
-    Name: "Jeremy Renner",
-    Email: "jeremy.renner@gmail.com",
-    SMALL_BOX: 1,
-    MEDIUM_BOX: 1,
-    LARGE_BOX: 1,
-    WEIGHT: 1,
-    MILES: "145",
-    Category: "Value - Added services",
-    Desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    Action: "...",
-  },
-];
+
 
 export const SupportTable = [
   {
@@ -807,62 +677,7 @@ export const Livechatcard = [
   },
 ];
 
-export const FurnitureTable = [
-  {
-    Sub_Category: "Sofas",
-    Item_Name: "Two Seater Sofa",
-    Width: "220CM",
-    Height: "120CM",
-    Depth: "85CM",
-    Weighte: "150KG",
-    Quantity: 1,
-  },
-  {
-    Sub_Category: "Sofas",
-    Item_Name: "Three Seater Sofa",
-    Width: "320CM",
-    Height: "120CM",
-    Depth: "85CM",
-    Weighte: "180KG",
-    Quantity: 1,
-  },
-  {
-    Sub_Category: "Table",
-    Item_Name: "Tea Table",
-    Width: "80CM",
-    Height: "170CM",
-    Depth: "30CM",
-    Weighte: "50KG",
-    Quantity: 2,
-  },
-  {
-    Sub_Category: "Table",
-    Item_Name: "Dining Table",
-    Width: "185CM",
-    Height: "170CM",
-    Depth: "30CM",
-    Weighte: "50KG",
-    Quantity: 2,
-  },
-  {
-    Sub_Category: "Table",
-    Item_Name: "Dining Table",
-    Width: "185CM",
-    Height: "170CM",
-    Depth: "30CM",
-    Weighte: "50KG",
-    Quantity: 6,
-  },
-  {
-    Sub_Category: "Table",
-    Item_Name: "Dining Table",
-    Width: "185CM",
-    Height: "170CM",
-    Depth: "30CM",
-    Weighte: "50KG",
-    Quantity: 3,
-  },
-];
+
 
 export const BellIconMes = [
   {
@@ -1075,29 +890,26 @@ export const driverStatus = [
   },
 ];
 
+
 export const ratingStatus = [
   {
     id: "1",
-    text: (
-      <span>
-        1 <FaStar /> & above
-      </span>
-    ),
+    text: `1★ & above`,
     value: "1",
   },
   {
     id: "2",
-    text: "2 & above",
+    text: `2★ & above`,
     value: "2",
   },
   {
     id: "3",
-    text: "3 & above",
+    text: "3★ & above",
     value: "3",
   },
   {
     id: "4",
-    text: "4 & above",
+    text: "4★ & above",
     value: "4",
   },
 ];

@@ -22,6 +22,7 @@ import { SlOptions } from "react-icons/sl";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import "../../Assests/style/common.css";
 import Loader from "../../Validation/LoadingSpinner";
+import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 
 //---function for driver list------
 const Driver = () => {
@@ -168,7 +169,7 @@ const Driver = () => {
                         </option>
                         {ratingStatus.map((item, index) => {
                           return (
-                            <option key={index + 1} value={item.value}>
+                            <option key={index + 1} value={item.value} >
                               {item.text}
                             </option>
                           );
@@ -311,7 +312,7 @@ const Driver = () => {
                                       {item.jobs_count}
                                     </td>
                                     <td className="tableTdText">
-                                      {item.rating.average_rating}
+                                      {formatNumberOneDigit(item.rating.average_rating)}
                                     </td>
                                     <td className="tableTdText">
                                       {item.is_active === 1 ? (
