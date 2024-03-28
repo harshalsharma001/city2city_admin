@@ -18,6 +18,7 @@ import ReactPaginate from "react-paginate";
 import { PAGE } from "../../Utils/Constant";
 import { MdRemoveRedEye } from "react-icons/md";
 import { SlOptions } from "react-icons/sl";
+import Loader from "../../Validation/LoadingSpinner";
 
 const User = () => {
   const { t } = useTranslation();
@@ -31,6 +32,7 @@ const User = () => {
   const [totalRecords, setTotalRecords] = useState();
   const [pageNumber, setPageNumber] = useState(1);
   const [search, setSearch] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   // function for handle pagination
   const handlePageChange = (selectedPage) => {
@@ -46,6 +48,7 @@ const User = () => {
   // function for get user list api calling
   useEffect(() => {
     async function getUserList(pageNumber) {
+      setIsLoading(true);
       const details = await SwiftVanApi.getUserList(
         userToken,
         pageNumber,
@@ -54,6 +57,7 @@ const User = () => {
       if (details && details.code === STATUS_CODES.SUCCESS) {
         setUserList(details && details.data && details.data.customerList);
         setTotalRecords(details && details.data && details.data.customerCount);
+        setIsLoading(false);
       } else if (
         details &&
         details.data &&
@@ -62,66 +66,70 @@ const User = () => {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         navigate("/");
+        setIsLoading(false);
       }
     }
     getUserList(pageNumber);
   }, [pageNumber, search]);
 
   return (
-    <div className="adminPageWrapper">
-      <div className="adminPageInner">
-        <div className="adminPageInner_sidebar">
-          <Sidebar />
-        </div>
-        <div className="adminPageInner_rightside">
-          <div className="headersection">
-            <Header />
+    <>
+      {isLoading ? <Loader /> : ""}
+      <div className="adminPageWrapper">
+        <div className="adminPageInner">
+          <div className="adminPageInner_sidebar">
+            <Sidebar />
           </div>
+          <div className="adminPageInner_rightside">
+            <div className="headersection">
+              <Header />
+            </div>
 
-          <div className="adminPageInner_heading">
-            <div className="UserDetailsMainSection">
-              {/*---search-section---*/}
-              <div className="topSearchSection">
-                <div className="topSearchSectionInner">
-                  <h1>{t("USER")}</h1>
-                  <div className="topSearchMain">
-                    <img src={InputSearch} />
-                    <Form.Control
-                      type="search"
-                      placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                      value={search}
-                      onChange={(e) => hadleSearch(e)}
-                    />
+            <div className="adminPageInner_heading">
+              <div className="UserDetailsMainSection">
+                {/*---search-section---*/}
+                <div className="topSearchSection">
+                  <div className="topSearchSectionInner">
+                    <h1>{t("USER")}</h1>
+                    <div className="topSearchMain">
+                      <img src={InputSearch} />
+                      <Form.Control
+                        type="search"
+                        placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
+                        value={search}
+                        onChange={(e) => hadleSearch(e)}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* table */}
-              <div className="tableMainSection">
-                <div className="tableMainInner">
-                  <div className="tableBootomScroll">
-                    <div className="UserTableInner">
-                      <Table striped responsive="lg">
-                        <thead>
-                          <tr className="align-middle">
-                            <th className="tableThBg tablethleft text-center">
-                              {t("IMG")}
-                            </th>
-                            <th className="tableThBg">{t("NAME")}</th>
-                            <th className="tableThBg">{t("EMAIL")}</th>
-                            <th className="tableThBg">{t("CONTACT_NUMBER")}</th>
-                            <th className="tableThBg">{t("JOBS")}</th>
-                            <th className="tableThBg text-center">
-                              {t("VIEW")}
-                            </th>
-                            <th className="tableThBg tablethRight text-center">
-                              {t("ACTION")}
-                            </th>
-                          </tr>
-                        </thead>
+                {/* table */}
+                <div className="tableMainSection">
+                  <div className="tableMainInner">
+                    <div className="tableBootomScroll">
+                      <div className="UserTableInner">
+                        <Table striped responsive="lg">
+                          <thead>
+                            <tr className="align-middle">
+                              <th className="tableThBg tablethleft text-center">
+                                {t("IMG")}
+                              </th>
+                              <th className="tableThBg">{t("NAME")}</th>
+                              <th className="tableThBg">{t("EMAIL")}</th>
+                              <th className="tableThBg">
+                                {t("CONTACT_NUMBER")}
+                              </th>
+                              <th className="tableThBg">{t("JOBS")}</th>
+                              <th className="tableThBg text-center">
+                                {t("VIEW")}
+                              </th>
+                              <th className="tableThBg tablethRight text-center">
+                                {t("ACTION")}
+                              </th>
+                            </tr>
+                          </thead>
                           <tbody>
-                            {userList &&
-                              userList.length > 0 &&
+                            {userList && userList.length > 0 ? (
                               userList.map((item, index) => {
                                 return (
                                   <tr key={index} className="align-middle">
@@ -186,55 +194,65 @@ const User = () => {
                                             </div>
                                           </Dropdown.Toggle>
 
-                                          <Dropdown.Menu>
-                                            <Dropdown.Item href="#/action-1">
+                                          {/* <Dropdown.Menu>
+                                            <Dropdown.Item >
                                               {t("EDIT_DROPDOWN")}
                                             </Dropdown.Item>
-                                            <Dropdown.Item href="#/action-2">
+                                            <Dropdown.Item >
                                               {t("DELETE_DROPDOWN")}
                                             </Dropdown.Item>
-                                          </Dropdown.Menu>
+                                          </Dropdown.Menu> */}
                                         </Dropdown>
                                       </div>
                                     </td>
                                   </tr>
                                 );
-                              })}
+                              })
+                            ) : (
+                              <tr>
+                                <td colSpan="7" className="centeredCell">
+                                  <div className="dataRecord">
+                                    {t("NO_REC_FOUND")}
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
                           </tbody>
-                      </Table>
+                        </Table>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* pagination */}
-                  <div className="tablePaginationDash">
-                    {totalRecords > itemsPerPage && (
-                      <ReactPaginate
-                        previousLabel="Previous"
-                        nextLabel="Next"
-                        pageClassName="page-item"
-                        pageLinkClassName="page-link"
-                        previousLinkClassName="page-link"
-                        nextLinkClassName="page-link"
-                        breakLabel="..."
-                        breakLinkClassName="page-link"
-                        containerClassName="pagination"
-                        activeClassName="active"
-                        pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                        marginPagesDisplayed={2}
-                        pageRangeDisplayed={5}
-                        onPageChange={handlePageChange}
-                      />
-                    )}
+                    {/* pagination */}
+                    <div className="tablePaginationDash">
+                      {totalRecords > itemsPerPage && (
+                        <ReactPaginate
+                          previousLabel="Previous"
+                          nextLabel="Next"
+                          pageClassName="page-item"
+                          pageLinkClassName="page-link"
+                          previousLinkClassName="page-link"
+                          nextLinkClassName="page-link"
+                          breakLabel="..."
+                          breakLinkClassName="page-link"
+                          containerClassName="pagination"
+                          activeClassName="active"
+                          pageCount={Math.ceil(totalRecords / itemsPerPage)}
+                          marginPagesDisplayed={2}
+                          pageRangeDisplayed={5}
+                          onPageChange={handlePageChange}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <UserShowMessage target={target} show={show} />
+        <Footer />
       </div>
-      <UserShowMessage target={target} show={show} />
-      <Footer />
-    </div>
+    </>
   );
 };
 
