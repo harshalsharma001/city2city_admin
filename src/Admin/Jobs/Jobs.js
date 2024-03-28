@@ -270,13 +270,13 @@ const Jobs = () => {
                           <tr className="align-middle">
                             <th
                               className="tableThBg tablethleft dashboardTdSource leftsidepadding"
-                              style={{ minWidth: "150px" }}
+                              style={{ minWidth: "300px" }}
                             >
                               {t("SOURCE_LOCATION")}
                             </th>
                             <th
                               className="tableThBg dashboardTdSource"
-                              style={{ minWidth: "160px" }}
+                              style={{ minWidth: "300px" }}
                             >
                               {t("DESTINATION_LOCATION")}
                             </th>
@@ -300,25 +300,25 @@ const Jobs = () => {
                             </th>
                             <th
                               className="tableThBg"
-                              style={{ minWidth: "70px" }}
+                              style={{ minWidth: "100px" }}
                             >
                               {t("PAYMENT_STATUS")}
                             </th>
                             <th
                               className="tableThBg text-center"
-                              style={{ minWidth: "100px" }}
+                              style={{ minWidth: "80px" }}
                             >
                               {t("STOPS")}
                             </th>
                             <th
                               className="tableThBg"
-                              style={{ minWidth: "100px" }}
+                              style={{ minWidth: "120px" }}
                             >
                               {t("JOB_TRACK")}
                             </th>
                             <th
                               className="tableThBg"
-                              style={{ minWidth: "200px" }}
+                              style={{ minWidth: "180px" }}
                             >
                               {t("CATEGORYTABLE")}
                             </th>
@@ -366,17 +366,36 @@ const Jobs = () => {
                                     style={{ color: item.Color }}
                                     className="textUpperLatter"
                                   >
-                                    {/* {item.payment_status == "pending" && (
-                                      <div className="PendingClass">
-                                        {t("PENDING")}
-                                      </div>
+                                    {item.job_status ? (
+                                      <>
+                                        {item.job_status == "pending" && (
+                                          <div className="PendingClass">
+                                            {t("PENDING")}
+                                          </div>
+                                        )}
+                                        {item.job_status == "inprogress" && (
+                                          <div>{t("INPROGRESS")}</div>
+                                        )}
+                                        {item.job_status == "complete" && (
+                                          <div className="activeClass">
+                                            {t("COMPLETE")}
+                                          </div>
+                                        )}
+                                        {item.job_status == "cancel_driver" && (
+                                          <div className="InactiveClass">
+                                            {t("CANCEL_DRIVER")}
+                                          </div>
+                                        )}
+                                        {item.job_status ==
+                                          "cancel_customer" && (
+                                          <div className="InactiveClass">
+                                            {t("CANCEL_CUSTOMER")}
+                                          </div>
+                                        )}
+                                      </>
+                                    ) : (
+                                      "NA"
                                     )}
-                                    {item.payment_status == "success" && (
-                                      <div className="activeClass">
-                                        {t("SUCCESS")}
-                                      </div>
-                                    )} */}
-                                    {item.payment_status}
                                   </td>
                                   <td className="tableTdStops text-center">
                                     {item.stops}
@@ -388,24 +407,35 @@ const Jobs = () => {
                                     }}
                                     className={`${Styles.tableStatus} textUpperLatter`}
                                   >
-                                    {/* {item.track_status == "On the Way" && (
-                                      <div className="PendingClass">
-                                        {t("ON_THE_WAY")}
-                                      </div>
+                                    {item.track_status ? (
+                                      <>
+                                        {item.track_status == "on-the-way" && (
+                                          <div className="PendingClass">
+                                            {t("ON_THE_WAY")}
+                                          </div>
+                                        )}
+                                        {item.track_status == "pickup" && (
+                                          <div>{t("PICKUP")}</div>
+                                        )}
+                                        {item.track_status == "delivered" && (
+                                          <div className="activeClass">
+                                            {t("DELIVERED")}
+                                          </div>
+                                        )}
+                                        {item.track_status == "start" && (
+                                          <div className="PendingClass">
+                                            {t("START")}
+                                          </div>
+                                        )}
+                                        {item.track_status == "reached" && (
+                                          <div className="activeClass">
+                                            {t("REACHED")}
+                                          </div>
+                                        )}
+                                      </>
+                                    ) : (
+                                      "NA"
                                     )}
-                                    {item.track_status == "pickup" && (
-                                      <div>
-                                        {t("PICKUP")}
-                                      </div>
-                                    )}
-                                    {item.track_status == "delivered" && (
-                                      <div className="activeClass">
-                                        {t("DELIVERED")}
-                                      </div>
-                                    )} */}
-                                    {item.track_status
-                                      ? item.track_status
-                                      : "NA"}
                                   </td>
                                   <td className={Styles.tableCategory}>
                                     {item.name}
