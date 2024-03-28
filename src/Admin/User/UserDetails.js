@@ -23,6 +23,8 @@ import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
 import Loader from "../../Validation/LoadingSpinner";
+import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
+import { formatNumber } from "../../Utils/FormateNumber";
 
 //-----function for user details-------
 const UserDetails = () => {
@@ -474,10 +476,10 @@ const UserDetails = () => {
                                     key={index}
                                   >
                                     <td className="dashboardTdSource leftsidepadding ">
-                                      {item.source_location}
+                                      {capitalizeFirstLetter(item && item.source_location)}
                                     </td>
                                     <td className="dashboardTdSource ">
-                                      {item.destination_location}
+                                      {capitalizeFirstLetter(item && item.destination_location)}
                                     </td>
 
                                     <td
@@ -513,18 +515,12 @@ const UserDetails = () => {
                                               {t("COMPLETE")}
                                             </div>
                                           )}
-                                          {item.job_status ==
-                                            "cancel_driver" && (
-                                            <div className="InactiveClass">
-                                              {t("CANCEL_DRIVER")}
-                                            </div>
-                                          )}
-                                          {item.job_status ==
-                                            "cancel_customer" && (
-                                            <div className="InactiveClass">
-                                              {t("CANCEL_CUSTOMER")}
-                                            </div>
-                                          )}
+                                           {item.job_status ==
+                                          "cancel_by_admin" && (
+                                          <div className="InactiveClass">
+                                            {t("CANCEL_ADMIN")}
+                                          </div>
+                                        )}
                                         </>
                                       ) : (
                                         "NA"
@@ -573,7 +569,7 @@ const UserDetails = () => {
                                       {item.amount ? (
                                         <span>
                                           <PiCurrencyGbpBold />
-                                          {parseFloat(item.amount).toFixed(2)}
+                                          {formatNumber(item.amount)}
                                         </span>
                                       ) : (
                                         "NA"
