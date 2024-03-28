@@ -1128,6 +1128,11 @@ export const jobStatus = [
     text: "Cancel Customer",
     value: "cancel_customer",
   },
+  {
+    id: "6",
+    text: "Cancel By Admin",
+    value: "cancel_by_admin",
+  },
 ];
 
 export const jobTrackingStatus = [
