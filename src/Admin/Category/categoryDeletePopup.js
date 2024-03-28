@@ -39,6 +39,7 @@ function CategoryDeletePopup({
       const ResponseCode =
         STATUS_MSG[response && response.data && response.data.code];
       if (response && response.code === STATUS_CODES.SUCCESS) {
+        setLoader(false);
         Toster(t("CATEGORY_DELET"), "success");
         setCategoryModal(false);
         if (level === 2) {
@@ -69,7 +70,6 @@ function CategoryDeletePopup({
             categoryItems.filter((item) => item.id !== deleteCategoryId)
           );
         }
-        setLoader(false);
       } else if (
         response &&
         response.data &&

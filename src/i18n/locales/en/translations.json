@@ -367,7 +367,7 @@
   "COLOUR_NAME_MUST_2_CH": "Please enter color name must be at least 2 character.",
   "COLOUR_NAME_MUST_100_CH": "Please enter color name must be less than 100 characters.",
   "COLOUR": "Color",
-  "COLOR_CODE_NAME": "Color code",
+  "COLOR_CODE_NAME": "Color Code",
   "ENTER_COLOUR_NAME": "Please enter color name.",
   "ENTER_COLOUR_CODE": "Please enter color code.",
   "COLOUR_CODE_MUST_2_CH": "Please enter color code must be at least 2 character.",
@@ -409,5 +409,6 @@
   "COMPLETE": "Complete",
   "CANCEL_DRIVER": "Cancel Driver",
   "CANCEL_CUSTOMER": "Cancel Customer",
-  "NO_REC_FOUND": "No Records Found"
+  "NO_REC_FOUND": "No Records Found",
+  "CANCEL_ADMIN": "Cancel By Admin"
 }
