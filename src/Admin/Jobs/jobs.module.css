@@ -299,11 +299,6 @@
   z-index: 99999;
 }
 
-.locationMainDiv {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
 .sourseLocation {
   border: 1px solid #e4e4e4;
   border-radius: 4px;

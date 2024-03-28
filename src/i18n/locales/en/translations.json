@@ -403,5 +403,11 @@
   "AVAILABLITY": "Availability",
   "LIFT": "Lift",
   "ARE_YOU_SURE_B2BENQUIRY": "Are you sure you want to remove this B2B Enquiry?",
-  "DELETE_B2BENQUIRY_SUCCESSFULLY": "Delete B2B Enquiry succesfully."
+  "DELETE_B2BENQUIRY_SUCCESSFULLY": "Delete B2B Enquiry succesfully.",
+  "START": "Start",
+  "INPROGRESS": "Inprogress",
+  "COMPLETE": "Complete",
+  "CANCEL_DRIVER": "Cancel Driver",
+  "CANCEL_CUSTOMER": "Cancel Customer",
+  "NO_REC_FOUND": "No Records Found"
 }

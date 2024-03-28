@@ -6,7 +6,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import Styles from "../Jobs/jobs.module.css";
 import { Col, Row } from "react-bootstrap";
 import Table from "react-bootstrap/Table";
-import { ProgressBar } from "react-bootstrap";
 import LocationCom from "./LocationCom";
 import PickupOrderImg1 from "../../Assests/Images/progress_1Icon.png";
 import PickupOrderImg2 from "../../Assests/Images/progress_2Icon.png";
@@ -22,6 +21,7 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { PiCurrencyGbpBold } from "react-icons/pi";
 import { Rating } from "@mui/material";
 import moment from "moment";
+import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -29,10 +29,8 @@ const JobDetails = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { id } = useParams();
-  const now = 100;
   const { userToken } = useSelector((state) => state.user);
   const [jobData, setJobData] = useState("");
-  console.log("jobData", jobData);
 
   // function for get job details api calling
   async function jobDetails() {
@@ -424,84 +422,75 @@ const JobDetails = () => {
                           </Col>
                         </Row>
 
-                        <div className={Styles.locationMainDiv}>
-                          <div className={Styles.locationProgressBar}>
-                            <ProgressBar
-                              now={now}
-                              label={`${now}%`}
-                              visuallyHidden
-                            />
-                          </div>
-                          <div className={Styles.allLocationMainDiv}>
-                            <div className={Styles.sourseLocation}>
-                              <p>{t("SOURCE_LOCATION")}</p>
-                              <h1>{jobData.source_location}</h1>
-                              <div className={Styles.floorDetails}>
-                                <span>
-                                  {jobData.source_property && (
-                                    <>
-                                      {t("PROPERTY")}&nbsp;:&nbsp;
-                                      <p>{jobData.source_property}</p>
-                                    </>
+                        <div className={Styles.allLocationMainDiv}>
+                          <div className={Styles.sourseLocation}>
+                            <p>{t("SOURCE_LOCATION")}</p>
+                            <h1>{jobData.source_location}</h1>
+                            <div className={Styles.floorDetails}>
+                              <span>
+                                {jobData.source_property && (
+                                  <>
+                                    {t("PROPERTY")}&nbsp;:&nbsp;
+                                    <p>{jobData.source_property}</p>
+                                  </>
+                                )}
+                                {jobData.source_floor_name && (
+                                  <>
+                                    {t("FLOOR")}&nbsp;:&nbsp;
+                                    <p>{jobData.source_floor_name}</p>
+                                  </>
+                                )}
+                                {t("LIFT")}
+                                {t("AVAILABLE")}&nbsp;:&nbsp;
+                                <p className={Styles.liftAvailableLine}>
+                                  {jobData.is_source_lift == 0 ? (
+                                    <span className="InactiveClass">
+                                      {t("NO")}
+                                    </span>
+                                  ) : (
+                                    <span className="activeClass">
+                                      {t("YES")}
+                                    </span>
                                   )}
-                                  {jobData.source_floor_name && (
-                                    <>
-                                      {t("FLOOR")}&nbsp;:&nbsp;
-                                      <p>{jobData.source_floor_name}</p>
-                                    </>
-                                  )}
-                                  {t("LIFT")}
-                                  {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>
-                                    {jobData.is_source_lift == 0 ? (
-                                      <span className="InactiveClass">
-                                        {t("NO")}
-                                      </span>
-                                    ) : (
-                                      <span className="activeClass">
-                                        {t("YES")}
-                                      </span>
-                                    )}
-                                  </p>
-                                </span>
-                              </div>
+                                </p>
+                              </span>
                             </div>
-                            <div className={Styles.sourseLocation}>
-                              <p>{t("DESTINATION_LOCATION")}</p>
-                              <h1>{jobData.destination_location}</h1>
-                              <div className={Styles.floorDetails}>
-                                <span>
-                                  {jobData.destination_property && (
-                                    <>
-                                      {t("PROPERTY")}&nbsp;:&nbsp;
-                                      <p>{jobData.destination_property}</p>
-                                    </>
-                                  )}
-                                  {jobData.destination_floor_name && (
-                                    <>
-                                      {t("FLOOR")}&nbsp;:&nbsp;
-                                      <p>{jobData.destination_floor_name}</p>
-                                    </>
-                                  )}
-                                  {t("LIFT")}
-                                  {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>
-                                    {" "}
-                                    {jobData.is_destination_lift == 0 ? (
-                                      <span className="InactiveClass">
-                                        {t("NO")}
-                                      </span>
-                                    ) : (
-                                      <span className="activeClass">
-                                        {t("YES")}
-                                      </span>
-                                    )}
-                                  </p>
-                                </span>
-                              </div>
-                            </div>
-                            <div className={Styles.destinationlocation}></div>
                           </div>
+                          <div className={Styles.sourseLocation}>
+                            <p>{t("DESTINATION_LOCATION")}</p>
+                            <h1>{jobData.destination_location}</h1>
+                            <div className={Styles.floorDetails}>
+                              <span>
+                                {jobData.destination_property && (
+                                  <>
+                                    {t("PROPERTY")}&nbsp;:&nbsp;
+                                    <p>{jobData.destination_property}</p>
+                                  </>
+                                )}
+                                {jobData.destination_floor_name && (
+                                  <>
+                                    {t("FLOOR")}&nbsp;:&nbsp;
+                                    <p>{jobData.destination_floor_name}</p>
+                                  </>
+                                )}
+                                {t("LIFT")}
+                                {t("AVAILABLE")}&nbsp;:&nbsp;
+                                <p className={Styles.liftAvailableLine}>
+                                  {" "}
+                                  {jobData.is_destination_lift == 0 ? (
+                                    <span className="InactiveClass">
+                                      {t("NO")}
+                                    </span>
+                                  ) : (
+                                    <span className="activeClass">
+                                      {t("YES")}
+                                    </span>
+                                  )}
+                                </p>
+                              </span>
+                            </div>
+                          </div>
+                          <div className={Styles.destinationlocation}></div>
                         </div>
                       </div>
                       {jobData && jobData.stops && jobData.stops.length > 0 && (
@@ -517,7 +506,9 @@ const JobDetails = () => {
                                     <span className={Styles.stopsBootomLine} />
                                   )}
                                   <div className={Styles.stopsBootomInner}>
-                                    <p>{item.location}</p>
+                                    <p>
+                                      {capitalizeFirstLetter(item.location)}
+                                    </p>
                                   </div>
                                 </div>
                               );

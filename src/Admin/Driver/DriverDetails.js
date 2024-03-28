@@ -30,6 +30,7 @@ import { LIST_FOR, PAGE } from "../../Utils/Constant";
 import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
+import DriverStatusModal from "./DriverStatusModal";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -51,6 +52,10 @@ const DriverDetails = () => {
   const [filterByCategory, setFilterByCategory] = useState("");
   const [categegory, setCategegory] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
+  const [showAlertModal, setShowAlertModal] = useState(false);
+  const [documentId, setDocumentId] = useState("");
+  const [documentStatus, setDocumentStatus] = useState("");
+  const [title, setTitle] = useState("");
 
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -128,42 +133,6 @@ const DriverDetails = () => {
   useEffect(() => {
     getDriverDetails();
   }, []);
-
-  // function for change driver status api calling
-  async function changeDriverStatus(status, id) {
-    let requestData = new FormData();
-    requestData.append("doc_id", id);
-    requestData.append("status", status);
-    const details = await SwiftVanApi.driverDocumentStatus(
-      requestData,
-      userToken
-    );
-    const msg = details && details.data && details.data.message;
-    const ResponseCode =
-      STATUS_MSG[details && details.data && details.data.code];
-    if (details && details.code === STATUS_CODES.SUCCESS) {
-      Toster(t("DRIVER_STATUS"), "success");
-      getDriverDetails();
-    } else if (
-      details &&
-      details.data &&
-      details.data.code === STATUS_CODES.INVALID_TOKEN
-    ) {
-      dispatch(userLogoutClear());
-      Toster(t("SESSION_EXPIRED"), "error");
-      navigate("/");
-    } else {
-      if (
-        details &&
-        details.data &&
-        details.data.code === STATUS_CODES.SERVER_VALIDATION
-      ) {
-        Toster(msg, "error");
-      } else {
-        Toster(t(ResponseCode), "error");
-      }
-    }
-  }
 
   // function for get category list
   useEffect(() => {
@@ -707,7 +676,9 @@ const DriverDetails = () => {
                                                         {item.amount ? (
                                                           <span>
                                                             <PiCurrencyGbpBold />
-                                                            {parseFloat(item.amount).toFixed(2)}
+                                                            {parseFloat(
+                                                              item.amount
+                                                            ).toFixed(2)}
                                                           </span>
                                                         ) : (
                                                           "NA"
@@ -961,9 +932,17 @@ const DriverDetails = () => {
                                                             <button
                                                               className="rejectBtn"
                                                               onClick={() => {
-                                                                changeDriverStatus(
-                                                                  "rejected",
+                                                                setShowAlertModal(
+                                                                  true
+                                                                );
+                                                                setDocumentId(
                                                                   document.id
+                                                                );
+                                                                setDocumentStatus(
+                                                                  "rejected"
+                                                                );
+                                                                setTitle(
+                                                                  "reject"
                                                                 );
                                                               }}
                                                             >
@@ -989,9 +968,17 @@ const DriverDetails = () => {
                                                           <Col>
                                                             <button
                                                               onClick={() => {
-                                                                changeDriverStatus(
-                                                                  "approved",
+                                                                setShowAlertModal(
+                                                                  true
+                                                                );
+                                                                setDocumentId(
                                                                   document.id
+                                                                );
+                                                                setDocumentStatus(
+                                                                  "approved"
+                                                                );
+                                                                setTitle(
+                                                                  "approve"
                                                                 );
                                                               }}
                                                               className="approveBtn"
@@ -1052,6 +1039,15 @@ const DriverDetails = () => {
                                             }
                                           )}
                                       </Row>
+
+                                      <DriverStatusModal
+                                        setShowAlertModal={setShowAlertModal}
+                                        showAlertModal={showAlertModal}
+                                        getDriverDetails={getDriverDetails}
+                                        documentId={documentId}
+                                        documentStatus={documentStatus}
+                                        title={title}
+                                      />
                                     </div>
                                   </Container>
                                 </Tab>
