@@ -19,6 +19,7 @@ import { MdCancel } from "react-icons/md";
 import CategoryDeletePopup from "./categoryDeletePopup";
 import "../../Assests/style/common.css";
 import { FaEdit } from "react-icons/fa";
+import Loader from "../../Validation/LoadingSpinner";
 
 //---------function for category list--------
 const Category = () => {
@@ -47,6 +48,7 @@ const Category = () => {
   );
   const [itemList, setItemList] = useState("");
   const [isUpdate, setIsUpdate] = useState(false);
+  const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     setEventKeyValue(category && category.length > 0 ? category[0].id : null);
@@ -65,6 +67,7 @@ const Category = () => {
 
   // function for get category list api calling
   async function getCategoryList(category = 1, id = "", level = "") {
+    setLoader(true);
     const details = await SwiftVanApi.getCategoryList(userToken, id, level);
     if (details && details.code === STATUS_CODES.SUCCESS) {
       if (category == 1) {
@@ -81,6 +84,7 @@ const Category = () => {
       } else {
         setCategoryItems(details && details.data);
       }
+      setLoader(false);
     } else if (
       details &&
       details.data &&
@@ -89,6 +93,7 @@ const Category = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
+      setLoader(false);
     }
   }
 
@@ -99,6 +104,7 @@ const Category = () => {
 
   return (
     <>
+      {loader && <Loader />}
       <div className="adminPageWrapper">
         <div className="adminPageInner">
           <div className="adminPageInner_sidebar">
