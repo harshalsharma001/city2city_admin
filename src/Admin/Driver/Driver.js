@@ -21,6 +21,7 @@ import { PAGE } from "../../Utils/Constant";
 import { SlOptions } from "react-icons/sl";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import "../../Assests/style/common.css";
+import Loader from "../../Validation/LoadingSpinner";
 
 //---function for driver list------
 const Driver = () => {
@@ -35,6 +36,7 @@ const Driver = () => {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [rating, setRating] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   // function for change document status
   const statusChange = (e) => {
@@ -54,6 +56,7 @@ const Driver = () => {
 
   // function for get driver list api calling
   async function getDriverList(reset = false) {
+    setIsLoading(true);
     const details = await SwiftVanApi.getDriverList(
       userToken,
       pageNumber,
@@ -64,6 +67,7 @@ const Driver = () => {
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
       setTotalRecords(details && details.data && details.data.driverCount);
+      setIsLoading(false);
     } else if (
       details &&
       details.data &&
@@ -72,6 +76,7 @@ const Driver = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
+      setIsLoading(false);
     }
   }
 
@@ -117,300 +122,311 @@ const Driver = () => {
   }
 
   return (
-    <div className="adminPageWrapper">
-      <div className="adminPageInner">
-        <div className="adminPageInner_sidebar">
-          <Sidebar />
-        </div>
-        <div className="adminPageInner_rightside">
-          <div className="headersection">
-            <Header />
+    <>
+      {isLoading ? <Loader /> : ""}
+      <div className="adminPageWrapper">
+        <div className="adminPageInner">
+          <div className="adminPageInner_sidebar">
+            <Sidebar />
           </div>
+          <div className="adminPageInner_rightside">
+            <div className="headersection">
+              <Header />
+            </div>
 
-          <div className="adminPageInner_heading">
-            <div className="driverMainSection">
-              {/*---search-section---*/}
-              <div className="topSearchSection">
-                <div className="topSearchSectionInner">
-                  <h1>{t("DRIVER")}</h1>
-                  <div className="topSearchMain">
-                    <img src={InputSearch} alt="" />
-                    <Form.Control
-                      type="search"
-                      placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                      value={search}
-                      onChange={(e) => hadleSearch(e)}
-                    />
+            <div className="adminPageInner_heading">
+              <div className="driverMainSection">
+                {/*---search-section---*/}
+                <div className="topSearchSection">
+                  <div className="topSearchSectionInner">
+                    <h1>{t("DRIVER")}</h1>
+                    <div className="topSearchMain">
+                      <img src={InputSearch} alt="" />
+                      <Form.Control
+                        type="search"
+                        placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
+                        value={search}
+                        onChange={(e) => hadleSearch(e)}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* ---userDetail---dropdown-dateall */}
-              <div className="UserDetailDropMenu">
-                <Row xs={1} sm={2} md={2} lg={2} xl={4}>
-                  <Col className="mb-3">
-                    <Form.Label>{t("RATING")}</Form.Label>
-                    <Form.Select
-                      aria-label="Default select example"
-                      className="inputDrop"
-                      value={rating}
-                      onChange={(e) => setRating(e.target.value)}
-                    >
-                      <option key={0} hidden>
-                        {t("SELECT_RATING")}
-                      </option>
-                      {ratingStatus.map((item, index) => {
-                        return (
-                          <option key={index + 1} value={item.value}>
-                            {item.text}
-                          </option>
-                        );
-                      })}
-                    </Form.Select>
-                  </Col>
-
-                  <Col className="mb-3">
-                    <Form.Label>{t("DOCUMENT_VERIFICATION")}</Form.Label>
-                    <Form.Select
-                      aria-label="Default select example"
-                      className="inputDrop"
-                      value={status}
-                      onChange={(value) => statusChange(value)}
-                    >
-                      <option key={0} hidden>
-                        {t("SELECT")}
-                      </option>
-                      {driverStatus.map((item, index) => {
-                        return (
-                          <option key={index + 1} value={item.value}>
-                            {item.text}
-                          </option>
-                        );
-                      })}
-                    </Form.Select>
-                  </Col>
-
-                  <Col className={Styles.colRemoveResponsive}></Col>
-
-                  <Col className="mb-3">
-                    <div className="userDetailsBtn">
-                      <button
-                        className="filterBtn"
-                        onClick={() => getDriverList()}
+                {/* ---userDetail---dropdown-dateall */}
+                <div className="UserDetailDropMenu">
+                  <Row xs={1} sm={2} md={2} lg={2} xl={4}>
+                    <Col className="mb-3">
+                      <Form.Label>{t("RATING")}</Form.Label>
+                      <Form.Select
+                        aria-label="Default select example"
+                        className="inputDrop"
+                        value={rating}
+                        onChange={(e) => setRating(e.target.value)}
                       >
-                        {t("APPLY_FILTER")}
-                      </button>
-                      <button
-                        className="resetBtn"
-                        onClick={() => {
-                          resetDriverList();
-                        }}
+                        <option key={0} hidden>
+                          {t("SELECT_RATING")}
+                        </option>
+                        {ratingStatus.map((item, index) => {
+                          return (
+                            <option key={index + 1} value={item.value}>
+                              {item.text}
+                            </option>
+                          );
+                        })}
+                      </Form.Select>
+                    </Col>
+
+                    <Col className="mb-3">
+                      <Form.Label>{t("DOCUMENT_VERIFICATION")}</Form.Label>
+                      <Form.Select
+                        aria-label="Default select example"
+                        className="inputDrop"
+                        value={status}
+                        onChange={(value) => statusChange(value)}
                       >
-                        {t("RESET")}
-                      </button>
-                    </div>
-                  </Col>
-                </Row>
-              </div>
+                        <option key={0} hidden>
+                          {t("SELECT")}
+                        </option>
+                        {driverStatus.map((item, index) => {
+                          return (
+                            <option key={index + 1} value={item.value}>
+                              {item.text}
+                            </option>
+                          );
+                        })}
+                      </Form.Select>
+                    </Col>
 
-              {/* table */}
-              <div className="tableMainSection">
-                <div className="tableMainInner">
-                  <div className="tableBootomScroll">
-                    <div className="DriverTableInner">
-                      <Table striped responsive="lg">
-                        <thead>
-                          <tr className="align-middle">
-                            <th className="tableThBg tablethleft text-center">
-                              {t("IMG")}
-                            </th>
-                            <th
-                              className="tableThBg"
-                              style={{ minWidth: "180px" }}
-                            >
-                              {t("NAME")}
-                            </th>
-                            <th
-                              className="tableThBg"
-                              style={{ minWidth: "220px" }}
-                            >
-                              {t("EMAIL")}
-                            </th>
-                            <th
-                              className="tableThBg"
-                              style={{ minWidth: "180px" }}
-                            >
-                              {t("CONTACT_NUMBER")}
-                            </th>
-                            <th
-                              className="tableThBg"
-                              style={{ minWidth: "80px" }}
-                            >
-                              {t("JOBS")}
-                            </th>
-                            <th
-                              className="tableThBg"
-                              style={{ minWidth: "80px" }}
-                            >
-                              {t("RATING")}
-                            </th>
-                            <th
-                              className="tableThBg"
-                              style={{ minWidth: "80px" }}
-                            >
-                              {t("STATUS_ITEM")}
-                            </th>
-                            <th
-                              className="tableThBg"
-                              style={{ minWidth: "180px" }}
-                            >
-                              {t("DOCUMENT_VERIFICATION")}
-                            </th>
-                            <th className="tableThBg tablethRight text-center">
-                              {t("ACTION")}
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {driverList &&
-                            driverList.length > 0 &&
-                            driverList.map((item, index) => {
-                              return (
-                                <tr key={index} className="align-middle">
-                                  <td className="tableTdText text-center tableImgMain ">
-                                    <span>
-                                      <img src={item.profile_image} alt="" />
-                                    </span>
-                                  </td>
-                                  <td className="tableTdText textUpperLatter">
-                                    {item.first_name} {item.last_name}
-                                  </td>
-                                  <td className="tableTdText">
-                                    {item.email ? item.email : "NA"}
-                                  </td>
-                                  <td className="tableTdText">
-                                    {item.phone_number ? (
-                                      <>
-                                        {item.dial_code &&
-                                        !item.dial_code.includes("+")
-                                          ? `+${item.dial_code}`
-                                          : `${item.dial_code}`}{" "}
-                                        {item.phone_number}
-                                      </>
-                                    ) : (
-                                      "NA"
-                                    )}
-                                  </td>
-                                  <td className="tableTdText">
-                                    {item.jobs_count}
-                                  </td>
-                                  <td className="tableTdText">
-                                    {item.rating.average_rating}
-                                  </td>
-                                  <td className="tableTdText">
-                                    {item.is_active === 1 ? (
-                                      <div className="activeClass">
-                                        {t("ACTIVE")}
-                                      </div>
-                                    ) : (
-                                      <div className="InactiveClass">
-                                        {t("INACTIVE")}
-                                      </div>
-                                    )}
-                                  </td>
-                                  <td className="tableTdText">
-                                    {item.user_doc_status == "pending" && (
-                                      <div className="PendingClass">
-                                        {t("PENDING")}
-                                      </div>
-                                    )}
-                                    {item.user_doc_status == "rejected" && (
-                                      <div className="InactiveClass">
-                                        {t("REJECT")}
-                                      </div>
-                                    )}
-                                    {item.user_doc_status == "approved" && (
-                                      <div className="activeClass">
-                                        {t("APPROVED")}
-                                      </div>
-                                    )}
-                                  </td>
+                    <Col className={Styles.colRemoveResponsive}></Col>
 
-                                  <td className="text-center">
-                                    <div className="TableDropdown">
-                                      <Dropdown>
-                                        <Dropdown.Toggle id="dropdown-basic">
-                                          <div className="optionList">
-                                            <SlOptions />
-                                          </div>
-                                        </Dropdown.Toggle>
+                    <Col className="mb-3">
+                      <div className="userDetailsBtn">
+                        <button
+                          className="filterBtn"
+                          onClick={() => getDriverList()}
+                        >
+                          {t("APPLY_FILTER")}
+                        </button>
+                        <button
+                          className="resetBtn"
+                          onClick={() => {
+                            resetDriverList();
+                          }}
+                        >
+                          {t("RESET")}
+                        </button>
+                      </div>
+                    </Col>
+                  </Row>
+                </div>
 
-                                        <Dropdown.Menu>
-                                          <Dropdown.Item href="#/action-1">
+                {/* table */}
+                <div className="tableMainSection">
+                  <div className="tableMainInner">
+                    <div className="tableBootomScroll">
+                      <div className="DriverTableInner">
+                        <Table striped responsive="lg">
+                          <thead>
+                            <tr className="align-middle">
+                              <th className="tableThBg tablethleft text-center">
+                                {t("IMG")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "180px" }}
+                              >
+                                {t("NAME")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "220px" }}
+                              >
+                                {t("EMAIL")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "180px" }}
+                              >
+                                {t("CONTACT_NUMBER")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "80px" }}
+                              >
+                                {t("JOBS")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "80px" }}
+                              >
+                                {t("RATING")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "80px" }}
+                              >
+                                {t("STATUS_ITEM")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "180px" }}
+                              >
+                                {t("DOCUMENT_VERIFICATION")}
+                              </th>
+                              <th className="tableThBg tablethRight text-center">
+                                {t("ACTION")}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {driverList && driverList.length > 0 ? (
+                              driverList.map((item, index) => {
+                                return (
+                                  <tr key={index} className="align-middle">
+                                    <td className="tableTdText text-center tableImgMain ">
+                                      <span>
+                                        <img src={item.profile_image} alt="" />
+                                      </span>
+                                    </td>
+                                    <td className="tableTdText textUpperLatter">
+                                      {item.first_name} {item.last_name}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item.email ? item.email : "NA"}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item.phone_number ? (
+                                        <>
+                                          {item.dial_code &&
+                                          !item.dial_code.includes("+")
+                                            ? `+${item.dial_code}`
+                                            : `${item.dial_code}`}{" "}
+                                          {item.phone_number}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item.jobs_count}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item.rating.average_rating}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item.is_active === 1 ? (
+                                        <div className="activeClass">
+                                          {t("ACTIVE")}
+                                        </div>
+                                      ) : (
+                                        <div className="InactiveClass">
+                                          {t("INACTIVE")}
+                                        </div>
+                                      )}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item.user_doc_status == "pending" && (
+                                        <div className="PendingClass">
+                                          {t("PENDING")}
+                                        </div>
+                                      )}
+                                      {item.user_doc_status == "rejected" && (
+                                        <div className="InactiveClass">
+                                          {t("REJECT")}
+                                        </div>
+                                      )}
+                                      {item.user_doc_status == "approved" && (
+                                        <div className="activeClass">
+                                          {t("APPROVED")}
+                                        </div>
+                                      )}
+                                    </td>
+
+                                    <td className="text-center">
+                                      <div className="TableDropdown">
+                                        <Dropdown>
+                                          <Dropdown.Toggle id="dropdown-basic">
+                                            <div className="optionList">
+                                              <SlOptions />
+                                            </div>
+                                          </Dropdown.Toggle>
+
+                                          <Dropdown.Menu>
+                                            {/* <Dropdown.Item href="#/action-1">
                                             {t("EDIT_DROPDOWN")}
                                           </Dropdown.Item>
                                           <Dropdown.Item href="#/action-2">
                                             {t("DELETE_DROPDOWN")}
-                                          </Dropdown.Item>
-                                          <Dropdown.Item
-                                            onClick={() => {
-                                              navigate(
-                                                `/driver/driver-details/${item.id}`
-                                              );
-                                            }}
-                                          >
-                                            {t("VIEW_DROPDOWN")}
-                                          </Dropdown.Item>
-                                          <Dropdown.Item
-                                            onClick={() =>
-                                              changeUserStatus(item.id)
-                                            }
-                                          >
-                                            {item.is_active === 1
-                                              ? `${t("INACTIVE")}`
-                                              : `${t("ACTIVE")}`}
-                                          </Dropdown.Item>
-                                        </Dropdown.Menu>
-                                      </Dropdown>
-                                    </div>
-                                  </td>
-                                </tr>
-                              );
-                            })}
-                        </tbody>
-                      </Table>
+                                          </Dropdown.Item> */}
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                navigate(
+                                                  `/driver/driver-details/${item.id}`
+                                                );
+                                              }}
+                                            >
+                                              {t("VIEW_DROPDOWN")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                changeUserStatus(item.id)
+                                              }
+                                            >
+                                              {item.is_active === 1
+                                                ? `${t("INACTIVE")}`
+                                                : `${t("ACTIVE")}`}
+                                            </Dropdown.Item>
+                                          </Dropdown.Menu>
+                                        </Dropdown>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            ) : (
+                              <tr>
+                                <td colSpan="7" className="centeredCell">
+                                  <div className="dataRecord">
+                                    {t("NO_REC_FOUND")}
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
+                          </tbody>
+                        </Table>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* pagination */}
-                  <div className="tablePaginationDash">
-                    {totalRecords > itemsPerPage && (
-                      <ReactPaginate
-                        previousLabel="Previous"
-                        nextLabel="Next"
-                        pageClassName="page-item"
-                        pageLinkClassName="page-link"
-                        previousLinkClassName="page-link"
-                        nextLinkClassName="page-link"
-                        breakLabel="..."
-                        breakLinkClassName="page-link"
-                        containerClassName="pagination"
-                        activeClassName="active"
-                        pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                        marginPagesDisplayed={2}
-                        pageRangeDisplayed={5}
-                        onPageChange={handlePageChange}
-                      />
-                    )}
+                    {/* pagination */}
+                    <div className="tablePaginationDash">
+                      {totalRecords > itemsPerPage && (
+                        <ReactPaginate
+                          previousLabel="Previous"
+                          nextLabel="Next"
+                          pageClassName="page-item"
+                          pageLinkClassName="page-link"
+                          previousLinkClassName="page-link"
+                          nextLinkClassName="page-link"
+                          breakLabel="..."
+                          breakLinkClassName="page-link"
+                          containerClassName="pagination"
+                          activeClassName="active"
+                          pageCount={Math.ceil(totalRecords / itemsPerPage)}
+                          marginPagesDisplayed={2}
+                          pageRangeDisplayed={5}
+                          onPageChange={handlePageChange}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <Footer />
       </div>
-      <Footer />
-    </div>
+    </>
   );
 };
 
