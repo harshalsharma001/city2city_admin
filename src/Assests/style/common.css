@@ -470,7 +470,7 @@
   /* margin-bottom: 50px;
   height: 60vh;
   overflow-y: scroll; */
-  max-height: 60vh;
+  max-height: 65vh;
   overflow-y: auto;
   margin-bottom: 10px;
 }
@@ -627,6 +627,8 @@
   font-weight: 600;
   color: #333333;
   margin-bottom: 10px;
+  text-transform: capitalize;
+  
 }
 .userDetailsProfileInner p {
   font-family: Inter;
@@ -1504,7 +1506,7 @@
 
 .helperSectionInner {
   width: 100%;
-  overflow-y: scroll;
+  overflow-y: auto;
   max-height: 70vh;
 }
 

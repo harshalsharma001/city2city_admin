@@ -17,6 +17,7 @@ import ReactPaginate from "react-paginate";
 import B2BenquiryDeletePopup from "./B2BenquiryDeletePopup";
 import Styles from "./B2Bqnquiry.module.css";
 import Loader from "../../Validation/LoadingSpinner";
+import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -153,7 +154,7 @@ const Benquiry = () => {
                                     </td>
 
                                     <td className="tableTdText">
-                                      {item.description}
+                                      {capitalizeFirstLetter(item && item.description)}
                                     </td>
                                     <td className="text-center rightsidepadding">
                                       <div className="TableDropdown">
