@@ -96,7 +96,7 @@ function CategoryDeletePopup({
 
   return (
     <>
-      {loader && <Loader />}
+      {loader ? <Loader /> : ""}
       <Modal
         show={categoryModal}
         onHide={() => {

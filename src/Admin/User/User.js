@@ -146,8 +146,14 @@ const User = () => {
                                       className="tableTdText textUpperLatter"
                                       style={{ minWidth: "180px" }}
                                     >
-                                      {item && item.first_name}{" "}
-                                      {item && item.last_name}
+                                      {item && item.first_name ? (
+                                        <>
+                                          {item && item.first_name}{" "}
+                                          {item && item.last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
                                     </td>
                                     <td
                                       className="tableTdText"
@@ -174,11 +180,14 @@ const User = () => {
                                     </td>
                                     <td
                                       className="tableTdText"
-                                      style={{ minWidth: "120px" }}
+                                      style={{ minWidth: "80px" }}
                                     >
                                       {item && item.jobs_count}
                                     </td>
-                                    <td className="text-center">
+                                    <td
+                                      className="text-center"
+                                      style={{ minWidth: "120px" }}
+                                    >
                                       <MdRemoveRedEye
                                         className="eyeIcon"
                                         onClick={() => {
@@ -235,13 +244,13 @@ const User = () => {
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"
                           nextLinkClassName="page-link"
-                          breakLabel="..."
                           breakLinkClassName="page-link"
                           containerClassName="pagination"
                           activeClassName="active"
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                          marginPagesDisplayed={2}
-                          pageRangeDisplayed={5}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          pageRangeDisplayed={1}
                           onPageChange={handlePageChange}
                         />
                       )}

@@ -610,7 +610,7 @@ const DriverDetails = () => {
                                                   <th
                                                     className="tableThBg"
                                                     style={{
-                                                      minWidth: "180px",
+                                                      minWidth: "150px",
                                                     }}
                                                   >
                                                     {t("CUSTOMER")}
@@ -634,7 +634,7 @@ const DriverDetails = () => {
                                                   <th
                                                     className="tableThBg text-center"
                                                     style={{
-                                                      minWidth: "100px",
+                                                      minWidth: "80px",
                                                     }}
                                                   >
                                                     {t("STOPS")}
@@ -642,7 +642,7 @@ const DriverDetails = () => {
                                                   <th
                                                     className="tableThBg"
                                                     style={{
-                                                      minWidth: "150px",
+                                                      minWidth: "120px",
                                                     }}
                                                   >
                                                     {t("JOB_TRACK")}
@@ -650,15 +650,7 @@ const DriverDetails = () => {
                                                   <th
                                                     className="tableThBg"
                                                     style={{
-                                                      minWidth: "250px",
-                                                    }}
-                                                  >
-                                                    {t("CATEGORYTABLE")}
-                                                  </th>
-                                                  <th
-                                                    className="tableThBg"
-                                                    style={{
-                                                      minWidth: "150px",
+                                                      minWidth: "100px",
                                                     }}
                                                   >
                                                     {t("AMOUNT")}
@@ -678,23 +670,44 @@ const DriverDetails = () => {
                                                         key={index}
                                                       >
                                                         <td className="dashboardTdSource leftsidepadding">
-                                                          {capitalizeFirstLetter(
-                                                            item &&
-                                                              item.source_location
+                                                          {item &&
+                                                          item.source_location ? (
+                                                            <>
+                                                              {capitalizeFirstLetter(
+                                                                item &&
+                                                                  item.source_location
+                                                              )}
+                                                            </>
+                                                          ) : (
+                                                            "NA"
                                                           )}
                                                         </td>
                                                         <td className="dashboardTdSource">
-                                                          {capitalizeFirstLetter(
-                                                            item &&
-                                                              item.destination_location
+                                                          {item &&
+                                                          item.destination_location ? (
+                                                            <>
+                                                              {capitalizeFirstLetter(
+                                                                item &&
+                                                                  item.destination_location
+                                                              )}
+                                                            </>
+                                                          ) : (
+                                                            "NA"
                                                           )}
                                                         </td>
                                                         <td className="textUpperLatter">
                                                           {item &&
-                                                            item.customer_first_name}
-                                                          &nbsp;
-                                                          {item &&
-                                                            item.customer_last_name}
+                                                          item.customer_first_name ? (
+                                                            <>
+                                                              {item &&
+                                                                item.customer_first_name}
+                                                              &nbsp;
+                                                              {item &&
+                                                                item.customer_last_name}
+                                                            </>
+                                                          ) : (
+                                                            "NA"
+                                                          )}
                                                         </td>
                                                         <td
                                                           className={
@@ -704,15 +717,21 @@ const DriverDetails = () => {
                                                             Color: "#000000",
                                                           }}
                                                         >
-                                                          {moment(
-                                                            item && item.date
-                                                          ).format("DD/MM/YY")}
+                                                          {item && item.date ? (
+                                                            <>
+                                                              {moment(
+                                                                item &&
+                                                                  item.date
+                                                              ).format(
+                                                                "DD/MM/YY"
+                                                              )}
+                                                            </>
+                                                          ) : (
+                                                            "NA"
+                                                          )}
                                                         </td>
                                                         <td
-                                                          style={{
-                                                            color: item.Color,
-                                                          }}
-                                                          className="textUpperLatter"
+                                                          className={`${Styles.tableStatus} textUpperLatter`}
                                                         >
                                                           {item &&
                                                           item.job_status ? (
@@ -762,10 +781,6 @@ const DriverDetails = () => {
                                                           {item && item.stops}
                                                         </td>
                                                         <td
-                                                          style={{
-                                                            color:
-                                                              item.StatusColor,
-                                                          }}
                                                           className={`${Styles.tableStatus} textUpperLatter`}
                                                         >
                                                           {item &&
@@ -821,13 +836,6 @@ const DriverDetails = () => {
                                                         </td>
                                                         <td
                                                           className={
-                                                            Styles.tableCategory
-                                                          }
-                                                        >
-                                                          {item && item.name}
-                                                        </td>
-                                                        <td
-                                                          className={
                                                             Styles.tableAmount
                                                           }
                                                         >
@@ -857,23 +865,19 @@ const DriverDetails = () => {
                                                                 </div>
                                                               </Dropdown.Toggle>
 
-                                                              {/* <Dropdown.Menu>
-                                                                <Dropdown.Item href="#/action-1">
-                                                                  {t(
-                                                                    "EDIT_DROPDOWN"
-                                                                  )}
-                                                                </Dropdown.Item>
-                                                                <Dropdown.Item href="#/action-2">
-                                                                  {t(
-                                                                    "DELETE_DROPDOWN"
-                                                                  )}
-                                                                </Dropdown.Item>
-                                                                <Dropdown.Item href="#/action-3">
+                                                              <Dropdown.Menu>
+                                                                <Dropdown.Item
+                                                                  onClick={() => {
+                                                                    navigate(
+                                                                      `/jobs/job-details/${item.id}`
+                                                                    );
+                                                                  }}
+                                                                >
                                                                   {t(
                                                                     "VIEW_DROPDOWN"
                                                                   )}
                                                                 </Dropdown.Item>
-                                                              </Dropdown.Menu> */}
+                                                              </Dropdown.Menu>
                                                             </Dropdown>
                                                           </div>
                                                         </td>
@@ -910,15 +914,19 @@ const DriverDetails = () => {
                                               pageLinkClassName="page-link"
                                               previousLinkClassName="page-link"
                                               nextLinkClassName="page-link"
-                                              breakLabel="..."
                                               breakLinkClassName="page-link"
                                               containerClassName="pagination"
                                               activeClassName="active"
                                               pageCount={Math.ceil(
                                                 totalRecords / itemsPerPage
                                               )}
-                                              marginPagesDisplayed={2}
-                                              pageRangeDisplayed={5}
+                                              breakLabel={
+                                                <span className="page-link">
+                                                  ...
+                                                </span>
+                                              }
+                                              marginPagesDisplayed={0}
+                                              pageRangeDisplayed={1}
                                               onPageChange={handlePageChange}
                                             />
                                           )}
@@ -1001,11 +1009,22 @@ const DriverDetails = () => {
                                                           }}
                                                         >
                                                           {vehicle &&
-                                                            vehicle.licence_plate_number}
+                                                          vehicle.licence_plate_number
+                                                            ? vehicle.licence_plate_number
+                                                            : "NA"}
                                                         </td>
                                                         <td className="tableTdText textDescription">
                                                           {vehicle &&
-                                                            vehicle.vehicle_description}
+                                                          vehicle.vehicle_description ? (
+                                                            <>
+                                                              {capitalizeFirstLetter(
+                                                                vehicle &&
+                                                                  vehicle.vehicle_description
+                                                              )}
+                                                            </>
+                                                          ) : (
+                                                            "NA"
+                                                          )}
                                                         </td>
                                                         <td
                                                           className="text-center "

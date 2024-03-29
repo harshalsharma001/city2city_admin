@@ -308,7 +308,7 @@ const Jobs = () => {
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "110px" }}
+                                style={{ minWidth: "100px" }}
                               >
                                 {t("DATE")}
                               </th>
@@ -356,29 +356,60 @@ const Jobs = () => {
                                     key={index}
                                   >
                                     <td className="dashboardTdSource leftsidepadding">
-                                      {capitalizeFirstLetter(
-                                        item && item.source_location
+                                      {item && item.source_location ? (
+                                        <>
+                                          {capitalizeFirstLetter(
+                                            item && item.source_location
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
                                       )}
                                     </td>
                                     <td className="dashboardTdSource">
-                                      {capitalizeFirstLetter(
-                                        item && item.destination_location
+                                      {item && item.destination_location ? (
+                                        <>
+                                          {capitalizeFirstLetter(
+                                            item && item.destination_location
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
                                       )}
                                     </td>
                                     <td className="textUpperLatter">
-                                      {item && item.customer_first_name}&nbsp;
-                                      {item && item.customer_last_name}
+                                      {item && item.customer_first_name ? (
+                                        <>
+                                          {item && item.customer_first_name}
+                                          &nbsp;
+                                          {item && item.customer_last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
                                     </td>
                                     <td className="textUpperLatter">
-                                      {item && item.driver_first_name}&nbsp;
-                                      {item && item.driver_last_name}
+                                      {item && item.driver_first_name ? (
+                                        <>
+                                          {item && item.driver_first_name}&nbsp;
+                                          {item && item.driver_last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
                                     </td>
                                     <td
                                       className={Styles.tableDate}
                                       style={{ Color: "#000000" }}
                                     >
-                                      {moment(item && item.date).format(
-                                        "DD/MM/YY"
+                                      {item && item.date ? (
+                                        <>
+                                          {moment(item && item.date).format(
+                                            "DD/MM/YY"
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
                                       )}
                                     </td>
                                     <td
@@ -419,10 +450,6 @@ const Jobs = () => {
                                       {item && item.stops}
                                     </td>
                                     <td
-                                      style={{
-                                        color: item.StatusColor,
-                                        cursor: "pointer",
-                                      }}
                                       className={`${Styles.tableStatus} textUpperLatter`}
                                     >
                                       {item && item.track_status ? (
@@ -463,7 +490,7 @@ const Jobs = () => {
                                       )}
                                     </td>
                                     <td className={Styles.tableCategory}>
-                                      {item.name}
+                                      {item && item.name ? item.name : "NA"}
                                     </td>
                                     <td className={Styles.tableAmount}>
                                       {item && item.amount ? (
@@ -485,12 +512,6 @@ const Jobs = () => {
                                           </Dropdown.Toggle>
 
                                           <Dropdown.Menu>
-                                            {/* <Dropdown.Item>
-                                              {t("EDIT_DROPDOWN")}
-                                            </Dropdown.Item>
-                                            <Dropdown.Item>
-                                              {t("DELETE_DROPDOWN")}
-                                            </Dropdown.Item> */}
                                             <Dropdown.Item
                                               onClick={() => {
                                                 navigate(
@@ -531,13 +552,13 @@ const Jobs = () => {
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"
                           nextLinkClassName="page-link"
-                          breakLabel="..."
                           breakLinkClassName="page-link"
                           containerClassName="pagination"
                           activeClassName="active"
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                          marginPagesDisplayed={2}
-                          pageRangeDisplayed={5}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          pageRangeDisplayed={1}
                           onPageChange={handlePageChange}
                         />
                       )}
