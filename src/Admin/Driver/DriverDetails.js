@@ -34,6 +34,7 @@ import DriverStatusModal from "./DriverStatusModal";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumber, formatNumberOneDigit } from "../../Utils/FormateNumber";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -323,7 +324,7 @@ const DriverDetails = () => {
                           >
                             <div className="driverDetailsImg">
                               <img
-                                src={driverData.profile_image}
+                                src={driverData && driverData.profile_image}
                                 alt="profile-image"
                               />
                             </div>
@@ -344,11 +345,14 @@ const DriverDetails = () => {
                               <h5>
                                 {t("RATING")}{" "}
                                 <span>
-                                  {formatNumberOneDigit(
-                                    driverData &&
-                                      driverData.rating &&
-                                      driverData.rating.average_rating
-                                  )}
+                                  {driverData &&
+                                    driverData.rating &&
+                                    driverData.rating.average_rating &&
+                                    formatNumberOneDigit(
+                                      driverData &&
+                                        driverData.rating &&
+                                        driverData.rating.average_rating
+                                    )}
                                 </span>
                               </h5>
                             </div>
@@ -358,15 +362,17 @@ const DriverDetails = () => {
 
                       <div className={Styles.userDetailsHeading}>
                         <h1>
-                          {driverData.first_name} {driverData.last_name}
+                          {driverData && driverData.first_name}{" "}
+                          {driverData && driverData.last_name}
                         </h1>
-                        <p>{driverData.email}</p>
+                        <p>{driverData && driverData.email}</p>
                         <h5>
-                          {driverData.dial_code &&
+                          {driverData &&
+                          driverData.dial_code &&
                           !driverData.dial_code.includes("+")
-                            ? `+${driverData.dial_code}`
-                            : `${driverData.dial_code}`}{" "}
-                          {driverData.phone_number}
+                            ? `+${driverData && driverData.dial_code}`
+                            : `${driverData && driverData.dial_code}`}{" "}
+                          {driverData && driverData.phone_number}
                         </h5>
                       </div>
                     </div>
@@ -684,13 +690,11 @@ const DriverDetails = () => {
                                                           )}
                                                         </td>
                                                         <td className="textUpperLatter">
-                                                          {
-                                                            item.customer_first_name
-                                                          }
+                                                          {item &&
+                                                            item.customer_first_name}
                                                           &nbsp;
-                                                          {
-                                                            item.customer_last_name
-                                                          }
+                                                          {item &&
+                                                            item.customer_last_name}
                                                         </td>
                                                         <td
                                                           className={
@@ -701,7 +705,7 @@ const DriverDetails = () => {
                                                           }}
                                                         >
                                                           {moment(
-                                                            item.date
+                                                            item && item.date
                                                           ).format("DD/MM/YY")}
                                                         </td>
                                                         <td
@@ -710,45 +714,52 @@ const DriverDetails = () => {
                                                           }}
                                                           className="textUpperLatter"
                                                         >
-                                                          {item.job_status ? (
+                                                          {item &&
+                                                          item.job_status ? (
                                                             <>
-                                                              {item.job_status ==
-                                                                "pending" && (
-                                                                <div className="PendingClass">
-                                                                  {t("PENDING")}
-                                                                </div>
-                                                              )}
-                                                              {item.job_status ==
-                                                                "inprogress" && (
-                                                                <div>
-                                                                  {t(
-                                                                    "INPROGRESS"
-                                                                  )}
-                                                                </div>
-                                                              )}
-                                                              {item.job_status ==
-                                                                "complete" && (
-                                                                <div className="activeClass">
-                                                                  {t(
-                                                                    "COMPLETE"
-                                                                  )}
-                                                                </div>
-                                                              )}
-                                                              {item.job_status ==
-                                                                "cancel_by_admin" && (
-                                                                <div className="InactiveClass">
-                                                                  {t(
-                                                                    "CANCEL_ADMIN"
-                                                                  )}
-                                                                </div>
-                                                              )}
+                                                              {item &&
+                                                                item.job_status ==
+                                                                  "pending" && (
+                                                                  <div className="PendingClass">
+                                                                    {t(
+                                                                      "PENDING"
+                                                                    )}
+                                                                  </div>
+                                                                )}
+                                                              {item &&
+                                                                item.job_status ==
+                                                                  "inprogress" && (
+                                                                  <div>
+                                                                    {t(
+                                                                      "INPROGRESS"
+                                                                    )}
+                                                                  </div>
+                                                                )}
+                                                              {item &&
+                                                                item.job_status ==
+                                                                  "complete" && (
+                                                                  <div className="activeClass">
+                                                                    {t(
+                                                                      "COMPLETE"
+                                                                    )}
+                                                                  </div>
+                                                                )}
+                                                              {item &&
+                                                                item.job_status ==
+                                                                  "cancel_by_admin" && (
+                                                                  <div className="InactiveClass">
+                                                                    {t(
+                                                                      "CANCEL_ADMIN"
+                                                                    )}
+                                                                  </div>
+                                                                )}
                                                             </>
                                                           ) : (
                                                             "NA"
                                                           )}
                                                         </td>
                                                         <td className="tableTdStops text-center">
-                                                          {item.stops}
+                                                          {item && item.stops}
                                                         </td>
                                                         <td
                                                           style={{
@@ -757,42 +768,52 @@ const DriverDetails = () => {
                                                           }}
                                                           className={`${Styles.tableStatus} textUpperLatter`}
                                                         >
-                                                          {item.track_status ? (
+                                                          {item &&
+                                                          item.track_status ? (
                                                             <>
-                                                              {item.track_status ==
-                                                                "on-the-way" && (
-                                                                <div className="PendingClass">
-                                                                  {t(
-                                                                    "ON_THE_WAY"
-                                                                  )}
-                                                                </div>
-                                                              )}
-                                                              {item.track_status ==
-                                                                "pickup" && (
-                                                                <div>
-                                                                  {t("PICKUP")}
-                                                                </div>
-                                                              )}
-                                                              {item.track_status ==
-                                                                "delivered" && (
-                                                                <div className="activeClass">
-                                                                  {t(
-                                                                    "DELIVERED"
-                                                                  )}
-                                                                </div>
-                                                              )}
-                                                              {item.track_status ==
-                                                                "start" && (
-                                                                <div className="PendingClass">
-                                                                  {t("START")}
-                                                                </div>
-                                                              )}
-                                                              {item.track_status ==
-                                                                "reached" && (
-                                                                <div className="activeClass">
-                                                                  {t("REACHED")}
-                                                                </div>
-                                                              )}
+                                                              {item &&
+                                                                item.track_status ==
+                                                                  "on-the-way" && (
+                                                                  <div className="PendingClass">
+                                                                    {t(
+                                                                      "ON_THE_WAY"
+                                                                    )}
+                                                                  </div>
+                                                                )}
+                                                              {item &&
+                                                                item.track_status ==
+                                                                  "pickup" && (
+                                                                  <div>
+                                                                    {t(
+                                                                      "PICKUP"
+                                                                    )}
+                                                                  </div>
+                                                                )}
+                                                              {item &&
+                                                                item.track_status ==
+                                                                  "delivered" && (
+                                                                  <div className="activeClass">
+                                                                    {t(
+                                                                      "DELIVERED"
+                                                                    )}
+                                                                  </div>
+                                                                )}
+                                                              {item &&
+                                                                item.track_status ==
+                                                                  "start" && (
+                                                                  <div className="PendingClass">
+                                                                    {t("START")}
+                                                                  </div>
+                                                                )}
+                                                              {item &&
+                                                                item.track_status ==
+                                                                  "reached" && (
+                                                                  <div className="activeClass">
+                                                                    {t(
+                                                                      "REACHED"
+                                                                    )}
+                                                                  </div>
+                                                                )}
                                                             </>
                                                           ) : (
                                                             "NA"
@@ -803,14 +824,15 @@ const DriverDetails = () => {
                                                             Styles.tableCategory
                                                           }
                                                         >
-                                                          {item.name}
+                                                          {item && item.name}
                                                         </td>
                                                         <td
                                                           className={
                                                             Styles.tableAmount
                                                           }
                                                         >
-                                                          {item.amount ? (
+                                                          {item &&
+                                                          item.amount ? (
                                                             <span
                                                               className={
                                                                 Styles.currencySize
@@ -818,7 +840,8 @@ const DriverDetails = () => {
                                                             >
                                                               <PiCurrencyGbpBold />
                                                               {formatNumber(
-                                                                item.amount
+                                                                item &&
+                                                                  item.amount
                                                               )}
                                                             </span>
                                                           ) : (
@@ -877,8 +900,12 @@ const DriverDetails = () => {
                                         <div className="tablePaginationDash">
                                           {totalRecords > itemsPerPage && (
                                             <ReactPaginate
-                                              previousLabel="Previous"
-                                              nextLabel="Next"
+                                              previousLabel={
+                                                <MdKeyboardArrowLeft />
+                                              }
+                                              nextLabel={
+                                                <MdKeyboardArrowRight />
+                                              }
                                               pageClassName="page-item"
                                               pageLinkClassName="page-link"
                                               previousLinkClassName="page-link"
@@ -961,6 +988,7 @@ const DriverDetails = () => {
                                                               height: "50px",
                                                             }}
                                                             src={
+                                                              vehicle &&
                                                               vehicle.vehicle_image
                                                             }
                                                             alt=""
@@ -972,14 +1000,12 @@ const DriverDetails = () => {
                                                             width: "300px",
                                                           }}
                                                         >
-                                                          {
-                                                            vehicle.licence_plate_number
-                                                          }
+                                                          {vehicle &&
+                                                            vehicle.licence_plate_number}
                                                         </td>
                                                         <td className="tableTdText textDescription">
-                                                          {
-                                                            vehicle.vehicle_description
-                                                          }
+                                                          {vehicle &&
+                                                            vehicle.vehicle_description}
                                                         </td>
                                                         <td
                                                           className="text-center "
@@ -1039,30 +1065,36 @@ const DriverDetails = () => {
                                                     key={index}
                                                   >
                                                     <div className="driverDetDocumentTabInner">
-                                                      {document.document_type ==
-                                                        "driving_lincence" && (
-                                                        <h4>
-                                                          {t("DRIVING_LICENCE")}
-                                                        </h4>
-                                                      )}
-                                                      {document.document_type ==
-                                                        "goods_in_transit_insurance" && (
-                                                        <h4>
-                                                          {t("GT_INSURANCE")}{" "}
-                                                        </h4>
-                                                      )}
-                                                      {document.document_type ==
-                                                        "hire_reward_insurance" && (
-                                                        <h4>
-                                                          {t("HR_INSURANCE")}{" "}
-                                                        </h4>
-                                                      )}
-                                                      {document.document_type ==
-                                                        "public_liability_insurance" && (
-                                                        <h4>
-                                                          {t("PL_INSURANCE")}{" "}
-                                                        </h4>
-                                                      )}
+                                                      {document &&
+                                                        document.document_type ==
+                                                          "driving_lincence" && (
+                                                          <h4>
+                                                            {t(
+                                                              "DRIVING_LICENCE"
+                                                            )}
+                                                          </h4>
+                                                        )}
+                                                      {document &&
+                                                        document.document_type ==
+                                                          "goods_in_transit_insurance" && (
+                                                          <h4>
+                                                            {t("GT_INSURANCE")}{" "}
+                                                          </h4>
+                                                        )}
+                                                      {document &&
+                                                        document.document_type ==
+                                                          "hire_reward_insurance" && (
+                                                          <h4>
+                                                            {t("HR_INSURANCE")}{" "}
+                                                          </h4>
+                                                        )}
+                                                      {document &&
+                                                        document.document_type ==
+                                                          "public_liability_insurance" && (
+                                                          <h4>
+                                                            {t("PL_INSURANCE")}{" "}
+                                                          </h4>
+                                                        )}
                                                       <div className="driverDetCardImg">
                                                         <div className="driverDetCardImgOverlay">
                                                           {document &&
@@ -1076,6 +1108,7 @@ const DriverDetails = () => {
                                                           ) : (
                                                             <img
                                                               src={
+                                                                document &&
                                                                 document.document_image
                                                               }
                                                             />
@@ -1084,7 +1117,8 @@ const DriverDetails = () => {
                                                             <IoMdEye
                                                               onClick={() =>
                                                                 window.open(
-                                                                  document.document_image
+                                                                  document &&
+                                                                    document.document_image
                                                                 )
                                                               }
                                                             />
@@ -1092,115 +1126,126 @@ const DriverDetails = () => {
                                                         </div>
                                                       </div>
 
-                                                      {document.status ==
-                                                        "pending" && (
-                                                        <div className="driverDetCardBtn">
-                                                          <Row>
-                                                            <Col>
-                                                              <button
-                                                                className="rejectBtn"
-                                                                onClick={() => {
-                                                                  setShowAlertModal(
-                                                                    true
-                                                                  );
-                                                                  setDocumentId(
-                                                                    document.id
-                                                                  );
-                                                                  setDocumentStatus(
-                                                                    "rejected"
-                                                                  );
-                                                                  setTitle(
-                                                                    "reject"
-                                                                  );
-                                                                }}
-                                                              >
-                                                                <span>
-                                                                  <svg
-                                                                    width="21"
-                                                                    height="21"
-                                                                    viewBox="0 0 21 21"
-                                                                    fill="none"
-                                                                    xmlns="http://www.w3.org/2000/svg"
-                                                                  >
-                                                                    <path
-                                                                      d="M6.74967 15.709L10.4997 11.959L14.2497 15.709L15.708 14.2507L11.958 10.5007L15.708 6.75065L14.2497 5.29232L10.4997 9.04232L6.74967 5.29232L5.29134 6.75065L9.04134 10.5007L5.29134 14.2507L6.74967 15.709ZM10.4997 20.9173C9.0587 20.9173 7.70454 20.6437 6.43718 20.0965C5.16981 19.5493 4.06738 18.8073 3.12988 17.8704C2.19238 16.9329 1.45037 15.8305 0.903841 14.5632C0.357314 13.2958 0.0837023 11.9416 0.0830078 10.5007C0.0830078 9.05968 0.356619 7.70551 0.903841 6.43815C1.45106 5.17079 2.19308 4.06836 3.12988 3.13086C4.06738 2.19336 5.16981 1.45135 6.43718 0.904818C7.70454 0.35829 9.0587 0.0846788 10.4997 0.0839844C11.9406 0.0839844 13.2948 0.357596 14.5622 0.904818C15.8295 1.45204 16.932 2.19405 17.8695 3.13086C18.807 4.06836 19.5493 5.17079 20.0965 6.43815C20.6438 7.70551 20.917 9.05968 20.9163 10.5007C20.9163 11.9416 20.6427 13.2958 20.0955 14.5632C19.5483 15.8305 18.8063 16.9329 17.8695 17.8704C16.932 18.8079 15.8295 19.5503 14.5622 20.0975C13.2948 20.6447 11.9406 20.918 10.4997 20.9173Z"
-                                                                      fill="#EC3B1E"
-                                                                    />
-                                                                  </svg>
-                                                                </span>
-                                                                <p>
-                                                                  {t("REJECT")}
-                                                                </p>
-                                                              </button>
-                                                            </Col>
-                                                            <Col>
-                                                              <button
-                                                                onClick={() => {
-                                                                  setShowAlertModal(
-                                                                    true
-                                                                  );
-                                                                  setDocumentId(
-                                                                    document.id
-                                                                  );
-                                                                  setDocumentStatus(
-                                                                    "approved"
-                                                                  );
-                                                                  setTitle(
-                                                                    "approve"
-                                                                  );
-                                                                }}
-                                                                className="approveBtn"
-                                                              >
-                                                                <span>
-                                                                  <svg
-                                                                    width="25"
-                                                                    height="25"
-                                                                    viewBox="0 0 25 25"
-                                                                    fill="none"
-                                                                    xmlns="http://www.w3.org/2000/svg"
-                                                                  >
-                                                                    <path
-                                                                      fillRule="evenodd"
-                                                                      clipRule="evenodd"
-                                                                      d="M12.4997 22.9173C13.8676 22.9173 15.2222 22.6479 16.486 22.1244C17.7498 21.6009 18.8981 20.8336 19.8654 19.8663C20.8326 18.8991 21.5999 17.7507 22.1234 16.4869C22.6469 15.2231 22.9163 13.8686 22.9163 12.5007C22.9163 11.1327 22.6469 9.77817 22.1234 8.51436C21.5999 7.25056 20.8326 6.10223 19.8654 5.13495C18.8981 4.16768 17.7498 3.40039 16.486 2.87691C15.2222 2.35342 13.8676 2.08398 12.4997 2.08398C9.737 2.08398 7.08748 3.18145 5.13398 5.13495C3.18047 7.08846 2.08301 9.73798 2.08301 12.5007C2.08301 15.2633 3.18047 17.9128 5.13398 19.8663C7.08748 21.8198 9.737 22.9173 12.4997 22.9173ZM12.2312 16.7136L18.0182 9.76917L16.2404 8.28769L11.2636 14.2588L8.68833 11.6824L7.05176 13.3189L10.524 16.7912L11.4198 17.687L12.2312 16.7136Z"
-                                                                      fill="#058321"
-                                                                    />
-                                                                  </svg>
-                                                                </span>
-                                                                <p>
-                                                                  {t("APPROVE")}
-                                                                </p>
-                                                              </button>
-                                                            </Col>
-                                                          </Row>
-                                                        </div>
-                                                      )}
-                                                      {document.status ==
-                                                        "rejected" && (
-                                                        <div
-                                                          className="InactiveClass"
-                                                          style={{
-                                                            textAlign: "center",
-                                                            fontSize: "20px",
-                                                            fontWeight: "600",
-                                                          }}
-                                                        >
-                                                          {t("REJECT")}
-                                                        </div>
-                                                      )}
-                                                      {document.status ==
-                                                        "approved" && (
-                                                        <div
-                                                          className="activeClass"
-                                                          style={{
-                                                            textAlign: "center",
-                                                            fontSize: "20px",
-                                                            fontWeight: "600",
-                                                          }}
-                                                        >
-                                                          {t("APPROVED")}
-                                                        </div>
-                                                      )}
+                                                      {document &&
+                                                        document.status ==
+                                                          "pending" && (
+                                                          <div className="driverDetCardBtn">
+                                                            <Row>
+                                                              <Col>
+                                                                <button
+                                                                  className="rejectBtn"
+                                                                  onClick={() => {
+                                                                    setShowAlertModal(
+                                                                      true
+                                                                    );
+                                                                    setDocumentId(
+                                                                      document &&
+                                                                        document.id
+                                                                    );
+                                                                    setDocumentStatus(
+                                                                      "rejected"
+                                                                    );
+                                                                    setTitle(
+                                                                      "reject"
+                                                                    );
+                                                                  }}
+                                                                >
+                                                                  <span>
+                                                                    <svg
+                                                                      width="21"
+                                                                      height="21"
+                                                                      viewBox="0 0 21 21"
+                                                                      fill="none"
+                                                                      xmlns="http://www.w3.org/2000/svg"
+                                                                    >
+                                                                      <path
+                                                                        d="M6.74967 15.709L10.4997 11.959L14.2497 15.709L15.708 14.2507L11.958 10.5007L15.708 6.75065L14.2497 5.29232L10.4997 9.04232L6.74967 5.29232L5.29134 6.75065L9.04134 10.5007L5.29134 14.2507L6.74967 15.709ZM10.4997 20.9173C9.0587 20.9173 7.70454 20.6437 6.43718 20.0965C5.16981 19.5493 4.06738 18.8073 3.12988 17.8704C2.19238 16.9329 1.45037 15.8305 0.903841 14.5632C0.357314 13.2958 0.0837023 11.9416 0.0830078 10.5007C0.0830078 9.05968 0.356619 7.70551 0.903841 6.43815C1.45106 5.17079 2.19308 4.06836 3.12988 3.13086C4.06738 2.19336 5.16981 1.45135 6.43718 0.904818C7.70454 0.35829 9.0587 0.0846788 10.4997 0.0839844C11.9406 0.0839844 13.2948 0.357596 14.5622 0.904818C15.8295 1.45204 16.932 2.19405 17.8695 3.13086C18.807 4.06836 19.5493 5.17079 20.0965 6.43815C20.6438 7.70551 20.917 9.05968 20.9163 10.5007C20.9163 11.9416 20.6427 13.2958 20.0955 14.5632C19.5483 15.8305 18.8063 16.9329 17.8695 17.8704C16.932 18.8079 15.8295 19.5503 14.5622 20.0975C13.2948 20.6447 11.9406 20.918 10.4997 20.9173Z"
+                                                                        fill="#EC3B1E"
+                                                                      />
+                                                                    </svg>
+                                                                  </span>
+                                                                  <p>
+                                                                    {t(
+                                                                      "REJECT"
+                                                                    )}
+                                                                  </p>
+                                                                </button>
+                                                              </Col>
+                                                              <Col>
+                                                                <button
+                                                                  onClick={() => {
+                                                                    setShowAlertModal(
+                                                                      true
+                                                                    );
+                                                                    setDocumentId(
+                                                                      document &&
+                                                                        document.id
+                                                                    );
+                                                                    setDocumentStatus(
+                                                                      "approved"
+                                                                    );
+                                                                    setTitle(
+                                                                      "approve"
+                                                                    );
+                                                                  }}
+                                                                  className="approveBtn"
+                                                                >
+                                                                  <span>
+                                                                    <svg
+                                                                      width="25"
+                                                                      height="25"
+                                                                      viewBox="0 0 25 25"
+                                                                      fill="none"
+                                                                      xmlns="http://www.w3.org/2000/svg"
+                                                                    >
+                                                                      <path
+                                                                        fillRule="evenodd"
+                                                                        clipRule="evenodd"
+                                                                        d="M12.4997 22.9173C13.8676 22.9173 15.2222 22.6479 16.486 22.1244C17.7498 21.6009 18.8981 20.8336 19.8654 19.8663C20.8326 18.8991 21.5999 17.7507 22.1234 16.4869C22.6469 15.2231 22.9163 13.8686 22.9163 12.5007C22.9163 11.1327 22.6469 9.77817 22.1234 8.51436C21.5999 7.25056 20.8326 6.10223 19.8654 5.13495C18.8981 4.16768 17.7498 3.40039 16.486 2.87691C15.2222 2.35342 13.8676 2.08398 12.4997 2.08398C9.737 2.08398 7.08748 3.18145 5.13398 5.13495C3.18047 7.08846 2.08301 9.73798 2.08301 12.5007C2.08301 15.2633 3.18047 17.9128 5.13398 19.8663C7.08748 21.8198 9.737 22.9173 12.4997 22.9173ZM12.2312 16.7136L18.0182 9.76917L16.2404 8.28769L11.2636 14.2588L8.68833 11.6824L7.05176 13.3189L10.524 16.7912L11.4198 17.687L12.2312 16.7136Z"
+                                                                        fill="#058321"
+                                                                      />
+                                                                    </svg>
+                                                                  </span>
+                                                                  <p>
+                                                                    {t(
+                                                                      "APPROVE"
+                                                                    )}
+                                                                  </p>
+                                                                </button>
+                                                              </Col>
+                                                            </Row>
+                                                          </div>
+                                                        )}
+                                                      {document &&
+                                                        document.status ==
+                                                          "rejected" && (
+                                                          <div
+                                                            className="InactiveClass"
+                                                            style={{
+                                                              textAlign:
+                                                                "center",
+                                                              fontSize: "20px",
+                                                              fontWeight: "600",
+                                                            }}
+                                                          >
+                                                            {t("REJECT")}
+                                                          </div>
+                                                        )}
+                                                      {document &&
+                                                        document.status ==
+                                                          "approved" && (
+                                                          <div
+                                                            className="activeClass"
+                                                            style={{
+                                                              textAlign:
+                                                                "center",
+                                                              fontSize: "20px",
+                                                              fontWeight: "600",
+                                                            }}
+                                                          >
+                                                            {t("APPROVED")}
+                                                          </div>
+                                                        )}
                                                     </div>
                                                   </Col>
                                                 );

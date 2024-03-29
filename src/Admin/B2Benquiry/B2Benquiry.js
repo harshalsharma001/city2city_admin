@@ -18,6 +18,7 @@ import B2BenquiryDeletePopup from "./B2BenquiryDeletePopup";
 import Styles from "./B2Bqnquiry.module.css";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -154,7 +155,9 @@ const Benquiry = () => {
                                     </td>
 
                                     <td className="tableTdText">
-                                      {capitalizeFirstLetter(item && item.description)}
+                                      {capitalizeFirstLetter(
+                                        item && item.description
+                                      )}
                                     </td>
                                     <td className="text-center rightsidepadding">
                                       <div className="TableDropdown">
@@ -198,8 +201,8 @@ const Benquiry = () => {
                     <div className="tablePaginationDash">
                       {totalRecords > itemsPerPage && (
                         <ReactPaginate
-                          previousLabel="Previous"
-                          nextLabel="Next"
+                          previousLabel={<MdKeyboardArrowLeft />}
+                          nextLabel={<MdKeyboardArrowRight />}
                           pageClassName="page-item"
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"

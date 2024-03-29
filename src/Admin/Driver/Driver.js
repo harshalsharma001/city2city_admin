@@ -23,6 +23,7 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import "../../Assests/style/common.css";
 import Loader from "../../Validation/LoadingSpinner";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 //---function for driver list------
 const Driver = () => {
@@ -169,7 +170,7 @@ const Driver = () => {
                         </option>
                         {ratingStatus.map((item, index) => {
                           return (
-                            <option key={index + 1} value={item.value} >
+                            <option key={index + 1} value={item.value}>
                               {item.text}
                             </option>
                           );
@@ -286,36 +287,53 @@ const Driver = () => {
                                   <tr key={index} className="align-middle">
                                     <td className="tableTdText text-center tableImgMain ">
                                       <span>
-                                        <img src={item.profile_image} alt="" />
+                                        <img
+                                          src={item && item.profile_image}
+                                          alt=""
+                                        />
                                       </span>
                                     </td>
                                     <td className="tableTdText textUpperLatter">
-                                      {item.first_name} {item.last_name}
-                                    </td>
-                                    <td className="tableTdText">
-                                      {item.email ? item.email : "NA"}
-                                    </td>
-                                    <td className="tableTdText">
-                                      {item.phone_number ? (
+                                      {item && item.first_name ? (
                                         <>
-                                          {item.dial_code &&
-                                          !item.dial_code.includes("+")
-                                            ? `+${item.dial_code}`
-                                            : `${item.dial_code}`}{" "}
-                                          {item.phone_number}
+                                          {item && item.first_name}{" "}
+                                          {item && item.last_name}
                                         </>
                                       ) : (
                                         "NA"
                                       )}
                                     </td>
                                     <td className="tableTdText">
-                                      {item.jobs_count}
+                                      {item && item.email
+                                        ? item && item.email
+                                        : "NA"}
                                     </td>
                                     <td className="tableTdText">
-                                      {formatNumberOneDigit(item.rating.average_rating)}
+                                      {item && item.phone_number ? (
+                                        <>
+                                          {item &&
+                                          item.dial_code &&
+                                          !item.dial_code.includes("+")
+                                            ? `+${item && item.dial_code}`
+                                            : `${item && item.dial_code}`}{" "}
+                                          {item && item.phone_number}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
                                     </td>
                                     <td className="tableTdText">
-                                      {item.is_active === 1 ? (
+                                      {item && item.jobs_count}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {formatNumberOneDigit(
+                                        item &&
+                                          item.rating &&
+                                          item.rating.average_rating
+                                      )}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item && item.is_active === 1 ? (
                                         <div className="activeClass">
                                           {t("ACTIVE")}
                                         </div>
@@ -326,21 +344,24 @@ const Driver = () => {
                                       )}
                                     </td>
                                     <td className="tableTdText">
-                                      {item.user_doc_status == "pending" && (
-                                        <div className="PendingClass">
-                                          {t("PENDING")}
-                                        </div>
-                                      )}
-                                      {item.user_doc_status == "rejected" && (
-                                        <div className="InactiveClass">
-                                          {t("REJECT")}
-                                        </div>
-                                      )}
-                                      {item.user_doc_status == "approved" && (
-                                        <div className="activeClass">
-                                          {t("APPROVED")}
-                                        </div>
-                                      )}
+                                      {item &&
+                                        item.user_doc_status == "pending" && (
+                                          <div className="PendingClass">
+                                            {t("PENDING")}
+                                          </div>
+                                        )}
+                                      {item &&
+                                        item.user_doc_status == "rejected" && (
+                                          <div className="InactiveClass">
+                                            {t("REJECT")}
+                                          </div>
+                                        )}
+                                      {item &&
+                                        item.user_doc_status == "approved" && (
+                                          <div className="activeClass">
+                                            {t("APPROVED")}
+                                          </div>
+                                        )}
                                     </td>
 
                                     <td className="text-center">
@@ -370,10 +391,12 @@ const Driver = () => {
                                             </Dropdown.Item>
                                             <Dropdown.Item
                                               onClick={() =>
-                                                changeUserStatus(item.id)
+                                                changeUserStatus(
+                                                  item && item.id
+                                                )
                                               }
                                             >
-                                              {item.is_active === 1
+                                              {item && item.is_active === 1
                                                 ? `${t("INACTIVE")}`
                                                 : `${t("ACTIVE")}`}
                                             </Dropdown.Item>
@@ -402,8 +425,8 @@ const Driver = () => {
                     <div className="tablePaginationDash">
                       {totalRecords > itemsPerPage && (
                         <ReactPaginate
-                          previousLabel="Previous"
-                          nextLabel="Next"
+                          previousLabel={<MdKeyboardArrowLeft />}
+                          nextLabel={<MdKeyboardArrowRight />}
                           pageClassName="page-item"
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"
