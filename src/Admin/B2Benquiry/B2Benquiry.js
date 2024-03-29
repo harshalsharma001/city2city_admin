@@ -99,7 +99,7 @@ const Benquiry = () => {
                           <thead>
                             <tr className="align-middle">
                               <th
-                                className="tableThBg"
+                                className="tableThBg leftsidepadding"
                                 style={{ minWidth: "150px" }}
                               >
                                 {t("CUSTOMER_NAME")}
@@ -134,20 +134,23 @@ const Benquiry = () => {
                               bToBList.map((item, index) => {
                                 return (
                                   <tr key={index} className="align-middle">
-                                    <td className="tableTdText textUpperLatter">
-                                      {item.full_name}
+                                    <td className="tableTdText textUpperLatter leftsidepadding">
+                                      {item && item.full_name
+                                        ? item.full_name
+                                        : "NA"}
                                     </td>
                                     <td className="tableTdText">
-                                      {item.email ? item.email : "NA"}
+                                      {item && item.email ? item.email : "NA"}
                                     </td>
                                     <td className="tableTdText">
-                                      {item.phone_number ? (
+                                      {item && item.phone_number ? (
                                         <>
-                                          {item.dial_code &&
+                                          {item &&
+                                          item.dial_code &&
                                           !item.dial_code.includes("+")
-                                            ? `+${item.dial_code}`
-                                            : `${item.dial_code}`}{" "}
-                                          {item.phone_number}
+                                            ? `+${item && item.dial_code}`
+                                            : `${item && item.dial_code}`}{" "}
+                                          {item && item.phone_number}
                                         </>
                                       ) : (
                                         "NA"
@@ -155,8 +158,14 @@ const Benquiry = () => {
                                     </td>
 
                                     <td className="tableTdText">
-                                      {capitalizeFirstLetter(
-                                        item && item.description
+                                      {item && item.description ? (
+                                        <>
+                                          {capitalizeFirstLetter(
+                                            item && item.description
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
                                       )}
                                     </td>
                                     <td className="text-center rightsidepadding">
@@ -171,7 +180,7 @@ const Benquiry = () => {
                                             <Dropdown.Item
                                               onClick={() => {
                                                 b2bEnquiryDeleteShowPopup();
-                                                setId(item.id);
+                                                setId(item && item.id);
                                               }}
                                             >
                                               {t("DELETE_DROPDOWN")}
@@ -207,13 +216,13 @@ const Benquiry = () => {
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"
                           nextLinkClassName="page-link"
-                          breakLabel="..."
                           breakLinkClassName="page-link"
                           containerClassName="pagination"
                           activeClassName="active"
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                          marginPagesDisplayed={2}
-                          pageRangeDisplayed={5}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          pageRangeDisplayed={1}
                           onPageChange={handlePageChange}
                         />
                       )}

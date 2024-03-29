@@ -9,7 +9,7 @@ import { useState } from "react";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { MdCancel } from "react-icons/md";
-
+import Loader from "../../Validation/LoadingSpinner";
 
 function PropertyDelete(props) {
   const authToken = useSelector((state) => state.user.userToken);
@@ -25,13 +25,13 @@ function PropertyDelete(props) {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("DELETE_PROPERTY_TYPE_SUCCESSFULLY"), "success");
         props.propertyDeleteHandleClose();
-        setIsLoading(false);
         props.propertyDataList();
       } else if (
-        data && data.code === STATUS_CODES.INVALID_TOKEN ||
-        data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
@@ -53,6 +53,7 @@ function PropertyDelete(props) {
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal
         show={props.propertyDeteteShow}
         onHide={props.propertyDeleteHandleClose}
@@ -61,7 +62,7 @@ function PropertyDelete(props) {
           <div className={styles.header}>
             <p>{t("DELETE_TITLE")}</p>
             <span className={styles.alertCross}>
-              <MdCancel  onClick={props.propertyDeleteHandleClose}/>
+              <MdCancel onClick={props.propertyDeleteHandleClose} />
             </span>
           </div>
 
