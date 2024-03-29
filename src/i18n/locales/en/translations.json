@@ -410,5 +410,6 @@
   "CANCEL_DRIVER": "Cancel Driver",
   "CANCEL_CUSTOMER": "Cancel Customer",
   "NO_REC_FOUND": "No Records Found",
-  "CANCEL_ADMIN": "Cancel By Admin"
+  "CANCEL_ADMIN": "Cancel By Admin",
+  "REFUND": "Refund"
 }

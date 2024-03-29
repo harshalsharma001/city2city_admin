@@ -19,7 +19,7 @@ import { PAGE } from "../../Utils/Constant";
 import { MdRemoveRedEye } from "react-icons/md";
 import { SlOptions } from "react-icons/sl";
 import Loader from "../../Validation/LoadingSpinner";
-
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 const User = () => {
   const { t } = useTranslation();
@@ -137,7 +137,7 @@ const User = () => {
                                     <td className="tableTdText text-center tableImgMain ">
                                       <span>
                                         <img
-                                          src={item.profile_image}
+                                          src={item && item.profile_image}
                                           alt="img"
                                         />
                                       </span>
@@ -146,25 +146,27 @@ const User = () => {
                                       className="tableTdText textUpperLatter"
                                       style={{ minWidth: "180px" }}
                                     >
-                                      {item.first_name} {item.last_name}
+                                      {item && item.first_name}{" "}
+                                      {item && item.last_name}
                                     </td>
                                     <td
                                       className="tableTdText"
                                       style={{ minWidth: "200px" }}
                                     >
-                                      {item.email ? item.email : "NA"}
+                                      {item && item.email ? item.email : "NA"}
                                     </td>
                                     <td
                                       className="tableTdText"
                                       style={{ minWidth: "180px" }}
                                     >
-                                      {item.phone_number ? (
+                                      {item && item.phone_number ? (
                                         <>
-                                          {item.dial_code &&
+                                          {item &&
+                                          item.dial_code &&
                                           !item.dial_code.includes("+")
-                                            ? `+${item.dial_code}`
-                                            : `${item.dial_code}`}{" "}
-                                          {item.phone_number}
+                                            ? `+${item && item.dial_code}`
+                                            : `${item && item.dial_code}`}{" "}
+                                          {item && item.phone_number}
                                         </>
                                       ) : (
                                         "NA"
@@ -174,7 +176,7 @@ const User = () => {
                                       className="tableTdText"
                                       style={{ minWidth: "120px" }}
                                     >
-                                      {item.jobs_count}
+                                      {item && item.jobs_count}
                                     </td>
                                     <td className="text-center">
                                       <MdRemoveRedEye
@@ -227,8 +229,8 @@ const User = () => {
                     <div className="tablePaginationDash">
                       {totalRecords > itemsPerPage && (
                         <ReactPaginate
-                          previousLabel="Previous"
-                          nextLabel="Next"
+                          previousLabel={<MdKeyboardArrowLeft />}
+                          nextLabel={<MdKeyboardArrowRight />}
                           pageClassName="page-item"
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"
