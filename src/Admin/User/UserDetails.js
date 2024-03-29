@@ -447,19 +447,19 @@ const UserDetails = () => {
                               </th>
                               <th
                                 className="tableThBg text-center "
-                                style={{ minWidth: "100px" }}
+                                style={{ minWidth: "80px" }}
                               >
                                 {t("STOPS")}
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "150px" }}
+                                style={{ minWidth: "120px" }}
                               >
                                 {t("JOB_TRACK")}
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "150px" }}
+                                style={{ minWidth: "100px" }}
                               >
                                 {t("AMOUNT")}
                               </th>
@@ -477,29 +477,52 @@ const UserDetails = () => {
                                     key={index}
                                   >
                                     <td className="dashboardTdSource leftsidepadding ">
-                                      {capitalizeFirstLetter(
-                                        item && item.source_location
+                                      {item && item.source_location ? (
+                                        <>
+                                          {capitalizeFirstLetter(
+                                            item && item.source_location
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
                                       )}
                                     </td>
                                     <td className="dashboardTdSource ">
-                                      {capitalizeFirstLetter(
-                                        item && item.destination_location
+                                      {item && item.destination_location ? (
+                                        <>
+                                          {capitalizeFirstLetter(
+                                            item && item.destination_location
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
                                       )}
                                     </td>
-
                                     <td
                                       className={`${Styles.tableDr} textUpperLatter`}
                                     >
-                                      {item && item.driver_first_name}
-                                      &nbsp;
-                                      {item && item.driver_last_name}
+                                      {item && item.driver_first_name ? (
+                                        <>
+                                          {item && item.driver_first_name}
+                                          &nbsp;
+                                          {item && item.driver_last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
                                     </td>
                                     <td
                                       className={Styles.tableDate}
                                       style={{ Color: "#000000" }}
                                     >
-                                      {moment(item && item.date).format(
-                                        "DD/MM/YY"
+                                      {item && item.date ? (
+                                        <>
+                                          {moment(item && item.date).format(
+                                            "DD/MM/YY"
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
                                       )}
                                     </td>
                                     <td
@@ -540,7 +563,6 @@ const UserDetails = () => {
                                       {item && item.stops}
                                     </td>
                                     <td
-                                      style={{ color: item.StatusColor }}
                                       className={`${Styles.tableStatu} textUpperLatter`}
                                     >
                                       {item && item.track_status ? (
@@ -601,13 +623,13 @@ const UserDetails = () => {
                                           </Dropdown.Toggle>
 
                                           <Dropdown.Menu>
-                                            <Dropdown.Item href="#/action-1">
-                                              {t("EDIT_DROPDOWN")}
-                                            </Dropdown.Item>
-                                            <Dropdown.Item href="#/action-2">
-                                              {t("DELETE_DROPDOWN")}
-                                            </Dropdown.Item>
-                                            <Dropdown.Item href="#/action-3">
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                navigate(
+                                                  `/jobs/job-details/${item.id}`
+                                                );
+                                              }}
+                                            >
                                               {t("VIEW_DROPDOWN")}
                                             </Dropdown.Item>
                                           </Dropdown.Menu>
@@ -640,13 +662,13 @@ const UserDetails = () => {
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"
                           nextLinkClassName="page-link"
-                          breakLabel="..."
                           breakLinkClassName="page-link"
                           containerClassName="pagination"
                           activeClassName="active"
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                          marginPagesDisplayed={2}
-                          pageRangeDisplayed={5}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          pageRangeDisplayed={1}
                           onPageChange={handlePageChange}
                         />
                       )}

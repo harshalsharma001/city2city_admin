@@ -93,7 +93,7 @@ const JobDetails = () => {
                   <span
                     style={{ cursor: "pointer" }}
                     onClick={() => {
-                      navigate("/jobs");
+                      navigate(-1);
                     }}
                   >
                     <svg
@@ -376,7 +376,11 @@ const JobDetails = () => {
                             <Col lg={6}>
                               <div className={Styles.helpertabs}>
                                 <h1>{t("HELPER")}</h1>
-                                <p>{jobData && jobData.helper_type}</p>
+                                <p>
+                                  {jobData && jobData.helper_type
+                                    ? jobData.helper_type
+                                    : "NA"}
+                                </p>
                               </div>
                             </Col>
                             <Col lg={6}>
@@ -493,6 +497,12 @@ const JobDetails = () => {
                                           {t("REFUND")}
                                         </p>
                                       )}
+                                    {jobData &&
+                                      jobData.payment_status == "pending" && (
+                                        <p>
+                                          {jobData && jobData.payment_status}
+                                        </p>
+                                      )}
                                   </>
                                 ) : (
                                   "NA"
@@ -524,8 +534,12 @@ const JobDetails = () => {
                             <div className={Styles.sourseLocation}>
                               <p>{t("SOURCE_LOCATION")}</p>
                               <h1>
-                                {capitalizeFirstLetter(
-                                  jobData && jobData.source_location
+                                {jobData && jobData.source_location && (
+                                  <>
+                                    {capitalizeFirstLetter(
+                                      jobData && jobData.source_location
+                                    )}
+                                  </>
                                 )}
                               </h1>
                               <div className={Styles.floorDetails}>
@@ -567,8 +581,13 @@ const JobDetails = () => {
                             <div className={Styles.sourseLocation}>
                               <p>{t("DESTINATION_LOCATION")}</p>
                               <h1>
-                                {capitalizeFirstLetter(
-                                  jobData && jobData.destination_location
+                                {jobData && jobData.destination_location && (
+                                  <>
+                                    {" "}
+                                    {capitalizeFirstLetter(
+                                      jobData && jobData.destination_location
+                                    )}
+                                  </>
                                 )}
                               </h1>
                               <div className={Styles.floorDetails}>
