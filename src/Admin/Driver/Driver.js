@@ -326,11 +326,17 @@ const Driver = () => {
                                       {item && item.jobs_count}
                                     </td>
                                     <td className="tableTdText">
-                                      {formatNumberOneDigit(
-                                        item &&
-                                          item.rating &&
-                                          item.rating.average_rating
-                                      )}
+                                      {item &&
+                                        item.rating &&
+                                        item.rating.average_rating && (
+                                          <>
+                                            {formatNumberOneDigit(
+                                              item &&
+                                                item.rating &&
+                                                item.rating.average_rating
+                                            )}
+                                          </>
+                                        )}
                                     </td>
                                     <td className="tableTdText">
                                       {item && item.is_active === 1 ? (
@@ -374,12 +380,6 @@ const Driver = () => {
                                           </Dropdown.Toggle>
 
                                           <Dropdown.Menu>
-                                            {/* <Dropdown.Item href="#/action-1">
-                                            {t("EDIT_DROPDOWN")}
-                                          </Dropdown.Item>
-                                          <Dropdown.Item href="#/action-2">
-                                            {t("DELETE_DROPDOWN")}
-                                          </Dropdown.Item> */}
                                             <Dropdown.Item
                                               onClick={() => {
                                                 navigate(
@@ -431,13 +431,13 @@ const Driver = () => {
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"
                           nextLinkClassName="page-link"
-                          breakLabel="..."
                           breakLinkClassName="page-link"
                           containerClassName="pagination"
                           activeClassName="active"
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                          marginPagesDisplayed={2}
-                          pageRangeDisplayed={5}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          pageRangeDisplayed={1}
                           onPageChange={handlePageChange}
                         />
                       )}
