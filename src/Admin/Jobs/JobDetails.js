@@ -159,7 +159,19 @@ const JobDetails = () => {
                   {/* --Status-- */}
                   <div className={Styles.statusText}>
                     <span>
-                      {t("STATUS")}&nbsp;:&nbsp;<p>{jobData.job_status}</p>
+                      {t("STATUS")}&nbsp;:&nbsp;
+                      {jobData && jobData.job_status == "pending" && (
+                        <p className="PendingClass">{t("PENDING")}</p>
+                      )}
+                      {jobData && jobData.job_status == "inprogress" && (
+                        <p>{t("INPROGRESS")}</p>
+                      )}
+                      {jobData && jobData.job_status == "complete" && (
+                        <p className="activeClass">{t("COMPLETE")}</p>
+                      )}
+                      {jobData && jobData.job_status == "cancel_by_admin" && (
+                        <p className="InactiveClass">{t("CANCEL_ADMIN")}</p>
+                      )}
                     </span>
                   </div>
 
@@ -222,7 +234,7 @@ const JobDetails = () => {
                           <div className="tableMainSection">
                             <div className="tableMainInnerNew">
                               <div className="jobdetailsTableInner">
-                                <Table className="mb-0" striped responsive="xl">
+                                <Table className="mb-0" striped responsive="lg">
                                   <thead>
                                     <tr className="align-middle">
                                       <th className="jobDettable subCategoryPadding">
@@ -265,7 +277,7 @@ const JobDetails = () => {
                                               {item && item.category_name ? (
                                                 <>
                                                   {capitalizeFirstLetter(
-                                                    item.category_name
+                                                    item && item.category_name
                                                   )}
                                                 </>
                                               ) : (
@@ -279,7 +291,7 @@ const JobDetails = () => {
                                               {item && item.item ? (
                                                 <>
                                                   {capitalizeFirstLetter(
-                                                    item.item
+                                                    item && item.item
                                                   )}
                                                 </>
                                               ) : (
@@ -292,8 +304,8 @@ const JobDetails = () => {
                                             >
                                               {item && item.width ? (
                                                 <>
-                                                  {item.width}
-                                                  {item.unit}
+                                                  {item && item.width}
+                                                  {item && item.unit}
                                                 </>
                                               ) : (
                                                 "NA"
@@ -305,8 +317,8 @@ const JobDetails = () => {
                                             >
                                               {item && item.height ? (
                                                 <>
-                                                  {item.height}
-                                                  {item.unit}
+                                                  {item && item.height}
+                                                  {item && item.unit}
                                                 </>
                                               ) : (
                                                 "NA"
@@ -318,8 +330,8 @@ const JobDetails = () => {
                                             >
                                               {item && item.depth ? (
                                                 <>
-                                                  {item.depth}
-                                                  {item.unit}
+                                                  {item && item.depth}
+                                                  {item && item.unit}
                                                 </>
                                               ) : (
                                                 "NA"
@@ -331,8 +343,9 @@ const JobDetails = () => {
                                             >
                                               {item && item.estimated_weight ? (
                                                 <>
-                                                  {item.estimated_weight}
-                                                  {item.weight_unit}
+                                                  {item &&
+                                                    item.estimated_weight}
+                                                  {item && item.weight_unit}
                                                 </>
                                               ) : (
                                                 "NA"
@@ -343,7 +356,7 @@ const JobDetails = () => {
                                               style={{ minWidth: "50px" }}
                                             >
                                               {item && item.quantity ? (
-                                                <>{item.quantity}</>
+                                                <>{item && item.quantity}</>
                                               ) : (
                                                 "NA"
                                               )}
@@ -466,7 +479,24 @@ const JobDetails = () => {
                             <div className={Styles.statusText}>
                               <span>
                                 {t("PAYMENT")}&nbsp;:&nbsp;
-                                <p>{jobData && jobData.payment_status}</p>
+                                {jobData && jobData.payment_status ? (
+                                  <>
+                                    {jobData &&
+                                      jobData.payment_status == "complete" && (
+                                        <p className="activeClass">
+                                          {t("COMPLETE")}
+                                        </p>
+                                      )}
+                                    {jobData &&
+                                      jobData.payment_status == "refunded" && (
+                                        <p className="PendingClass">
+                                          {t("REFUND")}
+                                        </p>
+                                      )}
+                                  </>
+                                ) : (
+                                  "NA"
+                                )}
                               </span>
                             </div>
                           </div>

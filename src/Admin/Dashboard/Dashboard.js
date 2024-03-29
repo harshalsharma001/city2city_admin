@@ -22,6 +22,7 @@ import moment from "moment";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumber } from "../../Utils/FormateNumber";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 const Dashboard = () => {
   const { t } = useTranslation();
@@ -415,8 +416,8 @@ const Dashboard = () => {
                   <div className="tablePaginationDash">
                     {totalRecords > itemsPerPage && (
                       <ReactPaginate
-                        previousLabel="Previous"
-                        nextLabel="Next"
+                        previousLabel={<MdKeyboardArrowLeft />}
+                        nextLabel={<MdKeyboardArrowRight />}
                         pageClassName="page-item"
                         pageLinkClassName="page-link"
                         previousLinkClassName="page-link"

@@ -25,6 +25,7 @@ import moment from "moment";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumber } from "../../Utils/FormateNumber";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 //-----function for user details-------
 const UserDetails = () => {
@@ -476,89 +477,104 @@ const UserDetails = () => {
                                     key={index}
                                   >
                                     <td className="dashboardTdSource leftsidepadding ">
-                                      {capitalizeFirstLetter(item && item.source_location)}
+                                      {capitalizeFirstLetter(
+                                        item && item.source_location
+                                      )}
                                     </td>
                                     <td className="dashboardTdSource ">
-                                      {capitalizeFirstLetter(item && item.destination_location)}
+                                      {capitalizeFirstLetter(
+                                        item && item.destination_location
+                                      )}
                                     </td>
 
                                     <td
                                       className={`${Styles.tableDr} textUpperLatter`}
                                     >
-                                      {item.driver_first_name}
+                                      {item && item.driver_first_name}
                                       &nbsp;
-                                      {item.driver_last_name}
+                                      {item && item.driver_last_name}
                                     </td>
                                     <td
                                       className={Styles.tableDate}
                                       style={{ Color: "#000000" }}
                                     >
-                                      {moment(item.date).format("DD/MM/YY")}
+                                      {moment(item && item.date).format(
+                                        "DD/MM/YY"
+                                      )}
                                     </td>
                                     <td
                                       className={`${Styles.paymentStatus} textUpperLatter`}
                                       style={{ color: item.Color }}
                                     >
-                                      {/* {item.payment_status} */}
-                                      {item.job_status ? (
+                                      {item && item.job_status ? (
                                         <>
-                                          {item.job_status == "pending" && (
-                                            <div className="PendingClass">
-                                              {t("PENDING")}
-                                            </div>
-                                          )}
-                                          {item.job_status == "inprogress" && (
-                                            <div>{t("INPROGRESS")}</div>
-                                          )}
-                                          {item.job_status == "complete" && (
-                                            <div className="activeClass">
-                                              {t("COMPLETE")}
-                                            </div>
-                                          )}
-                                           {item.job_status ==
-                                          "cancel_by_admin" && (
-                                          <div className="InactiveClass">
-                                            {t("CANCEL_ADMIN")}
-                                          </div>
-                                        )}
+                                          {item &&
+                                            item.job_status == "pending" && (
+                                              <div className="PendingClass">
+                                                {t("PENDING")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status == "inprogress" && (
+                                              <div>{t("INPROGRESS")}</div>
+                                            )}
+                                          {item &&
+                                            item.job_status == "complete" && (
+                                              <div className="activeClass">
+                                                {t("COMPLETE")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_by_admin" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_ADMIN")}
+                                              </div>
+                                            )}
                                         </>
                                       ) : (
                                         "NA"
                                       )}
                                     </td>
                                     <td className="tableTdStops text-center">
-                                      {item.stops}
+                                      {item && item.stops}
                                     </td>
                                     <td
                                       style={{ color: item.StatusColor }}
                                       className={`${Styles.tableStatu} textUpperLatter`}
                                     >
-                                      {item.track_status ? (
+                                      {item && item.track_status ? (
                                         <>
-                                          {item.track_status ==
-                                            "on-the-way" && (
-                                            <div className="PendingClass">
-                                              {t("ON_THE_WAY")}
-                                            </div>
-                                          )}
-                                          {item.track_status == "pickup" && (
-                                            <div>{t("PICKUP")}</div>
-                                          )}
-                                          {item.track_status == "delivered" && (
-                                            <div className="activeClass">
-                                              {t("DELIVERED")}
-                                            </div>
-                                          )}
-                                          {item.track_status == "start" && (
-                                            <div className="PendingClass">
-                                              {t("START")}
-                                            </div>
-                                          )}
-                                          {item.track_status == "reached" && (
-                                            <div className="activeClass">
-                                              {t("REACHED")}
-                                            </div>
-                                          )}
+                                          {item &&
+                                            item.track_status ==
+                                              "on-the-way" && (
+                                              <div className="PendingClass">
+                                                {t("ON_THE_WAY")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "pickup" && (
+                                              <div>{t("PICKUP")}</div>
+                                            )}
+                                          {item &&
+                                            item.track_status ==
+                                              "delivered" && (
+                                              <div className="activeClass">
+                                                {t("DELIVERED")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "start" && (
+                                              <div className="PendingClass">
+                                                {t("START")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "reached" && (
+                                              <div className="activeClass">
+                                                {t("REACHED")}
+                                              </div>
+                                            )}
                                         </>
                                       ) : (
                                         "NA"
@@ -566,10 +582,10 @@ const UserDetails = () => {
                                     </td>
 
                                     <td className={Styles.tableAmount}>
-                                      {item.amount ? (
-                                        <span>
+                                      {item && item.amount ? (
+                                        <span className={Styles.currencySize}>
                                           <PiCurrencyGbpBold />
-                                          {formatNumber(item.amount)}
+                                          {formatNumber(item && item.amount)}
                                         </span>
                                       ) : (
                                         "NA"
@@ -618,8 +634,8 @@ const UserDetails = () => {
                     <div className="tablePaginationDash">
                       {totalRecords > itemsPerPage && (
                         <ReactPaginate
-                          previousLabel="Previous"
-                          nextLabel="Next"
+                          previousLabel={<MdKeyboardArrowLeft />}
+                          nextLabel={<MdKeyboardArrowRight />}
                           pageClassName="page-item"
                           pageLinkClassName="page-link"
                           previousLinkClassName="page-link"

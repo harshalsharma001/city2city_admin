@@ -21,7 +21,6 @@
 .dashboardCardInner span svg {
   width: 58px;
   height: 58px;
-
 }
 
 .dashboardCardInner h1 {
@@ -72,7 +71,7 @@
 }
 
 /* ------ */
-.dote{
+.dote {
   text-align: start;
 }
 .dote ul {
@@ -83,22 +82,17 @@
   gap: 3px;
   padding: 0px;
   cursor: pointer;
-  margin-bottom: 0px
-
+  margin-bottom: 0px;
 }
-.dote ul li{
+.dote ul li {
   list-style: none;
-  width: 3.11px ;
+  width: 3.11px;
   height: 3.11px;
   border-radius: 100%;
-  background-color: 
-  #333333;
+  background-color: #333333;
 }
 
-
-
 @media (max-width: 768px) {
- 
   .dashboardCardInner span {
     margin-bottom: 15px;
   }
@@ -106,7 +100,7 @@
     font-size: 24px;
     margin-bottom: 15px;
   }
-  
+
   .dashboardCardInner p {
     font-size: 14px;
   }
@@ -123,7 +117,7 @@
     font-size: 21px;
     margin-bottom: 10px;
   }
-  
+
   .dashboardCardInner p {
     font-size: 12px;
   }
@@ -133,13 +127,17 @@
     margin-bottom: 15px;
   }
 }
-.currencySize{
+
+.currencySize {
+  display: flex;
   text-align: center;
+  justify-content: flex-start;
+  align-items: center;
 }
 
-.currencySize svg{
+.currencySize svg {
   font-size: 15px;
   margin-right: -2px;
   font-weight: bold;
-  height: 12px;
+  height: 13px;
 }
