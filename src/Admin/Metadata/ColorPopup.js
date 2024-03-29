@@ -12,6 +12,7 @@ import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { Validation } from "../../Validation/Validation";
+import Loader from "../../Validation/LoadingSpinner";
 
 const ColorPopup = ({
   colorshow,
@@ -23,14 +24,24 @@ const ColorPopup = ({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedColor, setSelectedColor] = useState("");
   const handleColorChange = (color) => {
     setSelectedColor(color.hex);
   };
 
-  const { register, handleSubmit, setValue, formState, reset } = useForm({
-    mode: "onChange",
-  });
+  const { register, handleSubmit, setValue, formState, reset, clearErrors } =
+    useForm({
+      mode: "onChange",
+    });
+
+  useEffect(() => {
+    if (isUpdate === false) {
+      reset();
+      clearErrors();
+      setSelectedColor("");
+    }
+  }, [colorshow]);
 
   useEffect(() => {
     reset();
@@ -43,7 +54,7 @@ const ColorPopup = ({
       setValue("ColourCode", "");
       setSelectedColor("");
     }
-  }, [colorNameUpdate]);
+  }, [colorNameUpdate, colorshow]);
 
   const onSubmit = (data) => {
     isUpdate === true ? updateApi(data) : createApi(data);
@@ -64,22 +75,26 @@ const ColorPopup = ({
       PostData.append("name", trimmedColourCodeName);
       PostData.append("keyName", "colours");
       PostData.append("value_code", selectedColor);
+      setIsLoading(true);
       let res = SwiftVanApi.postMasterDataList(authToken, PostData);
       res.then((data) => {
         const msg = data && data.data && data.data.message;
         const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
         if (data && data.code === STATUS_CODES.SUCCESS) {
+          setIsLoading(false);
           Toster(t("CREATE_COLOR_SUCCESSFULLY"), "success");
           colorDataList();
           colorClosePopup();
           reset();
         } else if (
-          data && data.code === STATUS_CODES.INVALID_TOKEN ||
-          data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN
+          (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+          (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
         ) {
           dispatch(userLogoutClear());
           Toster(t("SESSION_EXPIRED"), "error");
+          setIsLoading(false);
         } else {
+          setIsLoading(false);
           if (
             data &&
             data.data &&
@@ -101,12 +116,13 @@ const ColorPopup = ({
     PostData.append("name", trimmedColourName);
     PostData.append("keyName", "colours");
     PostData.append("value_code", selectedColor);
-
+    setIsLoading(true);
     let res = SwiftVanApi.UpdateMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("UPDATE_COLOR_SUCCESSFULLY"), "success");
         colorClosePopup();
         colorDataList();
@@ -118,7 +134,9 @@ const ColorPopup = ({
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -139,6 +157,7 @@ const ColorPopup = ({
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal show={colorshow} onHide={colorClosePopup}>
         <div className="colorPopupMain">
           <div className="addVanPopupMain">
