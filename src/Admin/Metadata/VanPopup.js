@@ -13,6 +13,7 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
+import Loader from "../../Validation/LoadingSpinner";
 
 function MetadataPopup({
   show,
@@ -26,11 +27,26 @@ function MetadataPopup({
   const dispatch = useDispatch();
   const [timeInput, setTimeInput] = useState("");
   const authToken = useSelector((state) => state.user.userToken);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const { register, handleSubmit, setValue, formState, reset, control } =
-    useForm({
-      mode: "onChange",
-    });
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState,
+    reset,
+    control,
+    clearErrors,
+  } = useForm({
+    mode: "onChange",
+  });
+
+  useEffect(() => {
+    if (isUpdate === false) {
+      reset();
+      clearErrors();
+    }
+  }, [show]);
 
   useEffect(() => {
     reset();
@@ -47,11 +63,12 @@ function MetadataPopup({
       setValue("minimumTime", "");
       setTimeInput("");
     }
-  }, [vanUpdateId]);
+  }, [vanUpdateId, show]);
 
   useEffect(() => {
     reset();
   }, []);
+
 
   const [previewImage, setPreviewImage] = useState(null);
   const [showPreview, setShowPreview] = useState("");
@@ -105,11 +122,13 @@ function MetadataPopup({
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
+    setIsLoading(true);
     let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("UPDATE_VEHICALE_SUCCESSFULLY"), "success");
         setShow(false);
         vehicleTypeList();
@@ -121,7 +140,9 @@ function MetadataPopup({
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -147,12 +168,14 @@ function MetadataPopup({
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
+    setIsLoading(true);
     let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         Toster(t("CREATE_VEHICALE_SUCCESSFULLY"), "success");
+        setIsLoading(false);
         setShow(false);
         vehicleTypeList();
         reset();
@@ -163,7 +186,9 @@ function MetadataPopup({
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -179,6 +204,7 @@ function MetadataPopup({
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal show={show} onHide={handleClose}>
         <div className="addVanPopupMain">
           <Modal.Header>

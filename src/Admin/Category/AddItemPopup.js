@@ -57,7 +57,7 @@ const AddItemPopup = ({
       clearErrors();
       setTimeInput("");
     }
-  }, [itemList]);
+  }, [itemList, addItemshow]);
 
   // disable space on key press input
   const handleKeyPress = (e, t) => {

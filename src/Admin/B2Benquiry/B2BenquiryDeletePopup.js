@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import styles from "../../Validation/Alert.module.css";
 import { useTranslation } from "react-i18next";
 import Modal from "react-bootstrap/Modal";
@@ -8,19 +9,23 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { MdCancel } from "react-icons/md";
+import Loader from "../../Validation/LoadingSpinner";
 
 function B2BenquiryDeletePopup(props) {
   const authToken = useSelector((state) => state.user.userToken);
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
 
   // ----------- function for delete B2Benquiry----------------
   const deleteB2BenquiryList = (id) => {
+    setIsLoading(true);
     let res = SwiftVanApi.deleteB2bEnquiry(authToken, id);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("DELETE_B2BENQUIRY_SUCCESSFULLY"), "success");
         props.b2bEnquiryDeteteClosePopup();
         props.getBtoBListEnquiry();
@@ -30,7 +35,9 @@ function B2BenquiryDeletePopup(props) {
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -46,6 +53,7 @@ function B2BenquiryDeletePopup(props) {
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal
         show={props.b2bEnquiryDelete}
         onHide={props.b2bEnquiryDeteteClosePopup}

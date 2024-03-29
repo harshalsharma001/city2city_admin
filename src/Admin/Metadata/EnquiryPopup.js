@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./metadata.module.css";
@@ -11,19 +11,35 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
+import Loader from "../../Validation/LoadingSpinner";
 
-const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpdate,enquiryUpdate}) => {
+const EnquiryPopup = ({
+  enquiryshow,
+  enquiryClosePopup,
+  enquiryDataList,
+  isUpdate,
+  enquiryUpdate,
+}) => {
   const { t } = useTranslation();
 
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
-  const { register, handleSubmit, setValue, formState, reset } = useForm({
-    mode: "onChange",
-  });
+  const [isLoading, setIsLoading] = useState(false);
+  const { register, handleSubmit, setValue, formState, reset, clearErrors } =
+    useForm({
+      mode: "onChange",
+    });
 
   const clearData = () => {
     setValue("EnquiryCategory", "");
   };
+
+  useEffect(() => {
+    if (isUpdate === false) {
+      reset();
+      clearErrors();
+    }
+  }, [enquiryshow]);
 
   useEffect(() => {
     reset();
@@ -32,7 +48,7 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpda
     } else {
       setValue("EnquiryCategory", "");
     }
-  }, [enquiryUpdate]);
+  }, [enquiryUpdate, enquiryshow]);
 
   const onSubmit = (data) => {
     isUpdate === true ? updateApi(data) : createApi(data);
@@ -46,23 +62,27 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpda
     PostData.append("master_id", enquiryUpdate.id ? enquiryUpdate.id : "");
     PostData.append("name", trimmedEnquiryCategory);
     PostData.append("keyName", "B2B");
+    setIsLoading(true);
     let res = SwiftVanApi.postMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("CREATE_ENQUIRY_SUCCESSFULLY"), "success");
         enquiryDataList();
-        enquiryClosePopup()
-        clearData()
+        enquiryClosePopup();
+        clearData();
         reset();
       } else if (
-        data && data.code === STATUS_CODES.INVALID_TOKEN ||
-        data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -81,26 +101,30 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpda
       data && data.EnquiryCategory && data.EnquiryCategory.trim();
 
     var PostData = new FormData();
-    PostData.append("master_id", enquiryUpdate.id ? enquiryUpdate.id :"");
+    PostData.append("master_id", enquiryUpdate.id ? enquiryUpdate.id : "");
     PostData.append("name", trimmedEnquiryCategory);
     PostData.append("keyName", "B2B");
+    setIsLoading(true);
     let res = SwiftVanApi.UpdateMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("CREATE_ENQUIRY_UPDATE_SUCCESSFULLY"), "success");
         enquiryDataList();
-        enquiryClosePopup()
-        clearData()
+        enquiryClosePopup();
+        clearData();
         reset();
       } else if (
-        data && data.code === STATUS_CODES.INVALID_TOKEN ||
-        data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -116,16 +140,17 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpda
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal show={enquiryshow} onHide={enquiryClosePopup}>
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
-            {enquiryUpdate && enquiryUpdate.id ? (
-                    <Modal.Title>{t("UPDATE_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
-                  ) : (
-                    <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
-                  )}
-              
+              {enquiryUpdate && enquiryUpdate.id ? (
+                <Modal.Title>{t("UPDATE_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
+              ) : (
+                <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
+              )}
+
               <span onClick={enquiryClosePopup}>
                 <svg
                   width="15"
@@ -176,12 +201,11 @@ const EnquiryPopup = ({ enquiryshow, enquiryClosePopup, enquiryDataList , isUpda
                 </Row>
 
                 <div className={Styles.AddVanBtn}>
-                {enquiryUpdate && enquiryUpdate.id ? (
+                  {enquiryUpdate && enquiryUpdate.id ? (
                     <button type="submit">{t("UPDATE_CATEGORY_BTN")}</button>
                   ) : (
                     <button type="submit">{t("ADD_CATEGORY")}</button>
                   )}
-                
                 </div>
               </form>
             </Modal.Body>

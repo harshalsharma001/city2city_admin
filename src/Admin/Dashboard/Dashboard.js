@@ -220,7 +220,7 @@ const Dashboard = () => {
                             </th>
                             <th
                               className="tableThBg"
-                              style={{ minWidth: "110px" }}
+                              style={{ minWidth: "100px" }}
                             >
                               {t("DATE")}
                             </th>
@@ -268,55 +268,91 @@ const Dashboard = () => {
                                   key={index}
                                 >
                                   <td className="dashboardTdSource leftsidepadding">
-                                    {capitalizeFirstLetter(
-                                      item && item.source_location
+                                    {item && item.source_location ? (
+                                      <>
+                                        {capitalizeFirstLetter(
+                                          item && item.source_location
+                                        )}
+                                      </>
+                                    ) : (
+                                      "NA"
                                     )}
                                   </td>
                                   <td className="dashboardTdSource">
-                                    {capitalizeFirstLetter(
-                                      item && item.destination_location
+                                    {item && item.destination_location ? (
+                                      <>
+                                        {capitalizeFirstLetter(
+                                          item && item.destination_location
+                                        )}
+                                      </>
+                                    ) : (
+                                      "NA"
                                     )}
                                   </td>
                                   <td
                                     className={`${Styles.tableDr} textUpperLatter`}
                                   >
-                                    {item.customer_first_name}&nbsp;
-                                    {item.customer_last_name}
+                                    {item && item.customer_first_name ? (
+                                      <>
+                                        {item && item.customer_first_name}&nbsp;
+                                        {item && item.customer_last_name}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
                                   </td>
                                   <td
                                     className={`${Styles.tableDr} textUpperLatter`}
                                   >
-                                    {item.driver_first_name}&nbsp;
-                                    {item.driver_last_name}
+                                    {item && item.driver_first_name ? (
+                                      <>
+                                        {item && item.driver_first_name}&nbsp;
+                                        {item && item.driver_last_name}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
                                   </td>
                                   <td
                                     className={Styles.tableDate}
                                     style={{ Color: "#000000" }}
                                   >
-                                    {moment(item.date).format("DD/MM/YY")}
-                                  </td>
-                                  <td>
-                                    {item.job_status ? (
+                                    {item && item.date ? (
                                       <>
-                                        {item.job_status == "pending" && (
-                                          <div className="PendingClass">
-                                            {t("PENDING")}
-                                          </div>
+                                        {moment(item && item.date).format(
+                                          "DD/MM/YY"
                                         )}
-                                        {item.job_status == "inprogress" && (
-                                          <div>{t("INPROGRESS")}</div>
-                                        )}
-                                        {item.job_status == "complete" && (
-                                          <div className="activeClass">
-                                            {t("COMPLETE")}
-                                          </div>
-                                        )}
-                                        {item.job_status ==
-                                          "cancel_by_admin" && (
-                                          <div className="InactiveClass">
-                                            {t("CANCEL_ADMIN")}
-                                          </div>
-                                        )}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+                                  <td className={Styles.tableStatus}>
+                                    {item && item.job_status ? (
+                                      <>
+                                        {item &&
+                                          item.job_status == "pending" && (
+                                            <div className="PendingClass">
+                                              {t("PENDING")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.job_status == "inprogress" && (
+                                            <div>{t("INPROGRESS")}</div>
+                                          )}
+                                        {item &&
+                                          item.job_status == "complete" && (
+                                            <div className="activeClass">
+                                              {t("COMPLETE")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.job_status ==
+                                            "cancel_by_admin" && (
+                                            <div className="InactiveClass">
+                                              {t("CANCEL_ADMIN")}
+                                            </div>
+                                          )}
                                       </>
                                     ) : (
                                       "NA"
@@ -324,50 +360,52 @@ const Dashboard = () => {
                                   </td>
 
                                   <td className="tableTdStops text-center">
-                                    {item.stops}
+                                    {item && item.stops}
                                   </td>
-                                  <td
-                                    style={{ color: item.StatusColor }}
-                                    className={Styles.tableStatus}
-                                  >
-                                    {item.track_status ? (
+                                  <td className={Styles.tableStatus}>
+                                    {item && item.track_status ? (
                                       <>
-                                        {item.track_status == "on-the-way" && (
-                                          <div className="PendingClass">
-                                            {t("ON_THE_WAY")}
-                                          </div>
-                                        )}
-                                        {item.track_status == "pickup" && (
-                                          <div>{t("PICKUP")}</div>
-                                        )}
-                                        {item.track_status == "delivered" && (
-                                          <div className="activeClass">
-                                            {t("DELIVERED")}
-                                          </div>
-                                        )}
-                                        {item.track_status == "start" && (
-                                          <div className="PendingClass">
-                                            {t("START")}
-                                          </div>
-                                        )}
-                                        {item.track_status == "reached" && (
-                                          <div className="activeClass">
-                                            {t("REACHED")}
-                                          </div>
-                                        )}
+                                        {item &&
+                                          item.track_status == "on-the-way" && (
+                                            <div className="PendingClass">
+                                              {t("ON_THE_WAY")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "pickup" && (
+                                            <div>{t("PICKUP")}</div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "delivered" && (
+                                            <div className="activeClass">
+                                              {t("DELIVERED")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "start" && (
+                                            <div className="PendingClass">
+                                              {t("START")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "reached" && (
+                                            <div className="activeClass">
+                                              {t("REACHED")}
+                                            </div>
+                                          )}
                                       </>
                                     ) : (
                                       "NA"
                                     )}
                                   </td>
                                   <td className={Styles.tableCategory}>
-                                    {item.name}
+                                    {item && item.name ? item.name : "NA"}
                                   </td>
                                   <td className={Styles.tableAmount}>
-                                    {item.amount ? (
+                                    {item && item.amount ? (
                                       <span className={Styles.currencySize}>
                                         <PiCurrencyGbpBold />
-                                        {formatNumber(item.amount)}
+                                        {formatNumber(item && item.amount)}
                                       </span>
                                     ) : (
                                       "NA "
@@ -381,18 +419,17 @@ const Dashboard = () => {
                                             <SlOptions />
                                           </div>
                                         </Dropdown.Toggle>
-
-                                        {/* <Dropdown.Menu>
-                                        <Dropdown.Item href="#/action-1">
-                                          {t("EDIT_DROPDOWN")}
-                                        </Dropdown.Item>
-                                        <Dropdown.Item href="#/action-2">
-                                          {t("DELETE_DROPDOWN")}
-                                        </Dropdown.Item>
-                                        <Dropdown.Item href="#/action-3">
-                                          {t("VIEW_DROPDOWN")}
-                                        </Dropdown.Item>
-                                      </Dropdown.Menu> */}
+                                        <Dropdown.Menu>
+                                          <Dropdown.Item
+                                            onClick={() => {
+                                              navigate(
+                                                `/jobs/job-details/${item.id}`
+                                              );
+                                            }}
+                                          >
+                                            {t("VIEW_DROPDOWN")}
+                                          </Dropdown.Item>
+                                        </Dropdown.Menu>
                                       </Dropdown>
                                     </div>
                                   </td>
@@ -422,13 +459,13 @@ const Dashboard = () => {
                         pageLinkClassName="page-link"
                         previousLinkClassName="page-link"
                         nextLinkClassName="page-link"
-                        breakLabel="..."
                         breakLinkClassName="page-link"
                         containerClassName="pagination"
                         activeClassName="active"
                         pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                        marginPagesDisplayed={2}
-                        pageRangeDisplayed={5}
+                        breakLabel={<span className="page-link">...</span>}
+                        marginPagesDisplayed={0}
+                        pageRangeDisplayed={1}
                         onPageChange={handlePageChange}
                       />
                     )}

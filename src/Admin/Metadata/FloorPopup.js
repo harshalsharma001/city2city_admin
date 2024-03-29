@@ -11,6 +11,7 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import SwiftVanApi from "../../helpers/Api";
+import Loader from "../../Validation/LoadingSpinner";
 
 const FloorPopup = ({
   floorshow,
@@ -22,6 +23,7 @@ const FloorPopup = ({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
+  const [isLoading, setIsLoading] = useState(false);
 
   const { register, handleSubmit, setValue, formState, reset } = useForm({
     mode: "onChange",
@@ -54,11 +56,13 @@ const FloorPopup = ({
     PostData.append("name", trimmedFloorName);
     PostData.append("keyName", "floors");
     PostData.append("time", Number(timeInput));
+    setIsLoading(true);
     let res = SwiftVanApi.postMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("UPDATE_FLOOR_SUCCESSFULLY"), "success");
         setShowFloor(false);
         floorDataList();
@@ -70,7 +74,9 @@ const FloorPopup = ({
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -91,6 +97,7 @@ const FloorPopup = ({
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal show={floorshow} onHide={floorClosePopup}>
         <div className="floorPopupMain">
           <div className="helperPopupMain">
