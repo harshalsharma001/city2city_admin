@@ -413,8 +413,7 @@ const Jobs = () => {
                                       )}
                                     </td>
                                     <td
-                                      style={{ color: item.Color }}
-                                      className="textUpperLatter"
+                                      className={`${Styles.tableStatus} textUpperLatter`}
                                     >
                                       {item && item.job_status ? (
                                         <>
