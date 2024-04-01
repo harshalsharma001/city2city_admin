@@ -6,20 +6,29 @@ import {
   CDBSidebarMenu,
   CDBSidebarMenuItem,
 } from "cdbreact";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./sidebar.module.css";
 import profileimg from "../../Assests/Images/profileimg.png";
+import { useDispatch } from "react-redux";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import Toster from "../../Utils/Toster";
 export const sidebaricon = [{}];
 
 const Sidebar = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handelLogout = () => {
+    dispatch(userLogoutClear());
+    Toster(t("LOGOUT_SUCCESSFULLY"), "success");
+    navigate("/");
+  };
+
   return (
-    <div
-      className="sidebarSection toggled"
-    
-    >
-      <CDBSidebar  textColor="#fff" backgroundColor="#0094F6">
+    <div className="sidebarSection toggled">
+      <CDBSidebar textColor="#fff" backgroundColor="#0094F6">
         <CDBSidebarHeader
           prefix={<i className="fa fa-bars fa-large sidebaricon_line"></i>}
         ></CDBSidebarHeader>
@@ -164,6 +173,33 @@ const Sidebar = () => {
                   </CDBSidebarMenuItem>
                 </li>
               </NavLink>
+              {/* <NavLink to="/coupon">
+                <li>
+                  <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                    <div className=" gmeTLe eDStxa" index="0" role="button">
+                      <i
+                        data-test="fa"
+                        className="sidebarAction  fa  fa-md side-icon"
+                      >
+                        <svg
+                          width="20"
+                          height="16"
+                          viewBox="0 0 23 16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M2 0C1.46957 0 0.960859 0.210714 0.585786 0.585786C0.210714 0.960859 0 1.46957 0 2V6C0.530433 6 1.03914 6.21071 1.41421 6.58579C1.78929 6.96086 2 7.46957 2 8C2 8.53043 1.78929 9.03914 1.41421 9.41421C1.03914 9.78929 0.530433 10 0 10V14C0 14.5304 0.210714 15.0391 0.585786 15.4142C0.960859 15.7893 1.46957 16 2 16H18C18.5304 16 19.0391 15.7893 19.4142 15.4142C19.7893 15.0391 20 14.5304 20 14V10C19.4696 10 18.9609 9.78929 18.5858 9.41421C18.2107 9.03914 18 8.53043 18 8C18 7.46957 18.2107 6.96086 18.5858 6.58579C18.9609 6.21071 19.4696 6 20 6V2C20 1.46957 19.7893 0.960859 19.4142 0.585786C19.0391 0.210714 18.5304 0 18 0H2ZM13.5 3L15 4.5L6.5 13L5 11.5L13.5 3ZM6.81 3.04C7.79 3.04 8.58 3.83 8.58 4.81C8.58 5.27943 8.39352 5.72964 8.06158 6.06158C7.72964 6.39352 7.27943 6.58 6.81 6.58C5.83 6.58 5.04 5.79 5.04 4.81C5.04 4.34057 5.22648 3.89036 5.55842 3.55842C5.89036 3.22648 6.34057 3.04 6.81 3.04ZM13.19 9.42C14.17 9.42 14.96 10.21 14.96 11.19C14.96 11.6594 14.7735 12.1096 14.4416 12.4416C14.1096 12.7735 13.6594 12.96 13.19 12.96C12.21 12.96 11.42 12.17 11.42 11.19C11.42 10.7206 11.6065 10.2704 11.9384 9.93842C12.2704 9.60648 12.7206 9.42 13.19 9.42Z"
+                            fill="white"
+                          />
+                        </svg>
+                      </i>
+
+                      <span className="item-content"> {t("COUPON")}</span>
+                    </div>
+                  </CDBSidebarMenuItem>
+                </li>
+              </NavLink> */}
               <NavLink to="/benquiry">
                 <li>
                   <CDBSidebarMenuItem className="allBtnPaddingLeft">
@@ -336,6 +372,35 @@ const Sidebar = () => {
                   </CDBSidebarMenuItem>
                 </li>
               </NavLink>
+
+              <li
+                onClick={() => handelLogout()}
+                className={styles.logoutMobile}
+              >
+                <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                  <div className=" gmeTLe eDStxa" index="0" role="button">
+                    <i
+                      data-test="fa"
+                      className="sidebarAction  fa  fa-md side-icon"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="30"
+                        height="30"
+                        viewBox="0 0 40 40"
+                        fill="none"
+                      >
+                        <path
+                          d="M33.9063 28.5938H31.1602C30.9727 28.5938 30.7969 28.6758 30.6797 28.8204C30.4063 29.1524 30.1133 29.4727 29.8047 29.7774C28.5426 31.0408 27.0476 32.0476 25.4024 32.7422C23.6979 33.4622 21.8659 33.8315 20.0156 33.8282C18.1445 33.8282 16.332 33.461 14.6289 32.7422C12.9837 32.0476 11.4887 31.0408 10.2266 29.7774C8.96218 28.5183 7.95399 27.0259 7.25783 25.3829C6.53517 23.6797 6.17189 21.8712 6.17189 20.0001C6.17189 18.129 6.53908 16.3204 7.25783 14.6172C7.95314 12.9727 8.95314 11.4922 10.2266 10.2227C11.5 8.95318 12.9805 7.95318 14.6289 7.25787C16.332 6.53912 18.1445 6.17193 20.0156 6.17193C21.8867 6.17193 23.6992 6.53522 25.4024 7.25787C27.0508 7.95318 28.5313 8.95318 29.8047 10.2227C30.1133 10.5313 30.4024 10.8516 30.6797 11.1797C30.7969 11.3243 30.9766 11.4063 31.1602 11.4063H33.9063C34.1524 11.4063 34.3047 11.1329 34.168 10.9258C31.1719 6.26959 25.9297 3.18756 19.9727 3.20318C10.6133 3.22662 3.10939 10.8243 3.20314 20.1719C3.29689 29.3712 10.7891 36.7969 20.0156 36.7969C25.957 36.7969 31.1758 33.7188 34.168 29.0743C34.3008 28.8672 34.1524 28.5938 33.9063 28.5938ZM37.3789 19.754L31.836 15.379C31.6289 15.2149 31.3281 15.3633 31.3281 15.6251V18.5938H19.0625C18.8906 18.5938 18.75 18.7344 18.75 18.9063V21.0938C18.75 21.2657 18.8906 21.4063 19.0625 21.4063H31.3281V24.3751C31.3281 24.6368 31.6328 24.7852 31.836 24.6212L37.3789 20.2462C37.4163 20.2169 37.4465 20.1796 37.4673 20.1369C37.488 20.0943 37.4988 20.0475 37.4988 20.0001C37.4988 19.9526 37.488 19.9058 37.4673 19.8632C37.4465 19.8205 37.4163 19.7832 37.3789 19.754Z"
+                          fill="#FFFFFF"
+                        />
+                      </svg>
+                    </i>
+
+                    <span className="item-content">{t("LOGOUT")}</span>
+                  </div>
+                </CDBSidebarMenuItem>
+              </li>
             </ul>
           </CDBSidebarMenu>
         </CDBSidebarContent>

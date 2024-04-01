@@ -54,7 +54,7 @@
 
 .footerSection .nav-link {
   color: white !important;
-  font-family: Helvetica;
+  font-family: Inter;
   font-size: 14px;
   font-weight: 700;
   line-height: 19px;
@@ -339,6 +339,11 @@
 
 .sidebar-content .sidebarAction {
   padding: 0px 2px !important;
+}
+
+.sidebarAction svg{
+  width: 30px;
+  height: 30px;
 }
 
 .sidebarSection {
@@ -854,7 +859,7 @@
 }
 .driverDetailsMainSection .textDescription {
   font-family: Inter;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 400;
   color: #343434;
 }

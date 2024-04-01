@@ -91,7 +91,7 @@ const User = () => {
                 {/*---search-section---*/}
                 <div className="topSearchSection">
                   <div className="topSearchSectionInner">
-                    <h1>{t("USER")}</h1>
+                    <h1>{t("USERS")}</h1>
                     <div className="topSearchMain">
                       <img src={InputSearch} />
                       <Form.Control

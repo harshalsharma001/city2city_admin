@@ -6,7 +6,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import Styles from "../Jobs/jobs.module.css";
 import { Col, Row } from "react-bootstrap";
 import Table from "react-bootstrap/Table";
-import LocationCom from "./LocationCom";
 import PickupOrderImg1 from "../../Assests/Images/progress_1Icon.png";
 import PickupOrderImg2 from "../../Assests/Images/progress_2Icon.png";
 import PickupOrderImg3 from "../../Assests/Images/progress_3Icon.png";
@@ -23,6 +22,7 @@ import { Rating } from "@mui/material";
 import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import Loader from "../../Validation/LoadingSpinner";
+import MapView from "./MapView";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -525,7 +525,7 @@ const JobDetails = () => {
                           <Row>
                             <Col className="mb-3">
                               <div className={Styles.MapImg}>
-                                <LocationCom />
+                                <MapView jobData={jobData} />
                               </div>
                             </Col>
                           </Row>

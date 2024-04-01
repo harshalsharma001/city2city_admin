@@ -465,7 +465,7 @@ const Dashboard = () => {
                         pageCount={Math.ceil(totalRecords / itemsPerPage)}
                         breakLabel={<span className="page-link">...</span>}
                         marginPagesDisplayed={0}
-                        pageRangeDisplayed={1}
+                        pageRangeDisplayed={1} 
                         onPageChange={handlePageChange}
                       />
                     )}
