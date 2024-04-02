@@ -339,7 +339,7 @@
   "USER_STATUS": "User status updated",
   "IMAGE_REQUIRED": "Image is required for this action",
   "MINS": "min",
-  "PLATE_NUMBER": "Licence plate number",
+  "PLATE_NUMBER": "Licence Plate Number",
   "DRIVING_LICENCE": "Driving License",
   "GT_INSURANCE": "Goods in transit insurance",
   "HR_INSURANCE": "Hire reward insurance",
@@ -411,5 +411,10 @@
   "CANCEL_CUSTOMER": "Cancel Customer",
   "NO_REC_FOUND": "No Records Found",
   "CANCEL_ADMIN": "Cancel By Admin",
-  "REFUND": "Refund"
+  "REFUND": "Refund",
+
+  "USERS":"Users",
+  "DRIVERS": "Drivers",
+  "COUPON":"Coupon",
+  "LOGOUT":"Logout"
 }

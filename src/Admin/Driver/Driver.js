@@ -141,7 +141,7 @@ const Driver = () => {
                 {/*---search-section---*/}
                 <div className="topSearchSection">
                   <div className="topSearchSectionInner">
-                    <h1>{t("DRIVER")}</h1>
+                    <h1>{t("DRIVERS")}</h1>
                     <div className="topSearchMain">
                       <img src={InputSearch} alt="" />
                       <Form.Control

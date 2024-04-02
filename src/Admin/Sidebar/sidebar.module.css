@@ -23,6 +23,16 @@
   padding: 20px 0px 20px 20px;
 }
 
+.logoutMobile{
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .logoutMobile{
+    display: initial;
+  }
+}
+
 
 
 

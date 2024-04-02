@@ -46,13 +46,13 @@ const userSlice = createSlice({
 
     builder.addCase(userLogin.fulfilled, (state, action) => {
       const response = action.payload;
-      const responseErrorCode = response.data.code;
+      const responseErrorCode = response && response.data && response.data.code;
      
       state.isLoading = false;
 
-      if (response.code === STATUS_CODES.SUCCESS) {
-        state.userToken = response.data.token;
-        state.currentUser = response.data;
+      if (response && response.code === STATUS_CODES.SUCCESS) {
+        state.userToken = response && response.data && response.data.token;
+        state.currentUser = response && response.data;
         state.success = true;
       } else {
         state.userToken = null;
