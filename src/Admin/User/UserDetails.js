@@ -415,13 +415,13 @@ const UserDetails = () => {
                           <thead>
                             <tr className="align-middle">
                               <th
-                                className="tableThBg tablethleft dashboardTdSource leftsidepadding"
+                                className="tableThBg tablethleft  leftsidepadding"
                                 style={{ minWidth: "300px" }}
                               >
                                 {t("SOURCE_LOCATION")}
                               </th>
                               <th
-                                className="tableThBg dashboardTdSource"
+                                className="tableThBg "
                                 style={{ minWidth: "300px" }}
                               >
                                 {t("DESTINATION_LOCATION")}
@@ -477,6 +477,7 @@ const UserDetails = () => {
                                     key={index}
                                   >
                                     <td className="dashboardTdSource leftsidepadding ">
+                                      <div className="tableTextThreeLine">
                                       {item && item.source_location ? (
                                         <>
                                           {capitalizeFirstLetter(
@@ -486,8 +487,10 @@ const UserDetails = () => {
                                       ) : (
                                         "NA"
                                       )}
+                                      </div>
                                     </td>
                                     <td className="dashboardTdSource ">
+                                    <div className="tableTextThreeLine">
                                       {item && item.destination_location ? (
                                         <>
                                           {capitalizeFirstLetter(
@@ -497,6 +500,7 @@ const UserDetails = () => {
                                       ) : (
                                         "NA"
                                       )}
+                                      </div>
                                     </td>
                                     <td
                                       className={`${Styles.tableDr} textUpperLatter`}
@@ -613,16 +617,16 @@ const UserDetails = () => {
                                         "NA"
                                       )}
                                     </td>
-                                    <td className="text-center rightsidepadding">
+                                    <td className="text-center tableTextStartTop rightsidepadding">
                                       <div className="TableDropdown">
                                         <Dropdown>
                                           <Dropdown.Toggle id="dropdown-basic">
-                                            <div className="optionList">
+                                            <div className="optionListNew">
                                               <SlOptions />
                                             </div>
                                           </Dropdown.Toggle>
 
-                                          <Dropdown.Menu>
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
                                             <Dropdown.Item
                                               onClick={() => {
                                                 navigate(

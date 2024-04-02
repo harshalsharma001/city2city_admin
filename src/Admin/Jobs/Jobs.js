@@ -283,13 +283,13 @@ const Jobs = () => {
                           <thead>
                             <tr className="align-middle">
                               <th
-                                className="tableThBg tablethleft dashboardTdSource leftsidepadding"
+                                className="tableThBg tablethleft  leftsidepadding"
                                 style={{ minWidth: "300px" }}
                               >
                                 {t("SOURCE_LOCATION")}
                               </th>
                               <th
-                                className="tableThBg dashboardTdSource"
+                                className="tableThBg "
                                 style={{ minWidth: "300px" }}
                               >
                                 {t("DESTINATION_LOCATION")}
@@ -356,28 +356,32 @@ const Jobs = () => {
                                     key={index}
                                   >
                                     <td className="dashboardTdSource leftsidepadding">
-                                      {item && item.source_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.source_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                      <div className="tableTextThreeLine">
+                                        {item && item.source_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.source_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
                                     </td>
                                     <td className="dashboardTdSource">
-                                      {item && item.destination_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.destination_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                      <div className="tableTextThreeLine">
+                                        {item && item.destination_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.destination_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
                                     </td>
-                                    <td className="textUpperLatter">
+                                    <td className="textUpperLatter tableTextStartTop">
                                       {item && item.customer_first_name ? (
                                         <>
                                           {item && item.customer_first_name}
@@ -388,7 +392,7 @@ const Jobs = () => {
                                         "NA"
                                       )}
                                     </td>
-                                    <td className="textUpperLatter">
+                                    <td className="textUpperLatter tableTextStartTop">
                                       {item && item.driver_first_name ? (
                                         <>
                                           {item && item.driver_first_name}&nbsp;
@@ -501,16 +505,16 @@ const Jobs = () => {
                                         "NA"
                                       )}
                                     </td>
-                                    <td className="text-center rightsidepadding">
-                                      <div className="TableDropdown">
+                                    <td className="text-center tableTextStartTop rightsidepadding">
+                                      <div className="TableDropdown ">
                                         <Dropdown>
                                           <Dropdown.Toggle id="dropdown-basic">
-                                            <div className="optionList">
+                                            <div className="optionListNew">
                                               <SlOptions />
                                             </div>
                                           </Dropdown.Toggle>
 
-                                          <Dropdown.Menu>
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
                                             <Dropdown.Item
                                               onClick={() => {
                                                 navigate(

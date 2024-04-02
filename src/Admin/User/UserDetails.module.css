@@ -17,29 +17,34 @@
   font-size: 13px;
   font-weight: 600;
   color: #202020;
+  vertical-align: top;
 }
 .tableDate {
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
   color: #000000;
+  vertical-align: top;
 }
 .tableDr {
   font-family: Inter;
   font-size: 13px;
   font-weight: 400;
   color: #202020;
+ vertical-align: top;
 }
 
 .paymentStatus {
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
 .tableStatu {
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
 
 /* ------ */
@@ -76,3 +81,5 @@
   font-weight: bold;
   height: 13px;
 }
+
+

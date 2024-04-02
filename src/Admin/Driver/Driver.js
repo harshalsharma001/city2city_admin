@@ -379,7 +379,7 @@ const Driver = () => {
                                             </div>
                                           </Dropdown.Toggle>
 
-                                          <Dropdown.Menu>
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
                                             <Dropdown.Item
                                               onClick={() => {
                                                 navigate(
