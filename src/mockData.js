@@ -587,3 +587,67 @@ export const jobTrackingStatus = [
     value: "delivered",
   },
 ];
+
+export const CouponCard = [
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+  {
+    Title: "Flat 5% Discount",
+    Code: "CITYNEW015",
+    Discount: "5%",
+    Valid_Date: "25/05/2024",
+  },
+
+];

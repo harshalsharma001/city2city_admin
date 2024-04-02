@@ -155,4 +155,48 @@ export const Validation = {
     },
     ...sanitizeHtmlTags(),
   },
+
+  CouponTitle: {
+    required: "COUPON_TITLE",
+    minLength: {
+      value: 2,
+      message: "COUPON_TITLE_MUST_2_CH",
+    },
+    maxLength: {
+      value: 50,
+      message: "COUPON_TITLE_MUST_50_CH",
+    },
+    ...sanitizeHtmlTags(),
+  },
+
+  CouponCode: {
+    required: "COUPON_CODE",
+    // minLength: {
+    //   value: 2,
+    //   message: "COUPON_CODE_MUST_2_CH",
+    // },
+    // maxLength: {
+    //   value: 50,
+    //   message: "COUPON_CODE_MUST_50_CH",
+    // },
+    ...sanitizeHtmlTags(),
+  },
+
+  CouponDiscount: {
+    required: "COUPON_DISCOUNT",
+    // minLength: {
+    //   value: 2,
+    //   message: "COUPON_DISCOUNT_MUST_2_CH",
+    // },
+    // maxLength: {
+    //   value: 50,
+    //   message: "COUPON_DISCOUNT_MUST_50_CH",
+    // },
+    ...sanitizeHtmlTags(),
+  },
+
+  CouponValidDate: {
+    required: "COUPON_VALID_DATE",
+    ...sanitizeHtmlTags(),
+  },
 };

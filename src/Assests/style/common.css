@@ -189,6 +189,7 @@
   font-size: 13px;
   font-weight: 400;
   color: #202020;
+  vertical-align: top;
 }
 
 .tableTdStops {
@@ -196,6 +197,7 @@
   font-size: 13px;
   font-weight: 500;
   color: #333333;
+  vertical-align: top;
 }
 
 .leftsidepadding {
@@ -341,7 +343,7 @@
   padding: 0px 2px !important;
 }
 
-.sidebarAction svg{
+.sidebarAction svg {
   width: 30px;
   height: 30px;
 }
@@ -509,7 +511,7 @@
   position: -webkit-sticky;
   position: sticky !important;
   top: 0 !important;
-  z-index: 1 !important;
+  z-index: 10 !important;
 }
 
 .tableMainInner .tableTdText {
@@ -1115,23 +1117,15 @@
   color: #555555;
 }
 
-.addVanPopupMain span {
-  background-color: #0094f6;
-  width: 25px;
-  height: 25px;
-  border-radius: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.addVanPopupMain svg {
+  color: #0094f6;
+  width: 30px;
+  height: 30px;
   cursor: pointer;
-}
-.addVanPopupMain span svg {
-  width: 13px;
-  height: 12px;
 }
 
 .helperPopupMain .addVanPopupMain .modal-body {
-  padding: 50px 30px 30px 30px;
+  padding: 30px 30px 30px 30px;
 }
 
 .helperPopupMain .popupInput {
@@ -1546,7 +1540,7 @@
   background: #333333;
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 10;
 }
 
 @media (max-width: 1024px) {
@@ -1911,6 +1905,7 @@
 .optionList svg {
   color: #333333;
 }
+
 .activeClass {
   color: green !important;
 }
@@ -2031,4 +2026,45 @@
   .page-link svg {
     font-size: 25px;
   }
+}
+
+.tableTextStartTop {
+  vertical-align: top;
+}
+
+.optionListNew svg {
+  color: #333333;
+  position: absolute;
+  top: 0px;
+  left: 14px;
+}
+
+.tableTextThreeLine {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+}
+
+/* .dropDownOnlyOneList {
+  inset: auto 13px -35px auto !important;
+} */
+
+.dateMinDiv {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.react-datepicker-wrapper {
+  display: initial;
+}
+.react-datepicker-wrapper input {
+  border: none;
+  outline: 1px solid #d9d9d9;
+  border-radius: 5px;
+  padding: 10px 10px;
+  width: 100%;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 300;
 }

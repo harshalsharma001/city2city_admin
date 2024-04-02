@@ -1,40 +1,345 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
 import { useTranslation } from "react-i18next";
 import Styles from "../Coupon/Coupon.module.css";
+import Table from "react-bootstrap/Table";
+import { CouponCard } from "../../mockData";
+import { Dropdown } from "react-bootstrap";
+import { SlOptions } from "react-icons/sl";
+import CouponPopup from "./CouponPopup";
+import CouponDeletePopup from "./CouponDeletePopup";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import Toster from "../../Utils/Toster";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
+import moment from "moment";
+import { AiOutlinePercentage } from "react-icons/ai";
+import Loader from "../../Validation/LoadingSpinner";
 
 const Coupon = () => {
   const { t } = useTranslation();
-  return (
-    <div className="adminPageWrapper">
-      <div className="adminPageInner">
-        <div className="adminPageInner_sidebar">
-          <Sidebar />
-        </div>
-        <div className="adminPageInner_rightside">
-          <div className="headersection">
-            <Header />
-          </div>
+  const dispatch = useDispatch();
 
-          <div className="adminPageInner_heading">
-            <div className="jobsMainSection">
+  const [isLoading, setIsLoading] = useState(false);
+  const authToken = useSelector((state) => state.user.userToken);
+  const [isUpdate, setIsUpdate] = useState(false);
+  const [couponUpdate, setCouponUpdate] = useState("");
+
+  const [couponPopupShow, SetCouponPopupShow] = useState(false);
+  const CouponPopupHandleClose = () => SetCouponPopupShow(false);
+  const CouponPopupHandleShow = () => {
+    SetCouponPopupShow(true);
+  };
+
+  const [couponDeletePopupShow, SetCouponDeletePopupShow] = useState(false);
+  const CouponDeleteHandleClose = () => SetCouponDeletePopupShow(false);
+  const CouponDeleteHandleShow = () => {
+    SetCouponDeletePopupShow(true);
+  };
+
+  const EditCouponHandleShow = (data) => {
+    setCouponUpdate(data);
+    CouponPopupHandleShow();
+  };
+
+  const CouponDataList = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.getCouponData(authToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        setCouponUpdate(data.data);
+
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  const changeStatus = (id) => {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("coupon_id", id);
+    let res = SwiftVanApi.changeCouponStatus(requestData, authToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      const SuccessCode = STATUS_MSG[data && data.code];
+      if (data && data.code === 227) {
+        Toster(t(SuccessCode), "success");
+        CouponDataList();
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  // changeCouponStatus
+
+  useEffect(() => {
+    CouponDataList();
+  }, []);
+
+  return (
+    <>
+         {isLoading ? <Loader /> : ""}
+      <div className="adminPageWrapper">
+        <div className="adminPageInner">
+          <div className="adminPageInner_sidebar">
+            <Sidebar />
+          </div>
+          <div className="adminPageInner_rightside">
+            <div className="headersection">
+              <Header />
+            </div>
+
+            <div className="adminPageInner_heading">
               {/*---search-section---*/}
-              <div className="topSearchSection">
-                <div className="topSearchSectionInner">
-                  <h1>{t("Coupon List")}</h1>
-                  <div className={Styles.vanTabAddVanButtion}>
-                    <button>{t("Add Coupon")}</button>
+
+              <div className={Styles.couponHeading}>
+                <h1>{t("Coupon List")}</h1>
+                <div className={Styles.vanTabAddVanButtion}>
+                  <button
+                    onClick={() => {
+                      EditCouponHandleShow();
+                      setIsUpdate(false);
+                    }}
+                  >
+                    {t("Add Coupon")}
+                  </button>
+                </div>
+              </div>
+
+              {/* table */}
+              <div className="tableMainSection">
+                <div className="tableMainInner">
+                  <div className="tableBootomScroll">
+                    <div className="UserTableInner">
+                      <Table striped responsive="lg">
+                        <thead>
+                          <tr className="align-middle">
+                            <th className="tableThBg tablethleft leftsidepadding ">
+                              {t("Title")}
+                            </th>
+                            <th className="tableThBg">{t("Code")}</th>
+                            <th className="tableThBg">{t("STATUS_ITEM")}</th>
+                            <th className="tableThBg">{t("Discount")}</th>
+                            <th className="tableThBg">{t("Valid Date")}</th>
+
+                            <th className="tableThBg tablethRight text-center ">
+                              {t("ACTION")}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {couponUpdate && couponUpdate.length > 0 ? (
+                            couponUpdate.map((item, index) => {
+                              return (
+                                <tr key={index} className="align-middle">
+                                  <td
+                                    className="tableTdText  leftsidepadding"
+                                    style={{ minWidth: "350px" }}
+                                  >
+                                    {item && item.coupon_desc ? (
+                                      <>
+                                        {capitalizeFirstLetter(
+                                          item && item.coupon_desc
+                                        )}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+                                  <td
+                                    className="tableTdText "
+                                    style={{ minWidth: "200px" }}
+                                  >
+                                    {item && item.coupon_code
+                                      ? item.coupon_code
+                                      : "NA"}
+                                  </td>
+                                  <td
+                                    className="tableTdText "
+                                    style={{ minWidth: "150px" }}
+                                  >
+                                    {item.is_active === 1 ? (
+                                      <div className="activeClass">
+                                        {t("ACTIVE")}
+                                      </div>
+                                    ) : (
+                                      <div className="InactiveClass">
+                                        {t("INACTIVE")}
+                                      </div>
+                                    )}
+                                  </td>
+
+                                  <td
+                                    className="tableTdText"
+                                    style={{ minWidth: "150px" }}
+                                  >
+                                    {/* {item && item.value ? item.value :"NA"} */}
+
+                                    {item && item.value ? (
+                                      <span>
+                                        {item && item.value}
+                                        <AiOutlinePercentage />
+                                      </span>
+                                    ) : (
+                                      "NA "
+                                    )}
+                                  </td>
+
+                                  <td
+                                    className="tableTdText"
+                                    style={{ minWidth: "150px" }}
+                                  >
+                                    {item && item.expire_date ? (
+                                      <>
+                                        {moment(
+                                          item && item.expire_date
+                                        ).format("DD/MM/YY")}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+
+                                  <td className="text-center">
+                                    <div className="TableDropdown">
+                                      <Dropdown>
+                                        <Dropdown.Toggle id="dropdown-basic">
+                                          <div className="optionList">
+                                            <SlOptions />
+                                          </div>
+                                        </Dropdown.Toggle>
+
+                                        <Dropdown.Menu className="dropDownOnlyOneList">
+                                          <Dropdown.Item
+                                            onClick={() => {
+                                              EditCouponHandleShow();
+                                              setIsUpdate(true);
+                                            }}
+                                          >
+                                            {t("EDIT_DROPDOWN")}
+                                          </Dropdown.Item>
+                                          <Dropdown.Item
+                                            onClick={() =>
+                                              CouponDeleteHandleShow()
+                                            }
+                                          >
+                                            {t("DELETE_DROPDOWN")}
+                                          </Dropdown.Item>
+                                          <Dropdown.Item
+                                            onClick={() =>
+                                              changeStatus(item && item.id)
+                                            }
+                                          >
+                                            {item.is_active === 1
+                                              ? `${t("INACTIVE")}`
+                                              : `${t("ACTIVE")}`}
+                                          </Dropdown.Item>
+                                        </Dropdown.Menu>
+                                      </Dropdown>
+                                    </div>
+                                  </td>
+                                </tr>
+                              );
+                            })
+                          ) : (
+                            <tr>
+                              <td colSpan="7" className="centeredCell">
+                                <div className="dataRecord">
+                                  {t("NO_REC_FOUND")}
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+                        </tbody>
+                      </Table>
+                    </div>
                   </div>
+
+                  {/* pagination */}
+                  {/* <div className="tablePaginationDash">
+                      {totalRecords > itemsPerPage && (
+                        <ReactPaginate
+                          previousLabel={<MdKeyboardArrowLeft />}
+                          nextLabel={<MdKeyboardArrowRight />}
+                          pageClassName="page-item"
+                          pageLinkClassName="page-link"
+                          previousLinkClassName="page-link"
+                          nextLinkClassName="page-link"
+                          breakLinkClassName="page-link"
+                          containerClassName="pagination"
+                          activeClassName="active"
+                          pageCount={Math.ceil(totalRecords / itemsPerPage)}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          pageRangeDisplayed={1}
+                          onPageChange={handlePageChange}
+                        />
+                      )}
+                    </div> */}
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <Footer />
       </div>
-      <Footer />
-    </div>
+
+      <CouponDeletePopup
+        couponDeletePopupShow={couponDeletePopupShow}
+        CouponDeleteHandleClose={CouponDeleteHandleClose}
+      />
+
+      <CouponPopup
+        couponPopupShow={couponPopupShow}
+        CouponPopupHandleClose={CouponPopupHandleClose}
+        isUpdate={isUpdate}
+        couponUpdate={couponUpdate}
+      />
+    </>
   );
 };
 

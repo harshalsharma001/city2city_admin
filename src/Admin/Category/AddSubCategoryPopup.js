@@ -130,23 +130,7 @@ const AddSubCategoryPopup = ({
         <div className="addVanPopupMain">
           <Modal.Header>
             <Modal.Title>{t("ADD_SUB_CATEGORY")}</Modal.Title>
-            <span onClick={handleClose}>
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 15 15"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
-                  stroke="white"
-                  strokeWidth="3.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
+            <MdCancel onClick={handleClose} />
           </Modal.Header>
 
           <Modal.Body>
@@ -189,6 +173,7 @@ const AddSubCategoryPopup = ({
                     </Form.Group>
                   </Col>
                 </Row>
+
                 <div className={Styles.AddSubUploadDiv}>
                   <h1>{t("UPLOAD_ICON")} </h1>
                   <div className={Styles.uploadImage}>
@@ -226,9 +211,7 @@ const AddSubCategoryPopup = ({
                       <div className={Styles.uploadInput}>
                         <img src={FileImg} alt="upload-image" />
                         <p>{t("UPLOAD_ICON_PNG")}</p>
-                      </div>
-                    )}
-                    <div className={Styles.uploadIcon}>
+                        <div className={Styles.uploadIcon}>
                       <label
                         htmlFor="uploadImage"
                         className={Styles.uploadbutton}
@@ -236,6 +219,9 @@ const AddSubCategoryPopup = ({
                         <CiCamera /> {t("UPLOAD")}
                       </label>
                     </div>
+                      </div>
+                    )}
+                    
                   </div>
                   {!previewImage && errors.categoryImage && (
                     <p

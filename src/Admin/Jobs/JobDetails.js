@@ -416,7 +416,7 @@ const JobDetails = () => {
                                       {jobData && jobData.customer_first_name}{" "}
                                       {jobData && jobData.customer_last_name}
                                     </h1>
-                                    <p>test@mailinator.com</p>
+                                    <p>{jobData && jobData.customer_email}</p>
                                   </div>
                                 </div>
                               </div>
@@ -437,7 +437,7 @@ const JobDetails = () => {
                                       {jobData && jobData.driver_first_name}{" "}
                                       {jobData && jobData.driver_last_name}
                                     </h1>
-                                    <p>naitali.poetman@gmail.com</p>
+                                    <p>{jobData && jobData.driver_email}</p>
                                   </div>
                                 </div>
                               </div>
