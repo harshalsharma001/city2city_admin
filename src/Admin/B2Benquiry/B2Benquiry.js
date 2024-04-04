@@ -158,15 +158,17 @@ const Benquiry = () => {
                                     </td>
 
                                     <td className="tableTdText">
-                                      {item && item.description ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.description
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                      <div className="tableTextThreeLine">
+                                        {item && item.description ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.description
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
                                     </td>
                                     <td className="text-center rightsidepadding">
                                       <div className="TableDropdown">
@@ -176,7 +178,7 @@ const Benquiry = () => {
                                               <SlOptions />
                                             </div>
                                           </Dropdown.Toggle>
-                                          <Dropdown.Menu>
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
                                             <Dropdown.Item
                                               onClick={() => {
                                                 b2bEnquiryDeleteShowPopup();

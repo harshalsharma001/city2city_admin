@@ -130,7 +130,7 @@ const Support = () => {
                                                 </div>
                                               </Dropdown.Toggle>
 
-                                              <Dropdown.Menu>
+                                              <Dropdown.Menu className="dropDownOnlyOneList">
                                                 <Dropdown.Item href="#/action-1">
                                                   Edit
                                                 </Dropdown.Item>
@@ -243,7 +243,7 @@ const Support = () => {
                                               </div>
                                             </Dropdown.Toggle>
 
-                                            <Dropdown.Menu>
+                                            <Dropdown.Menu className="dropDownOnlyOneList">
                                               <Dropdown.Item href="#/action-1">
                                                 Edit
                                               </Dropdown.Item>

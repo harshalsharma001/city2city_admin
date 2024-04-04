@@ -206,7 +206,7 @@ const User = () => {
                                             </div>
                                           </Dropdown.Toggle>
 
-                                          {/* <Dropdown.Menu>
+                                          {/* <Dropdown.Menu className="dropDownOnlyOneList">
                                             <Dropdown.Item >
                                               {t("EDIT_DROPDOWN")}
                                             </Dropdown.Item>

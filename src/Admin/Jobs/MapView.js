@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { MapContainer, TileLayer, Popup, Polyline } from "react-leaflet";
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { useSelector } from "react-redux";
 import { GoogleMap, DirectionsRenderer } from "@react-google-maps/api";
 
 function MapView({ jobData }) {
@@ -14,13 +11,6 @@ function MapView({ jobData }) {
   useEffect(() => {
     calculateRoute();
   }, [jobData]);
-
-  // Add source location to the locations array
-  // locations.push({
-  //   id: "source",
-  //   name: first.sourceLocation,
-  //   coordinates: [first.source_latitude, first.source_longitude],
-  // });
 
   locations.push({
     id: "source",
@@ -40,11 +30,6 @@ function MapView({ jobData }) {
   }
 
   // Add destination location to the locations array
-  // locations.push({
-  //   id: "destination",
-  //   name: first.destinationLocation,
-  //   coordinates: [first.destination_latitude, first.destination_longitude],
-  // });
   locations.push({
     id: "destination",
     name: jobData.destination_location,
@@ -55,53 +40,7 @@ function MapView({ jobData }) {
     lat: jobData.source_latitude,
     lng: jobData.source_longitude,
   };
-  //   fetchTimeToDestination();
-  // }, []);
 
-  // const fetchTimeToDestination = () => {
-  //   // const waypoints = first.stops.map((stop) => ({
-  //   //   location: new window.google.maps.LatLng(stop[0], stop[1]),
-  //   //   stopover: true,
-  //   // }));
-  //   const origin = new window.google.maps.LatLng(
-  //     first.source_latitude,
-  //     first.source_longitude
-  //   );
-  //   const destination = new window.google.maps.LatLng(
-  //     first.destination_latitude,
-  //     first.destination_longitude
-  //   );
-  //   const directionsService = new window.google.maps.DistanceMatrixService();
-
-  //   directionsService.route(
-  //     {
-  //       origin,
-  //       destination,
-  //       // waypoints,
-  //       travelMode: "DRIVING",
-  //     },
-  //     (response, status) => {
-  //       if (status === "OK") {
-  //         const route = response.routes[0];
-  //         const timeInSeconds = route.legs.reduce(
-  //           (acc, leg) => acc + leg.duration.value,
-  //           0
-  //         );
-  //         const hours = Math.floor(timeInSeconds / 3600);
-  //         const minutes = Math.floor((timeInSeconds % 3600) / 60);
-  //         const formattedTime = `${hours} hours ${minutes} minutes`;
-  //         // setTimeToDestination(formattedTime);
-  //       } else {
-  //         console.error("Error fetching time:", status);
-  //       }
-  //     }
-  //   );
-  // };
-
-  // const customMarkerIcon = L.icon({
-  //   iconUrl: "https://cdn-icons-png.flaticon.com/128/149/149060.png",
-  //   iconSize: [30, 30],
-  // });
   async function calculateRoute() {
     const directionsService = new window.google.maps.DirectionsService();
     const stopss =
@@ -155,20 +94,6 @@ function MapView({ jobData }) {
       </GoogleMap>
     );
   };
-  // const RenderGoogleMapS = ({ abc }) => {
-  //   useEffect(() => {
-  //     console.log("abc", abc);
-  //   });
-  //   return (
-  //     <GoogleMap
-  //       center={center}
-  //       zoom={15}
-  //       mapContainerStyle={{ height: "250px", width: "100%" }}
-  //     >
-  //       <DirectionsRenderer directions={abc} />
-  //     </GoogleMap>
-  //   );
-  // };
 
   return <>{renderGoogleMap()}</>;
 }

@@ -29,6 +29,7 @@
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
 
 .tableCategory {
@@ -43,12 +44,14 @@
   font-size: 13px;
   font-weight: 600;
   color: #202020;
+  vertical-align: top;
 }
 
 .tableStatus {
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
 
 /* -------review----- */

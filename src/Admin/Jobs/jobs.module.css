@@ -16,6 +16,7 @@
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
 
 .tableCategory {
@@ -23,6 +24,7 @@
   font-size: 13px;
   font-weight: 500;
   color: #202020;
+  vertical-align: top;
 }
 
 .tableAmount {
@@ -30,6 +32,7 @@
   font-size: 13px;
   font-weight: 600;
   color: #202020;
+  vertical-align: top;
 }
 .tableAmount span {
   display: flex;
@@ -46,6 +49,7 @@
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
 
 /* ----jobDetails---- */

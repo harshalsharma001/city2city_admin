@@ -339,6 +339,20 @@ class SwiftVanApi {
     );
     return res;
   }
-}
 
+
+  /* -----GET COUPON LIST -----*/
+  static async getCouponData(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/coupon-list?`, "", "get", header);
+    return res;
+  }
+
+   // ------------CHANGE COUPON STATUS-----------
+   static async changeCouponStatus(data, authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/change-coupon-status`,data, "patch", header);
+    return res;
+  }
+}
 export default SwiftVanApi;

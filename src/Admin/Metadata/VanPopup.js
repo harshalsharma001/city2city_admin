@@ -14,6 +14,7 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Loader from "../../Validation/LoadingSpinner";
+import { MdCancel } from "react-icons/md";
 
 function MetadataPopup({
   show,
@@ -68,7 +69,6 @@ function MetadataPopup({
   useEffect(() => {
     reset();
   }, []);
-
 
   const [previewImage, setPreviewImage] = useState(null);
   const [showPreview, setShowPreview] = useState("");
@@ -214,23 +214,7 @@ function MetadataPopup({
               <Modal.Title>{t("ADD_VAN")}</Modal.Title>
             )}
 
-            <span onClick={handleClose}>
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 15 15"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
-                  stroke="white"
-                  strokeWidth="3.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
+            <MdCancel onClick={handleClose} />
           </Modal.Header>
 
           <Modal.Body>
@@ -245,21 +229,7 @@ function MetadataPopup({
                         className={Styles.previewImageCrossIcon}
                         onClick={VanhHandleClose}
                       >
-                        <svg
-                          width="15"
-                          height="15"
-                          viewBox="0 0 15 15"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
-                            stroke="white"
-                            strokeWidth="3.9"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                        <MdCancel />
                       </span>
                     </div>
                   )}
