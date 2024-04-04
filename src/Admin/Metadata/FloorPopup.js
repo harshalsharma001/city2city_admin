@@ -11,6 +11,8 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import SwiftVanApi from "../../helpers/Api";
+import Loader from "../../Validation/LoadingSpinner";
+import { MdCancel } from "react-icons/md";
 
 const FloorPopup = ({
   floorshow,
@@ -22,6 +24,7 @@ const FloorPopup = ({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
+  const [isLoading, setIsLoading] = useState(false);
 
   const { register, handleSubmit, setValue, formState, reset } = useForm({
     mode: "onChange",
@@ -54,23 +57,27 @@ const FloorPopup = ({
     PostData.append("name", trimmedFloorName);
     PostData.append("keyName", "floors");
     PostData.append("time", Number(timeInput));
+    setIsLoading(true);
     let res = SwiftVanApi.postMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("UPDATE_FLOOR_SUCCESSFULLY"), "success");
         setShowFloor(false);
         floorDataList();
         reset();
         clearData();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -91,29 +98,15 @@ const FloorPopup = ({
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal show={floorshow} onHide={floorClosePopup}>
         <div className="floorPopupMain">
           <div className="helperPopupMain">
             <div className="addVanPopupMain">
               <Modal.Header>
                 <Modal.Title>{t("ADD_FlOOR_BTN")}</Modal.Title>
-                <span onClick={floorClosePopup}>
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 15 15"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
-                      stroke="white"
-                      strokeWidth="3.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
+
+                <MdCancel onClick={floorClosePopup} />
               </Modal.Header>
 
               <Modal.Body>
@@ -144,7 +137,7 @@ const FloorPopup = ({
                         <div style={{ display: "flex", position: "relative" }}>
                           <div style={{ width: "100%" }}>
                             <Form.Control
-                              type="number"
+                              type="text"
                               value={timeInput}
                               placeholder={`${t("MINIMUM_TIME_INPUT")}`}
                               {...register(
@@ -177,11 +170,13 @@ const FloorPopup = ({
                             )}
                           </div>
 
-                          <div className={Styles.CategoryDevider}></div>
-                          <div className={Styles.SelectDuration}>
-                            <div className={Styles.SelectDurationInner}>
-                              {t("MIN")}
-                              <p></p>{" "}
+                          <div className={Styles.minTimeInput}>
+                            <div className={Styles.CategoryDevider}></div>
+                            <div className={Styles.SelectDuration}>
+                              <div className={Styles.SelectDurationInner}>
+                                {t("MIN")}
+                                <p></p>{" "}
+                              </div>
                             </div>
                           </div>
                         </div>

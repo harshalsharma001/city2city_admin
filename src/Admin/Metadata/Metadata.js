@@ -8,7 +8,6 @@ import Tab from "react-bootstrap/Tab";
 import Table from "react-bootstrap/Table";
 import Styles from "../Metadata/metadata.module.css";
 import VanPopup from "./VanPopup";
-import HelperPopup from "./HelperPopup";
 import FloorPopup from "./FloorPopup";
 import PropertyPopup from "./PropertyPopup";
 import EnquiryPopup from "./EnquiryPopup";
@@ -25,8 +24,9 @@ import Loader from "../../Validation/LoadingSpinner";
 import Alert from "../../Validation/Alert";
 import VanDetetePopup from "./VanDetetePopup";
 import { HiOutlineDotsHorizontal } from "react-icons/hi";
-import ColorEditPopup from "./ColorEditPopup";
 import PropertyDelete from "./PropertyDelete";
+import EnquiryDeletePopup from "./EnquiryDeletePopup";
+import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 
 const Metadata = () => {
   const dispatch = useDispatch();
@@ -36,13 +36,8 @@ const Metadata = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const [show, setShow] = useState(false);
-
-  const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
-
-  const [helpershow, setShowHelper] = useState(false);
-  const helperClosePopup = () => setShowHelper(false);
-  const helperShowPopup = () => setShowHelper(true);
+  const handleClose = () => setShow(false);
 
   const [floorshow, setShowFloor] = useState(false);
   const floorClosePopup = () => setShowFloor(false);
@@ -54,7 +49,7 @@ const Metadata = () => {
 
   const [propertyDeteteShow, SetPropertyDeteteShow] = useState(false);
   const propertyDeleteHandleClose = () => SetPropertyDeteteShow(false);
-  const propertyDeleteHandleShow = (id) => {
+  const propertyDeleteHandleShow = () => {
     SetPropertyDeteteShow(true);
   };
 
@@ -62,27 +57,27 @@ const Metadata = () => {
   const enquiryClosePopup = () => setShowEnquiry(false);
   const enquiryShowPopup = () => setShowEnquiry(true);
 
+  const [enquiryDeteteShow, SetEnquiryDeteteShow] = useState(false);
+  const enquiryDeleteHandleClose = () => SetEnquiryDeteteShow(false);
+  const enquiryDeleteHandleShow = () => {
+    SetEnquiryDeteteShow(true);
+  };
+
   const [alertShow, setAlertShow] = useState(false);
   const alertHandleClose = () => setAlertShow(false);
-  const alertHandleShow = (id) => {
+  const alertHandleShow = () => {
     setAlertShow(true);
   };
 
   const [vanDeteteShow, SetVanDeteteShow] = useState(false);
   const vanDeleteHandleClose = () => SetVanDeteteShow(false);
-  const vanDeleteHandleShow = (id) => {
+  const vanDeleteHandleShow = () => {
     SetVanDeteteShow(true);
   };
 
-  const [colorshow, setShowColor] = useState({ id: "", show: false });
+  const [colorshow, setShowColor] = useState(false);
   const colorClosePopup = () => setShowColor(false);
-  const colorShowPopup = (id) => {
-    setShowColor((pre) => ({ id, show: true }));
-  };
-
-  const [colorEditshow, setShowEditColor] = useState(false);
-  const colorEditClosePopup = () => setShowEditColor(false);
-  const colorEditshowPopup = () => setShowEditColor(true);
+  const colorShowPopup = () => setShowColor(true);
 
   const [colorList, setColorList] = useState([]);
   const [vehicleType, setVehicleType] = useState([]);
@@ -90,23 +85,35 @@ const Metadata = () => {
   const [helpersList, setHelpersList] = useState([]);
   const [floorList, setFloorList] = useState([]);
   const [enquiryList, setEnquiryList] = useState([]);
-  const [statusChange, setStatusChange] = useState([]);
   const [id, setId] = useState("");
 
+  // update
   const [vanUpdateId, setVanUpdateId] = useState("");
   const [isUpdate, setIsUpdate] = useState(false);
   const [floorUpdate, setFloorUpdate] = useState("");
   const [propertyUpdate, setPropertyUpdate] = useState("");
-  const [changeStatusProperty,setChangeStatusProperty ] = useState([]);
   const [colorNameUpdate, setColorNameUpdate] = useState("");
+  const [enquiryUpdate, setEnquiryUpdate] = useState("");
 
   const addVehiclePopup = (id) => {
     setVanUpdateId("");
     handleShow();
   };
 
-  console.log("changeStatusProperty",changeStatusProperty);
-  console.log("propertyUpdate",propertyUpdate);
+  const editPropertyPopup = (propertyListData) => {
+    setPropertyUpdate(propertyListData);
+    propertyShowPopup();
+  };
+
+  const editenquiryShowPopup = (enquiryDataList) => {
+    setEnquiryUpdate(enquiryDataList);
+    enquiryShowPopup();
+  };
+
+  const editcolorShowPopup = (colorDataList) => {
+    setColorNameUpdate(colorDataList);
+    colorShowPopup();
+  };
 
   const property_types = "property_types";
   const helpers = "helpers";
@@ -120,19 +127,19 @@ const Metadata = () => {
     let res = SwiftVanApi.vehicleTypeLists(authToken);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      const ResponseCode =
-        STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setVehicleType(data.data.vehicleList);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
-      }else{
+      } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -141,12 +148,12 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
   };
 
+  // ---vehicleChangeStatus---
   const changeStatus = (id, status) => {
     setIsLoading(true);
     let requestData = new FormData();
@@ -154,20 +161,19 @@ const Metadata = () => {
     let res = SwiftVanApi.statusVhicleTypeLists(id, authToken, requestData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-    const ResponseCode =
-      STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
-        setStatusChange(data.data);
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         vehicleTypeList();
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -176,7 +182,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -187,19 +192,19 @@ const Metadata = () => {
     let res = SwiftVanApi.masterDataLists(authToken, property_types);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      const ResponseCode =
-        STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setMasterList(data.data.property_types);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
-      }else{
+      } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -208,67 +213,29 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
   };
-
-
-  // const MasterChangeStatus = (master_id, status) => {
-  //   setIsLoading(true);
-  //   let requestData = new FormData();
-  //   requestData.append("status", status);
-  //   let res = SwiftVanApi.statusChangeMasterData(master_id, authToken, requestData);
-  //   res.then((data) => {
-  //     const msg = data && data.data && data.data.message;
-  //   const ResponseCode =
-  //     STATUS_MSG[data && data.data && data.data.code];
-  //     if (data.code === STATUS_CODES.SUCCESS) {
-  //       setChangeStatusProperty(data.data.property_types);
-  //       propertyDataList();
-  //       setIsLoading(false);
-  //     } else if (
-  //       data.code === STATUS_CODES.INVALID_TOKEN ||
-  //       data.data.code === STATUS_CODES.INVALID_TOKEN
-  //     ) {
-  //       dispatch(userLogoutClear());
-  //       Toster(t("SESSION_EXPIRED"), "error");
-  //       setIsLoading(false);
-  //     } else {
-  //       if (
-  //         data &&
-  //         data.data &&
-  //         data.data.code === STATUS_CODES.SERVER_VALIDATION
-  //       ) {
-  //         Toster(msg, "error");
-  //       } else {
-  //         Toster(t(ResponseCode), "error");
-  //         setIsLoading(false);
-  //       }
-  //     }
-  //   });
-  // };
-
 
   //----- colorList------
   const colorDataList = () => {
     let res = SwiftVanApi.masterDataLists(authToken, colours);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      const ResponseCode =
-        STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setColorList(data.data.colours);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
-      }else{
+      } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -277,7 +244,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -288,19 +254,19 @@ const Metadata = () => {
     let res = SwiftVanApi.masterDataLists(authToken, helpers);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      const ResponseCode =
-        STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setHelpersList(data.data.helpers);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
-      }else{
+      } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -309,7 +275,44 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
+        }
+      }
+    });
+  };
+
+  // ---allTabsChangeStatus---
+  const changeStatusMasterDataAll = (id, status) => {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("status", status);
+    let res = SwiftVanApi.statusChangeMasterData(id, authToken, requestData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        helperDataList();
+        propertyDataList();
+        colorDataList();
+        floorDataList();
+        enquiryDataList();
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
         }
       }
     });
@@ -321,19 +324,19 @@ const Metadata = () => {
     let res = SwiftVanApi.masterDataLists(authToken, floors);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      const ResponseCode =
-        STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setFloorList(data.data.floors);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
-      }else{
+      } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -342,7 +345,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -353,19 +355,19 @@ const Metadata = () => {
     let res = SwiftVanApi.masterDataLists(authToken, B2B);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      const ResponseCode =
-        STATUS_MSG[data && data.data && data.data.code];
-      if (data.code === STATUS_CODES.SUCCESS) {
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
         setEnquiryList(data.data.B2B);
         setIsLoading(false);
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
-      }else{
+      } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -374,7 +376,6 @@ const Metadata = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
-          setIsLoading(false);
         }
       }
     });
@@ -437,7 +438,7 @@ const Metadata = () => {
                         </Nav>
                       </div>
                     </Col>
-                    <Col lg={9} md={6} sm={12}>
+                    <Col style={{ marginBottom: "25px" }} lg={9} md={6} sm={12}>
                       <Tab.Content
                         style={{ flexWrap: "wrap", overflow: "hidden" }}
                       >
@@ -450,15 +451,19 @@ const Metadata = () => {
                                   <div className={Styles.MetaDatVanTableInner}>
                                     <Table
                                       striped
+                                      borderless
                                       responsive="lg"
-                                      style={{ marginBottom: "70px" }}
+                                      style={{ marginBottom: "10px" }}
                                     >
                                       <thead className="text-left">
-                                        <tr className="align-middle ">
+                                        <tr
+                                          className="align-middle "
+                                          style={{ backgroundColor: "#555555" }}
+                                        >
                                           <th
                                             className="tableThBg tablethleft"
                                             style={{
-                                              minWidth: "150px",
+                                              minWidth: "120px",
                                               padding: "0px 20px",
                                             }}
                                           >
@@ -466,152 +471,198 @@ const Metadata = () => {
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "150px" }}
+                                            style={{ minWidth: "140px" }}
                                           >
                                             {t("VEHICLE_NAME")}
                                           </th>
                                           <th
                                             className="tableThBg "
-                                            style={{ minWidth: "250px" }}
+                                            style={{ minWidth: "230px" }}
                                           >
                                             {t("DESCRIPTION")}
                                           </th>
                                           <th
                                             className="tableThBg "
-                                            style={{ minWidth: "80px" }}
+                                            style={{ minWidth: "100px" }}
                                           >
-                                            {t("STATUS")}
+                                            {t("STATUS_ITEM")}
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "150px" }}
+                                            style={{ minWidth: "100px" }}
                                           >
-                                            {t("MINIMUM_TIME")}
+                                            {t("MINIMUM_TIME_Table")}
                                           </th>
-                                          <th className="tableThBg tablethRight text-center">
+                                          <th
+                                            style={{ minWidth: "80px" }}
+                                            className="tableThBg tablethRight text-center"
+                                          >
                                             {t("ACTION")}
                                           </th>
                                         </tr>
                                       </thead>
                                       <tbody className="text-left">
-                                        {vehicleType.map(
-                                          (vehicleListData, index) => {
-                                           
-                                            return (
-                                              <tr
-                                                key={index}
-                                                className="align-middle vehicleInfoheight"
-                                              >
-                                                <td
-                                                  className="tableTdText"
-                                                  style={{
-                                                    width: "200px",
-                                                    padding: "0px 20px",
-                                                  }}
+                                        {vehicleType &&
+                                        vehicleType.length > 0 ? (
+                                          vehicleType.map(
+                                            (vehicleListData, index) => {
+                                              return (
+                                                <tr
+                                                  key={index}
+                                                  className="align-middle vehicleInfoheight"
                                                 >
-                                                  <img
+                                                  <td
+                                                    className="tableTdText"
                                                     style={{
-                                                      width: "77px",
-                                                      height: "50px",
+                                                      minWidth: "130px",
+                                                      padding: "0px 20px",
                                                     }}
-                                                    src={
-                                                      vehicleListData.vehicle_image
+                                                  >
+                                                    <img
+                                                      style={{
+                                                        width: "77px",
+                                                        height: "50px",
+                                                        objectFit: "cover",
+                                                      }}
+                                                      src={
+                                                        vehicleListData.vehicle_image
+                                                      }
+                                                      alt=""
+                                                    ></img>
+                                                  </td>
+                                                  <td
+                                                    className={`${Styles.Minimum_time} textUpperLatter`}
+                                                    style={{
+                                                      minWidth: "140px",
+                                                    }}
+                                                  >
+                                                    {
+                                                      vehicleListData.vehicle_name
                                                     }
-                                                    alt=""
-                                                  ></img>
-                                                </td>
-                                                <td
-                                                  className={
-                                                    Styles.Minimum_time
-                                                  }
-                                                  style={{ width: "300px" }}
-                                                >
-                                                  {vehicleListData.vehicle_name}
-                                                </td>
-                                                <td className="tableTdText textDescription ">
-                                                  {
-                                                    vehicleListData.vehicle_description
-                                                  }
-                                                </td>
+                                                  </td>
+                                                  <td
+                                                    className="tableTdText textDescription "
+                                                    style={{
+                                                      minWidth: "230px",
+                                                    }}
+                                                  >
+                                                    <div className="tableTextThreeLine">
+                                                      {capitalizeFirstLetter(
+                                                        vehicleListData.vehicle_description
+                                                      )}
+                                                    </div>
+                                                  </td>
 
-                                                <td className="tableTdText">
-                                                  {vehicleListData.is_active ===
-                                                  1
-                                                    ? `${t("ACTIVE")}`
-                                                    : `${t("INACTIVE")}`}
-                                                </td>
+                                                  <td
+                                                    className="tableTdText"
+                                                    style={{
+                                                      minWidth: "100px",
+                                                    }}
+                                                  >
+                                                    {vehicleListData.is_active ===
+                                                    1 ? (
+                                                      <div className="activeClass">
+                                                        {t("ACTIVE")}
+                                                      </div>
+                                                    ) : (
+                                                      <div className="InactiveClass">
+                                                        {t("INACTIVE")}
+                                                      </div>
+                                                    )}
+                                                  </td>
 
-                                                <td
-                                                  className={
-                                                    Styles.Minimum_time
-                                                  }
-                                                >
-                                                  {vehicleListData.time}
-                                                </td>
-                                                <td
-                                                  className="text-center "
-                                                  style={{
-                                                    width: "100px",
-                                                    padding: "0px 20px",
-                                                  }}
-                                                >
-                                                  <div className="TableDropdown">
-                                                    <Dropdown>
-                                                      <Dropdown.Toggle id="dropdown-basic">
-                                                        <div
-                                                          className={
-                                                            Styles.theredotHorizontal
-                                                          }
-                                                        >
-                                                          <HiOutlineDotsHorizontal />
-                                                        </div>
-                                                      </Dropdown.Toggle>
+                                                  <td
+                                                    className={
+                                                      Styles.Minimum_time
+                                                    }
+                                                    style={{
+                                                      minWidth: "100px",
+                                                    }}
+                                                  >
+                                                    {vehicleListData.time}
+                                                  </td>
+                                                  <td
+                                                    className="text-center "
+                                                    style={{
+                                                      minWidth: "80px",
+                                                      padding: "0px 20px",
+                                                    }}
+                                                  >
+                                                    <div className="TableDropdown">
+                                                      <Dropdown>
+                                                        <Dropdown.Toggle id="dropdown-basic">
+                                                          <div
+                                                            className={
+                                                              Styles.theredotHorizontal
+                                                            }
+                                                          >
+                                                            <HiOutlineDotsHorizontal />
+                                                          </div>
+                                                        </Dropdown.Toggle>
 
-                                                      <Dropdown.Menu>
-                                                        <Dropdown.Item
-                                                          onClick={() => {
-                                                            handleShow();
-                                                            setVanUpdateId(
-                                                              vehicleListData
-                                                            );
-                                                            setIsUpdate(true);
-                                                          }}
-                                                        >
-                                                          {t("EDIT_DROPDOWN")}
-                                                        </Dropdown.Item>
-                                                        <Dropdown.Item
-                                                          onClick={() => {
-                                                            vanDeleteHandleShow();
-                                                            setId(
-                                                              vehicleListData.id
-                                                            );
-                                                          }}
-                                                        >
-                                                          {t("DELETE_DROPDOWN")}
-                                                        </Dropdown.Item>
-                                                        <Dropdown.Item
-                                                          onClick={() =>
-                                                            changeStatus(
-                                                              vehicleListData.id,
-                                                              vehicleListData.is_active ==
-                                                                1
-                                                                ? 0
-                                                                : 1
-                                                            )
-                                                          }
-                                                        >
-                                                          {vehicleListData.is_active ===
-                                                          1
-                                                            ? `${t("INACTIVE")}`
-                                                            : `${t("ACTIVE")}`}
-                                                        </Dropdown.Item>
-                                                      </Dropdown.Menu>
-                                                    </Dropdown>
-                                                  </div>
-                                                </td>
-                                              </tr>
-                                            );
-                                          }
+                                                        <Dropdown.Menu className="dropDownOnlyOneList">
+                                                          <Dropdown.Item
+                                                            onClick={() => {
+                                                              handleShow();
+                                                              setVanUpdateId(
+                                                                vehicleListData
+                                                              );
+                                                              setIsUpdate(true);
+                                                            }}
+                                                          >
+                                                            {t("EDIT_DROPDOWN")}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item
+                                                            onClick={() => {
+                                                              vanDeleteHandleShow();
+                                                              setId(
+                                                                vehicleListData.id
+                                                              );
+                                                            }}
+                                                          >
+                                                            {t(
+                                                              "DELETE_DROPDOWN"
+                                                            )}
+                                                          </Dropdown.Item>
+                                                          <Dropdown.Item
+                                                            onClick={() =>
+                                                              changeStatus(
+                                                                vehicleListData.id,
+                                                                vehicleListData.is_active ===
+                                                                  1
+                                                                  ? 0
+                                                                  : 1
+                                                              )
+                                                            }
+                                                          >
+                                                            {vehicleListData.is_active ===
+                                                            1
+                                                              ? `${t(
+                                                                  "INACTIVE"
+                                                                )}`
+                                                              : `${t(
+                                                                  "ACTIVE"
+                                                                )}`}
+                                                          </Dropdown.Item>
+                                                        </Dropdown.Menu>
+                                                      </Dropdown>
+                                                    </div>
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )
+                                        ) : (
+                                          <tr>
+                                            <td
+                                              colSpan="7"
+                                              className="centeredCell"
+                                            >
+                                              <div className="dataRecord">
+                                                {t("NO_REC_FOUND")}
+                                              </div>
+                                            </td>
+                                          </tr>
                                         )}
                                       </tbody>
                                     </Table>
@@ -663,40 +714,141 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
-                                            style={{ height: "45px" }}
+                                            style={{
+                                              height: "45px",
+                                            }}
                                             className="align-middle "
                                           >
-                                            <th className="leftsidepadding floorTableTitle">
+                                            <th
+                                              style={{ minWidth: "150px" }}
+                                              className="leftsidepadding floorTableTitle"
+                                            >
                                               {t("HELPER")}
+                                            </th>
+                                            <th
+                                              className="floorTableTitle "
+                                              style={{ minWidth: "100px" }}
+                                            >
+                                              {t("STATUS_ITEM")}
+                                            </th>
+
+                                            <th
+                                              className="floorTableTitle rightsidepadding"
+                                              style={{
+                                                minWidth: "80px",
+                                                textAlign: "end",
+                                              }}
+                                            >
+                                              {t("ACTION")}
                                             </th>
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {helpersList?.map(
-                                            (helperItemList, index) => {
-                                              return (
-                                                <tr
-                                                  style={{ height: "45px" }}
-                                                  key={index}
-                                                  className="align-middle "
-                                                >
-                                                  <td
-                                                    style={{
-                                                      paddingLeft: "15px",
-                                                    }}
-                                                    className={
-                                                      Styles.floorTable
-                                                    }
+                                          {helpersList &&
+                                          helpersList.length > 0 ? (
+                                            helpersList.map(
+                                              (helperItemList, index) => {
+                                                return (
+                                                  <tr
+                                                    style={{ height: "45px" }}
+                                                    key={index}
+                                                    className="align-middle "
                                                   >
-                                                    {helperItemList.value_name}
-                                                  </td>
-                                                </tr>
-                                              );
-                                            }
+                                                    <td
+                                                      style={{
+                                                        minWidth: "",
+                                                        paddingLeft: "15px",
+                                                      }}
+                                                      className={`${Styles.floorTable} textUpperLatter`}
+                                                    >
+                                                      {
+                                                        helperItemList.value_name
+                                                      }
+                                                    </td>
+                                                    <td
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                      style={{
+                                                        minWidth: "100px",
+                                                      }}
+                                                    >
+                                                      {helperItemList.is_active ===
+                                                      1 ? (
+                                                        <div className="activeClass">
+                                                          {t("ACTIVE")}
+                                                        </div>
+                                                      ) : (
+                                                        <div className="InactiveClass">
+                                                          {t("INACTIVE")}
+                                                        </div>
+                                                      )}
+                                                    </td>
+
+                                                    <td
+                                                      style={{
+                                                        textAlign: "end",
+                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      <div className="TableDropdown">
+                                                        <Dropdown>
+                                                          <Dropdown.Toggle id="dropdown-basic">
+                                                            <div
+                                                              className={
+                                                                Styles.theredotHorizontal
+                                                              }
+                                                            >
+                                                              <HiOutlineDotsHorizontal />
+                                                            </div>
+                                                          </Dropdown.Toggle>
+
+                                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                                            <Dropdown.Item
+                                                              onClick={() =>
+                                                                changeStatusMasterDataAll(
+                                                                  helperItemList.id,
+                                                                  helperItemList.is_active ===
+                                                                    1
+                                                                    ? 0
+                                                                    : 1
+                                                                )
+                                                              }
+                                                            >
+                                                              {helperItemList.is_active ===
+                                                              1
+                                                                ? `${t(
+                                                                    "INACTIVE"
+                                                                  )}`
+                                                                : `${t(
+                                                                    "ACTIVE"
+                                                                  )}`}
+                                                            </Dropdown.Item>
+                                                          </Dropdown.Menu>
+                                                        </Dropdown>
+                                                      </div>
+                                                    </td>
+                                                  </tr>
+                                                );
+                                              }
+                                            )
+                                          ) : (
+                                            <tr>
+                                              <td
+                                                colSpan="7"
+                                                className="centeredCell"
+                                              >
+                                                <div className="dataRecord">
+                                                  {t("NO_REC_FOUND")}
+                                                </div>
+                                              </td>
+                                            </tr>
                                           )}
                                         </tbody>
                                       </Table>
@@ -716,12 +868,14 @@ const Metadata = () => {
                                 <div className="FloorSectionInner">
                                   <div className="tableBootomScroll">
                                     <div
-                                      className={Styles.MetaDatVanTableInner}
+                                      className={
+                                        Styles.MetaDatVanTableInner_floor
+                                      }
                                     >
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -735,45 +889,135 @@ const Metadata = () => {
                                               {t("FLOOR")}
                                             </th>
                                             <th
-                                              className="floorTableTitle"
-                                              style={{ minWidth: "300px" }}
+                                              className="floorTableTitle "
+                                              style={{ minWidth: "230px" }}
                                             >
-                                              {t("MINIMUM_TIME")}
+                                              {t("STATUS_ITEM")}
                                             </th>
                                             <th
                                               className="floorTableTitle"
-                                              style={{ minWidth: "50px" }}
-                                            ></th>
+                                              style={{ minWidth: "230px" }}
+                                            >
+                                              {t("MINIMUM_TIME_Table")}
+                                            </th>
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{
+                                                minWidth: "80px",
+                                                textAlign: "end",
+                                              }}
+                                            >
+                                              {t("ACTION")}
+                                            </th>
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {floorList.map(
-                                            (floorItemList, index) => {
-                                              return (
-                                                <tr
-                                                  style={{ height: "45px" }}
-                                                  key={index}
-                                                  className="align-middle "
-                                                  id={floorItemList.id}
-                                                >
-                                                  <td
-                                                    style={{
-                                                      paddingLeft: "15px",
-                                                    }}
-                                                    className={
-                                                      Styles.floorTable
-                                                    }
+                                          {floorList && floorList.length > 0 ? (
+                                            floorList.map(
+                                              (floorItemList, index) => {
+                                                return (
+                                                  <tr
+                                                    style={{ height: "45px" }}
+                                                    key={index}
+                                                    className="align-middle "
+                                                    id={floorItemList.id}
                                                   >
-                                                    {floorItemList.value_name}
-                                                  </td>
-                                                  <td
-                                                    className={
-                                                      Styles.floorTable
-                                                    }
-                                                  >
-                                                    {floorItemList.time}
-                                                  </td>
-                                                  <td
+                                                    <td
+                                                      style={{
+                                                        paddingLeft: "15px",
+                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {capitalizeFirstLetter(
+                                                        floorItemList.value_name
+                                                      )}
+                                                    </td>
+
+                                                    <td
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {floorItemList.is_active ===
+                                                      1 ? (
+                                                        <div className="activeClass">
+                                                          {t("ACTIVE")}
+                                                        </div>
+                                                      ) : (
+                                                        <div className="InactiveClass">
+                                                          {t("INACTIVE")}
+                                                        </div>
+                                                      )}
+                                                    </td>
+                                                    <td
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {floorItemList.time}
+                                                    </td>
+
+                                                    <td
+                                                      style={{
+                                                        textAlign: "end",
+                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      <div className="TableDropdown">
+                                                        <Dropdown>
+                                                          <Dropdown.Toggle id="dropdown-basic">
+                                                            <div
+                                                              className={
+                                                                Styles.theredotHorizontal
+                                                              }
+                                                            >
+                                                              <HiOutlineDotsHorizontal />
+                                                            </div>
+                                                          </Dropdown.Toggle>
+
+                                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                                            <Dropdown.Item
+                                                              onClick={() => {
+                                                                floorShowPopup();
+                                                                setFloorUpdate(
+                                                                  floorItemList
+                                                                );
+                                                              }}
+                                                            >
+                                                              {t(
+                                                                "EDIT_DROPDOWN"
+                                                              )}
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item
+                                                              onClick={() =>
+                                                                changeStatusMasterDataAll(
+                                                                  floorItemList.id,
+                                                                  floorItemList.is_active ===
+                                                                    1
+                                                                    ? 0
+                                                                    : 1
+                                                                )
+                                                              }
+                                                            >
+                                                              {floorItemList.is_active ===
+                                                              1
+                                                                ? `${t(
+                                                                    "INACTIVE"
+                                                                  )}`
+                                                                : `${t(
+                                                                    "ACTIVE"
+                                                                  )}`}
+                                                            </Dropdown.Item>
+                                                          </Dropdown.Menu>
+                                                        </Dropdown>
+                                                      </div>
+                                                    </td>
+
+                                                    {/* <td
                                                     style={{ textAlign: "end" }}
                                                     className={
                                                       Styles.floorTable
@@ -789,10 +1033,22 @@ const Metadata = () => {
                                                     >
                                                       {t("EDIT_BTN")}
                                                     </button>
-                                                  </td>
-                                                </tr>
-                                              );
-                                            }
+                                                  </td> */}
+                                                  </tr>
+                                                );
+                                              }
+                                            )
+                                          ) : (
+                                            <tr>
+                                              <td
+                                                colSpan="7"
+                                                className="centeredCell"
+                                              >
+                                                <div className="dataRecord">
+                                                  {t("NO_REC_FOUND")}
+                                                </div>
+                                              </td>
+                                            </tr>
                                           )}
                                         </tbody>
                                       </Table>
@@ -817,7 +1073,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -835,7 +1091,7 @@ const Metadata = () => {
                                               className="floorTableTitle"
                                               style={{ minWidth: "250px" }}
                                             >
-                                              {t("STATUS")}
+                                              {t("STATUS_ITEM")}
                                             </th>
 
                                             <th
@@ -850,103 +1106,130 @@ const Metadata = () => {
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {masterList.map(
-                                            (masterItemList, index) => {
-                                              return (
-                                                <tr
-                                                  style={{ height: "45px" }}
-                                                  key={index}
-                                                  className="align-middle "
-                                                >
-                                                  <td
-                                                    style={{
-                                                      paddingLeft: "15px",
-                                                    }}
-                                                    className={
-                                                      Styles.floorTable
-                                                    }
+                                          {masterList &&
+                                          masterList.length > 0 ? (
+                                            masterList.map(
+                                              (masterItemList, index) => {
+                                                return (
+                                                  <tr
+                                                    style={{ height: "45px" }}
+                                                    key={index}
+                                                    className="align-middle "
                                                   >
-                                                    {masterItemList.value_name}
-                                                  </td>
+                                                    <td
+                                                      style={{
+                                                        paddingLeft: "15px",
+                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {
+                                                        masterItemList.value_name
+                                                      }
+                                                    </td>
 
-                                                  <td
-                                                    className={
-                                                      Styles.floorTable
-                                                    }
-                                                  >
-                                                   {masterItemList.is_active ===
-                                                  1
-                                                    ? `${t("ACTIVE")}`
-                                                    : `${t("INACTIVE")}`}
-                                                  </td>
+                                                    <td
+                                                      className={`${Styles.floorTable} textUpperLatter`}
+                                                    >
+                                                      {masterItemList.is_active ===
+                                                      1 ? (
+                                                        <div className="activeClass">
+                                                          {t("ACTIVE")}
+                                                        </div>
+                                                      ) : (
+                                                        <div className="InactiveClass">
+                                                          {t("INACTIVE")}
+                                                        </div>
+                                                      )}
+                                                    </td>
 
-                                                  <td
-                                                    style={{
-                                                      textAlign: "center",
-                                                    }}
-                                                    className={
-                                                      Styles.floorTable
-                                                    }
-                                                  >
-                                                    <div className="TableDropdown">
-                                                      <Dropdown>
-                                                        <Dropdown.Toggle id="dropdown-basic">
-                                                          <div
-                                                            className={
-                                                              Styles.theredotHorizontal
-                                                            }
-                                                          >
-                                                            <HiOutlineDotsHorizontal />
-                                                          </div>
-                                                        </Dropdown.Toggle>
+                                                    <td
+                                                      style={{
+                                                        textAlign: "center",
+                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      <div className="TableDropdown">
+                                                        <Dropdown>
+                                                          <Dropdown.Toggle id="dropdown-basic">
+                                                            <div
+                                                              className={
+                                                                Styles.theredotHorizontal
+                                                              }
+                                                            >
+                                                              <HiOutlineDotsHorizontal />
+                                                            </div>
+                                                          </Dropdown.Toggle>
 
-                                                        <Dropdown.Menu>
-                                                          <Dropdown.Item
-                                                            onClick={() => {
-                                                              propertyShowPopup();
-                                                              setPropertyUpdate(
-                                                                masterItemList
-                                                              )
-                                                              setIsUpdate(true);
-                                                            }}
-                                                          >
-                                                            {t("EDIT_DROPDOWN")}
-                                                          </Dropdown.Item>
-                                                          <Dropdown.Item
-                                                            onClick={() => {
-                                                              propertyDeleteHandleShow();
-                                                              setId(
-                                                                masterItemList.id
-                                                              );
-                                                            }}
-                                                          >
-                                                            {t(
-                                                              "DELETE_DROPDOWN"
-                                                            )}
-                                                          </Dropdown.Item>
-                                                          <Dropdown.Item 
-                                                          onClick={() =>
-                                                            changeStatus(
-                                                              masterItemList.id,
-                                                              masterItemList.is_active ==
-                                                                1
-                                                                ? 0
-                                                                : 1
-                                                            )
-                                                          }
-                                                        >
-                                                          {masterItemList.is_active ===
-                                                          1
-                                                            ? `${t("INACTIVE")}`
-                                                            : `${t("ACTIVE")}`}
-                                                          </Dropdown.Item>
-                                                        </Dropdown.Menu>
-                                                      </Dropdown>
-                                                    </div>
-                                                  </td>
-                                                </tr>
-                                              );
-                                            }
+                                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                                            <Dropdown.Item
+                                                              onClick={() => {
+                                                                editPropertyPopup(
+                                                                  masterItemList
+                                                                );
+                                                                setIsUpdate(
+                                                                  true
+                                                                );
+                                                              }}
+                                                            >
+                                                              {t(
+                                                                "EDIT_DROPDOWN"
+                                                              )}
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item
+                                                              onClick={() => {
+                                                                propertyDeleteHandleShow();
+                                                                setId(
+                                                                  masterItemList.id
+                                                                );
+                                                              }}
+                                                            >
+                                                              {t(
+                                                                "DELETE_DROPDOWN"
+                                                              )}
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item
+                                                              onClick={() =>
+                                                                changeStatusMasterDataAll(
+                                                                  masterItemList.id,
+                                                                  masterItemList.is_active ===
+                                                                    1
+                                                                    ? 0
+                                                                    : 1
+                                                                )
+                                                              }
+                                                            >
+                                                              {masterItemList.is_active ===
+                                                              1
+                                                                ? `${t(
+                                                                    "INACTIVE"
+                                                                  )}`
+                                                                : `${t(
+                                                                    "ACTIVE"
+                                                                  )}`}
+                                                            </Dropdown.Item>
+                                                          </Dropdown.Menu>
+                                                        </Dropdown>
+                                                      </div>
+                                                    </td>
+                                                  </tr>
+                                                );
+                                              }
+                                            )
+                                          ) : (
+                                            <tr>
+                                              <td
+                                                colSpan="7"
+                                                className="centeredCell"
+                                              >
+                                                <div className="dataRecord">
+                                                  {t("NO_REC_FOUND")}
+                                                </div>
+                                              </td>
+                                            </tr>
                                           )}
                                         </tbody>
                                       </Table>
@@ -956,7 +1239,7 @@ const Metadata = () => {
                                 <div className={Styles.vanTabAddVanButtion}>
                                   <button
                                     onClick={() => {
-                                      propertyShowPopup();
+                                      editPropertyPopup("");
                                       setIsUpdate(false);
                                     }}
                                   >
@@ -999,7 +1282,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -1008,20 +1291,35 @@ const Metadata = () => {
                                           >
                                             <th
                                               className="leftsidepadding floorTableTitle"
-                                              style={{ minWidth: "300px" }}
+                                              style={{ minWidth: "200px" }}
                                             >
                                               {t("COLORS")}
                                             </th>
-
+                                            <th
+                                              className=" floorTableTitle"
+                                              style={{ minWidth: "200px" }}
+                                            >
+                                              {t("COLOR_CODE_NAME")}
+                                            </th>
+                                            <th
+                                              className=" floorTableTitle"
+                                              style={{ minWidth: "200px" }}
+                                            >
+                                              {t("STATUS_ITEM")}
+                                            </th>
                                             <th
                                               className="floorTableTitle"
-                                              style={{ minWidth: "50px" }}
-                                            ></th>
+                                              style={{
+                                                minWidth: "50px",
+                                                textAlign: "center",
+                                              }}
+                                            >
+                                              {t("ACTION")}
+                                            </th>
                                           </tr>
                                         </thead>
                                         <tbody>
-                                          {colorList &&
-                                            colorList.length > 0 &&
+                                          {colorList && colorList.length > 0 ? (
                                             colorList.map(
                                               (colorItemList, index) => {
                                                 return (
@@ -1034,22 +1332,43 @@ const Metadata = () => {
                                                       style={{
                                                         paddingLeft: "15px",
                                                       }}
+                                                      className={`${Styles.floorTable} textUpperLatter`}
+                                                    >
+                                                      {colorItemList.value_name}
+                                                    </td>
+                                                    <td
                                                       className={
                                                         Styles.floorTable
                                                       }
                                                     >
-                                                      {colorItemList.value_name}
+                                                      {colorItemList.value_code}
+                                                    </td>
+                                                    <td
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {colorItemList.is_active ===
+                                                      1 ? (
+                                                        <div className="activeClass">
+                                                          {t("ACTIVE")}
+                                                        </div>
+                                                      ) : (
+                                                        <div className="InactiveClass">
+                                                          {t("INACTIVE")}
+                                                        </div>
+                                                      )}
                                                     </td>
 
                                                     <td
                                                       style={{
-                                                        textAlign: "end",
+                                                        textAlign: "center",
                                                       }}
                                                       className={
                                                         Styles.floorTable
                                                       }
                                                     >
-                                                      <div className="TableDropdown">
+                                                      <div className="TableDropdown ">
                                                         <Dropdown>
                                                           <Dropdown.Toggle id="dropdown-basic">
                                                             <div
@@ -1060,17 +1379,41 @@ const Metadata = () => {
                                                               <HiOutlineDotsHorizontal />
                                                             </div>
                                                           </Dropdown.Toggle>
-                                                          <Dropdown.Menu>
+                                                          <Dropdown.Menu className="dropDownOnlyOneList">
                                                             <Dropdown.Item
                                                               href=""
                                                               onClick={() => {
-                                                                colorEditshowPopup();
-                                                                setColorNameUpdate(colorItemList)
+                                                                editcolorShowPopup(
+                                                                  colorItemList
+                                                                );
+                                                                setIsUpdate(
+                                                                  true
+                                                                );
                                                               }}
                                                             >
                                                               {t(
                                                                 "EDIT_DROPDOWN"
                                                               )}
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item
+                                                              onClick={() =>
+                                                                changeStatusMasterDataAll(
+                                                                  colorItemList.id,
+                                                                  colorItemList.is_active ===
+                                                                    1
+                                                                    ? 0
+                                                                    : 1
+                                                                )
+                                                              }
+                                                            >
+                                                              {colorItemList.is_active ===
+                                                              1
+                                                                ? `${t(
+                                                                    "INACTIVE"
+                                                                  )}`
+                                                                : `${t(
+                                                                    "ACTIVE"
+                                                                  )}`}
                                                             </Dropdown.Item>
                                                           </Dropdown.Menu>
                                                         </Dropdown>
@@ -1079,7 +1422,19 @@ const Metadata = () => {
                                                   </tr>
                                                 );
                                               }
-                                            )}
+                                            )
+                                          ) : (
+                                            <tr>
+                                              <td
+                                                colSpan="7"
+                                                className="centeredCell"
+                                              >
+                                                <div className="dataRecord">
+                                                  {t("NO_REC_FOUND")}
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          )}
                                         </tbody>
                                       </Table>
                                     </div>
@@ -1088,7 +1443,8 @@ const Metadata = () => {
                                 <div className={Styles.vanTabAddVanButtion}>
                                   <button
                                     onClick={() => {
-                                      colorShowPopup();
+                                      editcolorShowPopup("");
+                                      setIsUpdate(false);
                                     }}
                                   >
                                     <span>
@@ -1130,7 +1486,7 @@ const Metadata = () => {
                                       <Table
                                         striped
                                         responsive="lg"
-                                        style={{ marginBottom: "70px" }}
+                                        style={{ marginBottom: "10px" }}
                                       >
                                         <thead>
                                           <tr
@@ -1143,16 +1499,27 @@ const Metadata = () => {
                                             >
                                               {t("B2B_ENQUIRY_CATEGORY")}
                                             </th>
+                                            <th
+                                              className="leftsidepadding floorTableTitle"
+                                              style={{ minWidth: "200px" }}
+                                            >
+                                              {t("STATUS_ITEM")}
+                                            </th>
 
                                             <th
                                               className="floorTableTitle"
-                                              style={{ minWidth: "50px" }}
-                                            ></th>
+                                              style={{
+                                                minWidth: "50px",
+                                                textAlign: "center",
+                                              }}
+                                            >
+                                              {t("ACTION")}
+                                            </th>
                                           </tr>
                                         </thead>
                                         <tbody>
                                           {enquiryList &&
-                                            enquiryList.length > 0 &&
+                                          enquiryList.length > 0 ? (
                                             enquiryList.map(
                                               (enquiryItemList, index) => {
                                                 return (
@@ -1165,18 +1532,35 @@ const Metadata = () => {
                                                       style={{
                                                         paddingLeft: "15px",
                                                       }}
-                                                      className={
-                                                        Styles.floorTable
-                                                      }
+                                                      className={`${Styles.floorTable} textUpperLatter`}
                                                     >
                                                       {
                                                         enquiryItemList.value_name
                                                       }
                                                     </td>
+                                                    <td
+                                                      style={{
+                                                        paddingLeft: "15px",
+                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {enquiryItemList.is_active ===
+                                                      1 ? (
+                                                        <div className="activeClass">
+                                                          {t("ACTIVE")}
+                                                        </div>
+                                                      ) : (
+                                                        <div className="InactiveClass">
+                                                          {t("INACTIVE")}
+                                                        </div>
+                                                      )}
+                                                    </td>
 
                                                     <td
                                                       style={{
-                                                        textAlign: "end",
+                                                        textAlign: "center",
                                                       }}
                                                       className={
                                                         Styles.floorTable
@@ -1194,25 +1578,52 @@ const Metadata = () => {
                                                             </div>
                                                           </Dropdown.Toggle>
 
-                                                          <Dropdown.Menu>
-                                                            <Dropdown.Item href="#/action-1">
+                                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                                            <Dropdown.Item
+                                                              onClick={() => {
+                                                                editenquiryShowPopup(
+                                                                  enquiryItemList
+                                                                );
+                                                                setIsUpdate(
+                                                                  true
+                                                                );
+                                                              }}
+                                                            >
                                                               {t(
                                                                 "EDIT_DROPDOWN"
                                                               )}
                                                             </Dropdown.Item>
                                                             <Dropdown.Item
                                                               onClick={() => {
-                                                                alertHandleShow();
+                                                                enquiryDeleteHandleShow();
+                                                                setId(
+                                                                  enquiryItemList.id
+                                                                );
                                                               }}
                                                             >
                                                               {t(
                                                                 "DELETE_DROPDOWN"
                                                               )}
                                                             </Dropdown.Item>
-                                                            <Dropdown.Item href="#/action-3">
-                                                              {t(
-                                                                "VIEW_DROPDOWN"
-                                                              )}
+                                                            <Dropdown.Item
+                                                              onClick={() =>
+                                                                changeStatusMasterDataAll(
+                                                                  enquiryItemList.id,
+                                                                  enquiryItemList.is_active ===
+                                                                    1
+                                                                    ? 0
+                                                                    : 1
+                                                                )
+                                                              }
+                                                            >
+                                                              {enquiryItemList.is_active ===
+                                                              1
+                                                                ? `${t(
+                                                                    "INACTIVE"
+                                                                  )}`
+                                                                : `${t(
+                                                                    "ACTIVE"
+                                                                  )}`}
                                                             </Dropdown.Item>
                                                           </Dropdown.Menu>
                                                         </Dropdown>
@@ -1221,7 +1632,19 @@ const Metadata = () => {
                                                   </tr>
                                                 );
                                               }
-                                            )}
+                                            )
+                                          ) : (
+                                            <tr>
+                                              <td
+                                                colSpan="7"
+                                                className="centeredCell"
+                                              >
+                                                <div className="dataRecord">
+                                                  {t("NO_REC_FOUND")}
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          )}
                                         </tbody>
                                       </Table>
                                     </div>
@@ -1230,7 +1653,8 @@ const Metadata = () => {
                                 <div className={Styles.vanTabAddVanButtion}>
                                   <button
                                     onClick={() => {
-                                      enquiryShowPopup();
+                                      editenquiryShowPopup("");
+                                      setIsUpdate(false);
                                     }}
                                   >
                                     <span>
@@ -1271,10 +1695,7 @@ const Metadata = () => {
                   vanUpdateId={vanUpdateId}
                   isUpdate={isUpdate}
                 />
-                <HelperPopup
-                  helpershow={helpershow}
-                  helperClosePopup={helperClosePopup}
-                />
+
                 <FloorPopup
                   floorshow={floorshow}
                   floorClosePopup={floorClosePopup}
@@ -1293,10 +1714,23 @@ const Metadata = () => {
                 <EnquiryPopup
                   enquiryshow={enquiryshow}
                   enquiryClosePopup={enquiryClosePopup}
+                  enquiryDataList={enquiryDataList}
+                  enquiryUpdate={enquiryUpdate}
+                  isUpdate={isUpdate}
+                />
+                <EnquiryDeletePopup
+                  enquiryDeleteHandleClose={enquiryDeleteHandleClose}
+                  enquiryDeteteShow={enquiryDeteteShow}
+                  enquiryDataList={enquiryDataList}
+                  id={id}
                 />
                 <ColorPopup
                   colorshow={colorshow}
                   colorClosePopup={colorClosePopup}
+                  colorDataList={colorDataList}
+                  colorNameUpdate={colorNameUpdate}
+                  colorList={colorList}
+                  isUpdate={isUpdate}
                 />
                 <Alert
                   alertShow={alertShow}
@@ -1311,25 +1745,13 @@ const Metadata = () => {
                   vehicleTypeList={vehicleTypeList}
                 />
 
-                <ColorEditPopup
-                  colorEditshow={colorEditshow}
-                  colorEditClosePopup={colorEditClosePopup}
-                  propertyUpdate={propertyUpdate}
-                  colorNameUpdate={colorNameUpdate}
-                  setShowEditColor={setShowEditColor}
-                  colorDataList={colorDataList}
+                <PropertyDelete
+                  propertyDeteteShow={propertyDeteteShow}
+                  propertyDeleteHandleClose={propertyDeleteHandleClose}
+                  vanDeleteHandleShow={vanDeleteHandleShow}
+                  propertyDataList={propertyDataList}
+                  id={id}
                 />
-                
-                <PropertyDelete 
-                propertyDeteteShow={propertyDeteteShow}
-                propertyDeleteHandleClose={propertyDeleteHandleClose}
-                vanDeleteHandleShow={vanDeleteHandleShow}
-                propertyDataList={propertyDataList}
-                id = {id}
-                />
-
-                
-
               </div>
             </div>
           </div>

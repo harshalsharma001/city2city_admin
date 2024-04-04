@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { Col, Form, Row } from "react-bootstrap";
 import Styles from "../Category/category.module.css";
@@ -26,7 +26,7 @@ const AddSubCategoryPopup = ({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [previewImage, setPreviewImage] = useState(null);
+  const [previewImage, setPreviewImage] = useState("");
   const [showImage, setShowImage] = useState("");
   const [loader, setLoader] = useState(false);
   const { userToken } = useSelector((state) => state.user);
@@ -36,6 +36,8 @@ const AddSubCategoryPopup = ({
     handleSubmit,
     setValue,
     control,
+    clearErrors,
+    reset,
     formState: { errors },
   } = useForm();
 
@@ -47,6 +49,14 @@ const AddSubCategoryPopup = ({
     return true;
   };
 
+  useEffect(() => {
+    reset();
+    clearErrors();
+    setValue("categoryName", "");
+    setPreviewImage("");
+    setShowImage("");
+  }, [show]);
+
   // disable space on key press input
   const handleKeyPress = (e, t) => {
     if (e.target.value == " ") setValue(e.target.name, e.target.value.trim());
@@ -54,9 +64,6 @@ const AddSubCategoryPopup = ({
 
   //----- image upload-----
   function onImageUpload(e) {
-    const selectedFile = e.target.files[0];
-    setShowImage(selectedFile);
-
     if (e.target.files.length !== 0) {
       setPreviewImage(URL.createObjectURL(e.target.files[0]));
       setShowImage(e.target.files[0]);
@@ -78,6 +85,7 @@ const AddSubCategoryPopup = ({
     );
     requestData.append("parent_id", eventKeyValue);
     requestData.append("category_icon", showImage);
+    setLoader(true);
     await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
       const msg = response && response.data && response.data.message;
       const ResponseCode =
@@ -87,7 +95,7 @@ const AddSubCategoryPopup = ({
         setLoader(false);
         handleClose();
         Toster(t(SuccessCode), "success");
-        getCategoryList(2,eventKeyValue,"");
+        getCategoryList(2, eventKeyValue, "");
         setValue("categoryName", "");
         setPreviewImage("");
         setShowImage("");
@@ -122,23 +130,7 @@ const AddSubCategoryPopup = ({
         <div className="addVanPopupMain">
           <Modal.Header>
             <Modal.Title>{t("ADD_SUB_CATEGORY")}</Modal.Title>
-            <span onClick={handleClose}>
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 15 15"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
-                  stroke="white"
-                  strokeWidth="3.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
+            <MdCancel onClick={handleClose} />
           </Modal.Header>
 
           <Modal.Body>
@@ -156,17 +148,15 @@ const AddSubCategoryPopup = ({
                           onChange: (e) => handleKeyPress(e),
                           required: {
                             value: true,
-                            message: "Please enter category name.",
+                            message: `${t("CATEGORY_NAME_REQUIRED")}`,
                           },
                           minLength: {
                             value: 2,
-                            message:
-                              "Please enter category name, with a minimum of 2 characters.",
+                            message: `${t("CATEGORY_MINLENGTH")}`,
                           },
                           maxLength: {
                             value: 50,
-                            message:
-                              "Please enter category name, with a maximum of 50 characters.",
+                            message: `${t("CATEGORY_MAXLENGTH")}`,
                           },
                           ...sanitizeHtmlTags(),
                         })}
@@ -183,6 +173,7 @@ const AddSubCategoryPopup = ({
                     </Form.Group>
                   </Col>
                 </Row>
+
                 <div className={Styles.AddSubUploadDiv}>
                   <h1>{t("UPLOAD_ICON")} </h1>
                   <div className={Styles.uploadImage}>
@@ -201,7 +192,7 @@ const AddSubCategoryPopup = ({
                           }}
                         />
                       )}
-                      rules={{ validate: validateImage }}
+                      rules={{ validate: () => validateImage() }}
                     />
                     <div className={Styles.cancelIcon}>
                       {previewImage && (
@@ -220,9 +211,7 @@ const AddSubCategoryPopup = ({
                       <div className={Styles.uploadInput}>
                         <img src={FileImg} alt="upload-image" />
                         <p>{t("UPLOAD_ICON_PNG")}</p>
-                      </div>
-                    )}
-                    <div className={Styles.uploadIcon}>
+                        <div className={Styles.uploadIcon}>
                       <label
                         htmlFor="uploadImage"
                         className={Styles.uploadbutton}
@@ -230,8 +219,11 @@ const AddSubCategoryPopup = ({
                         <CiCamera /> {t("UPLOAD")}
                       </label>
                     </div>
+                      </div>
+                    )}
+                    
                   </div>
-                  {errors.categoryImage && (
+                  {!previewImage && errors.categoryImage && (
                     <p
                       style={{
                         color: "red",

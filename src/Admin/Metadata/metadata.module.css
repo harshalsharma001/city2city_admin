@@ -1,7 +1,45 @@
 .MetaDatVanTableInner {
-  margin-bottom: 70px;
-
+  margin-bottom: 0px;
+  max-height: 70vh;
+  overflow-y: auto;
 }
+
+.MetaDatVanTableInner::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+.MetaDatVanTableInner::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+.MetaDatVanTableInner::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
+}
+
+.MetaDatVanTableInner_floor{
+  margin-bottom: 30px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.MetaDatVanTableInner_floor::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+.MetaDatVanTableInner_floor::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+.MetaDatVanTableInner_floor::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
+}
+
 .vanTabAddVanButtion {
   display: flex;
   justify-content: end;
@@ -29,6 +67,7 @@
   bottom: 10px;
   left: 100px;
   text-align: center;
+  z-index: 1;
 }
 
 
@@ -178,11 +217,13 @@ padding-right: 15px;
   gap: 10px;
   border: none;
   padding: 6px 20px;
+  cursor: pointer;
 }
 .vanUploadBtnInner button img {
   width: 18px;
   height: 18px;
   margin-right: 7px;
+  cursor: pointer !important;
 }
 
 /* ----color--- */
@@ -219,7 +260,10 @@ padding-right: 15px;
   color: black;
 }
 
-
+.SketchPicker{
+  width: 100% !important;
+  padding: 10px !important;
+}
 
 .Minimum_time{
   font-family: Inter;
@@ -235,24 +279,24 @@ color: #202020;
   width: 1px;
   height: 25px;
   position: absolute;
-  right: 76px;
+  right: 56px;
   top: 12px;
   z-index: 999;
 }
 .SelectDuration {
   position: absolute;
-  width:45px;
+  width: 45px;
   height: 41px;
   border: 0px;
-  right: 25px;
+  right: 4px;
   top: 4px;
   font-family: Inter;
-font-size: 14px;
-font-weight: 500;
-color: #333333;
-display: flex;
-align-items: center;
-padding: 0px 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  padding: 0px 7px;
 }
 
 .SelectDurationInner{
@@ -261,6 +305,7 @@ padding: 0px 7px;
   align-items: center;
   width: 100%;
 }
+
 
 .SelectDurationInner p{
   margin-bottom: 0px;
@@ -281,6 +326,7 @@ padding: 0px 7px;
   right: -37px;
   top: -23px;
   background-color: none;
+  z-index: 999;
 
 }
 .vanUploadImg{
@@ -291,8 +337,29 @@ padding: 0px 7px;
 .vanUploadImg img{
   width: 100%;
   height: 100%;
+  /* object-fit: contain; */
 }
+
+.minTimeInput{
+  background-color: #ffffff !important;
+  width: 66px;
+  height: 46px;
+  top: 2%;
+  position: absolute;
+  right: 1%;
+  z-index: 9999;
+}
+
+@media (max-width: 575px) {
+.uploadBtnMain{
+  left: initial;
+}
+} 
+
 @media (max-width: 425px) {
+  .colorPopupInner {
+    width: 100%;
+  }
   .vanUploadBtnInner {
     width: 100%;
   }
@@ -324,3 +391,4 @@ padding: 0px 7px;
       linear-gradient(0deg, rgba(15, 125, 255, 0.13), rgba(15, 125, 255, 0.13));
   }
 }
+

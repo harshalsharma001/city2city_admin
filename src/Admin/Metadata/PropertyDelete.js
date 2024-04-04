@@ -1,5 +1,4 @@
 import styles from "../../Validation/Alert.module.css";
-import AlertCross from "../../Assests/Images/AlertCross.svg";
 import { useTranslation } from "react-i18next";
 import Modal from "react-bootstrap/Modal";
 import SwiftVanApi from "../../helpers/Api";
@@ -9,6 +8,8 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { useState } from "react";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { MdCancel } from "react-icons/md";
+import Loader from "../../Validation/LoadingSpinner";
 
 function PropertyDelete(props) {
   const authToken = useSelector((state) => state.user.userToken);
@@ -24,17 +25,19 @@ function PropertyDelete(props) {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("DELETE_PROPERTY_TYPE_SUCCESSFULLY"), "success");
         props.propertyDeleteHandleClose();
-        setIsLoading(false);
         props.propertyDataList();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -50,17 +53,17 @@ function PropertyDelete(props) {
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal
         show={props.propertyDeteteShow}
         onHide={props.propertyDeleteHandleClose}
       >
         <div className={styles.MainBox}>
           <div className={styles.header}>
-            <p>{t("ALERT")}</p>
-            <img
-              src={AlertCross}
-              onClick={props.propertyDeleteHandleClose}
-            ></img>
+            <p>{t("DELETE_TITLE")}</p>
+            <span className={styles.alertCross}>
+              <MdCancel onClick={props.propertyDeleteHandleClose} />
+            </span>
           </div>
 
           <div className={styles.devider}></div>

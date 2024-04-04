@@ -29,9 +29,8 @@
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
-
-
 
 .tableCategory {
   font-family: Inter;
@@ -45,14 +44,15 @@
   font-size: 13px;
   font-weight: 600;
   color: #202020;
+  vertical-align: top;
 }
 
 .tableStatus {
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
+  vertical-align: top;
 }
-
 
 /* -------review----- */
 .reviewCard {
@@ -108,22 +108,21 @@
   margin-bottom: 30px;
 }
 
-.jobListName{
+.jobListName {
   font-family: Inter !important;
-font-size: 18px !important;
-font-weight: 500 !important;
-color: #0F7DFF !important;
-
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: #0f7dff !important;
 }
-.userDetailsHeading h1{
+.userDetailsHeading h1 {
   font-family: Inter;
-font-size: 28px;
-font-weight: 600;
-color: #333333;
-
+  font-size: 28px;
+  font-weight: 600;
+  color: #333333;
+  text-transform: capitalize;
 }
 /* ------ */
-.dote{
+.dote {
   text-align: start;
 }
 .dote ul {
@@ -135,15 +134,13 @@ color: #333333;
   padding: 0px;
   cursor: pointer;
   margin-bottom: 0px;
-
 }
-.dote ul li{
+.dote ul li {
   list-style: none;
-  width: 3.11px ;
+  width: 3.11px;
   height: 3.11px;
   border-radius: 100%;
-  background-color: 
-  #333333;
+  background-color: #333333;
 }
 
 @media (max-width: 1200px) {
@@ -163,26 +160,22 @@ color: #333333;
   .reviewCard p {
     max-width: 100%;
   }
-  .userDetailsHeading h1{
-  font-size: 26px;
+  .userDetailsHeading h1 {
+    font-size: 26px;
   }
- 
 }
 @media (max-width: 768px) {
-  .userDetailsHeading h1{
+  .userDetailsHeading h1 {
     font-size: 24px;
-    }
-  
+  }
 }
 @media (max-width: 425px) {
-  .userDetailsHeading h1{
+  .userDetailsHeading h1 {
     font-size: 20px;
-    }
-    .jobListName{
+  }
+  .jobListName {
     font-size: 16px !important;
-    
-    }
- 
+  }
 }
 @media (max-width: 375px) {
   .reviewTopLeft {
@@ -190,9 +183,8 @@ color: #333333;
   }
   .userDetailsProfileInner {
     padding: 50px 0px 25px 0px;
-}
-.userDetailsHeading h1{
-  font-size: 18px;
   }
-
+  .userDetailsHeading h1 {
+    font-size: 18px;
+  }
 }

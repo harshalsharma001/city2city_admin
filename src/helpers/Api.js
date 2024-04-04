@@ -73,10 +73,16 @@ class SwiftVanApi {
   }
 
   /* -----GET DRIVER LIST -----*/
-  static async getDriverList(authToken, page_no, search, filter_by_doc) {
+  static async getDriverList(
+    authToken,
+    page_no,
+    search,
+    filter_by_doc,
+    rating_from
+  ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}`,
+      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}`,
       "",
       "get",
       header
@@ -255,17 +261,98 @@ class SwiftVanApi {
     return res;
   }
 
-  //   // ------------STATUS--MASTER--DATA-----------
-  //  static async statusChangeMasterData(master_id, authToken, data) {
-  //   let header = { "access-token": ` ${authToken}` };
-  //   let res = await this.request(
-  //     `/master-data/${master_id}/changeStatus`,
-  //     data,
-  //     "put",
-  //     header
-  //   );
-  //   return res;
-  // }
-}
+  // ------------STATUS-CHANGE-VHICLE--TYPE-----------
+  static async statusVhicleTypeLists(vehicle_id, authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/vehicle-type/${vehicle_id}/changeStatus`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
 
+  // ------------STATUS-CHANGE-MASTER--DATA-----------
+  static async statusChangeMasterData(master_id, authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/master-data/${master_id}/changeStatus`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
+
+  // ------------CHANGE USER STATUS-----------
+  static async changeUserStatus(data, authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/change-user-status`, data, "patch", header);
+    return res;
+  }
+
+  /* -----GET DASHBOARD DATA -----*/
+  static async getDashboardData(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/dashboard-data`, "", "get", header);
+    return res;
+  }
+
+  // ----------GET_JOB_LIST-------------------
+  static async getJobList(
+    authToken,
+    page_no,
+    search,
+    list_for,
+    driver_id,
+    customer_id,
+    filter_by_date,
+    filter_by_category,
+    filter_by_job_status,
+    filter_by_track_job
+  ) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_date=${filter_by_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----JOB DETAILS -----*/
+  static async jobDetails(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/job-detail`, data, "post", header);
+    return res;
+  }
+  // ----------DELETE_B2BNQUIRY_LIST-------------------
+  static async deleteB2bEnquiry(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/delete-b2bEnquiry/${id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
+
+
+  /* -----GET COUPON LIST -----*/
+  static async getCouponData(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/coupon-list?`, "", "get", header);
+    return res;
+  }
+
+   // ------------CHANGE COUPON STATUS-----------
+   static async changeCouponStatus(data, authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/change-coupon-status`,data, "patch", header);
+    return res;
+  }
+}
 export default SwiftVanApi;

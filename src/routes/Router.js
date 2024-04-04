@@ -25,6 +25,7 @@ import ForgotPassword from "../authComponent/ForgotPassword/ForgotPassword";
 import ResetPassword from "../authComponent/ResetPassword/ResetPassword";
 import { useSelector } from "react-redux";
 import NotFound from "../Admin/NotFound/NotFound";
+import Coupon from "../Admin/Coupon/Coupon";
 
 const Router = () => {
 
@@ -76,7 +77,7 @@ const Router = () => {
         />
         <Route path="/jobs" element={<PrivateRoute>{<Jobs />}</PrivateRoute>} />
         <Route
-          path="/jobs/job-details"
+          path="/jobs/job-details/:id"
           element={<PrivateRoute>{<JobDetails />}</PrivateRoute>}
         />
         <Route
@@ -114,6 +115,10 @@ const Router = () => {
         <Route
           path="/driver/driver-details/:id"
           element={<PrivateRoute>{<DriverDetails />}</PrivateRoute>}
+        />
+         <Route
+          path="/coupon"
+          element={<PrivateRoute>{<Coupon />}</PrivateRoute>}
         />
           <Route exact path="*" element={<NotFound />} />
       </Routes>

@@ -5,9 +5,6 @@
   padding: 15px 15px 0px 15px;
   border-radius: 10px;
   margin-bottom: 20px;
-  /* overflow: scroll;
-  height: 203px;
-  overflow-x: hidden; */
 }
 .furnitureMainTop {
   display: flex;
@@ -20,6 +17,7 @@
   font-weight: 600;
   color: #000000;
   margin-bottom: 15px;
+  text-transform: capitalize;
 }
 
 .furnitureMainTop button {
@@ -55,6 +53,14 @@
   color: #0094f6;
 }
 
+.furnitureDiv {
+  padding: 10px;
+  margin: 5px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
 .furnitureDiv p:hover {
   color: #0094f6;
   transition: 0.3s ease-out;
@@ -79,16 +85,19 @@
   margin-left: 16px;
 }
 
-.furnitureDiv h5 {
+/* .furnitureDiv h5 {
   position: absolute;
   top: -14px;
   right: -7px;
-}
-.furnitureDiv h5 svg {
+} */
+.furnitureDiv svg {
   color: red;
   font-size: 25px;
   font-weight: bold;
   background: white;
+  position: absolute;
+  top: -14px;
+  right: -7px;
 }
 
 .furnitureBottom {
@@ -101,6 +110,8 @@
   border-radius: 4px;
   padding: 12px;
   margin-bottom: 15px;
+  position: relative;
+  margin-top: 5px;
 }
 .furnitureBottom p {
   margin-bottom: 0px;
@@ -109,15 +120,26 @@
   font-weight: 500;
   color: #333333;
 }
-.furnitureBottom span {
-  width: 19px;
-  height: 19px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.furnitureBottom span svg {
+  width: 19px !important;
+  height: 19px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  cursor: pointer;
+  color: #202020 !important;
+  position: unset !important;
+}
+.furnitureBottom svg {
+  color: red;
+  font-size: 25px;
+  font-weight: bold;
+  background: white;
+  position: absolute;
+  top: -14px;
+  right: -7px;
   cursor: pointer;
 }
-
 .furnitureUpdate {
   display: flex;
   justify-content: end;
@@ -169,7 +191,7 @@
   width: 1px;
   height: 25px;
   position: absolute;
-  right: 76px;
+  right: 56px;
   top: 12px;
   z-index: 999;
 }
@@ -178,7 +200,7 @@
   width: 45px;
   height: 41px;
   border: 0px;
-  right: 25px;
+  right: 4px;
   top: 4px;
   font-family: Inter;
   font-size: 14px;
@@ -187,13 +209,6 @@
   display: flex;
   align-items: center;
   padding: 0px 7px;
-}
-
-.SelectDurationInner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
 }
 
 .SelectDurationInner p {
@@ -212,6 +227,13 @@
   .furnitureUpdate button {
     width: 100%;
     padding: 10px 0px;
+  }
+  .furnitureMainTop h1 {
+    font-size: 14px !important;
+  }
+
+  .furnitureMainTop button {
+    padding: 6px 8px;
   }
 }
 
@@ -295,7 +317,7 @@
   color: #ffffff !important;
   font-size: 12px !important;
   font-weight: 600 !important;
-  padding: 8px 30px;
+  padding: 5px 30px;
 }
 
 .uploadbutton svg {
@@ -305,19 +327,60 @@
   margin-top: -4px;
 }
 
-.uploadIcon {
+/* .uploadIcon {
   text-align: center;
   position: absolute;
   bottom: 30px;
   text-align: center;
   left: 0;
   right: 0;
+} */
+
+.itemScroll {
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 7px 11px;
 }
 
-/* .itemScroll {
-   overflow: scroll;
-  height: 203px;
-  overflow-x: hidden; 
-  max-height: 60vh;
-  overflow-y: scroll;
-} */
+.itemScroll::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+.itemScroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+.itemScroll::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
+}
+
+.itemScrollSpace {
+  padding: 7px 11px;
+}
+
+@media (max-width: 768px) {
+  .furnitureDiv img {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media (max-width: 360px) {
+  .furnitureMainSection {
+    padding: 15px 7px 0px 7px;
+  }
+}
+
+.minTimeInput {
+  background-color: #ffffff !important;
+  width: 66px;
+  height: 46px;
+  top: 2%;
+  position: absolute;
+  right: 1%;
+  z-index: 9999;
+}

@@ -11,6 +11,8 @@ import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
+import Loader from "../../Validation/LoadingSpinner";
+import { MdCancel } from "react-icons/md";
 
 const PropertyPopup = ({
   propertyshow,
@@ -23,13 +25,22 @@ const PropertyPopup = ({
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
-  const { register, handleSubmit, setValue, formState, reset } = useForm({
-    mode: "onChange",
-  });
+  const [isLoading, setIsLoading] = useState(false);
+  const { register, handleSubmit, setValue, formState, reset, clearErrors } =
+    useForm({
+      mode: "onChange",
+    });
 
   const clearData = () => {
     setValue("PropertyTypes", "");
   };
+
+  useEffect(() => {
+    if (isUpdate === false) {
+      reset();
+      clearErrors();
+    }
+  }, [propertyshow]);
 
   useEffect(() => {
     reset();
@@ -38,8 +49,7 @@ const PropertyPopup = ({
     } else {
       setValue("PropertyTypes", "");
     }
-  }, [propertyUpdate]);
-
+  }, [propertyUpdate, propertyshow]);
 
   const onSubmit = (data) => {
     isUpdate === true ? updateApi(data) : createApi(data);
@@ -53,23 +63,27 @@ const PropertyPopup = ({
     PostData.append("master_id", propertyUpdate.id ? propertyUpdate.id : "");
     PostData.append("name", trimmedPropertyName);
     PostData.append("keyName", "property_types");
+    setIsLoading(true);
     let res = SwiftVanApi.postMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("CREATE_PROPERTY_SUCCESSFULLY"), "success");
         setShowProperty(false);
         propertyDataList();
         reset();
         clearData();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -91,23 +105,27 @@ const PropertyPopup = ({
     PostData.append("master_id", propertyUpdate.id ? propertyUpdate.id : "");
     PostData.append("name", trimmedPropertyName);
     PostData.append("keyName", "property_types");
+    setIsLoading(true);
     let res = SwiftVanApi.UpdateMasterDataList(authToken, PostData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
         Toster(t("UPDATE_PROPERTY_SUCCESSFULLY"), "success");
         setShowProperty(false);
         propertyDataList();
         reset();
         clearData();
       } else if (
-        data.code === STATUS_CODES.INVALID_TOKEN ||
-        data.data.code === STATUS_CODES.INVALID_TOKEN
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
       } else {
+        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -127,28 +145,17 @@ const PropertyPopup = ({
 
   return (
     <>
+      {isLoading ? <Loader /> : ""}
       <Modal show={propertyshow} onHide={propertyClosePopup}>
         <div className="helperPopupMain">
           <div className="addVanPopupMain">
             <Modal.Header>
-              <Modal.Title>{t("ADD_PROPERTY_TYPE")} </Modal.Title>
-              <span onClick={propertyClosePopup}>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 15 15"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M12.5 2L2 12.3249M2 2L12.5 12.3249"
-                    stroke="white"
-                    strokeWidth="3.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+              {propertyUpdate && propertyUpdate.id ? (
+                <Modal.Title>{t("UPDATE_PROPERTY_TYPE")} </Modal.Title>
+              ) : (
+                <Modal.Title>{t("ADD_PROPERTY_TYPE")} </Modal.Title>
+              )}
+              <MdCancel onClick={propertyClosePopup} />
             </Modal.Header>
 
             <Modal.Body>
@@ -180,9 +187,9 @@ const PropertyPopup = ({
 
                 <div className={Styles.AddVanBtn}>
                   {propertyUpdate && propertyUpdate.id ? (
-                    <button type="submit">{t("UPDATE_PROPERTY_TYPE")}</button>
+                    <button type="submit">{t("UPDATE_PROPERTY_BTN")}</button>
                   ) : (
-                    <button type="submit">{t("ADD_PROPERTY_TYPE")}</button>
+                    <button type="submit">{t("ADD_PROPERTY_BTN")}</button>
                   )}
                 </div>
               </Form>
