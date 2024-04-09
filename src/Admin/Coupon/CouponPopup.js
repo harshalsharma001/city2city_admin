@@ -1,4 +1,4 @@
-import React, {useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "./Coupon.module.css";
@@ -17,6 +17,7 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { COUPON } from "../../Utils/Constant";
+import moment from "moment";
 
 const CouponPopup = ({
   couponPopupShow,
@@ -25,15 +26,14 @@ const CouponPopup = ({
   SetCouponPopupShow,
   couponEdit,
   CouponDataList,
-  setIsRecall
 }) => {
   const { t } = useTranslation();
-  console.log(couponEdit,"couponEdit")
 
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
   const [startDate, setStartDate] = useState();
   const [formatedDate, setFormatedDate] = useState("");
+  const [discountInput, setDiscountInput] = useState("");
 
   const [isLoading, setIsLoading] = useState(false);
   const { register, handleSubmit, setValue, formState, reset, clearErrors } =
@@ -45,16 +45,14 @@ const CouponPopup = ({
     isUpdate === true ? updateApi(data) : createApi(data);
   };
 
+  // --date
   const handleDateChange = (date) => {
     const ddate = new Date(date);
-
     const year = ddate.getFullYear();
     const month = ddate.getMonth() + 1;
     const day = ddate.getDate();
-
     const formattedMonth = month < 10 ? "0" + month : month;
     const formattedDay = day < 10 ? "0" + day : day;
-
     const newDate = year + "-" + formattedMonth + "-" + formattedDay;
     setFormatedDate(newDate);
   };
@@ -69,12 +67,15 @@ const CouponPopup = ({
       setValue("CouponDiscount", couponEdit ? couponEdit.value : "");
       setValue("CouponTitle", couponEdit ? couponEdit.coupon_desc : "");
       setValue("CouponCode", couponEdit ? couponEdit.coupon_code : "");
-      setValue("expire_date", couponEdit ? couponEdit.expire_date:"");
-      // setStartDate(couponEdit.expire_date)
+      setValue("expire_date", couponEdit ? couponEdit.expire_date : "");
+
+      setDiscountInput(couponEdit ? couponEdit.value : "");
     } else {
       setValue("CouponDiscount", "");
       setValue("CouponTitle", "");
       setValue("CouponCode", "");
+      setStartDate("");
+      setDiscountInput("");
     }
   }, [couponEdit, couponPopupShow]);
 
@@ -82,11 +83,11 @@ const CouponPopup = ({
     const trimmedCouponTitle =
       data && data.CouponTitle && data.CouponTitle.trim();
     var PostData = new FormData();
-    PostData.append("value", data ? data && data.CouponDiscount : "");
     PostData.append("title", trimmedCouponTitle);
     PostData.append("valid_date", formatedDate);
     PostData.append("coupon_code", data ? data && data.CouponCode : "");
     PostData.append("action", COUPON.ADD_COUPON);
+    PostData.append("value", Number(discountInput));
 
     setIsLoading(true);
     let res = SwiftVanApi.postCoupon(authToken, PostData);
@@ -96,11 +97,8 @@ const CouponPopup = ({
       const SuccessCode = STATUS_MSG[data && data.code];
       if (data && data.code === 225) {
         CouponDataList();
-
         Toster(t(SuccessCode), "success");
         setIsLoading(false);
-setIsRecall(true)
-
         SetCouponPopupShow(false);
         // Toster(t("CREATE_PROPERTY_SUCCESSFULLY"), "success");
         // setShowProperty(false);
@@ -135,11 +133,12 @@ setIsRecall(true)
       data && data.CouponTitle && data.CouponTitle.trim();
     var PostData = new FormData();
     PostData.append("coupon_id", couponEdit.id ? couponEdit.id : "");
-    PostData.append("value", data ? data && data.CouponDiscount : "");
+    // PostData.append("value", data ? data && data.CouponDiscount : "");
     PostData.append("title", trimmedCouponTitle);
     PostData.append("valid_date", formatedDate);
     PostData.append("coupon_code", data ? data && data.CouponCode : "");
     PostData.append("action", COUPON.EDIT_COUPON);
+    PostData.append("value", Number(discountInput));
 
     setIsLoading(true);
     let res = SwiftVanApi.postCoupon(authToken, PostData);
@@ -148,16 +147,11 @@ setIsRecall(true)
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       const SuccessCode = STATUS_MSG[data && data.code];
       if (data && data.code === 226) {
-      CouponDataList();
+        CouponDataList();
         Toster(t(SuccessCode), "success");
         setIsLoading(false);
         SetCouponPopupShow(false);
-        // Toster(t("UPDATE_COUPON_SUCCESSFULLY"), "success");
-        // setShowProperty(false);
-        // propertyDataList();
-
         reset();
-        // clearData();
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
@@ -253,6 +247,7 @@ setIsRecall(true)
                           <Form.Control
                             type="text"
                             name="CouponDiscount"
+                            value={discountInput}
                             {...register(
                               "CouponDiscount",
                               Validation.CouponDiscount
@@ -261,9 +256,21 @@ setIsRecall(true)
                               setValue("CouponDiscount", e.target.value, {
                                 shouldValidate: true,
                               });
+
+                              const inputValue = e.target.value;
+                              if (
+                                inputValue === "" ||
+                                (/^\d+$/.test(inputValue) &&
+                                  inputValue >= 1 &&
+                                  inputValue <= 99)
+                              ) {
+                                setDiscountInput(inputValue);
+                              }
                             }}
                             placeholder={t("ENTER_DISCOUNT")}
                             autoComplete="off"
+                            min={1}
+                            maxLength={2}
                           />
                           {formState.errors.CouponDiscount && (
                             <p style={{ color: "red", mb: 1 }}>
@@ -288,14 +295,14 @@ setIsRecall(true)
                       <Form.Label>{t("VALID_DATE_TITLE")}</Form.Label>
                       <div className="dateMinDiv">
                         <DatePicker
-                         selected={startDate}
-                         onChange={(date) => {
-                           handleDateChange(date);
-                           setStartDate(date);
-                         }}
-                         value={startDate}
-                         minDate={minDate}
-                         maxDate={maxDate}
+                          selected={startDate}
+                          onChange={(date) => {
+                            // handleDateChange(date);
+                            setStartDate(date);
+                          }}
+                          value={startDate}
+                          minDate={minDate}
+                          maxDate={maxDate}
                           dateFormat="dd/MM/yyyy"
                           placeholderText={t("SELECT_VALID_DATE_PLA")}
                         />

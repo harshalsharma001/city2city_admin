@@ -5,7 +5,6 @@ import Footer from "../Footer/Footer";
 import { useTranslation } from "react-i18next";
 import Styles from "../Coupon/Coupon.module.css";
 import Table from "react-bootstrap/Table";
-import { CouponCard } from "../../mockData";
 import { Dropdown } from "react-bootstrap";
 import { SlOptions } from "react-icons/sl";
 import CouponPopup from "./CouponPopup";
@@ -20,6 +19,9 @@ import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import moment from "moment";
 import { AiOutlinePercentage } from "react-icons/ai";
 import Loader from "../../Validation/LoadingSpinner";
+import ReactPaginate from "react-paginate";
+import { PAGE } from "../../Utils/Constant";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 const Coupon = () => {
   const { t } = useTranslation();
@@ -31,8 +33,15 @@ const Coupon = () => {
   const [couponUpdate, setCouponUpdate] = useState("");
   const [couponEdit, setCouponEdit] = useState("");
   const [id, setId] = useState("");
-  const [isRecall, setIsRecall] = useState(false);
 
+  const [totalRecords, setTotalRecords] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const itemsPerPage = PAGE.PAGE_COUNT;
+
+  const handlePageChange = (selectedPage) => {
+    const newPageNumber = selectedPage.selected + 1;
+    setPageNumber(newPageNumber);
+  };
 
   const [couponPopupShow, SetCouponPopupShow] = useState(false);
   const CouponPopupHandleClose = () => SetCouponPopupShow(false);
@@ -49,12 +58,13 @@ const Coupon = () => {
 
   const CouponDataList = () => {
     setIsLoading(true);
-    let res = SwiftVanApi.getCouponData(authToken);
+    let res = SwiftVanApi.getCouponData(authToken, pageNumber);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         setCouponUpdate(data.data.fetchCouponList);
+        setTotalRecords(data && data.data && data.data.getCouponCount);
         setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -113,15 +123,13 @@ const Coupon = () => {
     });
   };
 
-  // changeCouponStatus
-
   useEffect(() => {
     CouponDataList();
-  }, [isRecall]);
+  }, [pageNumber]);
 
   return (
     <>
-         {isLoading ? <Loader /> : ""}
+      {isLoading ? <Loader /> : ""}
       <div className="adminPageWrapper">
         <div className="adminPageInner">
           <div className="adminPageInner_sidebar">
@@ -233,11 +241,7 @@ const Coupon = () => {
                                     style={{ minWidth: "150px" }}
                                   >
                                     {item && item.expire_date ? (
-                                      <>
-                                        {moment(
-                                          item && item.expire_date
-                                        ).format("DD/MM/YY")}
-                                      </>
+                                      <>{item && item.expire_date}</>
                                     ) : (
                                       "NA"
                                     )}
@@ -300,26 +304,26 @@ const Coupon = () => {
                   </div>
 
                   {/* pagination */}
-                  {/* <div className="tablePaginationDash">
-                      {totalRecords > itemsPerPage && (
-                        <ReactPaginate
-                          previousLabel={<MdKeyboardArrowLeft />}
-                          nextLabel={<MdKeyboardArrowRight />}
-                          pageClassName="page-item"
-                          pageLinkClassName="page-link"
-                          previousLinkClassName="page-link"
-                          nextLinkClassName="page-link"
-                          breakLinkClassName="page-link"
-                          containerClassName="pagination"
-                          activeClassName="active"
-                          pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                          breakLabel={<span className="page-link">...</span>}
-                          marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
-                          onPageChange={handlePageChange}
-                        />
-                      )}
-                    </div> */}
+                  <div className="tablePaginationDash">
+                    {totalRecords > itemsPerPage && (
+                      <ReactPaginate
+                        previousLabel={<MdKeyboardArrowLeft />}
+                        nextLabel={<MdKeyboardArrowRight />}
+                        pageClassName="page-item"
+                        pageLinkClassName="page-link"
+                        previousLinkClassName="page-link"
+                        nextLinkClassName="page-link"
+                        breakLinkClassName="page-link"
+                        containerClassName="pagination"
+                        activeClassName="active"
+                        pageCount={Math.ceil(totalRecords / itemsPerPage)}
+                        breakLabel={<span className="page-link">...</span>}
+                        marginPagesDisplayed={0}
+                        pageRangeDisplayed={1}
+                        onPageChange={handlePageChange}
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -339,11 +343,11 @@ const Coupon = () => {
         couponPopupShow={couponPopupShow}
         CouponPopupHandleClose={CouponPopupHandleClose}
         isUpdate={isUpdate}
-        couponUpdate={couponUpdate}
+        // couponUpdate={couponUpdate}
         SetCouponPopupShow={SetCouponPopupShow}
         couponEdit={couponEdit}
         CouponDataList={CouponDataList}
-        setIsRecall={setIsRecall}
+        // setIsRecall={setIsRecall}
       />
     </>
   );

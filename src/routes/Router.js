@@ -26,6 +26,7 @@ import ResetPassword from "../authComponent/ResetPassword/ResetPassword";
 import { useSelector } from "react-redux";
 import NotFound from "../Admin/NotFound/NotFound";
 import Coupon from "../Admin/Coupon/Coupon";
+import Review from "../Admin/Review/Review";
 
 const Router = () => {
 
@@ -119,6 +120,10 @@ const Router = () => {
          <Route
           path="/coupon"
           element={<PrivateRoute>{<Coupon />}</PrivateRoute>}
+        />
+         <Route
+          path="/review"
+          element={<PrivateRoute>{<Review />}</PrivateRoute>}
         />
           <Route exact path="*" element={<NotFound />} />
       </Routes>

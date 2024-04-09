@@ -590,64 +590,10 @@ export const jobTrackingStatus = [
 
 export const CouponCard = [
   {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
+    Title: "What is Lorem Ipsum?",
+    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating:"★★★★★"
   },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
+ 
 
 ];
