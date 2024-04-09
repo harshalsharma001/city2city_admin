@@ -340,7 +340,6 @@ class SwiftVanApi {
     return res;
   }
 
-
   /* -----GET COUPON LIST -----*/
   static async getCouponData(authToken) {
     let header = { "access-token": `${authToken}` };
@@ -348,10 +347,34 @@ class SwiftVanApi {
     return res;
   }
 
-   // ------------CHANGE COUPON STATUS-----------
-   static async changeCouponStatus(data, authToken) {
+  // ------------CHANGE COUPON STATUS-----------
+  static async changeCouponStatus(data, authToken) {
     let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(`/change-coupon-status`,data, "patch", header);
+    let res = await this.request(
+      `/change-coupon-status`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  // ------------POST-COUPON-------------
+  static async postCoupon(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/add-coupon`, data, "post", header);
+    return res;
+  }
+
+  // ------------DELETE--COUPON------------
+  static async deleteCoupon(authToken, coupon_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/delete-coupon/${coupon_id}`,
+      undefined,
+      "delete",
+      header
+    );
     return res;
   }
 }

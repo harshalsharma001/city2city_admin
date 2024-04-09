@@ -46,6 +46,8 @@ function MetadataPopup({
     if (isUpdate === false) {
       reset();
       clearErrors();
+      setPreviewImage("");
+      setShowPreview("");
     }
   }, [show]);
 
@@ -59,6 +61,7 @@ function MetadataPopup({
       setTimeInput(vanUpdateId.time);
     } else {
       setPreviewImage("");
+      setShowPreview("");
       setValue("vehicleName", "");
       setValue("vehicleDescription", "");
       setValue("minimumTime", "");

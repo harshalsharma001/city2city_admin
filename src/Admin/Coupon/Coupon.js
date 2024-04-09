@@ -29,22 +29,22 @@ const Coupon = () => {
   const authToken = useSelector((state) => state.user.userToken);
   const [isUpdate, setIsUpdate] = useState(false);
   const [couponUpdate, setCouponUpdate] = useState("");
+  const [couponEdit, setCouponEdit] = useState("");
+  const [id, setId] = useState("");
+  const [isRecall, setIsRecall] = useState(false);
+
 
   const [couponPopupShow, SetCouponPopupShow] = useState(false);
   const CouponPopupHandleClose = () => SetCouponPopupShow(false);
-  const CouponPopupHandleShow = () => {
-    SetCouponPopupShow(true);
-  };
+  const CouponPopupHandleShow = () => SetCouponPopupShow(true);
 
   const [couponDeletePopupShow, SetCouponDeletePopupShow] = useState(false);
   const CouponDeleteHandleClose = () => SetCouponDeletePopupShow(false);
-  const CouponDeleteHandleShow = () => {
-    SetCouponDeletePopupShow(true);
-  };
+  const CouponDeleteHandleShow = () => SetCouponDeletePopupShow(true);
 
   const EditCouponHandleShow = (data) => {
-    setCouponUpdate(data);
-    CouponPopupHandleShow();
+    setCouponEdit(data);
+    CouponPopupHandleShow(true);
   };
 
   const CouponDataList = () => {
@@ -54,8 +54,7 @@ const Coupon = () => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        setCouponUpdate(data.data);
-
+        setCouponUpdate(data.data.fetchCouponList);
         setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -118,7 +117,7 @@ const Coupon = () => {
 
   useEffect(() => {
     CouponDataList();
-  }, []);
+  }, [isRecall]);
 
   return (
     <>
@@ -141,7 +140,7 @@ const Coupon = () => {
                 <div className={Styles.vanTabAddVanButtion}>
                   <button
                     onClick={() => {
-                      EditCouponHandleShow();
+                      EditCouponHandleShow("");
                       setIsUpdate(false);
                     }}
                   >
@@ -256,16 +255,17 @@ const Coupon = () => {
                                         <Dropdown.Menu className="dropDownOnlyOneList">
                                           <Dropdown.Item
                                             onClick={() => {
-                                              EditCouponHandleShow();
+                                              EditCouponHandleShow(item);
                                               setIsUpdate(true);
                                             }}
                                           >
                                             {t("EDIT_DROPDOWN")}
                                           </Dropdown.Item>
                                           <Dropdown.Item
-                                            onClick={() =>
-                                              CouponDeleteHandleShow()
-                                            }
+                                            onClick={() => {
+                                              CouponDeleteHandleShow();
+                                              setId(item.id);
+                                            }}
                                           >
                                             {t("DELETE_DROPDOWN")}
                                           </Dropdown.Item>
@@ -331,6 +331,8 @@ const Coupon = () => {
       <CouponDeletePopup
         couponDeletePopupShow={couponDeletePopupShow}
         CouponDeleteHandleClose={CouponDeleteHandleClose}
+        CouponDataList={CouponDataList}
+        id={id}
       />
 
       <CouponPopup
@@ -338,6 +340,10 @@ const Coupon = () => {
         CouponPopupHandleClose={CouponPopupHandleClose}
         isUpdate={isUpdate}
         couponUpdate={couponUpdate}
+        SetCouponPopupShow={SetCouponPopupShow}
+        couponEdit={couponEdit}
+        CouponDataList={CouponDataList}
+        setIsRecall={setIsRecall}
       />
     </>
   );
