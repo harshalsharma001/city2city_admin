@@ -1,23 +1,22 @@
-import React from 'react'
+import React from "react";
 import Modal from "react-bootstrap/Modal";
 import styles from "../../Validation/Alert.module.css";
 import { MdCancel } from "react-icons/md";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Loader from "../../Validation/LoadingSpinner";
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from "react-redux";
 import Toster from "../../Utils/Toster";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
-import SwiftVanApi from '../../helpers/Api';
+import SwiftVanApi from "../../helpers/Api";
 
 function CouponDeletePopup(props) {
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const authToken = useSelector((state) => state.user.userToken);
   const dispatch = useDispatch();
-
 
   const deleteCouponLists = (id) => {
     setIsLoading(true);
@@ -30,7 +29,6 @@ function CouponDeletePopup(props) {
         Toster(t("DELETE_COUPON_SUCCESSFULLY"), "success");
         props.CouponDeleteHandleClose();
         props.CouponDataList();
-         const SuccessCode = STATUS_MSG[data && data.code];
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
@@ -52,7 +50,6 @@ function CouponDeletePopup(props) {
       }
     });
   };
-
 
   return (
     <>
@@ -97,4 +94,3 @@ function CouponDeletePopup(props) {
 }
 
 export default CouponDeletePopup;
-

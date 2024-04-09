@@ -443,5 +443,7 @@
   "COUPON_UPDATE_SUCCESS":"Coupon updated successfully.",
   "TIME_IS_REQUIRED_FOR_CATEGORY_ITEMS":"Time is required for category items",
   "TIME_IS_REQUIRED_FOR_UPDATED_FLOOR":"Time is required for updated floor",
-  "COUPON_STATUS_CHANGED_SUCCESS":"Coupon status changed successfully."
+  "COUPON_STATUS_CHANGED_SUCCESS":"Coupon status changed successfully.",
+  "DELETE_COUPON_SUCCESSFULLY":"Coupon deleted successfully.",
+  "REVIEW_LIST":"Review List"
 }

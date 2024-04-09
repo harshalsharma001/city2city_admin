@@ -197,6 +197,33 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
+                <NavLink to="/review">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <svg
+                            width="22"
+                            height="16"
+                            viewBox="0 0 22 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M11 17.6082L16.3348 20.8348C17.3118 21.4261 18.5073 20.552 18.2502 19.4465L16.8362 13.3789L21.554 9.29098C22.4153 8.54539 21.9525 7.13133 20.8212 7.04135L14.6123 6.51429L12.1827 0.780944C11.7456 -0.260315 10.2544 -0.260315 9.81734 0.780944L7.38773 6.50144L1.17875 7.02849C0.047509 7.11848 -0.415273 8.53253 0.446015 9.27812L5.16381 13.366L3.74976 19.4336C3.49266 20.5391 4.68818 21.4133 5.66516 20.8219L11 17.6082Z"
+                              fill="white"
+                            />
+                          </svg>
+                        </i>
+
+                        <span className="item-content"> {t("REVIEW")}</span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
                 <NavLink to="/benquiry">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">

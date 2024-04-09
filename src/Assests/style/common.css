@@ -10,9 +10,10 @@
   height: 75px;
 }
 .headersection .navbar-brand img {
-  width: 150px;
+  width: 210px;
   height: 68px;
   padding: 6px;
+  object-fit: contain;
 }
 .headersection nav {
   border-bottom: 1px solid #dbdbdb;
@@ -43,8 +44,9 @@
 }
 
 .footerSection .navbar-brand img {
-  width: 150px !important;
-  height: 60px;
+  width: 200px !important;
+  height: 55px;
+  object-fit: contain;
 }
 
 .footerSection .navbar-collapse {
@@ -1769,10 +1771,6 @@
     font-size: 12px;
   }
 
-  .headersection .navbar-brand img {
-    width: 115px;
-    height: 55px;
-  }
   .headersection nav {
     padding: 0px 20px;
   }
@@ -1802,7 +1800,7 @@
     margin-bottom: 15px;
   }
   .headersection nav {
-    padding: 0px 15px;
+    padding: 0px 5px;
   }
   .jobDetailsInner {
     padding: 10px 15px;
