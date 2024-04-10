@@ -378,5 +378,26 @@ class SwiftVanApi {
     );
     return res;
   }
+
+
+  // // -------------GET--REVIEW--LIST---------
+  // static async getReviewData() {
+  //   let res = await this.request(`/rating-list`, "", "get");
+  //   return res;
+  // }
+
+  // -------------GET--REVIEW--LIST---------
+   static async getReviewData(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/rating-list`, "", "get", header);
+    return res;
+  }
+
+   // ------------POST-COUPON-------------
+   static async postReviewData(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/update-rating`, data, "post", header);
+    return res;
+  }
 }
 export default SwiftVanApi;

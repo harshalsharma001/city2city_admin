@@ -445,5 +445,26 @@
   "TIME_IS_REQUIRED_FOR_UPDATED_FLOOR":"Time is required for updated floor",
   "COUPON_STATUS_CHANGED_SUCCESS":"Coupon status changed successfully.",
   "DELETE_COUPON_SUCCESSFULLY":"Coupon deleted successfully.",
-  "REVIEW_LIST":"Review List"
+  "REVIEW_LIST":"Review List",
+  "ADD":"Add",
+  "ADD_REVIEW":"Update Review",
+  "REVIEW_RATING":"Review/Rating",
+  "INVALID_COUPON_CODE":"Invalid coupon code",
+  "INVALID_RATING_ID":"Invalid rating id",
+  "CUATOM_ITEM_NAME_ALREADY_EXIST":"Custom item name already exist",
+  "INVALID_COMMISSION_id_type":"Invalid commission id/type",
+  "INVALID_ID":"Invalid id",
+  "REVIEW_TITLE": "Please enter title.",
+  "REVIEW_TITLE_MUST_2_CH": "Please enter title must be at least 2 character.",
+  "REVIEW_TITLE_MUST_100_CH": "Please enter title must be less than 100 characters.",
+  "ENTER_REVIEW_DESCRIPTION": "Please enter description.",
+  "REVIEW_DESCRIPTION_MUST_3_CH": "Please enter description must be at least 3 character.",
+  "REVIEW_DESCRIPTION_MUST_250_CH": "Please enter description must be less than 250 characters.",
+  "ENTER_REVIEW_RATING": "Please select rating.",
+  "REVIEW_RATING_MUST_1_CH": "Please select rating must be at least 1 character.",
+  "REVIEW_RATING_MUST_5_CH": "Please select rating must be less than 5 characters.",
+  "UPDATE_RATING_SUCCESSFULLY":"Review updated successfully"
+
+
+
 }

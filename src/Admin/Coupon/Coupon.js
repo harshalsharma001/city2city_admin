@@ -16,12 +16,12 @@ import Toster from "../../Utils/Toster";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
-import moment from "moment";
 import { AiOutlinePercentage } from "react-icons/ai";
 import Loader from "../../Validation/LoadingSpinner";
 import ReactPaginate from "react-paginate";
 import { PAGE } from "../../Utils/Constant";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import moment from "moment";
 
 const Coupon = () => {
   const { t } = useTranslation();
@@ -43,10 +43,12 @@ const Coupon = () => {
     setPageNumber(newPageNumber);
   };
 
+  // --coupon show popoup
   const [couponPopupShow, SetCouponPopupShow] = useState(false);
   const CouponPopupHandleClose = () => SetCouponPopupShow(false);
   const CouponPopupHandleShow = () => SetCouponPopupShow(true);
 
+  // --coupon delete popoup
   const [couponDeletePopupShow, SetCouponDeletePopupShow] = useState(false);
   const CouponDeleteHandleClose = () => SetCouponDeletePopupShow(false);
   const CouponDeleteHandleShow = () => SetCouponDeletePopupShow(true);
@@ -88,6 +90,7 @@ const Coupon = () => {
     });
   };
 
+  // --coupon status change
   const changeStatus = (id) => {
     setIsLoading(true);
     let requestData = new FormData();
@@ -97,7 +100,7 @@ const Coupon = () => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       const SuccessCode = STATUS_MSG[data && data.code];
-      if (data && data.code === 227) {
+      if (data && data.code === STATUS_CODES.COUPON_STATUS_CHANGED_SUCCESS) {
         Toster(t(SuccessCode), "success");
         CouponDataList();
         setIsLoading(false);
@@ -152,7 +155,7 @@ const Coupon = () => {
                       setIsUpdate(false);
                     }}
                   >
-                    {t("Add Coupon")}
+                    {t("ADD_COUPON")}
                   </button>
                 </div>
               </div>
@@ -199,7 +202,10 @@ const Coupon = () => {
                                   </td>
                                   <td
                                     className="tableTdText "
-                                    style={{ minWidth: "200px" }}
+                                    style={{
+                                      minWidth: "200px",
+                                      textTransform: "uppercase",
+                                    }}
                                   >
                                     {item && item.coupon_code
                                       ? item.coupon_code
@@ -224,8 +230,6 @@ const Coupon = () => {
                                     className="tableTdText"
                                     style={{ minWidth: "150px" }}
                                   >
-                                    {/* {item && item.value ? item.value :"NA"} */}
-
                                     {item && item.value ? (
                                       <span>
                                         {item && item.value}
@@ -241,7 +245,12 @@ const Coupon = () => {
                                     style={{ minWidth: "150px" }}
                                   >
                                     {item && item.expire_date ? (
-                                      <>{item && item.expire_date}</>
+                                      <>
+                                        {moment(
+                                          item && item.expire_date,
+                                          "DD-MM-YYYY"
+                                        ).format("DD/MM/YY")}
+                                      </>
                                     ) : (
                                       "NA"
                                     )}
@@ -343,11 +352,9 @@ const Coupon = () => {
         couponPopupShow={couponPopupShow}
         CouponPopupHandleClose={CouponPopupHandleClose}
         isUpdate={isUpdate}
-        // couponUpdate={couponUpdate}
         SetCouponPopupShow={SetCouponPopupShow}
         couponEdit={couponEdit}
         CouponDataList={CouponDataList}
-        // setIsRecall={setIsRecall}
       />
     </>
   );
