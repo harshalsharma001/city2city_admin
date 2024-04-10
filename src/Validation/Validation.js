@@ -199,4 +199,47 @@ export const Validation = {
     required: "COUPON_VALID_DATE",
     ...sanitizeHtmlTags(),
   },
+
+
+  // ---review
+  ReviewTitle: {
+    required: "REVIEW_TITLE",
+    minLength: {
+      value: 2,
+      message: "REVIEW_TITLE_MUST_2_CH",
+    },
+    maxLength: {
+      value: 100,
+      message: "REVIEW_TITLE_MUST_100_CH",
+    },
+    ...sanitizeHtmlTags(),
+  },
+
+  ReviewDescription: {
+    required: "ENTER_REVIEW_DESCRIPTION",
+    minLength: {
+      value: 3,
+      message: "REVIEW_DESCRIPTION_MUST_3_CH",
+    },
+    maxLength: {
+      value: 250,
+      message: "REVIEW_DESCRIPTION_MUST_250_CH",
+    },
+    ...sanitizeHtmlTags(),
+  },
+
+  ReviewRating: {
+    required: "ENTER_REVIEW_RATING",
+    minLength: {
+      value: 1,
+      message: "REVIEW_RATING_MUST_1_CH",
+    },
+    maxLength: {
+      value: 5,
+      message: "REVIEW_RATING_MUST_5_CH",
+    },
+    ...sanitizeHtmlTags(),
+  },
+
+
 };

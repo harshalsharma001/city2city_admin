@@ -594,6 +594,26 @@ export const CouponCard = [
     Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
     Rating:"★★★★★"
   },
+  {
+    Title: "What is Lorem Ipsum?",
+    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating:"★★★★★"
+  },
+  {
+    Title: "What is Lorem Ipsum?",
+    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating:"★★★★★"
+  },
+  {
+    Title: "What is Lorem Ipsum?",
+    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating:"★★★★★"
+  },
+  {
+    Title: "What is Lorem Ipsum?",
+    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating:"★★★★★"
+  },
  
 
 ];

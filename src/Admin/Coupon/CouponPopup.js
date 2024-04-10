@@ -56,10 +56,21 @@ const CouponPopup = ({
     const newDate = year + "-" + formattedMonth + "-" + formattedDay;
     setFormatedDate(newDate);
   };
-
-  const currentYear = new Date().getFullYear();
   const minDate = new Date();
-  const maxDate = new Date(currentYear, 11, 31);
+
+  console.log("formatedDate", formatedDate);
+  console.log("startDate", startDate);
+  console.log("couponEdit", couponEdit.expire_date);
+
+  useEffect(() => {
+    if (isUpdate === false) {
+      reset();
+      clearErrors();
+      setDiscountInput("");
+      setStartDate("");
+      setFormatedDate("");
+    }
+  }, [couponPopupShow]);
 
   useEffect(() => {
     reset();
@@ -67,14 +78,18 @@ const CouponPopup = ({
       setValue("CouponDiscount", couponEdit ? couponEdit.value : "");
       setValue("CouponTitle", couponEdit ? couponEdit.coupon_desc : "");
       setValue("CouponCode", couponEdit ? couponEdit.coupon_code : "");
-      setValue("expire_date", couponEdit ? couponEdit.expire_date : "");
-
+      setValue("CouponValidDate", couponEdit ? couponEdit.expire_date : "");
       setDiscountInput(couponEdit ? couponEdit.value : "");
+
+      if (couponEdit && couponEdit.expire_date) {
+        const date = moment(couponEdit.expire_date, "DD-MM-YYYY").toDate();
+        setStartDate(date);
+      } else {
+        setStartDate("");
+      }
     } else {
-      setValue("CouponDiscount", "");
-      setValue("CouponTitle", "");
-      setValue("CouponCode", "");
-      setStartDate("");
+      reset();
+      setValue("CouponValidDate", "");
       setDiscountInput("");
     }
   }, [couponEdit, couponPopupShow]);
@@ -95,17 +110,14 @@ const CouponPopup = ({
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       const SuccessCode = STATUS_MSG[data && data.code];
-      if (data && data.code === 225) {
-        CouponDataList();
+      if (data && data.code === STATUS_CODES.COUPON_ADD_SUCCESS) {
         Toster(t(SuccessCode), "success");
         setIsLoading(false);
+        CouponDataList();
         SetCouponPopupShow(false);
-        // Toster(t("CREATE_PROPERTY_SUCCESSFULLY"), "success");
-        // setShowProperty(false);
-        // propertyDataList();
-
+        setStartDate();
+        setFormatedDate();
         reset();
-        // clearData();
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
@@ -133,9 +145,17 @@ const CouponPopup = ({
       data && data.CouponTitle && data.CouponTitle.trim();
     var PostData = new FormData();
     PostData.append("coupon_id", couponEdit.id ? couponEdit.id : "");
-    // PostData.append("value", data ? data && data.CouponDiscount : "");
     PostData.append("title", trimmedCouponTitle);
-    PostData.append("valid_date", formatedDate);
+
+    const ddate = new Date(startDate);
+    const year = ddate.getFullYear();
+    const month = ddate.getMonth() + 1;
+    const day = ddate.getDate();
+    const formattedMonth = month < 10 ? "0" + month : month;
+    const formattedDay = day < 10 ? "0" + day : day;
+    const newDate = year + "-" + formattedMonth + "-" + formattedDay;
+
+    PostData.append("valid_date", newDate);
     PostData.append("coupon_code", data ? data && data.CouponCode : "");
     PostData.append("action", COUPON.EDIT_COUPON);
     PostData.append("value", Number(discountInput));
@@ -146,12 +166,14 @@ const CouponPopup = ({
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       const SuccessCode = STATUS_MSG[data && data.code];
-      if (data && data.code === 226) {
+      if (data && data.code === STATUS_CODES.COUPON_UPDATE_SUCCESS) {
         CouponDataList();
         Toster(t(SuccessCode), "success");
         setIsLoading(false);
         SetCouponPopupShow(false);
         reset();
+        setStartDate();
+        setFormatedDate();
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
@@ -296,16 +318,31 @@ const CouponPopup = ({
                       <div className="dateMinDiv">
                         <DatePicker
                           selected={startDate}
+                          {...register(
+                            "CouponValidDate",
+                            Validation.CouponValidDate
+                          )}
                           onChange={(date) => {
-                            // handleDateChange(date);
+                            handleDateChange(date);
                             setStartDate(date);
+                            setValue("CouponValidDate", date, {
+                              shouldValidate: true,
+                            });
                           }}
-                          value={startDate}
                           minDate={minDate}
-                          maxDate={maxDate}
-                          dateFormat="dd/MM/yyyy"
+                          dateFormat="dd-MM-yyyy"
+                          showYearDropdown
+                          showMonthDropdown
+                          changeMonth
+                          scrollableYearDropdown
+                          yearDropdownItemNumber={100}
                           placeholderText={t("SELECT_VALID_DATE_PLA")}
                         />
+                        {formState.errors.CouponValidDate && (
+                          <p style={{ color: "red", marginBottom: 1 }}>
+                            {t(formState.errors.CouponValidDate.message)}
+                          </p>
+                        )}
                         <MdOutlineDateRange className={Styles.date} />
                       </div>
                     </Form.Group>
