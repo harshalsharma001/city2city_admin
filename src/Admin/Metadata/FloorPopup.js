@@ -32,6 +32,18 @@ const FloorPopup = ({
 
   const [timeInput, setTimeInput] = useState("");
 
+  // mange time validation
+  const handleInputChange = (e) => {
+    const inputValue = e.target.value;
+    if (
+      inputValue == "" ||
+      (/^\d+$/.test(inputValue) && inputValue >= 1 && inputValue <= 600)
+    ) {
+      setValue("minimumTime", inputValue, { shouldValidate: true });
+      setTimeInput(inputValue);
+    }
+  };
+
   useEffect(() => {
     reset();
     if (Object.keys(floorUpdate).length > 0) {
@@ -138,28 +150,17 @@ const FloorPopup = ({
                           <div style={{ width: "100%" }}>
                             <Form.Control
                               type="text"
+                              name="minimumTime"
                               value={timeInput}
                               placeholder={`${t("MINIMUM_TIME_INPUT")}`}
-                              {...register(
-                                "minimumTime",
-                                Validation.minimumTime
-                              )}
-                              onChange={(e) => {
-                                setValue("minimumTime", e.target.value, {
-                                  shouldValidate: true,
-                                });
-
-                                const inputValue = e.target.value;
-                                if (
-                                  inputValue === "" ||
-                                  (/^\d+$/.test(inputValue) &&
-                                    inputValue >= 0 &&
-                                    inputValue <= 600)
-                                ) {
-                                  setTimeInput(inputValue);
-                                }
-                              }}
-                              min={0}
+                              {...register("minimumTime", {
+                                required: {
+                                  value: true,
+                                  message: `${t("ENTER_MINIMUM_TIME")}`,
+                                },
+                              })}
+                              onChange={handleInputChange}
+                              min={1}
                               max={600}
                             />
 

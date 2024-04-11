@@ -463,8 +463,25 @@
   "ENTER_REVIEW_RATING": "Please select rating.",
   "REVIEW_RATING_MUST_1_CH": "Please select rating must be at least 1 character.",
   "REVIEW_RATING_MUST_5_CH": "Please select rating must be less than 5 characters.",
-  "UPDATE_RATING_SUCCESSFULLY":"Review updated successfully"
+  "UPDATE_RATING_SUCCESSFULLY":"Review updated successfully.",
 
-
-
+  "COMMISSION_RATE_INPUT": "Please enter commission.",
+  "COMMISSION_RATE_INPUT_MUST_1_CH": "Please enter commission must be at least 1 character.",
+  "COMMISSION_RATE_INPUT_MUST_99_CH": "Please enter commission must be less than 99 characters.",
+  "UPDATE_COMMISSION_SUCCESSFULLY":"Commission updated successfully.",
+  "ABOUT_US":"About us",
+  "SAVE":"SAVE",
+  "UPDATE_ABOUT_US_SUCCESSFULLY":"Aboutus updated successfully.",
+  "PLEASE_WRITE_SOMETHING":"Please write something...",
+  "PRIVACY_POLICY_SIDEBAR": "Privacy policy",
+  "TERMS_CONDITIONS_SIDEBAR": "Terms & conditions",
+  "TEXT_IS_REQUIRED":"Text is required",
+  "TEXT_MUST_BE_AT_LEAST_3_CHARACTERS":"Please enter text must be at least 3 character",
+  "TEXT_MUST_MUST_5000_CHARACTERS":"Please enter text must be less than 5000 characters",
+  "UPDATE_TERM_AND_CONDITION_SUCCESSFULLY":"Term & condition updated successfully.",
+  "UPDATE_PRIVACY_POLICY_SUCCESSFULLY":"Privacy policy updated successfully.",
+  "LIFT_TIME":"Lift Time",
+  "UPDATE_LEFT_TIME_SUCCESSFULLY":"Left time updated successfully.",
+  "TUTORIALS":"Tutorials"
+  
 }

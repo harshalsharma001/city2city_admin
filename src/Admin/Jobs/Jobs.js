@@ -332,13 +332,19 @@ const Jobs = () => {
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "180px" }}
+                                style={{ minWidth: "200px" }}
                               >
                                 {t("CATEGORYTABLE")}
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "100px" }}
+                                style={{ minWidth: "120px" }}
+                              >
+                                {t("COMMISSION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "120px" }}
                               >
                                 {t("AMOUNT")}
                               </th>
@@ -494,6 +500,16 @@ const Jobs = () => {
                                     </td>
                                     <td className={Styles.tableCategory}>
                                       {item && item.name ? item.name : "NA"}
+                                    </td>
+                                    <td className={Styles.tableAmount}>
+                                      {item && item.commisstion ? (
+                                        <span>
+                                          <PiCurrencyGbpBold />
+                                          {formatNumber(item && item.commisstion)}
+                                        </span>
+                                      ) : (
+                                        "NA"
+                                      )}
                                     </td>
                                     <td className={Styles.tableAmount}>
                                       {item && item.amount ? (

@@ -67,6 +67,8 @@ const DriverDetails = () => {
     setPageNumber(newPageNumber);
   };
 
+console.log("vehicleData",vehicleData);
+
   // function for set date
   const handleDateChange = (e) => {
     setFilterByDate(e.target.value);
@@ -344,7 +346,7 @@ const DriverDetails = () => {
                               />
                               <h5>
                                 {t("RATING")}{" "}
-                                <span>
+                                <span>(
                                   {driverData &&
                                     driverData.rating &&
                                     driverData.rating.average_rating &&
@@ -352,7 +354,7 @@ const DriverDetails = () => {
                                       driverData &&
                                         driverData.rating &&
                                         driverData.rating.average_rating
-                                    )}
+                                    )})
                                 </span>
                               </h5>
                             </div>
@@ -389,16 +391,26 @@ const DriverDetails = () => {
                       <Col lg={12}>
                         <Nav variant="pills">
                           <div className="driverDetaildTabBtn">
-                            <Nav.Item>
+                            <h1> {t("CATEGORY")}</h1>
+                            {/* <Nav.Item>
                               <Nav.Link className="categorybtn ">
                                 {t("CATEGORY")}
                               </Nav.Link>
-                            </Nav.Item>
+                            </Nav.Item> */}
 
                             <div className="driverDetaildTabBtn_Right">
                               <Nav.Item>
                                 <Nav.Link eventKey="first">
-                                  {t("FURNITURE_OTHER_ITEMS")}
+                                  <div className={Styles.categegoryTabsInner} >
+                                    <p>{t("FURNITURE_OTHER_ITEMS")}</p>
+
+                                    <div>
+                                      <p>Approve</p>
+                                      <p>Reject</p>
+                                    </div>
+
+                                  </div>
+                                 
                                 </Nav.Link>
                               </Nav.Item>
 
@@ -650,7 +662,15 @@ const DriverDetails = () => {
                                                   <th
                                                     className="tableThBg"
                                                     style={{
-                                                      minWidth: "100px",
+                                                      minWidth: "120px",
+                                                    }}
+                                                  >
+                                                    {t("COMMISSION")}
+                                                  </th>
+                                                  <th
+                                                    className="tableThBg"
+                                                    style={{
+                                                      minWidth: "120px",
                                                     }}
                                                   >
                                                     {t("AMOUNT")}
@@ -844,6 +864,28 @@ const DriverDetails = () => {
                                                           }
                                                         >
                                                           {item &&
+                                                          item.commission ? (
+                                                            <span
+                                                              className={
+                                                                Styles.currencySize
+                                                              }
+                                                            >
+                                                              <PiCurrencyGbpBold />
+                                                              {formatNumber(
+                                                                item &&
+                                                                  item.commission
+                                                              )}
+                                                            </span>
+                                                          ) : (
+                                                            "NA "
+                                                          )}
+                                                        </td>
+                                                        <td
+                                                          className={
+                                                            Styles.tableAmount
+                                                          }
+                                                        >
+                                                          {item &&
                                                           item.amount ? (
                                                             <span
                                                               className={
@@ -968,9 +1010,15 @@ const DriverDetails = () => {
                                                 </th>
                                                 <th
                                                   className="tableThBg"
-                                                  style={{ minWidth: "280px" }}
+                                                  style={{ minWidth: "250px" }}
                                                 >
                                                   {t("DESCRIPTION")}
+                                                </th>
+                                                <th
+                                                  className="tableThBg"
+                                                  style={{ minWidth: "130px" }}
+                                                >
+                                                  {t("STATUS")}
                                                 </th>
                                                 <th className="tableThBg tablethRight text-center">
                                                   {t("ACTION")}
@@ -1032,6 +1080,28 @@ const DriverDetails = () => {
                                                             )}
                                                           </div>
                                                         </td>
+                                                        <td className="tableTdText">
+                                      {vehicle &&
+                                        vehicle.user_doc_status == "pending" ?(
+                                          <div className="PendingClass">
+                                            {t("PENDING")}
+                                          </div>
+                                        ):(
+                                          "NA"
+                                        )}
+                                      {vehicle &&
+                                        vehicle.user_doc_status == "rejected" && (
+                                          <div className="InactiveClass">
+                                            {t("REJECT")}
+                                          </div>
+                                        )}
+                                      {vehicle &&
+                                        vehicle.user_doc_status == "approved" && (
+                                          <div className="activeClass">
+                                            {t("APPROVED")}
+                                          </div>
+                                        )}
+                                    </td>
                                                         <td
                                                           className="text-center "
                                                           style={{

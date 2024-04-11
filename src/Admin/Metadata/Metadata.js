@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
-import { Col, Row } from "react-bootstrap";
+import { Col, Form, Row } from "react-bootstrap";
 import Nav from "react-bootstrap/Nav";
 import { useTranslation } from "react-i18next";
 import Tab from "react-bootstrap/Tab";
@@ -27,6 +27,8 @@ import { HiOutlineDotsHorizontal } from "react-icons/hi";
 import PropertyDelete from "./PropertyDelete";
 import EnquiryDeletePopup from "./EnquiryDeletePopup";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
+import { useForm } from "react-hook-form";
+import { COMMISSION_TYPE } from "../../Utils/Constant";
 
 const Metadata = () => {
   const dispatch = useDispatch();
@@ -94,6 +96,18 @@ const Metadata = () => {
   const [propertyUpdate, setPropertyUpdate] = useState("");
   const [colorNameUpdate, setColorNameUpdate] = useState("");
   const [enquiryUpdate, setEnquiryUpdate] = useState("");
+
+  // ---left Time state
+  const [leftTimeInput, setLeftTimeInput] = useState("");
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState,
+  } = useForm({
+    mode: "onChange",
+  });
 
   const addVehiclePopup = (id) => {
     setVanUpdateId("");
@@ -381,6 +395,100 @@ const Metadata = () => {
     });
   };
 
+  // ---left-time- timeChange-function
+  const handleInputChange = (e) => {
+    const inputValue = e.target.value;
+    if (
+      inputValue == "" ||
+      (/^\d+$/.test(inputValue) && inputValue >= 1 && inputValue <= 600)
+    ) {
+      setValue("CommissionRate", inputValue, { shouldValidate: true });
+      setLeftTimeInput(inputValue);
+    }
+  };
+
+  // ---left-time-get-api
+  const SettingOptionData = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.settingOptionList(
+      authToken,
+      COMMISSION_TYPE.LIFT_TIME
+    );
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        setValue("CommissionRate", data.data[0].option_value);
+        setLeftTimeInput(data.data[0].option_value);
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  useEffect(() => {
+    SettingOptionData();
+  }, []);
+  const onSubmit = (data) => {
+    updateApi(data);
+  };
+
+  // ---left-time-get-update-api
+
+  const updateApi = (data) => {
+    var PostData = new FormData();
+    PostData.append("option_name", COMMISSION_TYPE.LIFT_TIME);
+    PostData.append("option_value", Number(leftTimeInput));
+    PostData.append("option_type", COMMISSION_TYPE.LIFT_TIME);
+
+    setIsLoading(true);
+    let res = SwiftVanApi.postSettingOptionList(authToken, PostData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("UPDATE_LEFT_TIME_SUCCESSFULLY"), "success");
+        SettingOptionData();
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
   useEffect(() => {
     propertyDataList();
     vehicleTypeList();
@@ -433,6 +541,11 @@ const Metadata = () => {
                           <Nav.Item>
                             <Nav.Link eventKey="B2B Enquiry">
                               {t("B2B_ENQUIRY")}
+                            </Nav.Link>
+                          </Nav.Item>
+                          <Nav.Item>
+                            <Nav.Link eventKey="Lift Time">
+                              {t("LIFT_TIME")}
                             </Nav.Link>
                           </Nav.Item>
                         </Nav>
@@ -1677,6 +1790,112 @@ const Metadata = () => {
                                     </span>
                                     {t("ADD_CATEGORY")}
                                   </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </Tab.Pane>
+
+                        {/* ----Lift Time----- */}
+                        <Tab.Pane eventKey="Lift Time">
+                          <div className="FloorSection">
+                            <div className="tableMainSection">
+                              <div className="tableMainInner">
+                                <div className="FloorSectionInner">
+                                  <div className="tableBootomScroll">
+                                    <div className={Styles.leftTimeMain}>
+                                      <Form onSubmit={handleSubmit(onSubmit)}>
+                                        <Row>
+                                          <Col lg={8}>
+                                            <Form.Group className="CreateInput">
+                                              <Form.Label>
+                                                {t("MINIMUM_TIME")}
+                                              </Form.Label>
+                                              <div
+                                                style={{
+                                                  display: "flex",
+                                                  position: "relative",
+                                                }}
+                                              >
+                                                <div style={{ width: "100%" }}>
+                                                  <Form.Control
+                                                    type="text"
+                                                    name="CommissionRate"
+                                                    {...register(
+                                                      "CommissionRate",
+                                                      {
+                                                        required: {
+                                                          value: true,
+                                                          message: `${t(
+                                                            "ENTER_MINIMUM_TIME"
+                                                          )}`,
+                                                        },
+                                                      }
+                                                    )}
+                                                    value={leftTimeInput}
+                                                    onChange={handleInputChange}
+                                                    placeholder={`${t(
+                                                      "MINIMUM_TIME_INPUT"
+                                                    )}`}
+                                                    min={1}
+                                                    max={600}
+                                                  />
+
+                                                  {formState.errors
+                                                    .CommissionRate && (
+                                                    <p
+                                                      style={{
+                                                        color: "red",
+                                                        mb: "1",
+                                                      }}
+                                                    >
+                                                      {t(
+                                                        formState.errors
+                                                          .CommissionRate
+                                                          .message
+                                                      )}
+                                                    </p>
+                                                  )}
+                                                </div>
+
+                                                <div
+                                                  className={
+                                                    Styles.minTimeInput
+                                                  }
+                                                >
+                                                  <div
+                                                    className={
+                                                      Styles.CategoryDevider
+                                                    }
+                                                  ></div>
+                                                  <div
+                                                    className={
+                                                      Styles.SelectDuration
+                                                    }
+                                                  >
+                                                    <div
+                                                      className={
+                                                        Styles.SelectDurationInner
+                                                      }
+                                                    >
+                                                      {t("MIN")}
+                                                      <p></p>{" "}
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </Form.Group>
+
+                                            <div className={Styles.leftTimeBtn}>
+                                              <button type="submit">
+                                                {t("SUBMIT")}
+                                              </button>
+                                            </div>
+                                          </Col>
+                                        </Row>
+                                      </Form>
+                                    </div>
+                                  </div>
                                 </div>
                               </div>
                             </div>
