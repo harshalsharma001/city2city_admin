@@ -482,6 +482,28 @@
   "UPDATE_PRIVACY_POLICY_SUCCESSFULLY":"Privacy policy updated successfully.",
   "LIFT_TIME":"Lift Time",
   "UPDATE_LEFT_TIME_SUCCESSFULLY":"Left time updated successfully.",
-  "TUTORIALS":"Tutorials"
+  "TUTORIALS":"Tutorials",
+  "APPROVE_BTN":"Approve",
+  "REJECT_BTN":"Reject",
+  "AVAILABILITY_TAB":"Availability",
+  "TODAY":"Today",
+  "WEEKELY":"Weekly",
+  "MONTHLY":"Monthly",
+
+
+  "DATE_RANGE":"Date Range",
+  "START_DATE":"Start Date",
+  "END_DATE":"End Date",
+  "SELECT_START_DATE":"Select start date",
+  "SELECT_END_DATE":"Select end date",
+  "DATE_RAGE_START_DATE": "Please enter start date.",
+  "DATE_RAGE_END_DATE": "Please enter end date.",
+  "EXPIRATION_DATE":"Expiration Date",
+  "APPLIED_COUPON":"Applied Coupon (5%)",
+  "DRIVER_EARNING":"Driver Earning",
+  "ADMIN_COMMISSION":"Admin Commission",
+  "TIME_OF_JOB":"Time of job"
+
+
   
 }

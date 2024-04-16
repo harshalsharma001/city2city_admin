@@ -201,7 +201,6 @@ export const Validation = {
     ...sanitizeHtmlTags(),
   },
 
-
   // ---review
   ReviewTitle: {
     required: "REVIEW_TITLE",
@@ -242,8 +241,12 @@ export const Validation = {
     ...sanitizeHtmlTags(),
   },
 
-
-  
- 
-
+  DateRangeStartDate: {
+    required: "DATE_RAGE_START_DATE",
+    ...sanitizeHtmlTags(),
+  },
+  DateRangeEndDate: {
+    required: "DATE_RAGE_END_DATE",
+    ...sanitizeHtmlTags(),
+  },
 };

@@ -192,7 +192,6 @@ const JobDetails = () => {
 
                       <div className={Styles.statusInnerPickup}>
                         <span>
-                      
                           <img src={PickupOrderImg4} />
                         </span>
                         <div>
@@ -213,7 +212,7 @@ const JobDetails = () => {
 
                       <div className={Styles.statusInnerPickup}>
                         <span>
-                        <img src={PickupOrderImg2} />
+                          <img src={PickupOrderImg2} />
                         </span>
                         <div>
                           <h1>{t("DELIVERED")}</h1>
@@ -386,17 +385,22 @@ const JobDetails = () => {
                             </Col>
                             <Col lg={6}>
                               <div className={Styles.helperRight}>
-                                <h1>{t("AVAILABLITY")}</h1>
+                                <h1>{t("TIME_OF_JOB")}</h1>
                                 <span>
                                   {moment(jobData && jobData.availability_date)
                                     .subtract(1, "year")
                                     .format("DD MMM YYYY")}
-                                  <p>
+                                  ,&nbsp;
+                                  {moment(
+                                    jobData && jobData.availability_time,
+                                    "HH:mm:ss"
+                                  ).format("hh:mmA")}
+                                  {/* <p>
                                     {moment(
                                       jobData && jobData.availability_time,
                                       "HH:mm:ss"
                                     ).format("hh:mmA")}
-                                  </p>
+                                  </p> */}
                                 </span>
                               </div>
                             </Col>
@@ -443,11 +447,87 @@ const JobDetails = () => {
                                 </div>
                               </div>
                             </Col>
+                          </Row>
+                        </div>
 
+                        <div className={Styles.driverInfoMain}>
+                          <div className={Styles.driverInfoInner}>
+                            <div className={Styles.driverInfoMainInnerTop}>
+                              <p>Driver info</p> <span>Rejected</span>
+                            </div>
+
+                            <div className={Styles.customerInfoInner}>
+                              <span>
+                                <img
+                                  src={
+                                    jobData && jobData.customer_profile_image
+                                  }
+                                />
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className={Styles.paymentAmountSummary}>
+                          <Row>
+                            <Col lg={12}>
+                              <div
+                                className={Styles.paymentAmount}
+                                style={{ borderTopRightRadius: "4px" }}
+                              >
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("AMOUNT")}</h1>
+                                  {jobData && jobData.amount ? (
+                                    <p>
+                                      <PiCurrencyGbpBold />
+                                      {parseFloat(
+                                        jobData && jobData.amount
+                                      ).toFixed(2)}
+                                    </p>
+                                  ) : (
+                                    "NA"
+                                  )}
+                                </div>
+                              </div>
+                            </Col>
                             <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
-                                  <h1>{t("AMOUNT")}</h1>
+                                  <h1>{t("APPLIED_COUPON")}</h1>
+                                  {jobData && jobData.amount ? (
+                                    <p>
+                                      <PiCurrencyGbpBold />
+                                      {parseFloat(
+                                        jobData && jobData.amount
+                                      ).toFixed(2)}
+                                    </p>
+                                  ) : (
+                                    "NA"
+                                  )}
+                                </div>
+                              </div>
+                            </Col>
+                            <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("DRIVER_EARNING")}</h1>
+                                  {jobData && jobData.amount ? (
+                                    <p>
+                                      <PiCurrencyGbpBold />
+                                      {parseFloat(
+                                        jobData && jobData.amount
+                                      ).toFixed(2)}
+                                    </p>
+                                  ) : (
+                                    "NA"
+                                  )}
+                                </div>
+                              </div>
+                            </Col>
+                            <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("ADMIN_COMMISSION")}</h1>
                                   {jobData && jobData.amount ? (
                                     <p>
                                       <PiCurrencyGbpBold />
@@ -479,7 +559,6 @@ const JobDetails = () => {
                               </div>
                             </Col>
                           </Row>
-
                           <div className={Styles.statusTextMain}>
                             <div className={Styles.statusText}>
                               <span>
@@ -678,22 +757,21 @@ const JobDetails = () => {
                         jobData.rating &&
                         jobData.rating.length > 0 && (
                           <div className={Styles.ratingSectionMain}>
-                          <div className={Styles.ratingSection}>
-                            <Rating
-                              name="read-only"
-                              value={jobData.rating[0].rating}
-                              precision={0.5}
-                              readOnly
-                            />{" "}
-                            <h5>{jobData.rating[0].rating}</h5>
-                    
-                              </div>
+                            <div className={Styles.ratingSection}>
+                              <Rating
+                                name="read-only"
+                                value={jobData.rating[0].rating}
+                                precision={0.5}
+                                readOnly
+                              />{" "}
+                              <h5>{jobData.rating[0].rating}</h5>
+                            </div>
                             <p>
                               {jobData.rating[0].review}
                               {/* Lorem Ipsum is simply dummy text of the printing
                               and typesetting industry. */}
                             </p>
-                            </div>
+                          </div>
                         )}
                     </Col>
                   </Row>

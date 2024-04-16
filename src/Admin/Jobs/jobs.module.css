@@ -77,12 +77,12 @@
 }
 
 .pickupOrderStatus {
-  padding: 25px;
   background-color: white;
   border: 1px solid #dadada;
   box-shadow: 0px 1px 4px 0px #00000014;
   border-radius: 8px;
   margin-bottom: 15px;
+  padding: 20px 20px 10px 20px;
 }
 .furnitureMain {
   background-color: white;
@@ -140,7 +140,7 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  padding: 4px 15px 0px 15px;
+  padding: 15px 15px 5px 15px;
   border: 0.3px solid #e9e9e9;
   box-shadow: 0px 0px 2px 0px #00000026;
   border-radius: 5px;
@@ -149,10 +149,10 @@
 
 .helperRight h1 {
   font-family: Inter;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: #202020;
-  margin-bottom: 4px;
+  margin-bottom: 10px;
 }
 
 .helperRight span {
@@ -160,7 +160,7 @@
   font-size: 14px;
   font-weight: 500;
   color: #0094f6;
-  margin-bottom: 0px;
+  margin-bottom: 10px;
   text-align: end;
 }
 .helperRight span p {
@@ -224,8 +224,12 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  padding: 20px;
-  border: 0.3px solid #e9e9e9;
+  padding: 15px;
+  /* border: 0.3px solid #e9e9e9; */
+  border-right: 0.3px solid #e9e9e9;
+  border-left: 0.3px solid #e9e9e9;
+  border-bottom: 0.1px solid #e9e9e9;
+  border-top: 0.1px solid #e9e9e9;
   box-shadow: 0px 0px 2px 0px #00000026;
   border-radius: 0px;
   margin-bottom: 0px;
@@ -240,7 +244,7 @@
 .paymentAmount .helpertabs p {
   font-family: Inter;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 0px;
   color: #333333;
 }
@@ -542,7 +546,42 @@
   line-height: 20px;
 }
 .paymentAmount .helpertabs svg {
-  font-weight: bold;
+  /* font-weight: bold; */
   font-size: 16px;
   margin-bottom: 3px;
+  fill: #333333;
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.paymentAmountSummary {
+  padding: 15px;
+}
+
+/* ----driver--info */
+.driverInfoMain {
+  padding: 15px;
+  
+}
+.driverInfoInner{
+  padding: 15px;
+  border: 0.3px solid #E9E9E9;
+  box-shadow: 0px 0px 2px 0px #00000026;
+}
+
+.driverInfoMainInnerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+}
+.driverInfoMainInnerTop p {
+  margin-bottom: 10px;
+}
+.driverInfoMainInnerTop span {
+  margin-bottom: 10px;
+  color: #ec3b1e;
 }
