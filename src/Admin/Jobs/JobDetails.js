@@ -192,7 +192,8 @@ const JobDetails = () => {
 
                       <div className={Styles.statusInnerPickup}>
                         <span>
-                          <img src={PickupOrderImg2} />
+                      
+                          <img src={PickupOrderImg4} />
                         </span>
                         <div>
                           <h1>{t("ON_THE_WAY")}</h1>
@@ -212,7 +213,7 @@ const JobDetails = () => {
 
                       <div className={Styles.statusInnerPickup}>
                         <span>
-                          <img src={PickupOrderImg4} />
+                        <img src={PickupOrderImg2} />
                         </span>
                         <div>
                           <h1>{t("DELIVERED")}</h1>
@@ -676,19 +677,23 @@ const JobDetails = () => {
                       {jobData &&
                         jobData.rating &&
                         jobData.rating.length > 0 && (
+                          <div className={Styles.ratingSectionMain}>
                           <div className={Styles.ratingSection}>
                             <Rating
                               name="read-only"
-                              value={4.5}
+                              value={jobData.rating[0].rating}
                               precision={0.5}
                               readOnly
                             />{" "}
-                            <h5>4.5</h5>
+                            <h5>{jobData.rating[0].rating}</h5>
+                    
+                              </div>
                             <p>
-                              Lorem Ipsum is simply dummy text of the printing
-                              and typesetting industry.
+                              {jobData.rating[0].review}
+                              {/* Lorem Ipsum is simply dummy text of the printing
+                              and typesetting industry. */}
                             </p>
-                          </div>
+                            </div>
                         )}
                     </Col>
                   </Row>

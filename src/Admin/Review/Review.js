@@ -8,10 +8,10 @@ import Table from "react-bootstrap/Table";
 import { Dropdown } from "react-bootstrap";
 import { SlOptions } from "react-icons/sl";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
-import { CouponCard } from "../../mockData";
 import { Rating } from "@mui/material";
 import ReviewPopup from "./ReviewPopup";
 import SwiftVanApi from "../../helpers/Api";
+
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import { useDispatch, useSelector } from "react-redux";
@@ -68,6 +68,7 @@ const Review = () => {
   useEffect(() => {
     ReviewDataList();
   }, []);
+
 
   return (
     <>
@@ -130,9 +131,11 @@ const Review = () => {
                                     className="tableTdText "
                                     style={{ minWidth: "400px" }}
                                   >
+                                     <div className="tableTextThreeLine">
                                     {item && item.review_desc
                                       ? item.review_desc
                                       : "NA"}
+                                      </div>
                                   </td>
 
                                   <td
@@ -143,7 +146,7 @@ const Review = () => {
                                     <Rating
                                       name="read-only"
                                       value={item && item.rating}
-                                      precision={0.5}
+                                      precision={1}
                                       readOnly
                                     />
                                   </td>
@@ -158,14 +161,6 @@ const Review = () => {
                                         </Dropdown.Toggle>
 
                                         <Dropdown.Menu className="dropDownOnlyOneList">
-                                          {/* <Dropdown.Item
-                                            onClick={() => {
-                                              AddReviewHandleShow("");
-                                              // setIsUpdate(false);
-                                            }}
-                                          >
-                                            {t("ADD")}
-                                          </Dropdown.Item> */}
                                           <Dropdown.Item
                                           onClick={() => {
                                             ReviewPopupHandleShow("");
@@ -175,9 +170,6 @@ const Review = () => {
                                         >
                                           {t("EDIT_DROPDOWN")}
                                         </Dropdown.Item>
-                                          <Dropdown.Item>
-                                            {t("DELETE_DROPDOWN")}
-                                          </Dropdown.Item>
                                         </Dropdown.Menu>
                                       </Dropdown>
                                     </div>
@@ -198,28 +190,6 @@ const Review = () => {
                       </Table>
                     </div>
                   </div>
-
-                  {/* pagination */}
-                  {/* <div className="tablePaginationDash">
-                  {totalRecords > itemsPerPage && (
-                    <ReactPaginate
-                      previousLabel={<MdKeyboardArrowLeft />}
-                      nextLabel={<MdKeyboardArrowRight />}
-                      pageClassName="page-item"
-                      pageLinkClassName="page-link"
-                      previousLinkClassName="page-link"
-                      nextLinkClassName="page-link"
-                      breakLinkClassName="page-link"
-                      containerClassName="pagination"
-                      activeClassName="active"
-                      pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                      breakLabel={<span className="page-link">...</span>}
-                      marginPagesDisplayed={0}
-                      pageRangeDisplayed={1}
-                      onPageChange={handlePageChange}
-                    />
-                  )}
-                </div> */}
                 </div>
               </div>
             </div>

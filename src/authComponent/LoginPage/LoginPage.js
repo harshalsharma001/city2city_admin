@@ -10,7 +10,6 @@ import { Validation } from "../../Validation/Validation";
 import Toster from "../../Utils/Toster";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogin } from "../../Redux/Slices/userSlice";
-import Loader from "../../Validation/LoadingSpinner";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 

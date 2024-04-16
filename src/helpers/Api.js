@@ -343,10 +343,14 @@ class SwiftVanApi {
   /* -----GET COUPON LIST -----*/
   static async getCouponData(authToken, page_no) {
     let header = { "access-token": `${authToken}` };
-    let res = await this.request(`/coupon-list?page_no=${page_no}`, "", "get", header);
+    let res = await this.request(
+      `/coupon-list?page_no=${page_no}`,
+      "",
+      "get",
+      header
+    );
     return res;
   }
-
 
   // ------------CHANGE COUPON STATUS-----------
   static async changeCouponStatus(data, authToken) {
@@ -379,25 +383,38 @@ class SwiftVanApi {
     return res;
   }
 
-
-  // // -------------GET--REVIEW--LIST---------
-  // static async getReviewData() {
-  //   let res = await this.request(`/rating-list`, "", "get");
-  //   return res;
-  // }
-
   // -------------GET--REVIEW--LIST---------
-   static async getReviewData(authToken) {
+  static async getReviewData(authToken) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(`/rating-list`, "", "get", header);
     return res;
   }
 
-   // ------------POST-COUPON-------------
-   static async postReviewData(authToken, data) {
+  // ------------POST-COUPON-------------
+  static async postReviewData(authToken, data) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(`/update-rating`, data, "post", header);
     return res;
   }
+
+  /* ---------GET-SETTING-OPTION-DATA-(Commission)------------*/
+  static async settingOptionList(authToken, type) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/setting-options?type=${type}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+   /* --------POST-SETTING-OPTION-DATA-(Commission)-------------*/
+   static async postSettingOptionList(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/update-setting-option`, data, "patch", header);
+    return res;
+  }
+
 }
 export default SwiftVanApi;

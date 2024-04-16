@@ -26,12 +26,15 @@ const ReviewPopup = ({
   const dispatch = useDispatch();
   const authToken = useSelector((state) => state.user.userToken);
   const [isLoading, setIsLoading] = useState(false);
-  const [ratingUpdate, setRatingUpdateData] = useState("");
+  const [ratingUpdate, setRatingUpdate] = useState("");
 
-  const { register, handleSubmit, setValue, formState, reset, clearErrors } =
-    useForm({
-      mode: "onChange",
-    });
+  const { register, handleSubmit, setValue, formState, reset } = useForm({
+    mode: "onChange",
+  });
+
+  const handleRatingChange = (newValue) => {
+    setRatingUpdate(newValue);
+  };
 
   useEffect(() => {
     reset();
@@ -44,7 +47,7 @@ const ReviewPopup = ({
         "ReviewDescription",
         reviewUpdateData ? reviewUpdateData.review_desc : ""
       );
-      setRatingUpdateData(reviewUpdateData ? reviewUpdateData.rating : "");
+      setRatingUpdate(reviewUpdateData ? reviewUpdateData.rating : "");
     }
   }, [reviewUpdateData, reviewPopupShow]);
 
@@ -111,90 +114,88 @@ const ReviewPopup = ({
       <Modal show={reviewPopupShow} onHide={ReviewPopupHandleClose}>
         <div className="CouponPopupMain">
           <div className="addVanPopupMain">
-            <Modal.Header>
-              <Modal.Title>{t("ADD_REVIEW")} </Modal.Title>
+            <div className={Styles.reviewMain}>
+              <Modal.Header>
+                <Modal.Title>{t("ADD_REVIEW")} </Modal.Title>
 
-              <MdCancel onClick={ReviewPopupHandleClose} />
-            </Modal.Header>
+                <MdCancel onClick={ReviewPopupHandleClose} />
+              </Modal.Header>
 
-            <Modal.Body>
-              <Form onSubmit={handleSubmit(onSubmit)}>
-                <Row>
-                  <Col lg={12}>
-                    <Form.Group className="popupInput">
-                      <Form.Label>{t("TITLE")}</Form.Label>
-                      <Form.Control
-                        type="text"
-                        name="ReviewTitle"
-                        {...register("ReviewTitle", Validation.ReviewTitle)}
-                        onChange={(e) => {
-                          setValue("ReviewTitle", e.target.value, {
-                            shouldValidate: true,
-                          });
-                        }}
-                        placeholder={t("ENTER_TITLE")}
-                        autoComplete="off"
-                      />
-                      {formState.errors.ReviewTitle && (
-                        <p style={{ color: "red", mb: 1 }}>
-                          {t(formState.errors.ReviewTitle.message)}
-                        </p>
-                      )}
-                    </Form.Group>
-                  </Col>
-                  <Col lg={12}>
-                    <Form.Group className="popupInput">
-                      <Form.Label>{t("REVIEW_RATING")}</Form.Label>
-                      <div className={Styles.ratingdiv}>
-                        <Rating
-                          name="read-only"
-                          value={ratingUpdate}
-                          precision={0.5}
-                          // readOnly
-                          // onChange={(e) => {
-                          //   setValue("ReviewRating", e.target.value, {
-                          //     shouldValidate: true,
-                          //   });
-
-                          // }}
+              <Modal.Body>
+                <Form onSubmit={handleSubmit(onSubmit)}>
+                  <Row>
+                    <Col lg={12}>
+                      <Form.Group className="popupInput">
+                        <Form.Label>{t("TITLE")}</Form.Label>
+                        <Form.Control
+                          type="text"
+                          name="ReviewTitle"
+                          {...register("ReviewTitle", Validation.ReviewTitle)}
+                          onChange={(e) => {
+                            setValue("ReviewTitle", e.target.value, {
+                              shouldValidate: true,
+                            });
+                          }}
+                          placeholder={t("ENTER_TITLE")}
+                          autoComplete="off"
                         />
-                      </div>
-                    </Form.Group>
-                  </Col>
-                  <Col lg={12}>
-                    <Form.Group className="popupInput">
-                      <Form.Label>{t("DESCRIPTION")}</Form.Label>
-
-                      <Form.Control
-                        as="textarea"
-                        rows={4}
-                        name="ReviewDescription"
-                        placeholder={`${t("ENTER_DESCRIPTION")}`}
-                        autoComplete="off"
-                        {...register(
-                          "ReviewDescription",
-                          Validation.ReviewDescription
+                        {formState.errors.ReviewTitle && (
+                          <p style={{ color: "red", mb: 1 }}>
+                            {t(formState.errors.ReviewTitle.message)}
+                          </p>
                         )}
-                        onChange={(e) => {
-                          setValue("ReviewDescription", e.target.value, {
-                            shouldValidate: true,
-                          });
-                        }}
-                      />
-                      {formState.errors.ReviewDescription && (
-                        <p style={{ color: "red" }}>
-                          {t(formState.errors.ReviewDescription.message)}
-                        </p>
-                      )}
-                    </Form.Group>
-                  </Col>
-                </Row>
+                      </Form.Group>
+                    </Col>
+                    <Col lg={12}>
+                      <Form.Group className="popupInput">
+                        <Form.Label>{t("REVIEW_RATING")}</Form.Label>
+                        <div className={Styles.ratingdiv}>
+                          <Rating
+                            name="ReviewRating"
+                            onChange={(e, newValue) => {
+                              handleRatingChange(newValue);
+                            }}
+                            value={ratingUpdate}
+                            precision={1}
+                          />
+                        </div>
+                      </Form.Group>
+                    </Col>
+                    <Col lg={12}>
+                      <Form.Group className="popupInput">
+                        <Form.Label>{t("DESCRIPTION")}</Form.Label>
 
-                <div className={Styles.AddVanBtn}>
-                  <button type="submit">{t("ADD_REVIEW")}</button>
-                </div>
-              </Form>
-            </Modal.Body>
+                        <Form.Control
+                          as="textarea"
+                          rows={4}
+                          name="ReviewDescription"
+                          placeholder={`${t("ENTER_DESCRIPTION")}`}
+                          autoComplete="off"
+                          {...register(
+                            "ReviewDescription",
+                            Validation.ReviewDescription
+                          )}
+                          onChange={(e) => {
+                            setValue("ReviewDescription", e.target.value, {
+                              shouldValidate: true,
+                            });
+                          }}
+                        />
+                        {formState.errors.ReviewDescription && (
+                          <p style={{ color: "red" }}>
+                            {t(formState.errors.ReviewDescription.message)}
+                          </p>
+                        )}
+                      </Form.Group>
+                    </Col>
+                  </Row>
+
+                  <div className={Styles.AddVanBtn}>
+                    <button type="submit">{t("ADD_REVIEW")}</button>
+                  </div>
+                </Form>
+              </Modal.Body>
+            </div>
           </div>
         </div>
       </Modal>

@@ -349,6 +349,20 @@ color: #202020;
   right: 1%;
   z-index: 9999;
 }
+.leftTimeMain{
+  padding: 15px;
+}
+.leftTimeBtn button {
+  width: 150px;
+  padding: 10px 0px;
+  background: #0f7dff;
+  border-radius: 4px;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+}
 
 @media (max-width: 575px) {
 .uploadBtnMain{

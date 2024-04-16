@@ -58,9 +58,6 @@ const CouponPopup = ({
   };
   const minDate = new Date();
 
-  console.log("formatedDate", formatedDate);
-  console.log("startDate", startDate);
-  console.log("couponEdit", couponEdit.expire_date);
 
   useEffect(() => {
     if (isUpdate === false) {
@@ -330,7 +327,7 @@ const CouponPopup = ({
                             });
                           }}
                           minDate={minDate}
-                          dateFormat="dd-MM-yyyy"
+                          dateFormat="dd/MM/yyyy"
                           showYearDropdown
                           showMonthDropdown
                           changeMonth

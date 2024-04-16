@@ -459,7 +459,13 @@ const UserDetails = () => {
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "100px" }}
+                                style={{ minWidth: "120px" }}
+                              >
+                                {t("COMMISSION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "120px" }}
                               >
                                 {t("AMOUNT")}
                               </th>
@@ -478,28 +484,28 @@ const UserDetails = () => {
                                   >
                                     <td className="dashboardTdSource leftsidepadding ">
                                       <div className="tableTextThreeLine">
-                                      {item && item.source_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.source_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                        {item && item.source_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.source_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
                                       </div>
                                     </td>
                                     <td className="dashboardTdSource ">
-                                    <div className="tableTextThreeLine">
-                                      {item && item.destination_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.destination_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                      <div className="tableTextThreeLine">
+                                        {item && item.destination_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.destination_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
                                       </div>
                                     </td>
                                     <td
@@ -608,6 +614,19 @@ const UserDetails = () => {
                                     </td>
 
                                     <td className={Styles.tableAmount}>
+                                      {item && item.commission ? (
+                                        <span className={Styles.currencySize}>
+                                          <PiCurrencyGbpBold />
+                                          {formatNumber(
+                                            item && item.commission
+                                          )}
+                                        </span>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+
+                                    <td className={Styles.tableAmount}>
                                       {item && item.amount ? (
                                         <span className={Styles.currencySize}>
                                           <PiCurrencyGbpBold />
@@ -617,6 +636,7 @@ const UserDetails = () => {
                                         "NA"
                                       )}
                                     </td>
+
                                     <td className="text-center tableTextStartTop rightsidepadding">
                                       <div className="TableDropdown">
                                         <Dropdown>

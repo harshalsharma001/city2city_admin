@@ -47,15 +47,22 @@
 }
 .ratingdiv {
   width: 100%;
-  height: 45px;
-  padding: 5px;
+  height: 52px;
+  padding: 10px 5px;
   border-radius: 5px;
   border: 1px solid #d9d9d9;
 }
 
+.ratingdiv svg {
+  fill: #faaf00 !important;
+}
 
-
-
+.reviewMain svg {
+  fill: #0094f6;
+  cursor: pointer;
+  height: 30px;
+  width: 30px;
+}
 
 @media (max-width: 991) {
   .couponHeading h1 {

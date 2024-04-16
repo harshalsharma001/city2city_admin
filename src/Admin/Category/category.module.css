@@ -82,7 +82,7 @@
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 0px;
-  margin-left: 16px;
+  /* margin-left: 16px; */
 }
 
 /* .furnitureDiv h5 {
@@ -240,6 +240,7 @@
 .furnitureDiv img {
   width: 30px;
   height: 30px;
+  margin-right: 16px;
 }
 
 .uploadSection {

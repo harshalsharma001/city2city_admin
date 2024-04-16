@@ -1,0 +1,25 @@
+.couponHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .couponHeading h1 {
+    font-family: Inter;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333333;
+  }
+
+  @media (max-width: 991) {
+    .couponHeading h1 {
+      font-size: 21px;
+    }
+  }
+  
+  @media (max-width: 768) {
+    .couponHeading h1 {
+      font-size: 18px;
+    }
+  }

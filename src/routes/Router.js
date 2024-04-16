@@ -1,4 +1,4 @@
-import React, { useEffect,} from "react";
+import React, { useEffect } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -27,12 +27,14 @@ import { useSelector } from "react-redux";
 import NotFound from "../Admin/NotFound/NotFound";
 import Coupon from "../Admin/Coupon/Coupon";
 import Review from "../Admin/Review/Review";
+import AboutUs from "../Admin/AboutUs/AboutUs";
+import TermAndCondition from "../Admin/TermAndCondition/TermAndCondition";
+import PrivacyPolicy from "../Admin/PrivacyPolicy/PrivacyPolicy";
+import Tutorial from "../Admin/Tutorial/Tutorial";
 
 const Router = () => {
-
   const ScrollToTop = () => {
-    const pathname  = useLocation();
-
+    const pathname = useLocation();
 
     useEffect(() => {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -42,7 +44,6 @@ const Router = () => {
   };
 
   const isAuthenticated = useSelector((state) => state.user.userToken);
-
 
   const PublicRoute = ({ children }) => {
     return !isAuthenticated ? children : <Navigate to="/dashboard" />;
@@ -54,83 +55,106 @@ const Router = () => {
 
   return (
     <React.Fragment>
-    <BrowserRouter basename="/">
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<PublicRoute>{<Login />}</PublicRoute>} />
-        <Route
-          path="/forgot-password"
-          element={<PublicRoute>{<ForgotPassword />}</PublicRoute>}
-        />
-        <Route
-          path="/reset-password"
-          element={<PublicRoute>{<ResetPassword />}</PublicRoute>}
-        />
-        <Route
-          exact
-          path="/dashboard"
-          element={<PrivateRoute>{<Dashboard />}</PrivateRoute>}
-        />
-        <Route path="/user" element={<PrivateRoute>{<User />}</PrivateRoute>} />
-        <Route
-          path="/driver"
-          element={<PrivateRoute>{<Driver />}</PrivateRoute>}
-        />
-        <Route path="/jobs" element={<PrivateRoute>{<Jobs />}</PrivateRoute>} />
-        <Route
-          path="/jobs/job-details/:id"
-          element={<PrivateRoute>{<JobDetails />}</PrivateRoute>}
-        />
-        <Route
-          path="/commission"
-          element={<PrivateRoute>{<Commission />}</PrivateRoute>}
-        />
-        <Route
-          path="/category"
-          element={<PrivateRoute>{<Category />}</PrivateRoute>}
-        />
-        <Route
-          path="/livechat"
-          element={<PrivateRoute>{<Livechat />}</PrivateRoute>}
-        />
-        <Route
-          path="/metadata"
-          element={<PrivateRoute>{<Metadata />}</PrivateRoute>}
-        />
-        <Route
-          path="/support"
-          element={<PrivateRoute>{<Support />}</PrivateRoute>}
-        />
-        <Route
-          path="/benquiry"
-          element={<PrivateRoute>{<B2Benquiry />}</PrivateRoute>}
-        />
-        <Route
-          path="/broadcasting"
-          element={<PrivateRoute>{<Broadcasting />}</PrivateRoute>}
-        />
-        <Route
-          path="/user/user-details/:id"
-          element={<PrivateRoute>{<UserDetails />}</PrivateRoute>}
-        />
-        <Route
-          path="/driver/driver-details/:id"
-          element={<PrivateRoute>{<DriverDetails />}</PrivateRoute>}
-        />
-         <Route
-          path="/coupon"
-          element={<PrivateRoute>{<Coupon />}</PrivateRoute>}
-        />
-         <Route
-          path="/review"
-          element={<PrivateRoute>{<Review />}</PrivateRoute>}
-        />
+      <BrowserRouter basename="/">
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<PublicRoute>{<Login />}</PublicRoute>} />
+          <Route
+            path="/forgot-password"
+            element={<PublicRoute>{<ForgotPassword />}</PublicRoute>}
+          />
+          <Route
+            path="/reset-password"
+            element={<PublicRoute>{<ResetPassword />}</PublicRoute>}
+          />
+          <Route
+            exact
+            path="/dashboard"
+            element={<PrivateRoute>{<Dashboard />}</PrivateRoute>}
+          />
+          <Route
+            path="/user"
+            element={<PrivateRoute>{<User />}</PrivateRoute>}
+          />
+          <Route
+            path="/driver"
+            element={<PrivateRoute>{<Driver />}</PrivateRoute>}
+          />
+          <Route
+            path="/jobs"
+            element={<PrivateRoute>{<Jobs />}</PrivateRoute>}
+          />
+          <Route
+            path="/jobs/job-details/:id"
+            element={<PrivateRoute>{<JobDetails />}</PrivateRoute>}
+          />
+          <Route
+            path="/commission"
+            element={<PrivateRoute>{<Commission />}</PrivateRoute>}
+          />
+          <Route
+            path="/category"
+            element={<PrivateRoute>{<Category />}</PrivateRoute>}
+          />
+          <Route
+            path="/livechat"
+            element={<PrivateRoute>{<Livechat />}</PrivateRoute>}
+          />
+          <Route
+            path="/metadata"
+            element={<PrivateRoute>{<Metadata />}</PrivateRoute>}
+          />
+          <Route
+            path="/support"
+            element={<PrivateRoute>{<Support />}</PrivateRoute>}
+          />
+          <Route
+            path="/benquiry"
+            element={<PrivateRoute>{<B2Benquiry />}</PrivateRoute>}
+          />
+          <Route
+            path="/broadcasting"
+            element={<PrivateRoute>{<Broadcasting />}</PrivateRoute>}
+          />
+          <Route
+            path="/user/user-details/:id"
+            element={<PrivateRoute>{<UserDetails />}</PrivateRoute>}
+          />
+          <Route
+            path="/driver/driver-details/:id"
+            element={<PrivateRoute>{<DriverDetails />}</PrivateRoute>}
+          />
+          <Route
+            path="/coupon"
+            element={<PrivateRoute>{<Coupon />}</PrivateRoute>}
+          />
+          <Route
+            path="/review"
+            element={<PrivateRoute>{<Review />}</PrivateRoute>}
+          />
+          <Route
+            path="/about-us"
+            element={<PrivateRoute>{<AboutUs />}</PrivateRoute>}
+          />
+
+          <Route
+            path="/term-condition"
+            element={<PrivateRoute>{<TermAndCondition />}</PrivateRoute>}
+          />
+
+          <Route
+            path="/privacy-policy"
+            element={<PrivateRoute>{<PrivacyPolicy />}</PrivateRoute>}
+          />
+
+          <Route
+            path="/tutorials"
+            element={<PrivateRoute>{<Tutorial />}</PrivateRoute>}
+          />
+
           <Route exact path="*" element={<NotFound />} />
-      </Routes>
-     
-     
-    </BrowserRouter>
-    
+        </Routes>
+      </BrowserRouter>
     </React.Fragment>
   );
 };
