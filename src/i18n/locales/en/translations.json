@@ -482,6 +482,9 @@
   "UPDATE_PRIVACY_POLICY_SUCCESSFULLY":"Privacy policy updated successfully.",
   "LIFT_TIME":"Lift Time",
   "UPDATE_LEFT_TIME_SUCCESSFULLY":"Left time updated successfully.",
-  "TUTORIALS":"Tutorials"
+  "TUTORIALS":"Tutorials",
+  "APPROVE_BTN":"Approve",
+  "REJECT_BTN":"Reject",
+  "AVAILABILITY_TAB":"Availability"
   
 }

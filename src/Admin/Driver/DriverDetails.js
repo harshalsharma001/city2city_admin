@@ -35,6 +35,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumber, formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { MdDateRange } from "react-icons/md";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -66,8 +67,6 @@ const DriverDetails = () => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
-
-console.log("vehicleData",vehicleData);
 
   // function for set date
   const handleDateChange = (e) => {
@@ -346,7 +345,8 @@ console.log("vehicleData",vehicleData);
                               />
                               <h5>
                                 {t("RATING")}{" "}
-                                <span>(
+                                <span>
+                                  (
                                   {driverData &&
                                     driverData.rating &&
                                     driverData.rating.average_rating &&
@@ -354,7 +354,8 @@ console.log("vehicleData",vehicleData);
                                       driverData &&
                                         driverData.rating &&
                                         driverData.rating.average_rating
-                                    )})
+                                    )}
+                                  )
                                 </span>
                               </h5>
                             </div>
@@ -401,28 +402,52 @@ console.log("vehicleData",vehicleData);
                             <div className="driverDetaildTabBtn_Right">
                               <Nav.Item>
                                 <Nav.Link eventKey="first">
-                                  <div className={Styles.categegoryTabsInner} >
+                                  <div className={Styles.categegoryTabsInner}>
                                     <p>{t("FURNITURE_OTHER_ITEMS")}</p>
 
-                                    <div>
-                                      <p>Approve</p>
-                                      <p>Reject</p>
+                                    <div className={Styles.categegoryAppRejBtn}>
+                                      <p className={Styles.CategApprove}>
+                                        {t("APPROVE_BTN")}
+                                      </p>
+                                      <p className={Styles.CategReject}>
+                                        {t("REJECT_BTN")}
+                                      </p>
                                     </div>
-
                                   </div>
-                                 
                                 </Nav.Link>
                               </Nav.Item>
 
                               <Nav.Item>
                                 <Nav.Link eventKey="second">
-                                  {t("HOME_REMOVALS")}
+                                  <div className={Styles.categegoryTabsInner}>
+                                    <p>{t("HOME_REMOVALS")}</p>
+
+                                    <div className={Styles.categegoryAppRejBtn}>
+                                      <p className={Styles.CategApprove}>
+                                        {t("APPROVE_BTN")}
+                                      </p>
+                                      <p className={Styles.CategReject}>
+                                        {t("REJECT_BTN")}
+                                      </p>
+                                    </div>
+                                  </div>
                                 </Nav.Link>
                               </Nav.Item>
 
                               <Nav.Item>
                                 <Nav.Link eventKey="three">
-                                  {t("BUSINESS_TO_BUSSINESS")}
+                                  <div className={Styles.categegoryTabsInner}>
+                                    <p>{t("BUSINESS_TO_BUSSINESS")}</p>
+
+                                    <div className={Styles.categegoryAppRejBtn}>
+                                      <p className={Styles.CategApprove}>
+                                        {t("APPROVE_BTN")}
+                                      </p>
+                                      <p className={Styles.CategReject}>
+                                        {t("REJECT_BTN")}
+                                      </p>
+                                    </div>
+                                  </div>
                                 </Nav.Link>
                               </Nav.Item>
                             </div>
@@ -464,6 +489,70 @@ console.log("vehicleData",vehicleData);
 
                                     {/* ---userDetail---dropdown-dateall */}
                                     <div className="UserDetailDropMenu">
+                                      <div
+                                        className={Styles.driverDetailFilter}
+                                      >
+                                        <div
+                                          className={Styles.DetailFilterLeft}
+                                        >
+                                          <Row>
+                                            <Col sm={6} md={6} lg={6} xl={6}>
+                                              <div
+                                                className={
+                                                  Styles.DetailFilterLeftInner
+                                                }
+                                              >
+                                                <p>Today</p>
+                                                <p>
+                                                  <Form.Check
+                                                    type="radio"
+                                                    aria-label="radio 1"
+                                                  />
+                                                </p>
+                                              </div>
+                                            </Col>
+                                            <Col sm={6} md={6} lg={6} xl={6}>
+                                              <div
+                                                className={
+                                                  Styles.DetailFilterLeftInner
+                                                }
+                                              >
+                                                <p>Today</p>
+                                                <p>
+                                                  <Form.Check
+                                                    type="radio"
+                                                    aria-label="radio 1"
+                                                  />
+                                                </p>
+                                              </div>
+                                            </Col>
+                                            <Col sm={6} md={6} lg={6} xl={6}>
+                                              <div
+                                                className={
+                                                  Styles.DetailFilterLeftInner
+                                                }
+                                              >
+                                                <p>Today</p>
+                                                <p>
+                                                  <Form.Check
+                                                    type="radio"
+                                                    aria-label="radio 1"
+                                                  />
+                                                </p>
+                                              </div>
+                                            </Col>
+                                          </Row>
+                                        </div>
+
+                                        <div
+                                          className={Styles.DetailFilterRight}
+                                        >
+                                          <p>
+                                            <MdDateRange />
+                                          </p>
+                                        </div>
+                                      </div>
+
                                       <Row xs={1} sm={2} md={2} lg={3} xl={5}>
                                         <Col className="mb-3">
                                           <Form.Label>{t("DATE")}</Form.Label>
@@ -1081,27 +1170,30 @@ console.log("vehicleData",vehicleData);
                                                           </div>
                                                         </td>
                                                         <td className="tableTdText">
-                                      {vehicle &&
-                                        vehicle.user_doc_status == "pending" ?(
-                                          <div className="PendingClass">
-                                            {t("PENDING")}
-                                          </div>
-                                        ):(
-                                          "NA"
-                                        )}
-                                      {vehicle &&
-                                        vehicle.user_doc_status == "rejected" && (
-                                          <div className="InactiveClass">
-                                            {t("REJECT")}
-                                          </div>
-                                        )}
-                                      {vehicle &&
-                                        vehicle.user_doc_status == "approved" && (
-                                          <div className="activeClass">
-                                            {t("APPROVED")}
-                                          </div>
-                                        )}
-                                    </td>
+                                                          {vehicle &&
+                                                          vehicle.user_doc_status ==
+                                                            "pending" ? (
+                                                            <div className="PendingClass">
+                                                              {t("PENDING")}
+                                                            </div>
+                                                          ) : (
+                                                            "NA"
+                                                          )}
+                                                          {vehicle &&
+                                                            vehicle.user_doc_status ==
+                                                              "rejected" && (
+                                                              <div className="InactiveClass">
+                                                                {t("REJECT")}
+                                                              </div>
+                                                            )}
+                                                          {vehicle &&
+                                                            vehicle.user_doc_status ==
+                                                              "approved" && (
+                                                              <div className="activeClass">
+                                                                {t("APPROVED")}
+                                                              </div>
+                                                            )}
+                                                        </td>
                                                         <td
                                                           className="text-center "
                                                           style={{
@@ -1358,6 +1450,132 @@ console.log("vehicleData",vehicleData);
                                         />
                                       </div>
                                     </Container>
+                                  </Tab>
+
+                                  {/* ---Availability--- */}
+                                  <Tab
+                                    eventKey="Availability"
+                                    title={t("AVAILABILITY_TAB")}
+                                  >
+                                    <div className="availability">
+                                      <div className="tableMainSection">
+                                        <div className="tableMainInner">
+                                          <div className="FloorSectionInner">
+                                            <div
+                                              className={
+                                                Styles.MetaDatVanTableInner_floor
+                                              }
+                                            >
+                                              <Table
+                                                striped
+                                                responsive="lg"
+                                                style={{
+                                                  marginBottom: "0px",
+                                                }}
+                                              >
+                                                <thead>
+                                                  {/* <tr
+                                                      style={{ height: "45px" }}
+                                                      className="align-middle "
+                                                    >
+                                                      <th
+                                                        className="leftsidepadding floorTableTitle"
+                                                        style={{
+                                                          minWidth: "300px",
+                                                        }}
+                                                      >
+                                                        {t("FLOOR")}
+                                                      </th>
+                                                      <th
+                                                        className="floorTableTitle "
+                                                        style={{
+                                                          minWidth: "230px",
+                                                        }}
+                                                      >
+                                                        {t("STATUS_ITEM")}
+                                                      </th>
+                                                      <th
+                                                        className="floorTableTitle"
+                                                        style={{
+                                                          minWidth: "230px",
+                                                        }}
+                                                      >
+                                                        {t(
+                                                          "MINIMUM_TIME_Table"
+                                                        )}
+                                                      </th>
+                                                      <th
+                                                        className="floorTableTitle"
+                                                        style={{
+                                                          minWidth: "80px",
+                                                          textAlign: "end",
+                                                        }}
+                                                      >
+                                                        {t("ACTION")}
+                                                      </th>
+                                                    </tr> */}
+                                                </thead>
+                                                <tbody>
+                                                  {driverData.scheduleList &&
+                                                  driverData.scheduleList
+                                                    .length > 0 ? (
+                                                    driverData.scheduleList.map(
+                                                      (item, index) => {
+                                                        return (
+                                                          <tr
+                                                            style={{
+                                                              height: "45px",
+                                                            }}
+                                                            className="align-middle "
+                                                          >
+                                                            <td
+                                                              style={{
+                                                                paddingLeft:
+                                                                  "15px",
+                                                              }}
+                                                              className={
+                                                                Styles.floorTable
+                                                              }
+                                                            >
+                                                              <span
+                                                                className={
+                                                                  Styles.availabilityItem
+                                                                }
+                                                              >
+                                                                <p>
+                                                                  {capitalizeFirstLetter(
+                                                                    item &&
+                                                                      item.days
+                                                                  )}
+                                                                  :-
+                                                                </p>{" "}
+                                                                10:30 AM TO
+                                                                05:30 PM
+                                                              </span>
+                                                            </td>
+                                                          </tr>
+                                                        );
+                                                      }
+                                                    )
+                                                  ) : (
+                                                    <tr>
+                                                      <td
+                                                        colSpan="7"
+                                                        className="centeredCell"
+                                                      >
+                                                        <div className="dataRecord">
+                                                          {t("NO_REC_FOUND")}
+                                                        </div>
+                                                      </td>
+                                                    </tr>
+                                                  )}
+                                                </tbody>
+                                              </Table>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
                                   </Tab>
 
                                   {/* ----Review----- */}

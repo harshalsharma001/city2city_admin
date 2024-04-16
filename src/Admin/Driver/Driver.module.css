@@ -189,8 +189,96 @@
   }
 }
 
-.categegoryTabsInner{
+.categegoryTabsInner {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+}
+.categegoryTabsInner p {
+  margin-bottom: 0px;
+}
+
+.categegoryAppRejBtn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.CategApprove {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #058321;
+  text-decoration: underline;
+  margin-right: 15px;
+}
+
+.CategReject {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #EC3B1E;
+  text-decoration: underline;
+}
+
+.driverDetailFilter{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+
+}
+.DetailFilterLeft{
+  display: flex;
+  justify-content: space-between;
+  align-items: center ;
+
+}
+
+ .DetailFilterLeftInner{
+  display: flex;
+  justify-content: space-between;
+  background: #FFFFFF;
+
+
+}
+
+.DetailFilterLeftInner p{
+  margin-bottom: 0px;
+  font-family: Inter;
+font-size: 13px;
+font-weight: 600;
+}
+.DetailFilterRight p{
+  background-color: white;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0.8px solid #D0D0D0
+}
+.DetailFilterRight svg{
+  font-size: 23px;
+  fill: #0f7dff;
+}
+.availabilityItem{
+  display: flex;
+  font-family: Inter;
+  flex-wrap: wrap;
+  padding: 6px 0px;
+font-size: 14px;
+font-weight: 700;
+color: #343434;
+
+}
+.availabilityItem p{
+  font-family: Inter;
+font-size: 14px;
+font-weight: 600;
+color: #0F7DFF;
+margin-bottom: 0px;
+margin-right: 20px;
 }
