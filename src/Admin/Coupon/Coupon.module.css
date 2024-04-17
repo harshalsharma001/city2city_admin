@@ -88,3 +88,40 @@
   height: 24px !important;
   z-index: 1;
 }
+
+.dateRageTO {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.dateRageTO span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dateRageTO span svg{
+  fill: #828282 !important;
+height: 25px ;
+}
+
+.dateRageTO span p {
+  margin-bottom: 0px;
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.dateRageInputSvg {
+  color: #828282 !important;
+  position: absolute;
+  right: 13px;
+  top: 10px;
+  cursor: default !important;
+  width: 24px !important;
+  height: 24px !important;
+  z-index: 1;
+}

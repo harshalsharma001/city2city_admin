@@ -54,6 +54,7 @@ const Driver = () => {
   // function for handle search
   const hadleSearch = (e) => {
     setSearch(e.target.value);
+    setPageNumber(1);
   };
 
   // function for get driver list api calling
@@ -89,7 +90,13 @@ const Driver = () => {
   function resetDriverList() {
     setStatus("");
     setRating("");
+    setPageNumber(1);
     getDriverList(true);
+  }
+
+  function applyFilterCall() {
+    setPageNumber(1);
+    getDriverList();
   }
 
   // function for change user status api calling
@@ -205,7 +212,7 @@ const Driver = () => {
                       <div className="userDetailsBtn">
                         <button
                           className="filterBtn"
-                          onClick={() => getDriverList()}
+                          onClick={() => applyFilterCall()}
                         >
                           {t("APPLY_FILTER")}
                         </button>
@@ -438,6 +445,10 @@ const Driver = () => {
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
                           pageRangeDisplayed={1}
+                          forcePage={pageNumber-1} // Pass the current page as forcePage
+                          // marginPagesDisplayed={2}
+                          // pageRangeDisplayed={5}
+            
                           onPageChange={handlePageChange}
                         />
                       )}

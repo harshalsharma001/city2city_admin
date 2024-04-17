@@ -35,6 +35,9 @@ import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumber, formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { MdDateRange } from "react-icons/md";
+import { IoMdRadioButtonOn } from "react-icons/io";
+import DateRagePopup from "./DateRagePopup";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -62,12 +65,15 @@ const DriverDetails = () => {
   const [title, setTitle] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  // --Date Range show popoup
+  const [dateRangeShow, SetDateRangeShow] = useState(false);
+  const DateRangeHandleClose = () => SetDateRangeShow(false);
+  const DateRangeHandleShow = () => SetDateRangeShow(true);
+
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
-
-console.log("vehicleData",vehicleData);
 
   // function for set date
   const handleDateChange = (e) => {
@@ -221,69 +227,85 @@ console.log("vehicleData",vehicleData);
               <div className="driverDetailsMainSection">
                 {/* ---userDetail--BackBtn---- */}
                 <div className="userDetailsBackBtn">
-                  <span
-                    style={{ cursor: "pointer" }}
-                    onClick={() => {
-                      navigate("/driver");
-                    }}
-                  >
-                    <svg
-                      width="58"
-                      height="58"
-                      viewBox="0 0 58 58"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <g filter="url(#filter0_d_1734_2262)">
-                        <circle cx="29" cy="29" r="25" fill="#ECECEC" />
-                      </g>
-                      <path
-                        d="M23.4114 29.958L31.578 38.1247L29.4999 40.1663L17.8333 28.4997L29.4999 16.833L31.578 18.8747L23.4114 27.0413H41.1666V29.958H23.4114Z"
-                        fill="#202020"
-                      />
-                      <defs>
-                        <filter
-                          id="filter0_d_1734_2262"
-                          x="0"
-                          y="0"
+                  <div className={Styles.backBtnMainDiv}>
+                    <div className={Styles.backBtnInnarLeft}>
+                      <span
+                        style={{ cursor: "pointer" }}
+                        onClick={() => {
+                          navigate("/driver");
+                        }}
+                      >
+                        <svg
                           width="58"
                           height="58"
-                          filterUnits="userSpaceOnUse"
-                          colorInterpolationFilters="sRGB"
+                          viewBox="0 0 58 58"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
                         >
-                          <feFlood
-                            floodOpacity="0"
-                            result="BackgroundImageFix"
+                          <g filter="url(#filter0_d_1734_2262)">
+                            <circle cx="29" cy="29" r="25" fill="#ECECEC" />
+                          </g>
+                          <path
+                            d="M23.4114 29.958L31.578 38.1247L29.4999 40.1663L17.8333 28.4997L29.4999 16.833L31.578 18.8747L23.4114 27.0413H41.1666V29.958H23.4114Z"
+                            fill="#202020"
                           />
-                          <feColorMatrix
-                            in="SourceAlpha"
-                            type="matrix"
-                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                            result="hardAlpha"
-                          />
-                          <feOffset />
-                          <feGaussianBlur stdDeviation="2" />
-                          <feComposite in2="hardAlpha" operator="out" />
-                          <feColorMatrix
-                            type="matrix"
-                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"
-                          />
-                          <feBlend
-                            mode="normal"
-                            in2="BackgroundImageFix"
-                            result="effect1_dropShadow_1734_2262"
-                          />
-                          <feBlend
-                            mode="normal"
-                            in="SourceGraphic"
-                            in2="effect1_dropShadow_1734_2262"
-                            result="shape"
-                          />
-                        </filter>
-                      </defs>
-                    </svg>
-                  </span>
-                  <h1>{t("DRIVER_DETAILS")}</h1>
+                          <defs>
+                            <filter
+                              id="filter0_d_1734_2262"
+                              x="0"
+                              y="0"
+                              width="58"
+                              height="58"
+                              filterUnits="userSpaceOnUse"
+                              colorInterpolationFilters="sRGB"
+                            >
+                              <feFlood
+                                floodOpacity="0"
+                                result="BackgroundImageFix"
+                              />
+                              <feColorMatrix
+                                in="SourceAlpha"
+                                type="matrix"
+                                values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                                result="hardAlpha"
+                              />
+                              <feOffset />
+                              <feGaussianBlur stdDeviation="2" />
+                              <feComposite in2="hardAlpha" operator="out" />
+                              <feColorMatrix
+                                type="matrix"
+                                values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"
+                              />
+                              <feBlend
+                                mode="normal"
+                                in2="BackgroundImageFix"
+                                result="effect1_dropShadow_1734_2262"
+                              />
+                              <feBlend
+                                mode="normal"
+                                in="SourceGraphic"
+                                in2="effect1_dropShadow_1734_2262"
+                                result="shape"
+                              />
+                            </filter>
+                          </defs>
+                        </svg>
+                      </span>
+                      <h1>{t("DRIVER_DETAILS")}</h1>
+                    </div>
+                    <div className="TableDropdown">
+                      <Dropdown>
+                        <Dropdown.Toggle type="" id="dropdown-basic">
+                          <div className="optionTopMain">
+                            <SlOptions />
+                          </div>
+                        </Dropdown.Toggle>
+                        <Dropdown.Menu className="dropDownOnlyOneList">
+                          <Dropdown.Item>{t("VIEW_DROPDOWN")}</Dropdown.Item>
+                        </Dropdown.Menu>
+                      </Dropdown>
+                    </div>
+                  </div>
                 </div>
 
                 {/* ---userDetail--profile---- */}
@@ -346,7 +368,8 @@ console.log("vehicleData",vehicleData);
                               />
                               <h5>
                                 {t("RATING")}{" "}
-                                <span>(
+                                <span>
+                                  (
                                   {driverData &&
                                     driverData.rating &&
                                     driverData.rating.average_rating &&
@@ -354,7 +377,8 @@ console.log("vehicleData",vehicleData);
                                       driverData &&
                                         driverData.rating &&
                                         driverData.rating.average_rating
-                                    )})
+                                    )}
+                                  )
                                 </span>
                               </h5>
                             </div>
@@ -392,37 +416,55 @@ console.log("vehicleData",vehicleData);
                         <Nav variant="pills">
                           <div className="driverDetaildTabBtn">
                             <h1> {t("CATEGORY")}</h1>
-                            {/* <Nav.Item>
-                              <Nav.Link className="categorybtn ">
-                                {t("CATEGORY")}
-                              </Nav.Link>
-                            </Nav.Item> */}
-
                             <div className="driverDetaildTabBtn_Right">
                               <Nav.Item>
                                 <Nav.Link eventKey="first">
-                                  <div className={Styles.categegoryTabsInner} >
+                                  <div className={Styles.categegoryTabsInner}>
                                     <p>{t("FURNITURE_OTHER_ITEMS")}</p>
 
-                                    <div>
-                                      <p>Approve</p>
-                                      <p>Reject</p>
+                                    <div className={Styles.categegoryAppRejBtn}>
+                                      <p className={Styles.CategApprove}>
+                                        {t("APPROVE_BTN")}
+                                      </p>
+                                      <p className={Styles.CategReject}>
+                                        {t("REJECT_BTN")}
+                                      </p>
                                     </div>
-
                                   </div>
-                                 
                                 </Nav.Link>
                               </Nav.Item>
 
                               <Nav.Item>
                                 <Nav.Link eventKey="second">
-                                  {t("HOME_REMOVALS")}
+                                  <div className={Styles.categegoryTabsInner}>
+                                    <p>{t("HOME_REMOVALS")}</p>
+
+                                    <div className={Styles.categegoryAppRejBtn}>
+                                      <p className={Styles.CategApprove}>
+                                        {t("APPROVE_BTN")}
+                                      </p>
+                                      <p className={Styles.CategReject}>
+                                        {t("REJECT_BTN")}
+                                      </p>
+                                    </div>
+                                  </div>
                                 </Nav.Link>
                               </Nav.Item>
 
                               <Nav.Item>
                                 <Nav.Link eventKey="three">
-                                  {t("BUSINESS_TO_BUSSINESS")}
+                                  <div className={Styles.categegoryTabsInner}>
+                                    <p>{t("BUSINESS_TO_BUSSINESS")}</p>
+
+                                    <div className={Styles.categegoryAppRejBtn}>
+                                      <p className={Styles.CategApprove}>
+                                        {t("APPROVE_BTN")}
+                                      </p>
+                                      <p className={Styles.CategReject}>
+                                        {t("REJECT_BTN")}
+                                      </p>
+                                    </div>
+                                  </div>
                                 </Nav.Link>
                               </Nav.Item>
                             </div>
@@ -464,6 +506,91 @@ console.log("vehicleData",vehicleData);
 
                                     {/* ---userDetail---dropdown-dateall */}
                                     <div className="UserDetailDropMenu">
+                                      <div
+                                        className={Styles.driverDetailFilter}
+                                      >
+                                        <Row xs={1} sm={2} md={4} lg={3} xl={5}>
+                                          <Col sm={6} md={6} lg={3} xl={3}>
+                                            <div className="drDetailBtbFillter">
+                                              <input
+                                                type="radio"
+                                                id="2"
+                                                name="select"
+                                                // value={vehicle.vehicle_name}
+                                                // checked={selectVehicle && selectVehicle.id === vehicle.id}
+                                                // onChange={() => handleVehicleChange(vehicle)}
+                                              />
+                                              <label
+                                                htmlFor="2"
+                                                className={
+                                                  Styles.vehicleInputDisplay
+                                                }
+                                              >
+                                                <p>{t("TODAY")}</p>
+                                                <IoMdRadioButtonOn />
+                                              </label>
+                                            </div>
+                                          </Col>
+                                          <Col sm={6} md={6} lg={3} xl={3}>
+                                            <div className="drDetailBtbFillter">
+                                              <input
+                                                type="radio"
+                                                id="1"
+                                                name="select"
+                                                // value={vehicle.vehicle_name}
+                                                // checked={selectVehicle && selectVehicle.id === vehicle.id}
+                                                // onChange={() => handleVehicleChange(vehicle)}
+                                              />
+                                              <label
+                                                htmlFor="1"
+                                                className={
+                                                  Styles.vehicleInputDisplay
+                                                }
+                                              >
+                                                <p>{t("WEEKELY")}</p>
+                                                <IoMdRadioButtonOn />
+                                              </label>
+                                            </div>
+                                          </Col>
+                                          <Col sm={6} md={6} lg={3} xl={3}>
+                                            <div className="drDetailBtbFillter">
+                                              <input
+                                                type="radio"
+                                                id="3"
+                                                name="select"
+                                                // value={vehicle.vehicle_name}
+                                                // checked={selectVehicle && selectVehicle.id === vehicle.id}
+                                                // onChange={() => handleVehicleChange(vehicle)}
+                                              />
+                                              <label
+                                                htmlFor="3"
+                                                className={
+                                                  Styles.vehicleInputDisplay
+                                                }
+                                              >
+                                                <p>{t("MONTHLY")}</p>
+                                                <IoMdRadioButtonOn />
+                                              </label>
+                                            </div>
+                                          </Col>
+                                          <Col sm={6} md={6} lg={3} xl={3}>
+                                            <div
+                                              className={
+                                                Styles.DetailFilterRight
+                                              }
+                                            >
+                                              <p
+                                                onClick={() => {
+                                                  DateRangeHandleShow("");
+                                                }}
+                                              >
+                                                <MdDateRange />
+                                              </p>
+                                            </div>
+                                          </Col>
+                                        </Row>
+                                      </div>
+
                                       <Row xs={1} sm={2} md={2} lg={3} xl={5}>
                                         <Col className="mb-3">
                                           <Form.Label>{t("DATE")}</Form.Label>
@@ -1081,27 +1208,30 @@ console.log("vehicleData",vehicleData);
                                                           </div>
                                                         </td>
                                                         <td className="tableTdText">
-                                      {vehicle &&
-                                        vehicle.user_doc_status == "pending" ?(
-                                          <div className="PendingClass">
-                                            {t("PENDING")}
-                                          </div>
-                                        ):(
-                                          "NA"
-                                        )}
-                                      {vehicle &&
-                                        vehicle.user_doc_status == "rejected" && (
-                                          <div className="InactiveClass">
-                                            {t("REJECT")}
-                                          </div>
-                                        )}
-                                      {vehicle &&
-                                        vehicle.user_doc_status == "approved" && (
-                                          <div className="activeClass">
-                                            {t("APPROVED")}
-                                          </div>
-                                        )}
-                                    </td>
+                                                          {vehicle &&
+                                                          vehicle.user_doc_status ==
+                                                            "pending" ? (
+                                                            <div className="PendingClass">
+                                                              {t("PENDING")}
+                                                            </div>
+                                                          ) : (
+                                                            "NA"
+                                                          )}
+                                                          {vehicle &&
+                                                            vehicle.user_doc_status ==
+                                                              "rejected" && (
+                                                              <div className="InactiveClass">
+                                                                {t("REJECT")}
+                                                              </div>
+                                                            )}
+                                                          {vehicle &&
+                                                            vehicle.user_doc_status ==
+                                                              "approved" && (
+                                                              <div className="activeClass">
+                                                                {t("APPROVED")}
+                                                              </div>
+                                                            )}
+                                                        </td>
                                                         <td
                                                           className="text-center "
                                                           style={{
@@ -1163,33 +1293,92 @@ console.log("vehicleData",vehicleData);
                                                       {document &&
                                                         document.document_type ==
                                                           "driving_lincence" && (
-                                                          <h4>
-                                                            {t(
-                                                              "DRIVING_LICENCE"
-                                                            )}
-                                                          </h4>
+                                                          <div
+                                                            className={
+                                                              Styles.documentExpirationDate
+                                                            }
+                                                          >
+                                                            <h4>
+                                                              {t(
+                                                                "DRIVING_LICENCE"
+                                                              )}
+                                                            </h4>
+                                                            <span>
+                                                              {t(
+                                                                "EXPIRATION_DATE"
+                                                              )}
+                                                              &nbsp;:&nbsp;
+                                                              <p>25/06/2026</p>
+                                                            </span>
+                                                          </div>
                                                         )}
                                                       {document &&
                                                         document.document_type ==
                                                           "goods_in_transit_insurance" && (
-                                                          <h4>
-                                                            {t("GT_INSURANCE")}{" "}
-                                                          </h4>
+                                                          <div
+                                                            className={
+                                                              Styles.documentExpirationDate
+                                                            }
+                                                          >
+                                                            <h4>
+                                                              {t(
+                                                                "GT_INSURANCE"
+                                                              )}{" "}
+                                                            </h4>
+                                                            <span>
+                                                              {t(
+                                                                "EXPIRATION_DATE"
+                                                              )}
+                                                              &nbsp;:&nbsp;
+                                                              <p>25/06/2026</p>
+                                                            </span>
+                                                          </div>
                                                         )}
                                                       {document &&
                                                         document.document_type ==
                                                           "hire_reward_insurance" && (
-                                                          <h4>
-                                                            {t("HR_INSURANCE")}{" "}
-                                                          </h4>
+                                                          <div
+                                                            className={
+                                                              Styles.documentExpirationDate
+                                                            }
+                                                          >
+                                                            <h4>
+                                                              {t(
+                                                                "HR_INSURANCE"
+                                                              )}{" "}
+                                                            </h4>
+                                                            <span>
+                                                              {t(
+                                                                "EXPIRATION_DATE"
+                                                              )}
+                                                              &nbsp;:&nbsp;
+                                                              <p>25/06/2026</p>
+                                                            </span>
+                                                          </div>
                                                         )}
                                                       {document &&
                                                         document.document_type ==
                                                           "public_liability_insurance" && (
-                                                          <h4>
-                                                            {t("PL_INSURANCE")}{" "}
-                                                          </h4>
+                                                          <div
+                                                            className={
+                                                              Styles.documentExpirationDate
+                                                            }
+                                                          >
+                                                            <h4>
+                                                              {t(
+                                                                "PL_INSURANCE"
+                                                              )}{" "}
+                                                            </h4>
+                                                            <span>
+                                                              {t(
+                                                                "EXPIRATION_DATE"
+                                                              )}
+                                                              &nbsp;:&nbsp;
+                                                              <p>25/06/2026</p>
+                                                            </span>
+                                                          </div>
                                                         )}
+
                                                       <div className="driverDetCardImg">
                                                         <div className="driverDetCardImgOverlay">
                                                           {document &&
@@ -1360,6 +1549,91 @@ console.log("vehicleData",vehicleData);
                                     </Container>
                                   </Tab>
 
+                                  {/* ---Availability--- */}
+                                  <Tab
+                                    eventKey="Availability"
+                                    title={t("AVAILABILITY_TAB")}
+                                  >
+                                    <div className="availability">
+                                      <div className="tableMainSection">
+                                        <div className="tableMainInner">
+                                          <div className="FloorSectionInner">
+                                            <div
+                                              className={
+                                                Styles.MetaDatVanTableInner_floor
+                                              }
+                                            >
+                                              <Table
+                                                striped
+                                                responsive="lg"
+                                                style={{
+                                                  marginBottom: "0px",
+                                                }}
+                                              >
+                                                <thead></thead>
+                                                <tbody>
+                                                  {driverData.scheduleList &&
+                                                  driverData.scheduleList
+                                                    .length > 0 ? (
+                                                    driverData.scheduleList.map(
+                                                      (item, index) => {
+                                                        return (
+                                                          <tr
+                                                            style={{
+                                                              height: "45px",
+                                                            }}
+                                                            className="align-middle "
+                                                          >
+                                                            <td
+                                                              style={{
+                                                                paddingLeft:
+                                                                  "15px",
+                                                              }}
+                                                              className={
+                                                                Styles.floorTable
+                                                              }
+                                                            >
+                                                              <span
+                                                                className={
+                                                                  Styles.availabilityItem
+                                                                }
+                                                              >
+                                                                <p>
+                                                                  {capitalizeFirstLetter(
+                                                                    item &&
+                                                                      item.days
+                                                                  )}
+                                                                  :-
+                                                                </p>{" "}
+                                                                10:30 AM TO
+                                                                05:30 PM
+                                                              </span>
+                                                            </td>
+                                                          </tr>
+                                                        );
+                                                      }
+                                                    )
+                                                  ) : (
+                                                    <tr>
+                                                      <td
+                                                        colSpan="7"
+                                                        className="centeredCell"
+                                                      >
+                                                        <div className="dataRecord">
+                                                          {t("NO_REC_FOUND")}
+                                                        </div>
+                                                      </td>
+                                                    </tr>
+                                                  )}
+                                                </tbody>
+                                              </Table>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </Tab>
+
                                   {/* ----Review----- */}
                                   <Tab
                                     eventKey="Review"
@@ -1367,123 +1641,177 @@ console.log("vehicleData",vehicleData);
                                     className="mt-5"
                                   >
                                     <div className={Styles.reviewMainSection}>
-                                      {ReviewTap.map((item, index) => {
-                                        return (
-                                          <div
-                                            className={Styles.reviewCard}
-                                            key={index}
-                                          >
-                                            <div
-                                              className={Styles.reviewCardTop}
-                                            >
+                                      {driverData.user_review_list &&
+                                        driverData.user_review_list.map(
+                                          (item, index) => {
+                                            return (
                                               <div
-                                                className={Styles.reviewTopLeft}
+                                                className={Styles.reviewCard}
+                                                key={index}
                                               >
                                                 <div
                                                   className={
-                                                    Styles.TopLeftSection
+                                                    Styles.reviewCardTop
                                                   }
                                                 >
-                                                  <img src={item.Img} />
-                                                </div>
-                                                <div
-                                                  className={
-                                                    Styles.TopRightSection
-                                                  }
-                                                >
-                                                  <h3>{item.Name}</h3>
-                                                  <h5>{item.Email}</h5>
-                                                  <p>{item.Date}</p>
-                                                </div>
-                                              </div>
+                                                  <div
+                                                    className={
+                                                      Styles.reviewTopLeft
+                                                    }
+                                                  >
+                                                    <div
+                                                      className={
+                                                        Styles.TopLeftSection
+                                                      }
+                                                    >
+                                                      <img
+                                                        src={item.Img}
+                                                        alt="Image"
+                                                      />
+                                                    </div>
+                                                    <div
+                                                      className={`${Styles.TopRightSection} textUpperLatter `}
+                                                    >
+                                                      <h3>
+                                                        {item &&
+                                                          item.first_name}
+                                                        &nbsp;
+                                                        {item && item.last_name}
+                                                      </h3>
+                                                      <h5>
+                                                        {item && item.email}
+                                                      </h5>
+                                                      <p>
+                                                        {item &&
+                                                        item.created_at ? (
+                                                          <>
+                                                            {moment(
+                                                              item &&
+                                                                item.created_at
+                                                            ).format(
+                                                              "DD/MM/YY"
+                                                            )}
+                                                          </>
+                                                        ) : (
+                                                          "NA"
+                                                        )}
+                                                      </p>
+                                                    </div>
+                                                  </div>
 
-                                              <div className="reviewTopRight">
-                                                <div className="ProfileTopInnerRight">
-                                                  <ul>
-                                                    <li>
-                                                      <svg
-                                                        width="21"
-                                                        height="20"
-                                                        viewBox="0 0 21 20"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                      >
-                                                        <path
-                                                          d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                                          fill="#FD9700"
+                                                  <div className="reviewTopRight">
+                                                    <div className="ProfileTopInnerRight">
+                                                      {/* <ul>
+                                                        <li>
+                                                          <svg
+                                                            width="21"
+                                                            height="20"
+                                                            viewBox="0 0 21 20"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
+                                                              fill="#FD9700"
+                                                            />
+                                                          </svg>
+                                                        </li>
+                                                        <li>
+                                                          <svg
+                                                            width="21"
+                                                            height="20"
+                                                            viewBox="0 0 21 20"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
+                                                              fill="#FD9700"
+                                                            />
+                                                          </svg>
+                                                        </li>
+                                                        <li>
+                                                          <svg
+                                                            width="21"
+                                                            height="20"
+                                                            viewBox="0 0 21 20"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
+                                                              fill="#FD9700"
+                                                            />
+                                                          </svg>
+                                                        </li>
+                                                        <li>
+                                                          <svg
+                                                            width="22"
+                                                            height="20"
+                                                            viewBox="0 0 22 20"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
+                                                              fill="#CCCCCC"
+                                                            />
+                                                          </svg>
+                                                        </li>
+                                                        <li>
+                                                          <svg
+                                                            width="22"
+                                                            height="20"
+                                                            viewBox="0 0 22 20"
+                                                            fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg"
+                                                          >
+                                                            <path
+                                                              d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
+                                                              fill="#CCCCCC"
+                                                            />
+                                                          </svg>
+                                                        </li>
+                                                      </ul> */}
+                                                      <div className="ProfileTopInnerRight">
+                                                        <Rating
+                                                          name="read-only"
+                                                          value={
+                                                            item && item.rating
+                                                          }
+                                                          precision={0.5}
+                                                          readOnly
                                                         />
-                                                      </svg>
-                                                    </li>
-                                                    <li>
-                                                      <svg
-                                                        width="21"
-                                                        height="20"
-                                                        viewBox="0 0 21 20"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                      >
-                                                        <path
-                                                          d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                                          fill="#FD9700"
-                                                        />
-                                                      </svg>
-                                                    </li>
-                                                    <li>
-                                                      <svg
-                                                        width="21"
-                                                        height="20"
-                                                        viewBox="0 0 21 20"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                      >
-                                                        <path
-                                                          d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                                          fill="#FD9700"
-                                                        />
-                                                      </svg>
-                                                    </li>
-                                                    <li>
-                                                      <svg
-                                                        width="22"
-                                                        height="20"
-                                                        viewBox="0 0 22 20"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                      >
-                                                        <path
-                                                          d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                                          fill="#CCCCCC"
-                                                        />
-                                                      </svg>
-                                                    </li>
-                                                    <li>
-                                                      <svg
-                                                        width="22"
-                                                        height="20"
-                                                        viewBox="0 0 22 20"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                      >
-                                                        <path
-                                                          d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                                          fill="#CCCCCC"
-                                                        />
-                                                      </svg>
-                                                    </li>
-                                                  </ul>
+                                                        {/* <h5>
+                                {t("RATING")}{" "}
+                                <span>
+                                  (
+                                  {driverData &&
+                                    driverData.rating &&
+                                    driverData.rating.average_rating &&
+                                    formatNumberOneDigit(
+                                      driverData &&
+                                        driverData.rating &&
+                                        driverData.rating.average_rating
+                                    )}
+                                  )
+                                </span>
+                              </h5> */}
+                                                      </div>
+                                                    </div>
+                                                  </div>
                                                 </div>
+                                                <p
+                                                  className={
+                                                    Styles.reviewCardDescription
+                                                  }
+                                                >
+                                                  {item && item.review}
+                                                </p>
                                               </div>
-                                            </div>
-                                            <p
-                                              className={
-                                                Styles.reviewCardDescription
-                                              }
-                                            >
-                                              {item.desc}
-                                            </p>
-                                          </div>
-                                        );
-                                      })}
+                                            );
+                                          }
+                                        )}
                                     </div>
                                   </Tab>
                                 </Tabs>
@@ -1501,6 +1829,11 @@ console.log("vehicleData",vehicleData);
         </div>
         <Footer />
       </div>
+
+      <DateRagePopup
+        DateRangeHandleClose={DateRangeHandleClose}
+        dateRangeShow={dateRangeShow}
+      />
     </>
   );
 };
