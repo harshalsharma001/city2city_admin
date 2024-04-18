@@ -26,4 +26,9 @@ export const OPTION_NAME= {
 };
 
 
+export const VEHICLE_STATUS = {
+  APPROVED: "approved",
+  REJECTED: "rejected",
+};
+
 

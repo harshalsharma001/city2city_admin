@@ -416,5 +416,29 @@ class SwiftVanApi {
     return res;
   }
 
+   /* -----CHANGE DRIVER VEHICLE STATUS -----*/
+   static async driverVehicleStatus(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/change-driver-vehicle-status`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+   /* -----CHANGE DRIVER Service STATUS -----*/
+   static async driverServiceStatus(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/change-driver-service-status`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
 }
 export default SwiftVanApi;
