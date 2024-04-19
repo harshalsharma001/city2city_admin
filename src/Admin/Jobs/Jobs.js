@@ -132,7 +132,13 @@ const Jobs = () => {
     setFilterByTrackJob("");
     setFilterByJobStatus("");
     setFilterByCategory("");
+    setPageNumber(1);
     getJobLists(true);
+  }
+
+  function applyFilterCall() {
+    setPageNumber(1);
+    getJobLists();
   }
 
   return (
@@ -255,7 +261,7 @@ const Jobs = () => {
                       <div className="userDetailsBtn">
                         <button
                           className="filterBtn"
-                          onClick={() => getJobLists()}
+                          onClick={() => applyFilterCall()}
                         >
                           {t("APPLY_FILTER")}
                         </button>
@@ -578,6 +584,7 @@ const Jobs = () => {
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
                           pageRangeDisplayed={1}
+                          forcePage={pageNumber-1} // Pass the current page as forcePage
                           onPageChange={handlePageChange}
                         />
                       )}

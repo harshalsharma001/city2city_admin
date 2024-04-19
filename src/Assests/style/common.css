@@ -1270,7 +1270,7 @@
 
 /* -----jobDetails--- */
 .hh.adminPageInner_heading {
-  background-color: #F4F4F4;
+  background-color: #f4f4f4;
   padding: 0px !important;
 }
 .jobDetailsSection .userDetailsBackBtn {
@@ -1864,6 +1864,21 @@
   box-shadow: unset !important;
 }
 
+@media (max-width: 800px) {
+  .userDetailsTabsMain .nav.nav-tabs.nav-justified {
+    flex-direction: column;
+  }
+  .userDetailsTabsMain .nav-tabs .nav-link {
+    border-right: 0px solid #555555;
+    text-align: left;
+    padding: 8px;
+  }
+  .userDetailsTabsMain .nav-tabs .nav-link.active {
+    background-color: #eae5e5;
+    box-shadow: 0px 0px 1px 0px #000000;
+  }
+}
+
 /* category list responsive css */
 @media (max-width: 360px) {
   .categoryMinSection .metadataTapLeft .nav-pills .nav-link img {
@@ -1964,18 +1979,6 @@
     margin: 0px auto;
   }
 
-  .userDetailsTabsMain .nav.nav-tabs.nav-justified {
-    flex-direction: column;
-  }
-  .userDetailsTabsMain .nav-tabs .nav-link {
-    border-right: 0px solid #555555;
-    text-align: left;
-    padding: 8px;
-  }
-  .userDetailsTabsMain .nav-tabs .nav-link.active {
-    background-color: #eae5e5;
-    box-shadow: 0px 0px 1px 0px #000000;
-  }
   .driverDetaildCategory .nav-pills .nav-link {
     padding: 10px 8px;
     font-size: 12px;
@@ -2000,6 +2003,14 @@
 .dataRecord {
   text-align: center;
   margin-top: 50px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #555555;
+}
+.availabilitydataRecord{
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
   font-size: 20px;
   font-weight: 600;
   color: #555555;
@@ -2105,7 +2116,7 @@
   font-family: Inter;
   font-size: 13px;
   font-weight: 600;
-  color:#333333;
+  color: #333333;
   margin-bottom: 0px;
 }
 
@@ -2133,3 +2144,5 @@
   top: 6px;
   left: 0px;
 }
+
+

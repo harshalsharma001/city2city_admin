@@ -12,7 +12,6 @@ import { Col, Row } from "react-bootstrap";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import { jobStatus, jobTrackingStatus } from "../../mockData";
 import Container from "react-bootstrap/Container";
-import { ReviewTap } from "../../mockData";
 import Nav from "react-bootstrap/Nav";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
@@ -26,7 +25,7 @@ import pdf from "../../Assests/Images/pdf.png";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { SlOptions } from "react-icons/sl";
 import { IoMdEye } from "react-icons/io";
-import { LIST_FOR, PAGE, VEHICLE_STATUS } from "../../Utils/Constant";
+import { LIST_FOR, PAGE } from "../../Utils/Constant";
 import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
@@ -38,8 +37,8 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { MdDateRange } from "react-icons/md";
 import { IoMdRadioButtonOn } from "react-icons/io";
 import DateRagePopup from "./DateRagePopup";
-import FurnitureOtherItemsPopup from "./FurnitureOtherItemsPopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
+import DriverCategoryPopup from "./DriverCategoryPopup";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -66,14 +65,14 @@ const DriverDetails = () => {
   const [documentStatus, setDocumentStatus] = useState("");
   const [title, setTitle] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [scheduleList, setScheduleList] = useState([]);
 
-  console.log("driverData", driverData);
-  console.log("driverData", vehicleData);
-
+  // vehicle state
   const [vehicleId, setVehicleId] = useState("");
   const [vehicleStatus, setVehicleStatus] = useState("");
 
-  const [driverService, setDriverServiceId] = useState("");
+  // driver categroy state
+  const [driverServiceId, setDriverServiceId] = useState("");
   const [driverServiceStatus, setDriverServiceStatus] = useState("");
 
   // const dispatch = useDispatch();
@@ -84,7 +83,7 @@ const DriverDetails = () => {
   const DateRangeHandleClose = () => SetDateRangeShow(false);
   const DateRangeHandleShow = () => SetDateRangeShow(true);
 
-  // --Furniture & other items show popoup
+  // --Categroy show popoup
   const [furnitureShow, SetFurnitureShow] = useState(false);
   const FurnitureHandleClose = () => SetFurnitureShow(false);
   const FurnitureHandleShow = () => SetFurnitureShow(true);
@@ -234,42 +233,17 @@ const DriverDetails = () => {
     getJobLists(true);
   }
 
-  // --- DRIVER Service STATUS -----*/
-  //  const changeStatus = (id, status) => {
-  //   setIsLoading(true);
-  //   let requestData = new FormData();
-  //   requestData.append("id", id);
-  //   requestData.append("status", status);
-  //   let res = SwiftVanApi.driverVehicleStatus(requestData, userToken);
-  //   res.then((data) => {
-  //     const msg = data && data.data && data.data.message;
-  //     const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
-  //     if (data && data.code === STATUS_CODES.SUCCESS) {
-  //       Toster(t("UPDATE_STATUS_SUCCESSFULLY"), "success");
-  //       props.SetVehicleShow(false);
-  //       setIsLoading(false);
-  //       props.getDriverDetails();
-  //     } else if (
-  //       (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
-  //       (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
-  //     ) {
-  //       dispatch(userLogoutClear());
-  //       Toster(t("SESSION_EXPIRED"), "error");
-  //       setIsLoading(false);
-  //     } else {
-  //       setIsLoading(false);
-  //       if (
-  //         data &&
-  //         data.data &&
-  //         data.data.code === STATUS_CODES.SERVER_VALIDATION
-  //       ) {
-  //         Toster(msg, "error");
-  //       } else {
-  //         Toster(t(ResponseCode), "error");
-  //       }
-  //     }
-  //   });
-  // };
+  useEffect(() => {
+    const formattedData = driverData?.scheduleList?.map((item) => ({
+      days: item.days,
+      time_slots: JSON.parse(item.time_slots).map((slot) => ({
+        start_time: moment(slot.start_time, "HH:mm:ss").format("hh:mm A"),
+        end_time: moment(slot.end_time, "HH:mm:ss").format("hh:mm A"),
+      })), // Parsing the string to JSON and converting time format
+      is_available: item.is_available,
+    }));
+    setScheduleList(formattedData);
+  }, [driverData]);
 
   return (
     <>
@@ -467,10 +441,6 @@ const DriverDetails = () => {
 
                 {/* ---driverDetaildCategory--- */}
                 <div className="driverDetaildCategory">
-                  {/* <Tab.Container
-                    id="left-tabs-example"
-                    defaultActiveKey="first"
-                  > */}
                   <Row>
                     <Col lg={12}>
                       <Nav variant="pills">
@@ -478,31 +448,22 @@ const DriverDetails = () => {
                           <h1> {t("CATEGORY")}</h1>
                           <div className="driverDetaildTabBtn_Right">
                             <Nav.Item>
-                              {driverData &&
-                                driverData.length > 0 &&
-                                driverData.map((item, index) => {
+                              {driverData.user_services &&
+                                driverData.user_services.length > 0 &&
+                                driverData.user_services.map((item, index) => {
                                   return (
                                     <>
-                                      <Nav.Link>
+                                      <div key={index}>
                                         <div
                                           className={Styles.categegoryTabsInner}
                                         >
-                                          <p>{t("FURNITURE_OTHER_ITEMS")}</p>
+                                          <p>{item.name}</p>
 
                                           <div
                                             className={
                                               Styles.categegoryAppRejBtn
                                             }
                                           >
-                                            {/* <p
-                                              className={Styles.CategApprove}
-                                              onClick={() => {
-                                                FurnitureHandleShow("");
-                                              }}
-                                            >
-                                              {t("APPROVE_BTN")}
-                                            </p> */}
-
                                             {item &&
                                               item.status == "pending" && (
                                                 <div
@@ -533,7 +494,11 @@ const DriverDetails = () => {
                                                     Styles.vehicleTableRejBtn
                                                   }
                                                 >
-                                                  <div className="InactiveClass">
+                                                  <div
+                                                    className={
+                                                      Styles.categegoryRejectBtn
+                                                    }
+                                                  >
                                                     {t("REJECT")}
                                                   </div>
                                                 </div>
@@ -545,60 +510,27 @@ const DriverDetails = () => {
                                                     Styles.vehicleTableAppBtn
                                                   }
                                                 >
-                                                  <div className="activeClass">
+                                                  <div
+                                                    className={
+                                                      Styles.categegoryApprovedBtn
+                                                    }
+                                                  >
                                                     {t("APPROVED")}
                                                   </div>
                                                 </div>
                                               )}
                                           </div>
                                         </div>
-                                      </Nav.Link>
+                                      </div>
                                     </>
                                   );
                                 })}
-                            </Nav.Item>
-
-                            <Nav.Item>
-                              <Nav.Link>
-                                <div className={Styles.categegoryTabsInner}>
-                                  <p>{t("HOME_REMOVALS")}</p>
-
-                                  <div className={Styles.categegoryAppRejBtn}>
-                                    <p className={Styles.CategApprove}>
-                                      {t("APPROVE_BTN")}
-                                    </p>
-                                    <p className={Styles.CategReject}>
-                                      {t("REJECT_BTN")}
-                                    </p>
-                                  </div>
-                                </div>
-                              </Nav.Link>
-                            </Nav.Item>
-
-                            <Nav.Item>
-                              <Nav.Link>
-                                <div className={Styles.categegoryTabsInner}>
-                                  <p>{t("BUSINESS_TO_BUSSINESS")}</p>
-
-                                  <div className={Styles.categegoryAppRejBtn}>
-                                    <p className={Styles.CategApprove}>
-                                      {t("APPROVE_BTN")}
-                                    </p>
-                                    <p className={Styles.CategReject}>
-                                      {t("REJECT_BTN")}
-                                    </p>
-                                  </div>
-                                </div>
-                              </Nav.Link>
                             </Nav.Item>
                           </div>
                         </div>
                       </Nav>
 
                       <Col sm={12}>
-                        {/* <Tab.Content> */}
-                        {/* <Tab.Pane eventKey="first"> */}
-                        {/* -------userDetails---tabs */}
                         <div className="userDetailsTabsMain">
                           <Tabs
                             defaultActiveKey="joblist"
@@ -1389,7 +1321,21 @@ const DriverDetails = () => {
                                                     <span>
                                                       {t("EXPIRATION_DATE")}
                                                       &nbsp;:&nbsp;
-                                                      <p>25/06/2026</p>
+                                                      <p>
+                                                        {document &&
+                                                        document.expiry_date ? (
+                                                          <>
+                                                            {moment(
+                                                              document &&
+                                                                document.expiry_date
+                                                            ).format(
+                                                              "DD/MM/YY"
+                                                            )}
+                                                          </>
+                                                        ) : (
+                                                          "NA"
+                                                        )}
+                                                      </p>
                                                     </span>
                                                   </div>
                                                 )}
@@ -1407,7 +1353,22 @@ const DriverDetails = () => {
                                                     <span>
                                                       {t("EXPIRATION_DATE")}
                                                       &nbsp;:&nbsp;
-                                                      <p>25/06/2026</p>
+                                                      <p>
+                                                        {" "}
+                                                        {document &&
+                                                        document.expiry_date ? (
+                                                          <>
+                                                            {moment(
+                                                              document &&
+                                                                document.expiry_date
+                                                            ).format(
+                                                              "DD/MM/YY"
+                                                            )}
+                                                          </>
+                                                        ) : (
+                                                          "NA"
+                                                        )}
+                                                      </p>
                                                     </span>
                                                   </div>
                                                 )}
@@ -1425,7 +1386,22 @@ const DriverDetails = () => {
                                                     <span>
                                                       {t("EXPIRATION_DATE")}
                                                       &nbsp;:&nbsp;
-                                                      <p>25/06/2026</p>
+                                                      <p>
+                                                        {" "}
+                                                        {document &&
+                                                        document.expiry_date ? (
+                                                          <>
+                                                            {moment(
+                                                              document &&
+                                                                document.expiry_date
+                                                            ).format(
+                                                              "DD/MM/YY"
+                                                            )}
+                                                          </>
+                                                        ) : (
+                                                          "NA"
+                                                        )}
+                                                      </p>
                                                     </span>
                                                   </div>
                                                 )}
@@ -1443,7 +1419,22 @@ const DriverDetails = () => {
                                                     <span>
                                                       {t("EXPIRATION_DATE")}
                                                       &nbsp;:&nbsp;
-                                                      <p>25/06/2026</p>
+                                                      <p>
+                                                        {" "}
+                                                        {document &&
+                                                        document.expiry_date ? (
+                                                          <>
+                                                            {moment(
+                                                              document &&
+                                                                document.expiry_date
+                                                            ).format(
+                                                              "DD/MM/YY"
+                                                            )}
+                                                          </>
+                                                        ) : (
+                                                          "NA"
+                                                        )}
+                                                      </p>
                                                     </span>
                                                   </div>
                                                 )}
@@ -1626,13 +1617,13 @@ const DriverDetails = () => {
                                         >
                                           <thead></thead>
                                           <tbody>
-                                            {driverData.scheduleList &&
-                                            driverData.scheduleList.length >
-                                              0 ? (
-                                              driverData.scheduleList.map(
+                                            {scheduleList &&
+                                            scheduleList.length > 0 ? (
+                                              scheduleList.map(
                                                 (item, index) => {
                                                   return (
                                                     <tr
+                                                      key={index}
                                                       style={{
                                                         height: "45px",
                                                       }}
@@ -1646,19 +1637,78 @@ const DriverDetails = () => {
                                                           Styles.floorTable
                                                         }
                                                       >
-                                                        <span
+                                                        <div
                                                           className={
                                                             Styles.availabilityItem
                                                           }
                                                         >
-                                                          <p>
-                                                            {capitalizeFirstLetter(
-                                                              item && item.days
+                                                          {capitalizeFirstLetter(
+                                                            item && item.days
+                                                          )}
+                                                          &nbsp;
+                                                          :-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                          <span>
+                                                            {item &&
+                                                            item.is_available ===
+                                                              1 ? (
+                                                              <>
+                                                                {
+                                                                  item
+                                                                    .time_slots[0]
+                                                                    ?.start_time
+                                                                }
+                                                                &nbsp;
+                                                                <p
+                                                                  className={
+                                                                    Styles.availabilityTO
+                                                                  }
+                                                                >
+                                                                  {t("TO")}
+                                                                </p>
+                                                                &nbsp;
+                                                                {
+                                                                  item
+                                                                    .time_slots[0]
+                                                                    ?.end_time
+                                                                }
+                                                                {item
+                                                                  .time_slots[1] && (
+                                                                  <>
+                                                                    {","}
+                                                                    &nbsp;&nbsp;
+                                                                    {
+                                                                      item
+                                                                        .time_slots[1]
+                                                                        ?.start_time
+                                                                    }
+                                                                    &nbsp;
+                                                                    <p
+                                                                      className={
+                                                                        Styles.availabilityTO
+                                                                      }
+                                                                    >
+                                                                      {t("TO")}
+                                                                    </p>
+                                                                    &nbsp;
+                                                                    {
+                                                                      item
+                                                                        .time_slots[1]
+                                                                        ?.end_time
+                                                                    }
+                                                                  </>
+                                                                )}
+                                                              </>
+                                                            ) : (
+                                                              <p
+                                                                className={
+                                                                  Styles.availabilityClosed
+                                                                }
+                                                              >
+                                                                {t("CLOSED")}
+                                                              </p>
                                                             )}
-                                                            :-
-                                                          </p>{" "}
-                                                          10:30 AM TO 05:30 PM
-                                                        </span>
+                                                          </span>
+                                                        </div>
                                                       </td>
                                                     </tr>
                                                   );
@@ -1670,7 +1720,7 @@ const DriverDetails = () => {
                                                   colSpan="7"
                                                   className="centeredCell"
                                                 >
-                                                  <div className="dataRecord">
+                                                  <div className="availabilitydataRecord">
                                                     {t("NO_REC_FOUND")}
                                                   </div>
                                                 </td>
@@ -1852,12 +1902,9 @@ const DriverDetails = () => {
                             </Tab>
                           </Tabs>
                         </div>
-                        {/* </Tab.Pane> */}
-                        {/* </Tab.Content> */}
                       </Col>
                     </Col>
                   </Row>
-                  {/* </Tab.Container> */}
                 </div>
               </div>
             </div>
@@ -1871,9 +1918,13 @@ const DriverDetails = () => {
         dateRangeShow={dateRangeShow}
       />
 
-      <FurnitureOtherItemsPopup
+      <DriverCategoryPopup
         FurnitureHandleClose={FurnitureHandleClose}
         furnitureShow={furnitureShow}
+        driverServiceId={driverServiceId}
+        driverServiceStatus={driverServiceStatus}
+        SetFurnitureShow={SetFurnitureShow}
+        getDriverDetails={getDriverDetails}
       />
 
       <VehicleStatusPopup

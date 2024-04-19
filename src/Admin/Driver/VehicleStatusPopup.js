@@ -19,7 +19,6 @@ function VehicleStatusPopup(props) {
   const { userToken } = useSelector((state) => state.user);
   const [isLoading, setIsLoading] = useState(false);
 
-
   // --vehicle status change
   const changeStatus = (id, status) => {
     setIsLoading(true);

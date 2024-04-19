@@ -61,8 +61,7 @@
   border: 0.5px solid #6c757d;
   background: #6c757d;
   color: #fff;
-  font-family: 
-  Inter;
+  font-family: Inter;
   font-size: 18px;
   font-style: normal;
   font-weight: 600;
@@ -77,8 +76,7 @@
   background: #0f7dff;
 
   color: #fff;
-  font-family: 
-  Inter;
+  font-family: Inter;
   font-size: 18px;
   font-style: normal;
   font-weight: 600;
@@ -107,7 +105,7 @@
     color: #000;
     text-align: center;
     font-family: Inter;
-    font-size: 25px;
+    font-size: 23px;
     font-style: normal;
     font-weight: 600;
     line-height: 30px; /* 180% */
@@ -132,7 +130,7 @@
     flex-shrink: 0;
     border-radius: 5px;
     font-family: Inter;
-    font-size: 21px;
+    font-size: 18px;
     font-style: normal;
     font-weight: 600;
     line-height: normal;
@@ -147,7 +145,7 @@
     flex-shrink: 0;
     border-radius: 5px;
     font-family: Inter;
-    font-size: 21px;
+    font-size: 18px;
     font-style: normal;
     font-weight: 600;
     margin-left: 20px;
@@ -170,4 +168,13 @@
   font-size: 30px;
   cursor: pointer;
   fill: #6c757d;
+}
+
+@media (max-width: 320px) {
+  .buttonNo {
+    font-size: 16px;
+  }
+  .buttonYes {
+    font-size: 16px;
+  }
 }
