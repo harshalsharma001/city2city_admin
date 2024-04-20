@@ -116,7 +116,7 @@ const AddSubCategoryPopup = ({
           response.data.code === STATUS_CODES.SERVER_VALIDATION
         ) {
           Toster(msg, "error");
-        } else {
+        }else {
           Toster(t(ResponseCode), "error");
         }
       }

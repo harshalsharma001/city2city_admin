@@ -87,6 +87,13 @@ function CategoryDeletePopup({
           response.data.code === STATUS_CODES.SERVER_VALIDATION
         ) {
           Toster(msg, "error");
+        } else if (response && response.data && response.data.code === 185) {
+          Toster(
+            t(
+              "This category cannot be deleted because this categry already used in job"
+            ),
+            "error"
+          );
         } else {
           Toster(t(ResponseCode), "error");
         }

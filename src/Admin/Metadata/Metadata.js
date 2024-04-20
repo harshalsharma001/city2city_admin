@@ -29,6 +29,7 @@ import EnquiryDeletePopup from "./EnquiryDeletePopup";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { useForm } from "react-hook-form";
 import { COMMISSION_TYPE } from "../../Utils/Constant";
+import ColorDeletePopup from "./ColorDeletePopup";
 
 const Metadata = () => {
   const dispatch = useDispatch();
@@ -41,6 +42,7 @@ const Metadata = () => {
   const handleShow = () => setShow(true);
   const handleClose = () => setShow(false);
 
+  // floor show popup
   const [floorshow, setShowFloor] = useState(false);
   const floorClosePopup = () => setShowFloor(false);
   const floorShowPopup = () => setShowFloor(true);
@@ -77,9 +79,16 @@ const Metadata = () => {
     SetVanDeteteShow(true);
   };
 
+
   const [colorshow, setShowColor] = useState(false);
   const colorClosePopup = () => setShowColor(false);
   const colorShowPopup = () => setShowColor(true);
+
+  const [colorDeteteShow, SetColorDeteteShow] = useState(false);
+  const ColorDeleteHandleClose = () => SetColorDeteteShow(false);
+  const ColorDeleteHandleShow = () => {
+    SetColorDeteteShow(true);
+  };
 
   const [colorList, setColorList] = useState([]);
   const [vehicleType, setVehicleType] = useState([]);
@@ -1509,6 +1518,18 @@ const Metadata = () => {
                                                               )}
                                                             </Dropdown.Item>
                                                             <Dropdown.Item
+                                                              onClick={() => {
+                                                                ColorDeleteHandleShow();
+                                                                setId(
+                                                                  colorItemList.id
+                                                                );
+                                                              }}
+                                                            >
+                                                              {t(
+                                                                "DELETE_DROPDOWN"
+                                                              )}
+                                                            </Dropdown.Item>
+                                                            <Dropdown.Item
                                                               onClick={() =>
                                                                 changeStatusMasterDataAll(
                                                                   colorItemList.id,
@@ -1951,6 +1972,14 @@ const Metadata = () => {
                   colorList={colorList}
                   isUpdate={isUpdate}
                 />
+                <ColorDeletePopup
+                ColorDeleteHandleClose={ColorDeleteHandleClose}
+                colorDeteteShow={colorDeteteShow}
+                colorDataList={colorDataList}
+                id={id}
+                />
+
+
                 <Alert
                   alertShow={alertShow}
                   alertHandleClose={alertHandleClose}
