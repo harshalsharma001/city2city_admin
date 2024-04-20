@@ -1289,6 +1289,24 @@
 .jobdetailsTableInner {
   overflow-y: auto;
   overflow-x: auto;
+  max-height: 50vh;
+}
+
+.jobdetailsTableInner::-webkit-scrollbar {
+  width: 5px;
+  height: 9px;
+}
+
+/* Track */
+.jobdetailsTableInner::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+/* Handle */
+.jobdetailsTableInner::-webkit-scrollbar-thumb {
+  background: rgb(187, 186, 186);
+  border-radius: 50px;
 }
 
 .jobdetailsTableInner .tablethleft {
@@ -2094,7 +2112,7 @@
 }
 
 /* Driver details Today Weekly Monthly filter tabs */
-.drDetailBtbFillter input[type="radio"] {
+/* .drDetailBtbFillter input[type="radio"] {
   display: none;
 }
 .drDetailBtbFillter label {
@@ -2130,7 +2148,7 @@
 
 .drDetailBtbFillter input[type="radio"]:checked + label svg {
   fill: #ffffff !important;
-}
+} */
 
 /* .drDetailBtbFillter input[type="radio"]:checked + label svg path {
   fill: #ffffff !important;

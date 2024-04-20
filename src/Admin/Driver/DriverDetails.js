@@ -40,6 +40,7 @@ import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
 
+
 //-----function for driver details-------
 const DriverDetails = () => {
   const { t } = useTranslation();
@@ -74,9 +75,6 @@ const DriverDetails = () => {
   // driver categroy state
   const [driverServiceId, setDriverServiceId] = useState("");
   const [driverServiceStatus, setDriverServiceStatus] = useState("");
-
-  // const dispatch = useDispatch();
-  const authToken = useSelector((state) => state.user.userToken);
 
   // --Date Range show popoup
   const [dateRangeShow, SetDateRangeShow] = useState(false);
@@ -233,6 +231,7 @@ const DriverDetails = () => {
     getJobLists(true);
   }
 
+  //  Availability show time format
   useEffect(() => {
     const formattedData = driverData?.scheduleList?.map((item) => ({
       days: item.days,
@@ -244,6 +243,9 @@ const DriverDetails = () => {
     }));
     setScheduleList(formattedData);
   }, [driverData]);
+
+  //  -------DateRangePicker------
+
 
   return (
     <>
@@ -561,7 +563,12 @@ const DriverDetails = () => {
                               {/* ---userDetail---dropdown-dateall */}
                               <div className="UserDetailDropMenu">
                                 <div className={Styles.driverDetailFilter}>
-                                  <Row xs={1} sm={2} md={4} lg={3} xl={5}>
+
+
+
+
+                                
+                                  {/* <Row xs={1} sm={2} md={4} lg={3} xl={5}>
                                     <Col sm={6} md={6} lg={3} xl={3}>
                                       <div className="drDetailBtbFillter">
                                         <input
@@ -630,7 +637,7 @@ const DriverDetails = () => {
                                         </p>
                                       </div>
                                     </Col>
-                                  </Row>
+                                  </Row> */}
                                 </div>
 
                                 <Row xs={1} sm={2} md={2} lg={3} xl={5}>
@@ -999,17 +1006,26 @@ const DriverDetails = () => {
                                                       Styles.tableAmount
                                                     }
                                                   >
-                                                    {item && item.commission ? (
-                                                      <span
-                                                        className={
-                                                          Styles.currencySize
-                                                        }
-                                                      >
-                                                        <PiCurrencyGbpBold />
-                                                        {formatNumber(
+                                                    {item &&
+                                                    item.payment_summary ? (
+                                                      <span>
+                                                        <span
+                                                          className={
+                                                            Styles.currancySymbol
+                                                          }
+                                                        >
+                                                          {item &&
+                                                            item
+                                                              .payment_summary[0]
+                                                              .currency_symbol}
+                                                        </span>
+
+                                                        {parseFloat(
                                                           item &&
-                                                            item.commission
-                                                        )}
+                                                            item
+                                                              .payment_summary[0]
+                                                              .admin_commission
+                                                        ).toFixed(2)}
                                                       </span>
                                                     ) : (
                                                       "NA "
@@ -1021,15 +1037,21 @@ const DriverDetails = () => {
                                                     }
                                                   >
                                                     {item && item.amount ? (
-                                                      <span
-                                                        className={
-                                                          Styles.currencySize
-                                                        }
-                                                      >
-                                                        <PiCurrencyGbpBold />
-                                                        {formatNumber(
+                                                      <span>
+                                                        <span
+                                                          className={
+                                                            Styles.currancySymbol
+                                                          }
+                                                        >
+                                                          {item &&
+                                                            item
+                                                              .payment_summary[0]
+                                                              .currency_symbol}
+                                                        </span>
+
+                                                        {parseFloat(
                                                           item && item.amount
-                                                        )}
+                                                        ).toFixed(2)}
                                                       </span>
                                                     ) : (
                                                       "NA "

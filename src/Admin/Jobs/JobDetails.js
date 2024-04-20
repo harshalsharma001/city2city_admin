@@ -222,15 +222,17 @@ const JobDetails = () => {
                     </div>
                   </div>
 
-                  {/* ---Furniture & Other Items-- */}
+                 
                   <Row>
                     <Col lg={8}>
                       <div className={Styles.furnitureMain}>
+
+                         {/* ---Furniture & Other Items-- */}
+                        <div>
                         <div className={Styles.furnitureinnerTopText}>
                           <h1>{jobData && jobData.name}</h1>
                         </div>
 
-                        <div>
                           <div className="tableMainSection">
                             <div className="tableMainInnerNew">
                               <div className="jobdetailsTableInner">
@@ -371,6 +373,155 @@ const JobDetails = () => {
                           </div>
                         </div>
                         <hr className={Styles.jobDetailsline} />
+
+                         {/* --Own Item-- */}
+                        <div className={Styles.ownItemTable}>
+                        <div className={Styles.furnitureinnerTopText}>
+                          <h1>{jobData && jobData.name}</h1>
+                        </div>
+
+                          <div className="tableMainSection">
+                            <div className="tableMainInnerNew">
+                              <div className="jobdetailsTableInner">
+                                <Table className="mb-0" striped responsive="lg">
+                                  <thead>
+                                    <tr className="align-middle">
+                                      <th className="jobDettable subCategoryPadding">
+                                        {t("SUB_CATEGORY")}
+                                      </th>
+                                      <th className="jobDettable">
+                                        {t("ITEM_NAME")}
+                                      </th>
+                                      <th className="jobDettable">
+                                        {t("WIDTH")}
+                                      </th>
+                                      <th className="jobDettable">
+                                        {t("HEIGHT")}
+                                      </th>
+                                      <th className="jobDettable">
+                                        {t("DEPTH")}
+                                      </th>
+                                      <th className="jobDettable">
+                                        {t("WEIGHT")}
+                                      </th>
+                                      <th className="jobDettable tablethRight ">
+                                        {t("QUANTITY")}
+                                      </th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {jobData &&
+                                      jobData.items &&
+                                      jobData.items.length > 0 &&
+                                      jobData.items.map((item, index) => {
+                                        return (
+                                          <tr
+                                            key={index}
+                                            className="align-middle"
+                                          >
+                                            <td
+                                              className="jobDettabletableTdText  subCategoryPadding"
+                                              style={{ minWidth: "150px" }}
+                                            >
+                                              {item && item.category_name ? (
+                                                <>
+                                                  {capitalizeFirstLetter(
+                                                    item && item.category_name
+                                                  )}
+                                                </>
+                                              ) : (
+                                                "NA"
+                                              )}
+                                            </td>
+                                            <td
+                                              className="jobDettabletableTdText"
+                                              style={{ minWidth: "150px" }}
+                                            >
+                                              {item && item.item ? (
+                                                <>
+                                                  {capitalizeFirstLetter(
+                                                    item && item.item
+                                                  )}
+                                                </>
+                                              ) : (
+                                                "NA"
+                                              )}
+                                            </td>
+                                            <td
+                                              className="jobDettabletableTdText"
+                                              style={{ minWidth: "60px" }}
+                                            >
+                                              {item && item.width ? (
+                                                <>
+                                                  {item && item.width}
+                                                  {item && item.unit}
+                                                </>
+                                              ) : (
+                                                "NA"
+                                              )}
+                                            </td>
+                                            <td
+                                              className="jobDettabletableTdText"
+                                              style={{ minWidth: "60px" }}
+                                            >
+                                              {item && item.height ? (
+                                                <>
+                                                  {item && item.height}
+                                                  {item && item.unit}
+                                                </>
+                                              ) : (
+                                                "NA"
+                                              )}
+                                            </td>
+                                            <td
+                                              className="jobDettabletableTdText"
+                                              style={{ minWidth: "60px" }}
+                                            >
+                                              {item && item.depth ? (
+                                                <>
+                                                  {item && item.depth}
+                                                  {item && item.unit}
+                                                </>
+                                              ) : (
+                                                "NA"
+                                              )}
+                                            </td>
+                                            <td
+                                              className="jobDettabletableTdText"
+                                              style={{ minWidth: "60px" }}
+                                            >
+                                              {item && item.estimated_weight ? (
+                                                <>
+                                                  {item &&
+                                                    item.estimated_weight}
+                                                  {item && item.weight_unit}
+                                                </>
+                                              ) : (
+                                                "NA"
+                                              )}
+                                            </td>
+                                            <td
+                                              className="jobDettabletableTdText text-center"
+                                              style={{ minWidth: "50px" }}
+                                            >
+                                              {item && item.quantity ? (
+                                                <>{item && item.quantity}</>
+                                              ) : (
+                                                "NA"
+                                              )}
+                                            </td>
+                                          </tr>
+                                        );
+                                      })}
+                                  </tbody>
+                                </Table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+
+
                         <div className={Styles.paymentStatus}>
                           <Row>
                             <Col lg={6}>
@@ -475,13 +626,17 @@ const JobDetails = () => {
                                 className={Styles.paymentAmount}
                                 style={{ borderTopRightRadius: "4px" }}
                               >
+                                {console.log(jobData, "jobData")}
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("AMOUNT")}</h1>
-                                  {jobData && jobData.amount ? (
+                                  {jobData && jobData.payment_summary ? (
                                     <p>
-                                      <PiCurrencyGbpBold />
+                                      <span className={Styles.currancySymbol} >{jobData &&
+                                        jobData.payment_summary[0]
+                                          .currency_symbol}</span>
                                       {parseFloat(
-                                        jobData && jobData.amount
+                                        jobData &&
+                                          jobData.payment_summary[0].amount
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
@@ -494,11 +649,15 @@ const JobDetails = () => {
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("APPLIED_COUPON")}</h1>
-                                  {jobData && jobData.amount ? (
+                                  {jobData && jobData.payment_summary ? (
                                     <p>
-                                      <PiCurrencyGbpBold />
+                                      <span className={Styles.currancySymbol} >{jobData &&
+                                        jobData.payment_summary[0]
+                                          .currency_symbol}</span>
                                       {parseFloat(
-                                        jobData && jobData.amount
+                                        jobData &&
+                                          jobData.payment_summary[0]
+                                            .coupon_code_value
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
@@ -513,9 +672,13 @@ const JobDetails = () => {
                                   <h1>{t("DRIVER_EARNING")}</h1>
                                   {jobData && jobData.amount ? (
                                     <p>
-                                      <PiCurrencyGbpBold />
+                                      <span className={Styles.currancySymbol} >{jobData &&
+                                        jobData.payment_summary[0]
+                                          .currency_symbol}</span>
                                       {parseFloat(
-                                        jobData && jobData.amount
+                                        jobData && jobData.payment_summary[0]
+                                          ? jobData.payment_summary[0]
+                                          : "NA"
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
@@ -528,11 +691,15 @@ const JobDetails = () => {
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("ADMIN_COMMISSION")}</h1>
-                                  {jobData && jobData.amount ? (
+                                  {jobData && jobData.payment_summary ? (
                                     <p>
-                                      <PiCurrencyGbpBold />
+                                      <span className={Styles.currancySymbol} >{jobData &&
+                                        jobData.payment_summary[0]
+                                          .currency_symbol}</span>
                                       {parseFloat(
-                                        jobData && jobData.amount
+                                        jobData &&
+                                          jobData.payment_summary[0]
+                                            .admin_commission
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
@@ -545,11 +712,15 @@ const JobDetails = () => {
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("TOTAL_AMOUNT")}</h1>
-                                  {jobData && jobData.amount ? (
+                                  {jobData && jobData.payment_summary ? (
                                     <p>
-                                      <PiCurrencyGbpBold />
+                                      <span className={Styles.currancySymbol} >{jobData &&
+                                        jobData.payment_summary[0]
+                                          .currency_symbol}</span>
                                       {parseFloat(
-                                        jobData && jobData.amount
+                                        jobData &&
+                                          jobData.payment_summary[0]
+                                            .total_amount
                                       ).toFixed(2)}
                                     </p>
                                   ) : (

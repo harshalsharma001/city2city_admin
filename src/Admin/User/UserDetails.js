@@ -614,23 +614,54 @@ const UserDetails = () => {
                                     </td>
 
                                     <td className={Styles.tableAmount}>
-                                      {item && item.commission ? (
-                                        <span className={Styles.currencySize}>
-                                          <PiCurrencyGbpBold />
-                                          {formatNumber(
-                                            item && item.commission
-                                          )}
-                                        </span>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                      {item &&
+                                        item.payment_summary.map(
+                                          (com, index) => {
+                                            return (
+                                              <>
+                                                {com && com.admin_commission ? (
+                                                  <span
+                                                    className={
+                                                      Styles.currencySize
+                                                    }
+                                                    key={index}
+                                                  >
+                                                    <span
+                                                      className={
+                                                        Styles.currancySymbol
+                                                      }
+                                                    >
+                                                      {item &&
+                                                        item.payment_summary[0]
+                                                          .currency_symbol}
+                                                    </span>
+                                                    {parseFloat(
+                                                      com &&
+                                                        com.admin_commission
+                                                    ).toFixed(2)}
+                                                  </span>
+                                                ) : (
+                                                  "NA "
+                                                )}
+                                              </>
+                                            );
+                                          }
+                                        )}
                                     </td>
 
                                     <td className={Styles.tableAmount}>
                                       {item && item.amount ? (
                                         <span className={Styles.currencySize}>
-                                          <PiCurrencyGbpBold />
-                                          {formatNumber(item && item.amount)}
+                                          <span
+                                            className={Styles.currancySymbol}
+                                          >
+                                            {item &&
+                                              item.payment_summary[0]
+                                                .currency_symbol}
+                                          </span>
+                                          {parseFloat(
+                                            item && item.amount
+                                          ).toFixed(2)}
                                         </span>
                                       ) : (
                                         "NA"
