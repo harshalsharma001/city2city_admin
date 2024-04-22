@@ -103,7 +103,7 @@
   background: #333333;
   width: 100%;
   height: 1px;
-  margin: 15px 0px;
+  margin: 15px 0px 0px 0px;
 }
 .paymentStatus {
   padding: 0px 15px 15px 15px;
@@ -584,4 +584,24 @@
 .driverInfoMainInnerTop span {
   margin-bottom: 10px;
   color: #ec3b1e;
+}
+
+.currancySymbol{
+  font-family: Inter;
+font-size: 15px;
+font-weight: 700;
+line-height: 18.15px;
+text-align: right;
+color:#333333;
+}
+
+.currancySymbolTable{
+  font-family: Inter;
+  font-size: 13.3px;
+  font-weight: 600;
+  color: #202020;
+}
+
+.ownItemTable{
+  margin-bottom: 20px;
 }

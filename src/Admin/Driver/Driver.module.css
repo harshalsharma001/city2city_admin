@@ -199,7 +199,7 @@
   text-decoration: underline;
 }
 
-.DetailFilterRight {
+/* .DetailFilterRight {
   display: flex;
   justify-content: end;
 }
@@ -217,7 +217,7 @@
 .DetailFilterRight svg {
   font-size: 23px;
   fill: #0f7dff;
-}
+} */
 .availabilityItem {
   display: flex;
   flex-wrap: wrap;
@@ -268,6 +268,7 @@
 .documentExpirationDate span p {
   margin-bottom: 0px;
 }
+
 .backBtnMainDiv {
   display: flex;
   justify-content: space-between;
@@ -346,11 +347,11 @@
   }
 }
 
-@media (max-width: 575px) {
+/* @media (max-width: 575px) {
   .DetailFilterRight {
     justify-content: start;
   }
-}
+} */
 
 .vehicleTableBtn button {
   padding: 6px 10px;
@@ -386,4 +387,11 @@
   background-color: #058321;
   border: 0.5px solid white;
   border-radius: 6px;
+}
+
+.currancySymbol {
+  font-family: Inter;
+  font-size: 13.3px;
+  font-weight: 600;
+  color: #202020;
 }

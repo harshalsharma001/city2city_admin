@@ -406,12 +406,26 @@ const Dashboard = () => {
                                   </td>
                                   <td className={Styles.tableCategory}>
                                     {item && item.name ? item.name : "NA"}
+
+                                    {console.log("item33", item)}
                                   </td>
                                   <td className={Styles.tableAmount}>
-                                    {item && item.commission ? (
-                                      <span className={Styles.currencySize}>
-                                        <PiCurrencyGbpBold />
-                                        {formatNumber(item && item.commission)}
+                                    {item && item.payment_summary ? (
+                                      <span
+                                        className={Styles.currencySize}
+                                        key={index}
+                                      >
+                                        <span className={Styles.currancySymbol}>
+                                          {item &&
+                                            item.payment_summary[0]
+                                              .currency_symbol}
+                                        </span>
+                                        {/* <PiCurrencyGbpBold /> */}
+                                        {parseFloat(
+                                          item &&
+                                            item.payment_summary[0]
+                                              .admin_commission
+                                        ).toFixed(2)}
                                       </span>
                                     ) : (
                                       "NA "
@@ -420,8 +434,14 @@ const Dashboard = () => {
                                   <td className={Styles.tableAmount}>
                                     {item && item.amount ? (
                                       <span className={Styles.currencySize}>
-                                        <PiCurrencyGbpBold />
-                                        {formatNumber(item && item.amount)}
+                                        <span className={Styles.currancySymbol}>
+                                          {item &&
+                                            item.payment_summary[0]
+                                              .currency_symbol}
+                                        </span>
+                                        {parseFloat(
+                                          item && item.amount
+                                        ).toFixed(2)}
                                       </span>
                                     ) : (
                                       "NA "

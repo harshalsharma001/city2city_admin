@@ -508,20 +508,52 @@ const Jobs = () => {
                                       {item && item.name ? item.name : "NA"}
                                     </td>
                                     <td className={Styles.tableAmount}>
-                                      {item && item.commisstion ? (
-                                        <span>
-                                          <PiCurrencyGbpBold />
-                                          {formatNumber(item && item.commisstion)}
-                                        </span>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                      {item &&
+                                        item.payment_summary.map(
+                                          (com, index) => {
+                                            return (
+                                              <>
+                                                {com && com.admin_commission ? (
+                                                  <span key={index}>
+                                                    <span
+                                                      className={
+                                                        Styles.currancySymbolTable
+                                                      }
+                                                    >
+                                                      {item &&
+                                                        item.payment_summary[0]
+                                                          .currency_symbol}
+                                                    </span>
+
+                                                    {parseFloat(
+                                                      com &&
+                                                        com.admin_commission
+                                                    ).toFixed(2)}
+                                                  </span>
+                                                ) : (
+                                                  "NA "
+                                                )}
+                                              </>
+                                            );
+                                          }
+                                        )}
                                     </td>
                                     <td className={Styles.tableAmount}>
                                       {item && item.amount ? (
                                         <span>
-                                          <PiCurrencyGbpBold />
-                                          {formatNumber(item && item.amount)}
+                                          <span
+                                            className={
+                                              Styles.currancySymbolTable
+                                            }
+                                          >
+                                            {item &&
+                                              item.payment_summary[0]
+                                                .currency_symbol}
+                                          </span>
+
+                                          {parseFloat(
+                                            item && item.amount
+                                          ).toFixed(2)}
                                         </span>
                                       ) : (
                                         "NA"
@@ -584,7 +616,7 @@ const Jobs = () => {
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
                           pageRangeDisplayed={1}
-                          forcePage={pageNumber-1} // Pass the current page as forcePage
+                          forcePage={pageNumber - 1} // Pass the current page as forcePage
                           onPageChange={handlePageChange}
                         />
                       )}
