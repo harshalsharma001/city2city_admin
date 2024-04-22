@@ -1088,15 +1088,17 @@
 .addVanPopupMain .modal-body {
   padding: 30px;
 }
-.popupInput {
-  margin-bottom: 25px;
-}
+
 
 .addVanPopupMain .modal-title {
   font-family: Inter;
   font-size: 18px;
   font-weight: 600;
   color: #000000;
+}
+
+.popupInput {
+  margin-bottom: 25px;
 }
 
 .popupInput .form-label {
@@ -1565,6 +1567,60 @@
   z-index: 10;
 }
 
+
+/* ----------- */
+
+.optionTopMain svg {
+  color: #333333;
+  position: absolute;
+  top: 6px;
+  left: 0px;
+}
+
+.ant-picker-outlined {
+  background: #ffffff;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #d9d9d9;
+  padding: 9px 18px;
+}
+
+.ant-picker .ant-picker-input > input::placeholder {
+    font-family: "Inter";
+    font-size: 13px;
+    font-weight: 400;
+    color: #757575;
+}
+.ant-picker .ant-picker-suffix svg {
+  fill: #757575;
+}
+.anticon svg {
+  fill: #757575;
+}
+
+.ant-picker-outlined:hover {
+  background-color: #ffffff; 
+}
+
+.SearchMainSec .topSearchMain {
+  border: 1px solid #d4d4d4;
+  border-radius: 6px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  padding: 5px 5px 5px 15px;
+  background: #f3f3f3;
+  margin-bottom: 15px;
+  width: 55%;
+}
+
+.mmm .modal-dialog {
+  transform: none;
+  max-width: inherit;
+  width: 73% !important;
+}
+
+
 @media (max-width: 1024px) {
 }
 
@@ -1668,6 +1724,9 @@
   .UserDetailDropMenu .form-label {
     font-size: 13px;
   }
+  .SearchMainSec .topSearchMain {
+    width: 100%;
+}
 }
 @media (max-width: 768px) {
   .userDetailsBackBtn h1 {
@@ -1876,6 +1935,7 @@
   .table-responsive-lg {
     overflow-x: unset !important;
   }
+
 }
 
 .page-link:focus {
@@ -2154,13 +2214,9 @@
   fill: #ffffff !important;
 } */
 
-/* ----------- */
-
-.optionTopMain svg {
-  color: #333333;
-  position: absolute;
-  top: 6px;
-  left: 0px;
-}
-
-
+@media (max-width: 575px) {
+  .mmm .modal-dialog {
+    margin: 12px 8px 10px 12px !important;
+    width: 95% !important;
+  }
+  }

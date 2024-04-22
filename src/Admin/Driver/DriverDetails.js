@@ -26,20 +26,21 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { SlOptions } from "react-icons/sl";
 import { IoMdEye } from "react-icons/io";
 import { LIST_FOR, PAGE } from "../../Utils/Constant";
-import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
 import DriverStatusModal from "./DriverStatusModal";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
-import { formatNumber, formatNumberOneDigit } from "../../Utils/FormateNumber";
+import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { MdDateRange } from "react-icons/md";
 import { IoMdRadioButtonOn } from "react-icons/io";
 import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
-
+import { DatePicker, Space } from "antd";
+import dayjs from "dayjs";
+// import 'antd/dist/antd.css';
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -67,6 +68,10 @@ const DriverDetails = () => {
   const [title, setTitle] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [scheduleList, setScheduleList] = useState([]);
+  const [reviewList, setReviewList] = useState("");
+
+  console.log("reviewList",reviewList);
+
 
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
@@ -244,8 +249,77 @@ const DriverDetails = () => {
     setScheduleList(formattedData);
   }, [driverData]);
 
+ // function for review list
+  // async function getDriverReviewLists() {
+  //   setIsLoading(true);
+  //   const data = await SwiftVanApi.getDriverReviewList(
+  //     userToken,
+  //     pageNumber,
+  
+  //   );
+  //   if (data && data.code === STATUS_CODES.SUCCESS) {
+  //     setReviewList(data && data.data && data.data.jobList);
+  //     setIsLoading(false);
+  //   } else if (
+  //     data &&
+  //     data.data &&
+  //     data.data.code === STATUS_CODES.INVALID_TOKEN
+  //   ) {
+  //     dispatch(userLogoutClear());
+  //     Toster(t("SESSION_EXPIRED"), "error");
+  //     navigate("/");
+  //     setIsLoading(false);
+  //   }
+  // }
+
+  // useEffect(() => {
+  //   getDriverReviewLists();
+  // }, [pageNumber]);
+
+
+
   //  -------DateRangePicker------
 
+  const { RangePicker } = DatePicker;
+
+  const onRangeChange = (dates, dateStrings) => {
+    if (dates) {
+      console.log("From: ", dates[0], ", to: ", dates[1]);
+      console.log("From: ", dateStrings[0], ", to: ", dateStrings[1]);
+    } else {
+      console.log("Clear");
+    }
+  };
+  const rangePresets = [
+    {
+      label: 'Today',
+      value: [dayjs().startOf('day'), dayjs().endOf('day')],
+    },
+    {
+      label: 'Yesterday',
+      value: [dayjs().subtract(1, 'day').startOf('day'), dayjs().subtract(1, 'day').endOf('day')],
+    },
+    {
+      label: 'Last 7 Days',
+      value: [dayjs().subtract(6, 'day').startOf('day'), dayjs().endOf('day')],
+    },
+    {
+      label: 'Last 30 Days',
+      value: [dayjs().subtract(29, 'day').startOf('day'), dayjs().endOf('day')],
+    },
+    {
+      label: 'This Month',
+      value: [dayjs().startOf('month'), dayjs().endOf('month')],
+    },
+    {
+      label: 'Last Month',
+      value: [dayjs().subtract(1, 'month').startOf('month'), dayjs().subtract(1, 'month').endOf('month')],
+    },
+    {
+      label: 'Last 90 Days',
+      value: [dayjs().subtract(89, 'day').startOf('day'), dayjs().endOf('day')],
+    },
+  ];
 
   return (
     <>
@@ -563,11 +637,15 @@ const DriverDetails = () => {
                               {/* ---userDetail---dropdown-dateall */}
                               <div className="UserDetailDropMenu">
                                 <div className={Styles.driverDetailFilter}>
+                                  <Space direction="vertical" size={12}>
+                                    
+                                    <RangePicker className="ant-picker-outlined"
+                                      presets={rangePresets}
+                                      onChange={onRangeChange}
+                                    />
+                                    
+                                  </Space>
 
-
-
-
-                                
                                   {/* <Row xs={1} sm={2} md={4} lg={3} xl={5}>
                                     <Col sm={6} md={6} lg={3} xl={3}>
                                       <div className="drDetailBtbFillter">

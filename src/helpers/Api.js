@@ -440,5 +440,22 @@ class SwiftVanApi {
     return res;
   }
 
+
+    /* -----GET driver-review-list -----*/
+    // static async getDriverReviewList(
+    //   authToken,
+    //   page_no,
+    //   driver_id,
+    // ) {
+    //   let header = { "access-token": `${authToken}` };
+    //   let res = await this.request(
+    //     `/driver-review-list?page_no=${page_no}&driver_id=${driver_id}`,
+    //     "",
+    //     "get",
+    //     header
+    //   );
+    //   return res;
+    // }
+
 }
 export default SwiftVanApi;

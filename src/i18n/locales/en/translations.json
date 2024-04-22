@@ -516,6 +516,11 @@
   "DELETE_COLOR_SUCCESSFULLY": "Delete color succesfully",
   "ARE_YOU_SURE_DELETE_COLOR": "Are you sure you want to remove this color?",
   "TO":"TO",
-  "CLOSED":"Closed"
+  "CLOSED":"Closed",
+  "OWN_ITEM":"Own Item",
+  "ASSIGN_DRIVER":"Assign Driver",
+  "SEARCH_DRIVER":"Search driver",
+  "JOBS_BOOKED":"Jobs booked",
+  "REVIEWS":"Reviews"
 
 }

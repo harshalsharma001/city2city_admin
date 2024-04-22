@@ -395,3 +395,11 @@
   font-weight: 600;
   color: #202020;
 }
+
+.driverDetailFilter{
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
