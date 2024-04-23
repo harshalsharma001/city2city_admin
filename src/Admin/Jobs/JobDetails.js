@@ -23,6 +23,8 @@ import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import Loader from "../../Validation/LoadingSpinner";
 import MapView from "./MapView";
+import { GrFormSubtract } from "react-icons/gr";
+import AssignDriverPopup from "./AssignDriverPopup";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -33,6 +35,12 @@ const JobDetails = () => {
   const { userToken } = useSelector((state) => state.user);
   const [jobData, setJobData] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  // --coupon show popoup
+  const [assignDriverShow, SetAssignDriverShow] = useState(false);
+  const AssignDriverHandleClose = () => SetAssignDriverShow(false);
+  const AssignDriverHandleShow = () => SetAssignDriverShow(true);
+
 
   // function for get job details api calling
   async function jobDetails() {
@@ -377,7 +385,7 @@ const JobDetails = () => {
                          {/* --Own Item-- */}
                         <div className={Styles.ownItemTable}>
                         <div className={Styles.furnitureinnerTopText}>
-                          <h1>{jobData && jobData.name}</h1>
+                          <h1>{t("OWN_ITEM")}</h1>
                         </div>
 
                           <div className="tableMainSection">
@@ -604,17 +612,20 @@ const JobDetails = () => {
                         <div className={Styles.driverInfoMain}>
                           <div className={Styles.driverInfoInner}>
                             <div className={Styles.driverInfoMainInnerTop}>
-                              <p>Driver info</p> <span>Rejected</span>
+                              <p>{t("DRIVER_INFO")}</p> <span>{t("REJECTED_BTN")}</span>
                             </div>
 
-                            <div className={Styles.customerInfoInner}>
+                            <div className={Styles.driverInfoBootomMian}>
                               <span>
                                 <img
                                   src={
                                     jobData && jobData.customer_profile_image
                                   }
                                 />
+                                <button onClick={()=>{AssignDriverHandleShow()}}>{t("ASSIGN_DRIVER")}</button>
                               </span>
+                            
+                             
                             </div>
                           </div>
                         </div>
@@ -649,8 +660,9 @@ const JobDetails = () => {
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("APPLIED_COUPON")}</h1>
-                                  {jobData && jobData.payment_summary ? (
-                                    <p>
+                                  {jobData && jobData.payment_summary[0].coupon_code_value ? (
+                                    <p className={Styles.currancyRed}>
+                                      <GrFormSubtract />
                                       <span className={Styles.currancySymbol} >{jobData &&
                                         jobData.payment_summary[0]
                                           .currency_symbol}</span>
@@ -661,7 +673,9 @@ const JobDetails = () => {
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    "NA"
+                                    <span className={Styles.naClass}>
+                                       NA
+                                    </span>
                                   )}
                                 </div>
                               </div>
@@ -670,19 +684,19 @@ const JobDetails = () => {
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("DRIVER_EARNING")}</h1>
-                                  {jobData && jobData.amount ? (
+                                  {jobData && jobData.payment_summary[0].DiverEarning ? (
                                     <p>
                                       <span className={Styles.currancySymbol} >{jobData &&
                                         jobData.payment_summary[0]
                                           .currency_symbol}</span>
                                       {parseFloat(
                                         jobData && jobData.payment_summary[0]
-                                          ? jobData.payment_summary[0]
-                                          : "NA"
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    "NA"
+                                    <span className={Styles.naClass}>
+                                       NA
+                                    </span>
                                   )}
                                 </div>
                               </div>
@@ -691,7 +705,7 @@ const JobDetails = () => {
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("ADMIN_COMMISSION")}</h1>
-                                  {jobData && jobData.payment_summary ? (
+                                  {jobData && jobData.payment_summary[0].admin_commission ? (
                                     <p>
                                       <span className={Styles.currancySymbol} >{jobData &&
                                         jobData.payment_summary[0]
@@ -953,6 +967,11 @@ const JobDetails = () => {
         </div>
         <Footer />
       </div>
+
+      <AssignDriverPopup 
+      assignDriverShow={assignDriverShow}
+      AssignDriverHandleClose={AssignDriverHandleClose}
+      />
     </>
   );
 };
