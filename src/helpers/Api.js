@@ -307,14 +307,15 @@ class SwiftVanApi {
     list_for,
     driver_id,
     customer_id,
-    filter_by_date,
+    filter_by_start_date,
+    filter_by_end_date,
     filter_by_category,
     filter_by_job_status,
     filter_by_track_job
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_date=${filter_by_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
+      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_start_date=${filter_by_start_date}&filter_by_end_date=${filter_by_end_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
       "",
       "get",
       header

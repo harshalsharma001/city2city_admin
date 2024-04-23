@@ -521,6 +521,6 @@
   "ASSIGN_DRIVER":"Assign Driver",
   "SEARCH_DRIVER":"Search driver",
   "JOBS_BOOKED":"Jobs booked",
-  "REVIEWS":"Reviews"
-
+  "REVIEWS":"Reviews",
+  "SELECT_DATE_PICKER":"Select Date Range"
 }

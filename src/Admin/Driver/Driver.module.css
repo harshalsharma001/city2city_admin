@@ -396,10 +396,23 @@
   color: #202020;
 }
 
-.driverDetailFilter{
+.driverDetailFilter {
   display: flex;
   justify-content: end;
   align-items: center;
   margin-bottom: 26px;
 }
+.selectDateRange {
+  display: grid;
+}
 
+.selectDateRange input {
+  height: 45px;
+  font-family: "Inter";
+  font-size: 13px;
+  font-weight: 400;
+  background-size: auto;
+  border-radius: 4px;
+  color: #757575;
+  width: 100%;
+}

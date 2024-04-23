@@ -33,13 +33,12 @@ import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-import { MdDateRange } from "react-icons/md";
-import { IoMdRadioButtonOn } from "react-icons/io";
 import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
 import { DatePicker, Space } from "antd";
 import dayjs from "dayjs";
+// import DatePicker from "react-datepicker";
 // import 'antd/dist/antd.css';
 
 //-----function for driver details-------
@@ -56,7 +55,9 @@ const DriverDetails = () => {
   const [totalRecords, setTotalRecords] = useState();
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
-  const [filterByDate, setFilterByDate] = useState("");
+  // const [filterByDate, setFilterByDate] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState("");
+  const [filterByEndDate, setFilterByEndDate] = useState("");
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByCategory, setFilterByCategory] = useState("");
@@ -69,9 +70,6 @@ const DriverDetails = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [scheduleList, setScheduleList] = useState([]);
   const [reviewList, setReviewList] = useState("");
-
-  console.log("reviewList",reviewList);
-
 
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
@@ -102,8 +100,10 @@ const DriverDetails = () => {
   };
 
   // function for set date
-  const handleDateChange = (e) => {
-    setFilterByDate(e.target.value);
+  const handleDateRangeChange = (dates) => {
+    const [start, end] = dates;
+    setFilterByStartDate(start);
+    setFilterByEndDate(end);
   };
 
   // function for change category
@@ -198,6 +198,14 @@ const DriverDetails = () => {
 
   // function for get job list
   async function getJobLists(reset = false) {
+    let formattedStartDate = "";
+    let formattedEndDate = "";
+
+    if (!reset && filterByStartDate && filterByEndDate) {
+      formattedStartDate = dayjs(filterByStartDate).format("YYYY-MM-DD");
+      formattedEndDate = dayjs(filterByEndDate).format("YYYY-MM-DD");
+    }
+
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
@@ -205,7 +213,8 @@ const DriverDetails = () => {
       LIST_FOR.DRIVER,
       id,
       "",
-      reset == true ? "" : filterByDate,
+      formattedStartDate,
+      formattedEndDate,
       reset == true ? "" : filterByCategory,
       reset == true ? "" : filterByJobStatus,
       reset == true ? "" : filterByTrackJob
@@ -229,11 +238,16 @@ const DriverDetails = () => {
   }, [pageNumber, search]);
 
   function resetJobList() {
-    setFilterByDate("");
+    setFilterByEndDate("");
+    setFilterByStartDate("");
     setFilterByTrackJob("");
     setFilterByJobStatus("");
     setFilterByCategory("");
     getJobLists(true);
+  }
+
+  function applyFilterCall() {
+    getJobLists();
   }
 
   //  Availability show time format
@@ -249,13 +263,13 @@ const DriverDetails = () => {
     setScheduleList(formattedData);
   }, [driverData]);
 
- // function for review list
+  // function for review list
   // async function getDriverReviewLists() {
   //   setIsLoading(true);
   //   const data = await SwiftVanApi.getDriverReviewList(
   //     userToken,
   //     pageNumber,
-  
+
   //   );
   //   if (data && data.code === STATUS_CODES.SUCCESS) {
   //     setReviewList(data && data.data && data.data.jobList);
@@ -276,8 +290,6 @@ const DriverDetails = () => {
   //   getDriverReviewLists();
   // }, [pageNumber]);
 
-
-
   //  -------DateRangePicker------
 
   const { RangePicker } = DatePicker;
@@ -292,32 +304,38 @@ const DriverDetails = () => {
   };
   const rangePresets = [
     {
-      label: 'Today',
-      value: [dayjs().startOf('day'), dayjs().endOf('day')],
+      label: "Today",
+      value: [dayjs().startOf("day"), dayjs().endOf("day")],
     },
     {
-      label: 'Yesterday',
-      value: [dayjs().subtract(1, 'day').startOf('day'), dayjs().subtract(1, 'day').endOf('day')],
+      label: "Yesterday",
+      value: [
+        dayjs().subtract(1, "day").startOf("day"),
+        dayjs().subtract(1, "day").endOf("day"),
+      ],
     },
     {
-      label: 'Last 7 Days',
-      value: [dayjs().subtract(6, 'day').startOf('day'), dayjs().endOf('day')],
+      label: "Last 7 Days",
+      value: [dayjs().subtract(6, "day").startOf("day"), dayjs().endOf("day")],
     },
     {
-      label: 'Last 30 Days',
-      value: [dayjs().subtract(29, 'day').startOf('day'), dayjs().endOf('day')],
+      label: "Last 30 Days",
+      value: [dayjs().subtract(29, "day").startOf("day"), dayjs().endOf("day")],
     },
     {
-      label: 'This Month',
-      value: [dayjs().startOf('month'), dayjs().endOf('month')],
+      label: "This Month",
+      value: [dayjs().startOf("month"), dayjs().endOf("month")],
     },
     {
-      label: 'Last Month',
-      value: [dayjs().subtract(1, 'month').startOf('month'), dayjs().subtract(1, 'month').endOf('month')],
+      label: "Last Month",
+      value: [
+        dayjs().subtract(1, "month").startOf("month"),
+        dayjs().subtract(1, "month").endOf("month"),
+      ],
     },
     {
-      label: 'Last 90 Days',
-      value: [dayjs().subtract(89, 'day').startOf('day'), dayjs().endOf('day')],
+      label: "Last 90 Days",
+      value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
     },
   ];
 
@@ -638,12 +656,11 @@ const DriverDetails = () => {
                               <div className="UserDetailDropMenu">
                                 <div className={Styles.driverDetailFilter}>
                                   <Space direction="vertical" size={12}>
-                                    
-                                    <RangePicker className="ant-picker-outlined"
+                                    <RangePicker
+                                      className="ant-picker-outlined"
                                       presets={rangePresets}
                                       onChange={onRangeChange}
                                     />
-                                    
                                   </Space>
 
                                   {/* <Row xs={1} sm={2} md={4} lg={3} xl={5}>
@@ -719,7 +736,7 @@ const DriverDetails = () => {
                                 </div>
 
                                 <Row xs={1} sm={2} md={2} lg={3} xl={5}>
-                                  <Col className="mb-3">
+                                  {/* <Col className="mb-3">
                                     <Form.Label>{t("DATE")}</Form.Label>
                                     <Form.Group>
                                       <Form.Control
@@ -730,6 +747,28 @@ const DriverDetails = () => {
                                         className={Styles.driverDetailsDate}
                                         placeholder={t("SELECT_DELIVERY_DATE")}
                                         autoComplete="off"
+                                      />
+                                    </Form.Group>
+                                  </Col> */}
+                                  <Col className="mb-3">
+                                    <Form.Label>{t("DATE")}</Form.Label>
+                                    <Form.Group
+                                      className={Styles.selectDateRange}
+                                    >
+                                      <DatePicker
+                                        selected={filterByStartDate}
+                                        startDate={filterByStartDate}
+                                        endDate={filterByEndDate}
+                                        onChange={handleDateRangeChange}
+                                        selectsRange={true} // Use selectsRange prop to enable range selection
+                                        isClearable={
+                                          filterByStartDate || filterByEndDate
+                                            ? true
+                                            : false
+                                        }
+                                        placeholderText={t(
+                                          "SELECT_DATE_PICKER"
+                                        )}
                                       />
                                     </Form.Group>
                                   </Col>
@@ -819,7 +858,7 @@ const DriverDetails = () => {
                                     <div className="userDetailsBtn">
                                       <button
                                         className="filterBtn"
-                                        onClick={() => getJobLists()}
+                                        onClick={() => applyFilterCall()}
                                       >
                                         {t("APPLY_FILTER")}
                                       </button>

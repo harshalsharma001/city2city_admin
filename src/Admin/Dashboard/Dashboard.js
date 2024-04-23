@@ -41,7 +41,8 @@ const Dashboard = () => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
-
+  
+  console.log("dashboardList",dashboardList);
   // function for get dashboard api calling
   useEffect(() => {
     async function getDashboardList() {
@@ -67,6 +68,7 @@ const Dashboard = () => {
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
+      "",
       "",
       "",
       "",
@@ -504,10 +506,23 @@ const Dashboard = () => {
                         pageCount={Math.ceil(totalRecords / itemsPerPage)}
                         breakLabel={<span className="page-link">...</span>}
                         marginPagesDisplayed={0}
-                        pageRangeDisplayed={1}
+                        pageRangeDisplayed={
+                          window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                        }
                         onPageChange={handlePageChange}
                       />
                     )}
+
+
+
+
+
+
+
+                        {/* pageRangeDisplayed={1} */}
+                        {/* onPageChange={handlePageChange} */}
+                      {/* /> */}
+                    {/* )} */}
                   </div>
                 </div>
               </div>

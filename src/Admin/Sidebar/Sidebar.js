@@ -14,6 +14,7 @@ import profileimg from "../../Assests/Images/profileimg.png";
 import LogoutPopup from "../../authComponent/LogoutPopup";
 import { MdOutlinePrivacyTip } from "react-icons/md";
 import { PiVideoFill } from "react-icons/pi";
+import { MdOutlinePolicy } from "react-icons/md";
 
 import { LuFileTerminal } from "react-icons/lu";
 export const sidebaricon = [{}];
@@ -411,7 +412,9 @@ const Sidebar = () => {
                           data-test="fa"
                           className="sidebarAction  fa  fa-md side-icon"
                         >
-                          <MdOutlinePrivacyTip />
+                          {/* <MdOutlinePrivacyTip /> */}
+                          <MdOutlinePolicy />
+                   
                         </i>
 
                         <span className="item-content">

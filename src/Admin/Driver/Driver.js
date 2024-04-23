@@ -444,11 +444,10 @@ const Driver = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
-                          forcePage={pageNumber-1} // Pass the current page as forcePage
-                          // marginPagesDisplayed={2}
-                          // pageRangeDisplayed={5}
-            
+                          forcePage={pageNumber - 1} // Pass the current page as forcePage
+                          pageRangeDisplayed={
+                            window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                          }
                           onPageChange={handlePageChange}
                         />
                       )}
