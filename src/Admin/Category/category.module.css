@@ -119,6 +119,7 @@
   font-size: 13px;
   font-weight: 500;
   color: #333333;
+  word-break: break-all;
 }
 .furnitureBottom span svg {
   width: 19px !important;
@@ -385,5 +386,3 @@
   right: 1%;
   z-index: 9999;
 }
-
-
