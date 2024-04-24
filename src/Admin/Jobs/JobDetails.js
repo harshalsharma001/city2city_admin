@@ -25,6 +25,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import MapView from "./MapView";
 import { GrFormSubtract } from "react-icons/gr";
 import AssignDriverPopup from "./AssignDriverPopup";
+import { Form } from "react-bootstrap";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -637,7 +638,7 @@ const JobDetails = () => {
                                 className={Styles.paymentAmount}
                                 style={{ borderTopRightRadius: "4px" }}
                               >
-                                {console.log(jobData, "jobData")}
+                               
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("AMOUNT")}</h1>
                                   {jobData && jobData.payment_summary ? (
@@ -740,6 +741,23 @@ const JobDetails = () => {
                                   ) : (
                                     "NA"
                                   )}
+                                </div>
+                              </div>
+                            </Col>
+
+                            <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("TOTAL_AMOUNT")}</h1>
+                                   <div className={Styles.totalAmoutRight}>
+                                   <Form.Control
+                                     type="text"
+                                     className={Styles.formControlInput}
+                                     placeholder={t("Enter Amount")}
+                                   />
+                                   <p>Update</p>
+
+                                   </div>
                                 </div>
                               </div>
                             </Col>

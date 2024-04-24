@@ -328,7 +328,9 @@ const Coupon = () => {
                         pageCount={Math.ceil(totalRecords / itemsPerPage)}
                         breakLabel={<span className="page-link">...</span>}
                         marginPagesDisplayed={0}
-                        pageRangeDisplayed={1}
+                        pageRangeDisplayed={
+                          window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                        }
                         onPageChange={handlePageChange}
                       />
                     )}

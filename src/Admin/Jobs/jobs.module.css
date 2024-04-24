@@ -185,6 +185,7 @@
   justify-content: start;
   align-items: center;
   flex-wrap: wrap;
+  overflow: auto;
 }
 .customerInfoInner span {
   width: 35px;
@@ -222,9 +223,9 @@
 .paymentAmount .helpertabs {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: normal;
   flex-wrap: wrap;
-  padding: 15px;
+  padding: 15px 15px 0px 15px;
   /* border: 0.3px solid #e9e9e9; */
   border-right: 0.3px solid #e9e9e9;
   border-left: 0.3px solid #e9e9e9;
@@ -239,13 +240,13 @@
   font-size: 14px;
   font-weight: 500;
   color: #333333;
-  margin-bottom: 0px;
+  margin-bottom: 15px;
 }
 .paymentAmount .helpertabs p {
   font-family: Inter;
   font-size: 14px;
   font-weight: 500;
-  margin-bottom: 0px;
+  margin-bottom: 15px;
   color: #333333;
 }
 
@@ -460,7 +461,7 @@
 }
 .statusPickupLeft {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
   margin-right: 10px;
@@ -564,7 +565,7 @@
   padding: 15px;
 }
 .driverInfoInner {
-  padding: 15px;
+  padding: 15px 15px 0px 15px;
   border: 0.3px solid #e9e9e9;
   box-shadow: 0px 0px 2px 0px #00000026;
 }
@@ -576,6 +577,7 @@
   font-family: Inter;
   font-size: 14px;
   font-weight: 600;
+  flex-wrap: wrap;
 }
 .driverInfoMainInnerTop p {
   margin-bottom: 10px;
@@ -617,6 +619,7 @@
   height: 34px;
   border-radius: 50%;
   margin-right: 15px;
+  margin-bottom: 15px;
   border: 1px solid #d6d6d680;
 }
 
@@ -629,12 +632,13 @@
   padding: 8px 16px;
   border: none;
   color: white;
+  margin-bottom: 15px;
 }
 .naClass {
   font-family: Inter;
   font-size: 14px;
   font-weight: 500;
-  margin-bottom: 0px;
+  margin-bottom: 15px;
   color: #333333;
 }
 
@@ -747,6 +751,7 @@
   font-size: 12px;
   font-weight: 400;
   color: #626262;
+  text-align: center;
 }
 .driverPrice {
   font-size: 16px;
@@ -940,7 +945,6 @@
   font-size: 18px;
   font-weight: 600;
   padding: 12px;
-  /* / background-image: linear-gradient(to left, #0f7dff, #6931df); / */
   background-clip: text;
   color: #6931df;
   cursor: pointer;
@@ -954,6 +958,75 @@
   font-weight: 600;
   padding: 8px 80px;
   background-color: #058321;
+}
+
+.notFoundContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* / height: 100%; / */
+}
+.notFoundIcon img {
+  width: 100px;
+  height: auto;
+}
+.notFoundMessage {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #333;
+  text-align: center;
+}
+
+.totalAmoutRight {
+  text-align: end;
+}
+
+.formControlInput {
+  display: block;
+  width: 150px !important;
+  padding: 9px 21px;
+  border: 0.5px solid #cdcdcd;
+  background-color: #f1f1f1;
+  margin-bottom: 12px;
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333333;
+}
+.selectDateRange{
+  display: grid;
+}
+
+.selectDateRange input {
+  height: 45px;
+  font-family: "Inter";
+  font-size: 13px;
+  font-weight: 400;
+  background-size: auto;
+  border-radius: 4px;
+  color: #757575;
+}
+
+.totalAmoutRight > .formControlInput::placeholder {
+  font-family: Inter;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 13.31px;
+  text-align: center;
+  color: #727272;
+}
+
+.totalAmoutRight p {
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14.52px;
+  text-align: right;
+  text-decoration: underline;
+  margin-bottom: 15px;
+  color: #0f7dff !important;
+  cursor: pointer;
 }
 
 @media screen and (max-width: 711px) {
@@ -1028,20 +1101,8 @@
   }
 }
 
-.notFoundContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  /* / height: 100%; / */
-}
-.notFoundIcon img {
-  width: 100px;
-  height: auto;
-}
-.notFoundMessage {
-  margin-top: 20px;
-  font-size: 18px;
-  color: #333;
-  text-align: center;
+@media (max-width: 330px) {
+  .formControlInput {
+    width: 100% !important;
+  }
 }

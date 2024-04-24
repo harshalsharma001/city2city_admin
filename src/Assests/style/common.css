@@ -513,7 +513,7 @@
   position: -webkit-sticky;
   position: sticky !important;
   top: 0 !important;
-  z-index: 10 !important;
+  z-index: 0 !important;
 }
 
 .tableMainInner .tableTdText {
@@ -958,6 +958,7 @@
   border: 1px solid #6cadd3;
   margin-bottom: 15px;
   z-index: 1;
+  object-fit: cover;
 }
 
 .driverDetCardImgOverlay span {
@@ -1088,7 +1089,6 @@
 .addVanPopupMain .modal-body {
   padding: 30px;
 }
-
 
 .addVanPopupMain .modal-title {
   font-family: Inter;
@@ -1567,7 +1567,6 @@
   z-index: 10;
 }
 
-
 /* ----------- */
 
 .optionTopMain svg {
@@ -1586,10 +1585,10 @@
 }
 
 .ant-picker .ant-picker-input > input::placeholder {
-    font-family: "Inter";
-    font-size: 13px;
-    font-weight: 400;
-    color: #757575;
+  font-family: "Inter";
+  font-size: 13px;
+  font-weight: 400;
+  color: #757575;
 }
 .ant-picker .ant-picker-suffix svg {
   fill: #757575;
@@ -1599,7 +1598,7 @@
 }
 
 .ant-picker-outlined:hover {
-  background-color: #ffffff; 
+  background-color: #ffffff;
 }
 
 .SearchMainSec .topSearchMain {
@@ -1619,7 +1618,6 @@
   max-width: inherit;
   width: 73% !important;
 }
-
 
 @media (max-width: 1024px) {
 }
@@ -1726,7 +1724,7 @@
   }
   .SearchMainSec .topSearchMain {
     width: 100%;
-}
+  }
 }
 @media (max-width: 768px) {
   .userDetailsBackBtn h1 {
@@ -1935,7 +1933,6 @@
   .table-responsive-lg {
     overflow-x: unset !important;
   }
-
 }
 
 .page-link:focus {
@@ -2085,7 +2082,7 @@
   font-weight: 600;
   color: #555555;
 }
-.availabilitydataRecord{
+.availabilitydataRecord {
   text-align: center;
   margin-top: 30px;
   margin-bottom: 30px;
@@ -2216,7 +2213,7 @@
 
 @media (max-width: 575px) {
   .mmm .modal-dialog {
-    margin: 12px 8px 10px 12px !important;
-    width: 95% !important;
+    margin: 17px 13px 17px 17px !important;
+    width: 91% !important;
   }
-  }
+}

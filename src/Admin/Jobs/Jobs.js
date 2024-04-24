@@ -17,14 +17,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import Toster from "../../Utils/Toster";
 import { jobStatus, jobTrackingStatus } from "../../mockData";
-import { PiCurrencyGbpBold } from "react-icons/pi";
 import { PAGE } from "../../Utils/Constant";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import Loader from "../../Validation/LoadingSpinner";
-import { formatNumber } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import DatePicker from "react-datepicker";
+import dayjs from "dayjs";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -35,7 +35,8 @@ const Jobs = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [totalRecords, setTotalRecords] = useState();
   const [search, setSearch] = useState("");
-  const [filterByDate, setFilterByDate] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState("");
+  const [filterByEndDate, setFilterByEndDate] = useState("");
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByCategory, setFilterByCategory] = useState("");
@@ -48,9 +49,10 @@ const Jobs = () => {
     setPageNumber(newPageNumber);
   };
 
-  // function for set date
-  const handleDateChange = (e) => {
-    setFilterByDate(e.target.value);
+  const handleDateRangeChange = (dates) => {
+    const [start, end] = dates;
+    setFilterByStartDate(start);
+    setFilterByEndDate(end);
   };
 
   // function for change category
@@ -95,6 +97,15 @@ const Jobs = () => {
   // function for get job list
   async function getJobLists(reset = false) {
     setIsLoading(true);
+
+    let formattedStartDate = "";
+    let formattedEndDate = "";
+
+    if (!reset && filterByStartDate && filterByEndDate) {
+      formattedStartDate = dayjs(filterByStartDate).format("YYYY-MM-DD");
+      formattedEndDate = dayjs(filterByEndDate).format("YYYY-MM-DD");
+    }
+
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
@@ -102,10 +113,11 @@ const Jobs = () => {
       "",
       "",
       "",
-      reset == true ? "" : filterByDate,
-      reset == true ? "" : filterByCategory,
-      reset == true ? "" : filterByJobStatus,
-      reset == true ? "" : filterByTrackJob
+      formattedStartDate,
+      formattedEndDate,
+      reset ? "" : filterByCategory,
+      reset ? "" : filterByJobStatus,
+      reset ? "" : filterByTrackJob
     );
     if (data && data.code === STATUS_CODES.SUCCESS) {
       setJobList(data && data.data && data.data.jobList);
@@ -128,7 +140,8 @@ const Jobs = () => {
   }, [pageNumber, search]);
 
   function resetJobList() {
-    setFilterByDate("");
+    setFilterByEndDate("");
+    setFilterByStartDate("");
     setFilterByTrackJob("");
     setFilterByJobStatus("");
     setFilterByCategory("");
@@ -177,15 +190,17 @@ const Jobs = () => {
                   <Row xs={1} sm={2} md={2} lg={3} xl={5}>
                     <Col className="mb-3">
                       <Form.Label>{t("DATE")}</Form.Label>
-                      <Form.Group>
-                        <Form.Control
-                          type="date"
-                          name="order"
-                          value={filterByDate}
-                          onChange={handleDateChange}
-                          className={Styles.userDetailsDate}
-                          placeholder={t("SELECT_DELIVERY_DATE")}
-                          autoComplete="off"
+                      <Form.Group className={Styles.selectDateRange}>
+                        <DatePicker
+                          selected={filterByStartDate}
+                          startDate={filterByStartDate}
+                          endDate={filterByEndDate}
+                          onChange={handleDateRangeChange}
+                          selectsRange={true} // Use selectsRange prop to enable range selection
+                          isClearable={
+                            filterByStartDate || filterByEndDate ? true : false
+                          }
+                          placeholderText={t("SELECT_DATE_PICKER")}
                         />
                       </Form.Group>
                     </Col>
@@ -615,8 +630,10 @@ const Jobs = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
                           forcePage={pageNumber - 1} // Pass the current page as forcePage
+                          pageRangeDisplayed={
+                            window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                          }
                           onPageChange={handlePageChange}
                         />
                       )}
