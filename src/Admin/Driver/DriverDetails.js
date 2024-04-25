@@ -38,6 +38,7 @@ import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
 import { DatePicker, Space } from "antd";
 import dayjs from "dayjs";
+
 // import DatePicker from "react-datepicker";
 // import 'antd/dist/antd.css';
 
@@ -55,7 +56,6 @@ const DriverDetails = () => {
   const [totalRecords, setTotalRecords] = useState();
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
-  // const [filterByDate, setFilterByDate] = useState("");
   const [filterByStartDate, setFilterByStartDate] = useState("");
   const [filterByEndDate, setFilterByEndDate] = useState("");
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
@@ -101,6 +101,11 @@ const DriverDetails = () => {
 
   // function for set date
   const handleDateRangeChange = (dates) => {
+    if (!dates) {
+      // Handle null or undefined case
+      return;
+    }
+
     const [start, end] = dates;
     setFilterByStartDate(start);
     setFilterByEndDate(end);
@@ -238,12 +243,12 @@ const DriverDetails = () => {
   }, [pageNumber, search]);
 
   function resetJobList() {
-    setFilterByEndDate("");
-    setFilterByStartDate("");
     setFilterByTrackJob("");
     setFilterByJobStatus("");
     setFilterByCategory("");
     getJobLists(true);
+    setFilterByEndDate();
+    setFilterByStartDate();
   }
 
   function applyFilterCall() {
@@ -294,14 +299,6 @@ const DriverDetails = () => {
 
   const { RangePicker } = DatePicker;
 
-  const onRangeChange = (dates, dateStrings) => {
-    if (dates) {
-      console.log("From: ", dates[0], ", to: ", dates[1]);
-      console.log("From: ", dateStrings[0], ", to: ", dateStrings[1]);
-    } else {
-      console.log("Clear");
-    }
-  };
   const rangePresets = [
     {
       label: "Today",
@@ -338,6 +335,49 @@ const DriverDetails = () => {
       value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
     },
   ];
+
+  // -----amount calculate -----
+
+  const [totalAmount, setTotalAmount] = useState(0);
+
+  // Calculate total amount function
+  const calculateTotalAmount = (jobList) => {
+    if (!jobList) return 0; // Ensure jobList is defined
+    const totalAmountData = jobList
+      .filter((job) => job.is_admin_assign === 0)
+      .reduce((total, job) => total + parseFloat(job.amount), 0);
+    setTotalAmount(totalAmountData.toFixed(2));
+    return totalAmountData.toFixed(2);
+  };
+
+  console.log("jobList00", totalAmount);
+
+  useEffect(() => {
+    calculateTotalAmount(jobList);
+  }, [jobList]);
+
+  // Function to handle release payment
+  const handleReleasePayment = () => {
+    if (!jobList) return; // Ensure jobList is defined
+
+    const updatedJobList = jobList.filter((job) => {
+      return job.is_admin_assign === 0;
+    });
+
+    let arr = [];
+    const getPaymentSummary = updatedJobList.map((val, ind) =>
+      arr.push(val.payment_summary[0])
+    );
+    const totalAdminCommission = arr.reduce((total, item) => {
+      // Convert admin_commission to a number and add it to the total
+      return total + parseInt(item.admin_commission);
+    }, 0);
+    const totalAmountData = jobList
+      .filter((job) => job.is_admin_assign === 0)
+      .reduce((total, job) => total + parseFloat(job.amount), 0);
+    console.log(totalAdminCommission, "totalAdminCommission");
+    setTotalAmount(totalAmountData - totalAdminCommission);
+  };
 
   return (
     <>
@@ -546,77 +586,70 @@ const DriverDetails = () => {
                                 driverData.user_services.length > 0 &&
                                 driverData.user_services.map((item, index) => {
                                   return (
-                                    <>
-                                      <div key={index}>
+                                    <div key={index}>
+                                      <div
+                                        className={Styles.categegoryTabsInner}
+                                      >
+                                        <p>{item.name}</p>
+
                                         <div
-                                          className={Styles.categegoryTabsInner}
+                                          className={Styles.categegoryAppRejBtn}
                                         >
-                                          <p>{item.name}</p>
+                                          {item && item.status == "pending" && (
+                                            <div
+                                              className={Styles.vehicleTableBtn}
+                                            >
+                                              <button
+                                                onClick={() => {
+                                                  FurnitureHandleShow(true);
+                                                  setDriverServiceId(
+                                                    item && item.id
+                                                  );
 
-                                          <div
-                                            className={
-                                              Styles.categegoryAppRejBtn
-                                            }
-                                          >
-                                            {item &&
-                                              item.status == "pending" && (
+                                                  setDriverServiceStatus(
+                                                    "Pending"
+                                                  );
+                                                }}
+                                              >
+                                                {t("PENDING")}
+                                              </button>
+                                            </div>
+                                          )}
+                                          {item &&
+                                            item.status == "rejected" && (
+                                              <div
+                                                className={
+                                                  Styles.vehicleTableRejBtn
+                                                }
+                                              >
                                                 <div
                                                   className={
-                                                    Styles.vehicleTableBtn
+                                                    Styles.categegoryRejectBtn
                                                   }
                                                 >
-                                                  <button
-                                                    onClick={() => {
-                                                      FurnitureHandleShow(true);
-                                                      setDriverServiceId(
-                                                        item && item.id
-                                                      );
-
-                                                      setDriverServiceStatus(
-                                                        "Pending"
-                                                      );
-                                                    }}
-                                                  >
-                                                    {t("PENDING")}
-                                                  </button>
+                                                  {t("REJECT")}
                                                 </div>
-                                              )}
-                                            {item &&
-                                              item.status == "rejected" && (
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.status == "approved" && (
+                                              <div
+                                                className={
+                                                  Styles.vehicleTableAppBtn
+                                                }
+                                              >
                                                 <div
                                                   className={
-                                                    Styles.vehicleTableRejBtn
+                                                    Styles.categegoryApprovedBtn
                                                   }
                                                 >
-                                                  <div
-                                                    className={
-                                                      Styles.categegoryRejectBtn
-                                                    }
-                                                  >
-                                                    {t("REJECT")}
-                                                  </div>
+                                                  {t("APPROVED")}
                                                 </div>
-                                              )}
-                                            {item &&
-                                              item.status == "approved" && (
-                                                <div
-                                                  className={
-                                                    Styles.vehicleTableAppBtn
-                                                  }
-                                                >
-                                                  <div
-                                                    className={
-                                                      Styles.categegoryApprovedBtn
-                                                    }
-                                                  >
-                                                    {t("APPROVED")}
-                                                  </div>
-                                                </div>
-                                              )}
-                                          </div>
+                                              </div>
+                                            )}
                                         </div>
                                       </div>
-                                    </>
+                                    </div>
                                   );
                                 })}
                             </Nav.Item>
@@ -659,98 +692,22 @@ const DriverDetails = () => {
                                     <RangePicker
                                       className="ant-picker-outlined"
                                       presets={rangePresets}
-                                      onChange={onRangeChange}
+                                      // selected={filterByStartDate}
+                                      startDate={filterByStartDate}
+                                      endDate={filterByEndDate}
+                                      onChange={handleDateRangeChange}
+                                      // selectsRange={true} // Use selectsRange prop to enable range selection
+                                      // isClearable={
+                                      //   filterByStartDate || filterByEndDate
+                                      //     ? true
+                                      //     : false
+                                      // }
                                     />
                                   </Space>
-
-                                  {/* <Row xs={1} sm={2} md={4} lg={3} xl={5}>
-                                    <Col sm={6} md={6} lg={3} xl={3}>
-                                      <div className="drDetailBtbFillter">
-                                        <input
-                                          type="radio"
-                                          id="2"
-                                          name="select"
-                                          // value={vehicle.vehicle_name}
-                                          // checked={selectVehicle && selectVehicle.id === vehicle.id}
-                                          // onChange={() => handleVehicleChange(vehicle)}
-                                        />
-                                        <label
-                                          htmlFor="2"
-                                          className={Styles.vehicleInputDisplay}
-                                        >
-                                          <p>{t("TODAY")}</p>
-                                          <IoMdRadioButtonOn />
-                                        </label>
-                                      </div>
-                                    </Col>
-                                    <Col sm={6} md={6} lg={3} xl={3}>
-                                      <div className="drDetailBtbFillter">
-                                        <input
-                                          type="radio"
-                                          id="1"
-                                          name="select"
-                                          // value={vehicle.vehicle_name}
-                                          // checked={selectVehicle && selectVehicle.id === vehicle.id}
-                                          // onChange={() => handleVehicleChange(vehicle)}
-                                        />
-                                        <label
-                                          htmlFor="1"
-                                          className={Styles.vehicleInputDisplay}
-                                        >
-                                          <p>{t("WEEKELY")}</p>
-                                          <IoMdRadioButtonOn />
-                                        </label>
-                                      </div>
-                                    </Col>
-                                    <Col sm={6} md={6} lg={3} xl={3}>
-                                      <div className="drDetailBtbFillter">
-                                        <input
-                                          type="radio"
-                                          id="3"
-                                          name="select"
-                                          // value={vehicle.vehicle_name}
-                                          // checked={selectVehicle && selectVehicle.id === vehicle.id}
-                                          // onChange={() => handleVehicleChange(vehicle)}
-                                        />
-                                        <label
-                                          htmlFor="3"
-                                          className={Styles.vehicleInputDisplay}
-                                        >
-                                          <p>{t("MONTHLY")}</p>
-                                          <IoMdRadioButtonOn />
-                                        </label>
-                                      </div>
-                                    </Col>
-                                    <Col sm={6} md={6} lg={3} xl={3}>
-                                      <div className={Styles.DetailFilterRight}>
-                                        <p
-                                          onClick={() => {
-                                            DateRangeHandleShow("");
-                                          }}
-                                        >
-                                          <MdDateRange />
-                                        </p>
-                                      </div>
-                                    </Col>
-                                  </Row> */}
                                 </div>
 
-                                <Row xs={1} sm={2} md={2} lg={3} xl={5}>
+                                <Row xs={1} sm={2} md={2} lg={4} xl={4}>
                                   {/* <Col className="mb-3">
-                                    <Form.Label>{t("DATE")}</Form.Label>
-                                    <Form.Group>
-                                      <Form.Control
-                                        type="date"
-                                        name="order"
-                                        value={filterByDate}
-                                        onChange={handleDateChange}
-                                        className={Styles.driverDetailsDate}
-                                        placeholder={t("SELECT_DELIVERY_DATE")}
-                                        autoComplete="off"
-                                      />
-                                    </Form.Group>
-                                  </Col> */}
-                                  <Col className="mb-3">
                                     <Form.Label>{t("DATE")}</Form.Label>
                                     <Form.Group
                                       className={Styles.selectDateRange}
@@ -771,7 +728,7 @@ const DriverDetails = () => {
                                         )}
                                       />
                                     </Form.Group>
-                                  </Col>
+                                  </Col> */}
 
                                   <Col className="mb-3">
                                     <Form.Label>{t("JOB_TRACK")}</Form.Label>
@@ -1214,6 +1171,17 @@ const DriverDetails = () => {
                                           )}
                                         </tbody>
                                       </Table>
+                                    </div>
+                                    <div className={Styles.releasePaymentBtn}>
+                                      <span>
+                                        <p>
+                                          {t("TOTAL_EARNING")} {""}:
+                                        </p>
+                                        £{totalAmount}
+                                      </span>
+                                      <button onClick={handleReleasePayment}>
+                                        {t("RELEASE_PAYMENT")}
+                                      </button>
                                     </div>
                                   </div>
                                   {/* pagination */}

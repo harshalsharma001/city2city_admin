@@ -239,6 +239,7 @@ const JobDetails = () => {
                          {/* ---Furniture & Other Items-- */}
                         <div>
                         <div className={Styles.furnitureinnerTopText}>
+                          {console.log("jobData",jobData)}
                           <h1>{jobData && jobData.name}</h1>
                         </div>
 
@@ -273,14 +274,15 @@ const JobDetails = () => {
                                   </thead>
                                   <tbody>
                                     {jobData &&
-                                      jobData.items &&
-                                      jobData.items.length > 0 &&
+                                      jobData.items && 
                                       jobData.items.map((item, index) => {
                                         return (
+                                          
                                           <tr
                                             key={index}
                                             className="align-middle"
                                           >
+                                            
                                             <td
                                               className="jobDettabletableTdText  subCategoryPadding"
                                               style={{ minWidth: "150px" }}

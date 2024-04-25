@@ -416,3 +416,40 @@
   color: #757575;
   width: 100%;
 }
+
+.releasePaymentBtn {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding: 10px 20px;
+}
+.releasePaymentBtn span {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin-right: 15px;
+}
+
+.releasePaymentBtn span p {
+  margin-bottom: 0px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #626262 !important;
+  margin-right: 6px;
+}
+
+.releasePaymentBtn button{
+  font-family: Inter;
+font-size: 14px;
+font-weight: 600;
+background-color: #0094F6;
+color: white;
+border-radius: 6px;
+border: none;
+padding: 7px 20px;
+
+}
