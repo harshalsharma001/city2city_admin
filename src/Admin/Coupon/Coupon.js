@@ -249,7 +249,7 @@ const Coupon = () => {
                                         {moment(
                                           item && item.expire_date,
                                           "DD-MM-YYYY"
-                                        ).format("DD/MM/YY")}
+                                        ).format("DD/MM/YYYY")}
                                       </>
                                     ) : (
                                       "NA"

@@ -15,13 +15,11 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useNavigate } from "react-router-dom";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import Toster from "../../Utils/Toster";
-import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
 import { PAGE } from "../../Utils/Constant";
 import moment from "moment";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
-import { formatNumber } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 
 const Dashboard = () => {
@@ -41,8 +39,8 @@ const Dashboard = () => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
-  
-  console.log("dashboardList",dashboardList);
+
+  console.log("dashboardList", dashboardList);
   // function for get dashboard api calling
   useEffect(() => {
     async function getDashboardList() {
@@ -222,7 +220,7 @@ const Dashboard = () => {
                             </th>
                             <th
                               className="tableThBg"
-                              style={{ minWidth: "100px" }}
+                              style={{ minWidth: "110px" }}
                             >
                               {t("DATE")}
                             </th>
@@ -328,7 +326,7 @@ const Dashboard = () => {
                                     {item && item.date ? (
                                       <>
                                         {moment(item && item.date).format(
-                                          "DD/MM/YY"
+                                          "DD/MM/YYYY"
                                         )}
                                       </>
                                     ) : (
@@ -513,15 +511,9 @@ const Dashboard = () => {
                       />
                     )}
 
-
-
-
-
-
-
-                        {/* pageRangeDisplayed={1} */}
-                        {/* onPageChange={handlePageChange} */}
-                      {/* /> */}
+                    {/* pageRangeDisplayed={1} */}
+                    {/* onPageChange={handlePageChange} */}
+                    {/* /> */}
                     {/* )} */}
                   </div>
                 </div>

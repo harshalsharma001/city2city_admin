@@ -384,7 +384,7 @@
   "JOB_TRACK": "Job Tracking",
   "SEARCH_FOR_JOBS": "Search by location, customer name, driver name...",
   "SEARCH_FOR_DRIVER": "Search by location, driver name...",
-  "SEARCH_FOR_USER": "Search by location, customer name...",
+  "SEARCH_FOR_USER": "Search by location, driver name...",
   "INVALID_JOBID": "Invalid job id",
   "REQUEST_STATUS": "Request status already exists",
   "NOT_CHANGE_STATUS": "Can not change request status",
@@ -523,5 +523,10 @@
   "JOBS_BOOKED":"Jobs booked",
   "REVIEWS":"Reviews",
   "SELECT_DATE_PICKER":"Select Date Range",
-  "TOTAL_EARNING":"Total Earning"
+  "TOTAL_EARNING":"Total Earning",
+  "EXTENSION_NOT_ALLOWED":"Extension not allowed",
+  "VIDEO_SIZE_EXCEED":"Video size exceed",
+  "MAX_VIDEO_LIMIT_EXCEED":"Max video limit exceed",
+  "INVALID_TUTORIAL_ID":"Invalid tutorial id",
+  "AT_LEAST_1_VIDEO_REQUIRED":"At least 1 video required"
 }

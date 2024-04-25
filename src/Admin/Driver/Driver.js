@@ -323,7 +323,14 @@ const Driver = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                          {item && item.phone_number}
+                                          {item &&
+                                            item.phone_number
+                                              .replaceAll("-", "")
+                                              .replace(
+                                                /(\d{3})(\d{3})(\d{4})/,
+                                                "$1 $2 $3"
+                                              )
+                                              .replace(/^0/, " ")}
                                         </>
                                       ) : (
                                         "NA"

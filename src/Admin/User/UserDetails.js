@@ -53,6 +53,8 @@ const UserDetails = () => {
     setPageNumber(newPageNumber);
   };
 
+
+
   // function for set date
   const handleDateRangeChange = (dates) => {
     const [start, end] = dates;
@@ -297,7 +299,11 @@ const UserDetails = () => {
                       !userData.dial_code.includes("+")
                         ? `+${userData && userData.dial_code}`
                         : `${userData && userData.dial_code}`}{" "}
-                      {userData && userData.phone_number}
+                      {userData &&
+                        userData.phone_number
+                          .replaceAll("-", "")
+                          .replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")
+                          .replace(/^0/, " ")}
                     </h5>
                   </div>
                 </div>
@@ -334,6 +340,7 @@ const UserDetails = () => {
                             filterByStartDate || filterByEndDate ? true : false
                           }
                           placeholderText={t("SELECT_DATE_PICKER")}
+                          dateFormat="dd/MM/yyyy"
                         />
                       </Form.Group>
                     </Col>
@@ -549,7 +556,7 @@ const UserDetails = () => {
                                       {item && item.date ? (
                                         <>
                                           {moment(item && item.date).format(
-                                            "DD/MM/YY"
+                                            "DD/MM/YYYY"
                                           )}
                                         </>
                                       ) : (

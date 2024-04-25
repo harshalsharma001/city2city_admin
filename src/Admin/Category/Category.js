@@ -278,8 +278,8 @@ const Category = () => {
                                       return (
                                         <Col
                                           lg={3}
-                                          md={4}
-                                          sm={4}
+                                          md={6}
+                                          sm={6}
                                           xs={12}
                                           key={index}
                                         >

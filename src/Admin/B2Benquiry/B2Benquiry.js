@@ -139,7 +139,7 @@ const Benquiry = () => {
                                         ? item.full_name
                                         : "NA"}
                                     </td>
-                                    <td className="tableTdText">
+                                    <td className="tableTdTextEmail">
                                       {item && item.email ? item.email : "NA"}
                                     </td>
                                     <td className="tableTdText">
@@ -150,7 +150,14 @@ const Benquiry = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                          {item && item.phone_number}
+                                           {item &&
+                                            item.phone_number
+                                              .replaceAll("-", "")
+                                              .replace(
+                                                /(\d{3})(\d{3})(\d{4})/,
+                                                "$1 $2 $3"
+                                              )
+                                              .replace(/^0/, " ")}
                                         </>
                                       ) : (
                                         "NA"
