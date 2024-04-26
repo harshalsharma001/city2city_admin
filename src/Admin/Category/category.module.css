@@ -103,8 +103,7 @@
 .furnitureBottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  align-items: flex-start;
   border: 0.3px solid #555555;
   box-shadow: 0px 1px 2px 0px #00000026;
   border-radius: 4px;
@@ -120,6 +119,7 @@
   font-weight: 500;
   color: #333333;
   word-break: break-all;
+  margin-right: 10px;
 }
 .furnitureBottom span svg {
   width: 19px !important;

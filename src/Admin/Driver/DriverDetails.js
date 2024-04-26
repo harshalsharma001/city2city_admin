@@ -247,8 +247,8 @@ const DriverDetails = () => {
     setFilterByJobStatus("");
     setFilterByCategory("");
     getJobLists(true);
-    setFilterByEndDate();
-    setFilterByStartDate();
+    setFilterByEndDate(null);
+    setFilterByStartDate(null);
   }
 
   function applyFilterCall() {
@@ -566,7 +566,11 @@ const DriverDetails = () => {
                           !driverData.dial_code.includes("+")
                             ? `+${driverData && driverData.dial_code}`
                             : `${driverData && driverData.dial_code}`}{" "}
-                          {driverData && driverData.phone_number}
+                          {driverData &&
+                            driverData.phone_number
+                              .replaceAll("-", "")
+                              .replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")
+                              .replace(/^0/, " ")}
                         </h5>
                       </div>
                     </div>
@@ -702,6 +706,7 @@ const DriverDetails = () => {
                                       //     ? true
                                       //     : false
                                       // }
+                                      format="DD/MM/YYYY"
                                     />
                                   </Space>
                                 </div>
@@ -863,7 +868,7 @@ const DriverDetails = () => {
                                                 minWidth: "150px",
                                               }}
                                             >
-                                              {t("CUSTOMER")}
+                                              {t("DRIVER")}
                                             </th>
                                             <th
                                               className="tableThBg"
@@ -980,7 +985,7 @@ const DriverDetails = () => {
                                                       <>
                                                         {moment(
                                                           item && item.date
-                                                        ).format("DD/MM/YY")}
+                                                        ).format("DD/MM/YYYY")}
                                                       </>
                                                     ) : (
                                                       "NA"

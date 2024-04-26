@@ -201,6 +201,7 @@ const Jobs = () => {
                             filterByStartDate || filterByEndDate ? true : false
                           }
                           placeholderText={t("SELECT_DATE_PICKER")}
+                          dateFormat="dd/MM/yyyy"
                         />
                       </Form.Group>
                     </Col>
@@ -436,7 +437,7 @@ const Jobs = () => {
                                       {item && item.date ? (
                                         <>
                                           {moment(item && item.date).format(
-                                            "DD/MM/YY"
+                                            "DD/MM/YYYY"
                                           )}
                                         </>
                                       ) : (
