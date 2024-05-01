@@ -19,6 +19,7 @@ import Styles from "./B2Bqnquiry.module.css";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -150,14 +151,9 @@ const Benquiry = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                           {item &&
-                                            item.phone_number
-                                              .replaceAll("-", "")
-                                              .replace(
-                                                /(\d{3})(\d{3})(\d{4})/,
-                                                "$1 $2 $3"
-                                              )
-                                              .replace(/^0/, " ")}
+                                          {formatPhoneNumber(
+                                            item && item.phone_number
+                                          )}
                                         </>
                                       ) : (
                                         "NA"
@@ -232,7 +228,7 @@ const Benquiry = () => {
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
                           pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
                           }
                           onPageChange={handlePageChange}
                         />

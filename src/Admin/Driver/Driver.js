@@ -24,6 +24,7 @@ import "../../Assests/style/common.css";
 import Loader from "../../Validation/LoadingSpinner";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 
 //---function for driver list------
 const Driver = () => {
@@ -129,6 +130,8 @@ const Driver = () => {
       }
     }
   }
+
+
 
   return (
     <>
@@ -323,14 +326,9 @@ const Driver = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                          {item &&
-                                            item.phone_number
-                                              .replaceAll("-", "")
-                                              .replace(
-                                                /(\d{3})(\d{3})(\d{4})/,
-                                                "$1 $2 $3"
-                                              )
-                                              .replace(/^0/, " ")}
+                                          {formatPhoneNumber(
+                                            item && item.phone_number
+                                          )}
                                         </>
                                       ) : (
                                         "NA"
@@ -453,7 +451,7 @@ const Driver = () => {
                           marginPagesDisplayed={0}
                           forcePage={pageNumber - 1} // Pass the current page as forcePage
                           pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
                           }
                           onPageChange={handlePageChange}
                         />

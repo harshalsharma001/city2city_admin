@@ -26,6 +26,8 @@ import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import DatePicker from "react-datepicker";
 import dayjs from "dayjs";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 
 //-----function for user details-------
 const UserDetails = () => {
@@ -52,8 +54,6 @@ const UserDetails = () => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
-
-
 
   // function for set date
   const handleDateRangeChange = (dates) => {
@@ -299,11 +299,7 @@ const UserDetails = () => {
                       !userData.dial_code.includes("+")
                         ? `+${userData && userData.dial_code}`
                         : `${userData && userData.dial_code}`}{" "}
-                      {userData &&
-                        userData.phone_number
-                          .replaceAll("-", "")
-                          .replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")
-                          .replace(/^0/, " ")}
+                      {formatPhoneNumber(userData && userData.phone_number)}
                     </h5>
                   </div>
                 </div>
@@ -664,8 +660,10 @@ const UserDetails = () => {
                                                           .currency_symbol}
                                                     </span>
                                                     {parseFloat(
-                                                      com &&
-                                                        com.admin_commission
+                                                      calculateTotalAmountWithDiscount(
+                                                        item,
+                                                        "commission"
+                                                      )
                                                     ).toFixed(2)}
                                                   </span>
                                                 ) : (
@@ -753,7 +751,7 @@ const UserDetails = () => {
                           marginPagesDisplayed={0}
                           forcePage={pageNumber - 1} // Pass the current page as forcePage
                           pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
                           }
                           onPageChange={handlePageChange}
                         />

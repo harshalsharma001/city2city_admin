@@ -244,7 +244,6 @@ const JobDetails = () => {
                         {/* ---Furniture & Other Items-- */}
                         <div>
                           <div className={Styles.furnitureinnerTopText}>
-                            {console.log("jobData", jobData)}
                             <h1>{jobData && jobData.name}</h1>
                           </div>
 
@@ -545,9 +544,9 @@ const JobDetails = () => {
                                       <tr>
                                         <td
                                           colSpan="7"
-                                          className="centeredCell"
+                                          className="centeredCellJobDetails"
                                         >
-                                          <div className="dataRecord">
+                                          <div className="jobDetailsTableRecode">
                                             {t("NO_REC_FOUND")}
                                           </div>
                                         </td>
@@ -582,8 +581,8 @@ const JobDetails = () => {
                                   ,&nbsp;
                                   {moment(
                                     jobData && jobData.availability_time,
-                                    "HH:mm:ss"
-                                  ).format("hh:mmA")}
+                                    "HH:mm:ss "
+                                  ).format("hh:mm A")}
                                   {/* <p>
                                     {moment(
                                       jobData && jobData.availability_time,

@@ -21,6 +21,7 @@ import moment from "moment";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 
 const Dashboard = () => {
   const { t } = useTranslation();
@@ -40,7 +41,6 @@ const Dashboard = () => {
     setPageNumber(newPageNumber);
   };
 
-  console.log("dashboardList", dashboardList);
   // function for get dashboard api calling
   useEffect(() => {
     async function getDashboardList() {
@@ -407,7 +407,7 @@ const Dashboard = () => {
                                   <td className={Styles.tableCategory}>
                                     {item && item.name ? item.name : "NA"}
 
-                                    {console.log("item33", item)}
+                            
                                   </td>
                                   <td className={Styles.tableAmount}>
                                     {item && item.payment_summary ? (
@@ -420,11 +420,12 @@ const Dashboard = () => {
                                             item.payment_summary[0]
                                               .currency_symbol}
                                         </span>
-                                        {/* <PiCurrencyGbpBold /> */}
+                                 
                                         {parseFloat(
-                                          item &&
-                                            item.payment_summary[0]
-                                              .admin_commission
+                                          calculateTotalAmountWithDiscount(
+                                            item,
+                                            "commission"
+                                          )
                                         ).toFixed(2)}
                                       </span>
                                     ) : (
@@ -505,7 +506,7 @@ const Dashboard = () => {
                         breakLabel={<span className="page-link">...</span>}
                         marginPagesDisplayed={0}
                         pageRangeDisplayed={
-                          window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                          window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
                         }
                         onPageChange={handlePageChange}
                       />

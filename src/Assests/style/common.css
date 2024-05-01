@@ -513,7 +513,7 @@
   position: -webkit-sticky;
   position: sticky !important;
   top: 0 !important;
-  z-index: 0 !important;
+  z-index: 1 !important;
 }
 
 .tableMainInner .tableTdText {
@@ -2120,6 +2120,22 @@
   font-size: 35px;
 }
 
+.centeredCellJobDetails {
+  border-bottom: unset !important;
+  --bs-table-bg-type: unset !important;
+
+}
+
+.jobDetailsTableRecode {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #555555;
+
+}
+
 @media (max-width: 350px) {
   .tablePaginationDash {
     padding: 10px 3px;
@@ -2241,3 +2257,4 @@
   font-weight: 500;
   color: #202020;
 }
+

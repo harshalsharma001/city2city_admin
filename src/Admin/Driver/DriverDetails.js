@@ -38,6 +38,8 @@ import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
 import { DatePicker, Space } from "antd";
 import dayjs from "dayjs";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 
 // import DatePicker from "react-datepicker";
 // import 'antd/dist/antd.css';
@@ -93,6 +95,8 @@ const DriverDetails = () => {
   const [vehicleShow, SetVehicleShow] = useState(false);
   const VehicleHandleClose = () => SetVehicleShow(false);
   const VehicleHandleShow = () => SetVehicleShow(true);
+
+  // const [totalAmount, setTotalAmount] = useState(0);
 
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -336,48 +340,77 @@ const DriverDetails = () => {
     },
   ];
 
-  // -----amount calculate -----
+  // ------------**------amount--calculate--------**------------
 
-  const [totalAmount, setTotalAmount] = useState(0);
+  // Function to calculate the total amount with discount applied
+  const calculateTotalAmountWithDiscount = (job, type) => {
+    let amount = 0;
+    let afterDiscount = 0;
+    let driverEarning = 0;
+    let discount = 0;
+    let adminComRs = 0;
 
-  // Calculate total amount function
-  const calculateTotalAmount = (jobList) => {
-    if (!jobList) return 0; // Ensure jobList is defined
-    const totalAmountData = jobList
-      .filter((job) => job.is_admin_assign === 0)
-      .reduce((total, job) => total + parseFloat(job.amount), 0);
-    setTotalAmount(totalAmountData.toFixed(2));
-    return totalAmountData.toFixed(2);
+    if (
+      job.payment_summary &&
+      job.payment_summary[0] &&
+      job.payment_summary[0].amount
+    ) {
+      // Get the amount and coupon code value
+      amount = parseFloat(job.payment_summary[0].amount);
+      const couponCodeValue = job.payment_summary[0].coupon_code_value;
+
+      discount = amount * (couponCodeValue / 100);
+
+      // Calculate the discounted total amount
+      const adminComPer = parseFloat(job.payment_summary[0].admin_commission);
+
+      afterDiscount = amount - discount;
+
+      adminComRs = afterDiscount * (adminComPer / 100);
+
+      if (type == "commission") {
+        return adminComRs.toFixed(2);
+      } else {
+        driverEarning = afterDiscount - adminComRs;
+        return driverEarning.toFixed(2);
+      }
+    } else {
+      return 0;
+    }
   };
 
-  console.log("jobList00", totalAmount);
+  // ------------**------table check box function---------**------------
 
-  useEffect(() => {
-    calculateTotalAmount(jobList);
-  }, [jobList]);
+  const [selectedRows, setSelectedRows] = useState([]);
 
-  // Function to handle release payment
-  const handleReleasePayment = () => {
-    if (!jobList) return; // Ensure jobList is defined
+  // Function to handle checkbox change
+  const handleCheckboxChange = (id) => {
+    // Check if the row is already selected
+    const isSelected = selectedRows.includes(id);
 
-    const updatedJobList = jobList.filter((job) => {
-      return job.is_admin_assign === 0;
+    if (isSelected) {
+      setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+    } else {
+      setSelectedRows([...selectedRows, id]);
+    }
+  };
+
+  // Function to retrieve payment summary for selected rows
+  const getPaymentSummary = () => {
+    const paymentSummaries = [];
+
+    // Map through selectedRows and retrieve payment summary for each selected row
+    selectedRows.forEach((id) => {
+      const selectedRow = jobList.find((item) => item.id === id);
+      if (selectedRow && selectedRow.payment_summary) {
+        paymentSummaries.push(selectedRow.payment_summary[0]); // Push the first payment summary object
+      }
     });
 
-    let arr = [];
-    const getPaymentSummary = updatedJobList.map((val, ind) =>
-      arr.push(val.payment_summary[0])
-    );
-    const totalAdminCommission = arr.reduce((total, item) => {
-      // Convert admin_commission to a number and add it to the total
-      return total + parseInt(item.admin_commission);
-    }, 0);
-    const totalAmountData = jobList
-      .filter((job) => job.is_admin_assign === 0)
-      .reduce((total, job) => total + parseFloat(job.amount), 0);
-    console.log(totalAdminCommission, "totalAdminCommission");
-    setTotalAmount(totalAmountData - totalAdminCommission);
+    return paymentSummaries;
   };
+
+  console.log("selectedRows", selectedRows);
 
   return (
     <>
@@ -566,11 +599,9 @@ const DriverDetails = () => {
                           !driverData.dial_code.includes("+")
                             ? `+${driverData && driverData.dial_code}`
                             : `${driverData && driverData.dial_code}`}{" "}
-                          {driverData &&
-                            driverData.phone_number
-                              .replaceAll("-", "")
-                              .replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")
-                              .replace(/^0/, " ")}
+                          {formatPhoneNumber(
+                            driverData && driverData.phone_number
+                          )}
                         </h5>
                       </div>
                     </div>
@@ -694,47 +725,18 @@ const DriverDetails = () => {
                                 <div className={Styles.driverDetailFilter}>
                                   <Space direction="vertical" size={12}>
                                     <RangePicker
+                                      inputReadOnly={true}
                                       className="ant-picker-outlined"
                                       presets={rangePresets}
-                                      // selected={filterByStartDate}
                                       startDate={filterByStartDate}
                                       endDate={filterByEndDate}
                                       onChange={handleDateRangeChange}
-                                      // selectsRange={true} // Use selectsRange prop to enable range selection
-                                      // isClearable={
-                                      //   filterByStartDate || filterByEndDate
-                                      //     ? true
-                                      //     : false
-                                      // }
                                       format="DD/MM/YYYY"
                                     />
                                   </Space>
                                 </div>
 
                                 <Row xs={1} sm={2} md={2} lg={4} xl={4}>
-                                  {/* <Col className="mb-3">
-                                    <Form.Label>{t("DATE")}</Form.Label>
-                                    <Form.Group
-                                      className={Styles.selectDateRange}
-                                    >
-                                      <DatePicker
-                                        selected={filterByStartDate}
-                                        startDate={filterByStartDate}
-                                        endDate={filterByEndDate}
-                                        onChange={handleDateRangeChange}
-                                        selectsRange={true} // Use selectsRange prop to enable range selection
-                                        isClearable={
-                                          filterByStartDate || filterByEndDate
-                                            ? true
-                                            : false
-                                        }
-                                        placeholderText={t(
-                                          "SELECT_DATE_PICKER"
-                                        )}
-                                      />
-                                    </Form.Group>
-                                  </Col> */}
-
                                   <Col className="mb-3">
                                     <Form.Label>{t("JOB_TRACK")}</Form.Label>
                                     <Form.Select
@@ -847,7 +849,13 @@ const DriverDetails = () => {
                                         <thead>
                                           <tr className="align-middle">
                                             <th
-                                              className="tableThBg tablethleft  leftsidepadding"
+                                              className="tableThBg tablethleft leftsidepadding"
+                                              style={{
+                                                minWidth: "40px",
+                                              }}
+                                            ></th>
+                                            <th
+                                              className="tableThBg  "
                                               style={{
                                                 minWidth: "300px",
                                               }}
@@ -931,6 +939,38 @@ const DriverDetails = () => {
                                                   className="tableDashtd align-middle"
                                                   key={index}
                                                 >
+                                                  <td className="leftsidepadding">
+                                                    <div
+                                                      className={
+                                                        Styles.tableCheckTd
+                                                      }
+                                                    >
+                                                      {item.payment_release ===
+                                                      null ? (
+                                                        <input
+                                                          type="checkbox"
+                                                          className={
+                                                            Styles.tableCheckTdInput
+                                                          }
+                                                          checked={selectedRows.includes(
+                                                            item
+                                                              .payment_summary[0]
+                                                          )}
+                                                          onChange={() =>
+                                                            handleCheckboxChange(
+                                                              item
+                                                                .payment_summary[0]
+                                                            )
+                                                          }
+                                                          onClick={() =>
+                                                            getPaymentSummary()
+                                                          }
+                                                        />
+                                                      ) : (
+                                                        ""
+                                                      )}
+                                                    </div>
+                                                  </td>
                                                   <td className="dashboardTdSource leftsidepadding">
                                                     <div className="tableTextThreeLine">
                                                       {item &&
@@ -1100,10 +1140,10 @@ const DriverDetails = () => {
                                                         </span>
 
                                                         {parseFloat(
-                                                          item &&
-                                                            item
-                                                              .payment_summary[0]
-                                                              .admin_commission
+                                                          calculateTotalAmountWithDiscount(
+                                                            item,
+                                                            "commission"
+                                                          )
                                                         ).toFixed(2)}
                                                       </span>
                                                     ) : (
@@ -1182,11 +1222,11 @@ const DriverDetails = () => {
                                         <p>
                                           {t("TOTAL_EARNING")} {""}:
                                         </p>
-                                        £{totalAmount}
+                                        £
                                       </span>
-                                      <button onClick={handleReleasePayment}>
+                                      {/* <button onClick={handleReleasePayment}>
                                         {t("RELEASE_PAYMENT")}
-                                      </button>
+                                      </button> */}
                                     </div>
                                   </div>
                                   {/* pagination */}
@@ -1209,7 +1249,9 @@ const DriverDetails = () => {
                                           <span className="page-link">...</span>
                                         }
                                         marginPagesDisplayed={0}
-                                        pageRangeDisplayed={1}
+                                        pageRangeDisplayed={
+                                          window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
+                                        }
                                         onPageChange={handlePageChange}
                                       />
                                     )}

@@ -20,6 +20,7 @@ import { MdRemoveRedEye } from "react-icons/md";
 import { SlOptions } from "react-icons/sl";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 
 const User = () => {
   const { t } = useTranslation();
@@ -172,14 +173,9 @@ const User = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                          {item &&
-                                            item.phone_number
-                                              .replaceAll("-", "")
-                                              .replace(
-                                                /(\d{3})(\d{3})(\d{4})/,
-                                                "$1 $2 $3"
-                                              )
-                                              .replace(/^0/, " ")}
+                                          {formatPhoneNumber(
+                                            item && item.phone_number
+                                          )}
                                         </>
                                       ) : (
                                         "NA"
@@ -257,7 +253,9 @@ const User = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
+                          pageRangeDisplayed={
+                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
+                          }
                           onPageChange={handlePageChange}
                         />
                       )}

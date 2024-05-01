@@ -25,6 +25,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import DatePicker from "react-datepicker";
 import dayjs from "dayjs";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -35,8 +36,8 @@ const Jobs = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [totalRecords, setTotalRecords] = useState();
   const [search, setSearch] = useState("");
-  const [filterByStartDate, setFilterByStartDate] = useState("");
-  const [filterByEndDate, setFilterByEndDate] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState(null);
+  const [filterByEndDate, setFilterByEndDate] = useState(null);
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByCategory, setFilterByCategory] = useState("");
@@ -202,6 +203,7 @@ const Jobs = () => {
                           }
                           placeholderText={t("SELECT_DATE_PICKER")}
                           dateFormat="dd/MM/yyyy"
+                          required pattern="\d{2}-\d{2}-\d{4}"
                         />
                       </Form.Group>
                     </Col>
@@ -542,9 +544,11 @@ const Jobs = () => {
                                                     </span>
 
                                                     {parseFloat(
-                                                      com &&
-                                                        com.admin_commission
-                                                    ).toFixed(2)}
+                                                          calculateTotalAmountWithDiscount(
+                                                            item,
+                                                            "commission"
+                                                          )
+                                                        ).toFixed(2)}
                                                   </span>
                                                 ) : (
                                                   "NA "
@@ -633,7 +637,7 @@ const Jobs = () => {
                           marginPagesDisplayed={0}
                           forcePage={pageNumber - 1} // Pass the current page as forcePage
                           pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 3 // Adjust breakpoint as per your design
+                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
                           }
                           onPageChange={handlePageChange}
                         />
