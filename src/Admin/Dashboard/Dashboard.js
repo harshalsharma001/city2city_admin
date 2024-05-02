@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
 import Styles from "../Dashboard/dashboard.module.css";
-import Row from "react-bootstrap/Row";
-import Col from "react-bootstrap/Col";
+import { Col, Row } from "react-bootstrap";
 import Table from "react-bootstrap/Table";
 import { useTranslation } from "react-i18next";
 import Sidebar from "../Sidebar/Sidebar";
@@ -13,6 +12,7 @@ import { SlOptions } from "react-icons/sl";
 import SwiftVanApi from "../../helpers/Api";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useNavigate } from "react-router-dom";
+import Form from "react-bootstrap/Form";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import Toster from "../../Utils/Toster";
 import ReactPaginate from "react-paginate";
@@ -22,6 +22,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import { jobStatus, jobTrackingStatus } from "../../mockData";
 
 const Dashboard = () => {
   const { t } = useTranslation();
@@ -34,12 +35,52 @@ const Dashboard = () => {
   const [totalRecords, setTotalRecords] = useState();
   const itemsPerPage = PAGE.PAGE_COUNT;
   const [isLoading, setIsLoading] = useState(false);
+  const [filterByTrackJob, setFilterByTrackJob] = useState("");
+  const [filterByJobStatus, setFilterByJobStatus] = useState("");
+  const [filterByCategory, setFilterByCategory] = useState("");
+  const [categegory, setCategegory] = useState("");
 
   // function for handle pagination
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
   };
+
+  console.log("totalRecords", totalRecords);
+
+  // function for change category
+  const ChangeCategory = (e) => {
+    setFilterByCategory(e.target.value);
+  };
+
+  // function for change tracking status
+  const trackingStatus = (e) => {
+    setFilterByTrackJob(e.target.value);
+  };
+
+  // function for change job status
+  const JobStatusSet = (e) => {
+    setFilterByJobStatus(e.target.value);
+  };
+
+  // function for get category list
+  useEffect(() => {
+    async function getCategoryList(id = "", level = "") {
+      const details = await SwiftVanApi.getCategoryList(userToken, id, level);
+      if (details && details.code === STATUS_CODES.SUCCESS) {
+        setCategegory(details && details.data);
+      } else if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        navigate("/");
+      }
+    }
+    getCategoryList();
+  }, []);
 
   // function for get dashboard api calling
   useEffect(() => {
@@ -61,7 +102,8 @@ const Dashboard = () => {
   }, []);
 
   // function for get job list
-  async function getJobLists() {
+  // function for get job list
+  async function getJobLists(reset = false) {
     setIsLoading(true);
     const data = await SwiftVanApi.getJobList(
       userToken,
@@ -72,13 +114,26 @@ const Dashboard = () => {
       "",
       "",
       "",
-      "",
-      "",
-      ""
+      reset ? "" : filterByCategory,
+      reset ? "" : filterByJobStatus,
+      reset ? "" : filterByTrackJob
     );
     if (data && data.code === STATUS_CODES.SUCCESS) {
-      setDashboardList(data && data.data && data.data.jobList);
-      setTotalRecords(data && data.data && data.data.jobListCount);
+      const jobList = data && data.data && data.data.jobList;
+      setDashboardList(jobList);
+
+      // Filter jobList based on the current date
+      const currentDate = new Date().toISOString().split("T")[0];
+      const filteredJobList = jobList.filter((item) => {
+        const itemDate = new Date(item.date).toISOString().split("T")[0];
+        return itemDate === currentDate;
+      });
+
+      console.log("filteredJobList", filteredJobList);
+
+      // Set the total number of records to the length of the filtered list
+      setTotalRecords(filteredJobList.length);
+
       setIsLoading(false);
     } else if (
       data &&
@@ -90,6 +145,19 @@ const Dashboard = () => {
       navigate("/");
       setIsLoading(false);
     }
+  }
+
+  function resetJobList() {
+    setFilterByTrackJob("");
+    setFilterByJobStatus("");
+    setFilterByCategory("");
+    setPageNumber(1);
+    getJobLists(true);
+  }
+
+  function applyFilterCall() {
+    setPageNumber(1);
+    getJobLists();
   }
 
   useEffect(() => {
@@ -185,10 +253,101 @@ const Dashboard = () => {
                 </Row>
               </div>
 
+              {/* ---userDetail---dropdown-dateall */}
+              <div className="UserDetailDropMenu">
+                <Row xs={1} sm={2} md={2} lg={3} xl={4}>
+                  <Col className="mb-3">
+                    <Form.Label>{t("JOB_TRACK")}</Form.Label>
+                    <Form.Select
+                      className="inputDrop"
+                      aria-label="Default select example"
+                      type="date"
+                      value={filterByTrackJob}
+                      onChange={(value) => trackingStatus(value)}
+                    >
+                      <option key={0} hidden>
+                        {t("SELECT_STATUS")}{" "}
+                      </option>
+                      {jobTrackingStatus.map((item, index) => {
+                        return (
+                          <option key={index + 1} value={item.value}>
+                            {item.text}
+                          </option>
+                        );
+                      })}
+                    </Form.Select>
+                  </Col>
+
+                  <Col className="mb-3">
+                    <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
+                    <Form.Select
+                      aria-label="Default select example"
+                      className="inputDrop"
+                      value={filterByJobStatus}
+                      onChange={(value) => JobStatusSet(value)}
+                    >
+                      <option key={0} hidden>
+                        {t("SELECT_PAYMENT_STATUS")}
+                      </option>
+                      {jobStatus.map((item, index) => {
+                        return (
+                          <option key={index + 1} value={item.value}>
+                            {" "}
+                            {item.text}
+                          </option>
+                        );
+                      })}
+                    </Form.Select>
+                  </Col>
+
+                  <Col className="mb-3">
+                    <Form.Label>{t("CATEGORY")}</Form.Label>
+                    <Form.Select
+                      aria-label="Default select example"
+                      className="inputDrop"
+                      value={filterByCategory}
+                      onChange={(value) => ChangeCategory(value)}
+                    >
+                      <option key={0} hidden>
+                        {t("SELECT_CATEGORY")}
+                      </option>
+                      {categegory &&
+                        categegory.length > 0 &&
+                        categegory.map((item, index) => {
+                          return (
+                            <option key={index + 1} value={item.id}>
+                              {item.name}
+                            </option>
+                          );
+                        })}
+                    </Form.Select>
+                  </Col>
+
+                  <Col className="mb-3">
+                    <div className="userDetailsBtn">
+                      <button
+                        className="filterBtn"
+                        onClick={() => applyFilterCall()}
+                      >
+                        {t("APPLY_FILTER")}
+                      </button>
+                      <button
+                        className="resetBtn"
+                        onClick={() => resetJobList()}
+                      >
+                        {t("RESET")}
+                      </button>
+                    </div>
+                  </Col>
+                </Row>
+              </div>
+
               {/* table */}
               <div className="tableMainSection">
                 <div className="tableMainInner">
-                  <h2>{t("CURRENT_JOB")}</h2>
+                  <div>
+                    <h2>{t("CURRENT_JOB")}</h2>
+                  </div>
                   <div className="tableBootomScroll">
                     <div className="DashboardTableInner">
                       <Table className="tabledashboard" striped responsive="lg">
@@ -267,215 +426,231 @@ const Dashboard = () => {
                         </thead>
                         <tbody>
                           {dashboardList && dashboardList.length > 0 ? (
-                            dashboardList.map((item, index) => {
-                              return (
-                                <tr
-                                  className="tableDashtd align-middle "
-                                  key={index}
-                                >
-                                  <td className="dashboardTdSource leftsidepadding">
-                                    <div className="tableTextThreeLine">
-                                      {item && item.source_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.source_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
-                                    </div>
-                                  </td>
-                                  <td className="dashboardTdSource">
-                                    <div className="tableTextThreeLine">
-                                      {item && item.destination_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.destination_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
-                                    </div>
-                                  </td>
-                                  <td className="textUpperLatter tableTextStartTop">
-                                    {item && item.customer_first_name ? (
-                                      <>
-                                        {item && item.customer_first_name}&nbsp;
-                                        {item && item.customer_last_name}
-                                      </>
-                                    ) : (
-                                      "NA"
-                                    )}
-                                  </td>
-                                  <td className="textUpperLatter tableTextStartTop">
-                                    {item && item.driver_first_name ? (
-                                      <>
-                                        {item && item.driver_first_name}&nbsp;
-                                        {item && item.driver_last_name}
-                                      </>
-                                    ) : (
-                                      "NA"
-                                    )}
-                                  </td>
-                                  <td
-                                    className={Styles.tableDate}
-                                    style={{ Color: "#000000" }}
+                            dashboardList
+                              .filter((item) => {
+                                // Extract the date from the item and compare it with the current date
+                                const itemDate = new Date(item.date)
+                                  .toISOString()
+                                  .split("T")[0];
+                                const currentDate = new Date()
+                                  .toISOString()
+                                  .split("T")[0];
+                                return itemDate === currentDate; // Filter only items with the current date
+                              })
+                              .map((item, index) => {
+                                return (
+                                  <tr
+                                    className="tableDashtd align-middle "
+                                    key={index}
                                   >
-                                    {item && item.date ? (
-                                      <>
-                                        {moment(item && item.date).format(
-                                          "DD/MM/YYYY"
+                                    <td className="dashboardTdSource leftsidepadding">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.source_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.source_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
                                         )}
-                                      </>
-                                    ) : (
-                                      "NA"
-                                    )}
-                                  </td>
-                                  <td className={Styles.tableStatus}>
-                                    {item && item.job_status ? (
-                                      <>
-                                        {item &&
-                                          item.job_status == "pending" && (
-                                            <div className="PendingClass">
-                                              {t("PENDING")}
-                                            </div>
+                                      </div>
+                                    </td>
+                                    <td className="dashboardTdSource">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.destination_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.destination_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="textUpperLatter tableTextStartTop">
+                                      {item && item.customer_first_name ? (
+                                        <>
+                                          {item && item.customer_first_name}
+                                          &nbsp;
+                                          {item && item.customer_last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td className="textUpperLatter tableTextStartTop">
+                                      {item && item.driver_first_name ? (
+                                        <>
+                                          {item && item.driver_first_name}&nbsp;
+                                          {item && item.driver_last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className={Styles.tableDate}
+                                      style={{ Color: "#000000" }}
+                                    >
+                                      {item && item.date ? (
+                                        <>
+                                          {moment(item && item.date).format(
+                                            "DD/MM/YYYY"
                                           )}
-                                        {item &&
-                                          item.job_status == "inprogress" && (
-                                            <div>{t("INPROGRESS")}</div>
-                                          )}
-                                        {item &&
-                                          item.job_status == "complete" && (
-                                            <div className="activeClass">
-                                              {t("COMPLETE")}
-                                            </div>
-                                          )}
-                                        {item &&
-                                          item.job_status ==
-                                            "cancel_by_admin" && (
-                                            <div className="InactiveClass">
-                                              {t("CANCEL_ADMIN")}
-                                            </div>
-                                          )}
-                                      </>
-                                    ) : (
-                                      "NA"
-                                    )}
-                                  </td>
-
-                                  <td className="tableTdStops text-center">
-                                    {item && item.stops}
-                                  </td>
-                                  <td className={Styles.tableStatus}>
-                                    {item && item.track_status ? (
-                                      <>
-                                        {item &&
-                                          item.track_status == "on-the-way" && (
-                                            <div className="PendingClass">
-                                              {t("ON_THE_WAY")}
-                                            </div>
-                                          )}
-                                        {item &&
-                                          item.track_status == "pickup" && (
-                                            <div>{t("PICKUP")}</div>
-                                          )}
-                                        {item &&
-                                          item.track_status == "delivered" && (
-                                            <div className="activeClass">
-                                              {t("DELIVERED")}
-                                            </div>
-                                          )}
-                                        {item &&
-                                          item.track_status == "start" && (
-                                            <div className="PendingClass">
-                                              {t("START")}
-                                            </div>
-                                          )}
-                                        {item &&
-                                          item.track_status == "reached" && (
-                                            <div className="activeClass">
-                                              {t("REACHED")}
-                                            </div>
-                                          )}
-                                      </>
-                                    ) : (
-                                      "NA"
-                                    )}
-                                  </td>
-                                  <td className={Styles.tableCategory}>
-                                    {item && item.name ? item.name : "NA"}
-
-                            
-                                  </td>
-                                  <td className={Styles.tableAmount}>
-                                    {item && item.payment_summary ? (
-                                      <span
-                                        className={Styles.currencySize}
-                                        key={index}
-                                      >
-                                        <span className={Styles.currancySymbol}>
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td className={Styles.tableStatus}>
+                                      {item && item.job_status ? (
+                                        <>
                                           {item &&
-                                            item.payment_summary[0]
-                                              .currency_symbol}
-                                        </span>
-                                 
-                                        {parseFloat(
-                                          calculateTotalAmountWithDiscount(
-                                            item,
-                                            "commission"
-                                          )
-                                        ).toFixed(2)}
-                                      </span>
-                                    ) : (
-                                      "NA "
-                                    )}
-                                  </td>
-                                  <td className={Styles.tableAmount}>
-                                    {item && item.amount ? (
-                                      <span className={Styles.currencySize}>
-                                        <span className={Styles.currancySymbol}>
+                                            item.job_status == "pending" && (
+                                              <div className="PendingClass">
+                                                {t("PENDING")}
+                                              </div>
+                                            )}
                                           {item &&
-                                            item.payment_summary[0]
-                                              .currency_symbol}
-                                        </span>
-                                        {parseFloat(
-                                          item && item.amount
-                                        ).toFixed(2)}
-                                      </span>
-                                    ) : (
-                                      "NA "
-                                    )}
-                                  </td>
-                                  <td className="text-center tableTextStartTop rightsidepadding">
-                                    <div className="TableDropdown">
-                                      <Dropdown>
-                                        <Dropdown.Toggle
-                                          type=""
-                                          id="dropdown-basic"
+                                            item.job_status == "inprogress" && (
+                                              <div>{t("INPROGRESS")}</div>
+                                            )}
+                                          {item &&
+                                            item.job_status == "complete" && (
+                                              <div className="activeClass">
+                                                {t("COMPLETE")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_by_admin" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_ADMIN")}
+                                              </div>
+                                            )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+
+                                    <td className="tableTdStops text-center">
+                                      {item && item.stops}
+                                    </td>
+                                    <td className={Styles.tableStatus}>
+                                      {item && item.track_status ? (
+                                        <>
+                                          {item &&
+                                            item.track_status ==
+                                              "on-the-way" && (
+                                              <div className="PendingClass">
+                                                {t("ON_THE_WAY")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "pickup" && (
+                                              <div>{t("PICKUP")}</div>
+                                            )}
+                                          {item &&
+                                            item.track_status ==
+                                              "delivered" && (
+                                              <div className="activeClass">
+                                                {t("DELIVERED")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "start" && (
+                                              <div className="PendingClass">
+                                                {t("START")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "reached" && (
+                                              <div className="activeClass">
+                                                {t("REACHED")}
+                                              </div>
+                                            )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td className={Styles.tableCategory}>
+                                      {item && item.name ? item.name : "NA"}
+                                    </td>
+                                    <td className={Styles.tableAmount}>
+                                      {item && item.payment_summary ? (
+                                        <span
+                                          className={Styles.currencySize}
+                                          key={index}
                                         >
-                                          <div className="optionListNew">
-                                            <SlOptions />
-                                          </div>
-                                        </Dropdown.Toggle>
-                                        <Dropdown.Menu className="dropDownOnlyOneList">
-                                          <Dropdown.Item
-                                            onClick={() => {
-                                              navigate(
-                                                `/jobs/job-details/${item.id}`
-                                              );
-                                            }}
+                                          <span
+                                            className={Styles.currancySymbol}
                                           >
-                                            {t("VIEW_DROPDOWN")}
-                                          </Dropdown.Item>
-                                        </Dropdown.Menu>
-                                      </Dropdown>
-                                    </div>
-                                  </td>
-                                </tr>
-                              );
-                            })
+                                            {item &&
+                                              item.payment_summary[0]
+                                                .currency_symbol}
+                                          </span>
+
+                                          {parseFloat(
+                                            calculateTotalAmountWithDiscount(
+                                              item,
+                                              "commission"
+                                            )
+                                          ).toFixed(2)}
+                                        </span>
+                                      ) : (
+                                        "NA "
+                                      )}
+                                    </td>
+                                    <td className={Styles.tableAmount}>
+                                      {item && item.amount ? (
+                                        <span className={Styles.currencySize}>
+                                          <span
+                                            className={Styles.currancySymbol}
+                                          >
+                                            {item &&
+                                              item.payment_summary[0]
+                                                .currency_symbol}
+                                          </span>
+                                          {parseFloat(
+                                            item && item.amount
+                                          ).toFixed(2)}
+                                        </span>
+                                      ) : (
+                                        "NA "
+                                      )}
+                                    </td>
+                                    <td className="text-center tableTextStartTop rightsidepadding">
+                                      <div className="TableDropdown">
+                                        <Dropdown>
+                                          <Dropdown.Toggle
+                                            type=""
+                                            id="dropdown-basic"
+                                          >
+                                            <div className="optionListNew">
+                                              <SlOptions />
+                                            </div>
+                                          </Dropdown.Toggle>
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                navigate(
+                                                  `/jobs/job-details/${item.id}`
+                                                );
+                                              }}
+                                            >
+                                              {t("VIEW_DROPDOWN")}
+                                            </Dropdown.Item>
+                                          </Dropdown.Menu>
+                                        </Dropdown>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })
                           ) : (
                             <tr>
                               <td colSpan="7" className="centeredCell">
@@ -508,7 +683,7 @@ const Dashboard = () => {
                         pageRangeDisplayed={
                           window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
                         }
-                        onPageChange={handlePageChange}
+                        onPageChange={handlePageChange} // Update this function to handle pagination based on current date
                       />
                     )}
 

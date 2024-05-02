@@ -45,12 +45,7 @@ function ColorDeletePopup(props) {
         ) {
           Toster(msg, "error");
         } else if (data && data.data && data.data.code === 185) {
-          Toster(
-            t(
-              "This color cannot be deleted because this color already used in metadate"
-            ),
-            "error"
-          );
+          Toster(t("COLOR_DELETE_POPUP_TOSTER_MESSAGE"), "error");
         } else {
           Toster(t(ResponseCode), "error");
         }

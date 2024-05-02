@@ -513,7 +513,7 @@
   position: -webkit-sticky;
   position: sticky !important;
   top: 0 !important;
-  z-index: 1 !important;
+  z-index: 0 !important;
 }
 
 .tableMainInner .tableTdText {
@@ -677,11 +677,11 @@
   margin-bottom: 20px;
 }
 
-.userDetailsBtn {
+/* .userDetailsBtn {
   display: flex;
   align-items: start;
   flex-direction: column;
-}
+} */
 
 .inputDrop {
   height: 45px;
@@ -754,9 +754,16 @@
 
 .userDetailsBtn {
   display: flex;
-  align-items: end;
+  align-items: start;
   flex-direction: column;
 }
+
+/* .userDetailsBtn {
+  display: flex;
+justify-content: space-between;
+align-items: center;
+} */
+
 .driverMainSection {
   overflow: hidden;
 }
@@ -2123,7 +2130,6 @@
 .centeredCellJobDetails {
   border-bottom: unset !important;
   --bs-table-bg-type: unset !important;
-
 }
 
 .jobDetailsTableRecode {
@@ -2133,7 +2139,6 @@
   font-size: 20px;
   font-weight: 600;
   color: #555555;
-
 }
 
 @media (max-width: 350px) {
@@ -2258,3 +2263,38 @@
   color: #202020;
 }
 
+/* .jobsMainSection .react-datepicker__close-icon {
+  top: -21px;
+  right: -12px;
+
+} */
+
+.jobsMainSection .react-datepicker__close-icon {
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  outline: 0;
+  padding: 0 6px 0 0;
+  position: absolute;
+  top: -20px;
+  right: -15px;
+  height: 100%;
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.jobsMainSection .react-datepicker__close-icon::after {
+  height: 21px;
+  width: 21px;
+  padding: 2px;
+  font-size: 17px;
+}
+
+.UserDetailDropMenu .ant-picker-outlined {
+  background: #ffffff;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #d9d9d9;
+  padding: 9px 18px;
+  width: 100%;
+}

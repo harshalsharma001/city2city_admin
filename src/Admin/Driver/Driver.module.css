@@ -336,17 +336,7 @@
     width: 75%;
   }
 }
-@media (max-width: 425px) {
-  .userDetailsHeading h1 {
-    font-size: 20px;
-  }
-  .jobListName {
-    font-size: 16px !important;
-  }
-  .userDetailsHeading h1 {
-    width: 90%;
-  }
-}
+
 @media (max-width: 375px) {
   .reviewTopLeft {
     justify-content: start;
@@ -435,7 +425,7 @@
   display: flex;
   justify-content: end;
   align-items: center;
-  padding: 10px 20px;
+  padding: 10px 10px 0px 0px;
   flex-wrap: wrap;
 }
 .releasePaymentBtn span {
@@ -447,6 +437,7 @@
   font-weight: 600;
   color: #000000;
   margin-right: 15px;
+  margin-bottom: 10px;
 }
 
 .releasePaymentBtn span p {
@@ -466,17 +457,56 @@
   border-radius: 6px;
   border: none;
   padding: 7px 20px;
+  margin-bottom: 10px;
 }
 
-.tableCheckBox{
+.tableCheckBox {
   margin-top: 5px;
 }
-.tableCheckTd{
+.tableCheckTd {
   position: relative !important;
 }
 
-.tableCheckTdInput{
+.tableCheckTdInput {
   position: absolute !important;
   bottom: 5%;
   z-index: 0 !important;
+  cursor: pointer;
+}
+.releasePaymentBtnCheckBox {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 425px) {
+  .userDetailsHeading h1 {
+    font-size: 20px;
+  }
+  .jobListName {
+    font-size: 16px !important;
+  }
+  .userDetailsHeading h1 {
+    width: 90%;
+  }
+
+  .releasePaymentBtn span p {
+    margin-right: 0px;
+    font-size: 14px;
+  }
+
+  .releasePaymentBtn span {
+    display: initial;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000000;
+    margin-right: 0px;
+    margin-bottom: 10px;
+    text-align: end;
+  }
+  .releasePaymentBtn button {
+    font-size: 13px;
+  }
 }
