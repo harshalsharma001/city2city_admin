@@ -707,19 +707,21 @@
   font-weight: 600;
   text-align: left;
   color: #ffffff;
-  padding: 9px 22px;
-  margin-bottom: 10px;
+  padding: 9px 3px;
   border-radius: 3px;
   border: 0.8px solid #0094f6;
+  width: 51%;
+  text-align: center;
 }
 .resetBtn {
   color: #0094f6;
   font-family: Inter;
   font-size: 14px;
   font-weight: 500;
-  padding: 7px 38px;
+  padding: 9px 9px;
   border-radius: 3px;
   border: 0.8px solid #0094f6;
+  width: 46%;
 }
 
 .userDetailMain .topSearchSectionInner h1 {
@@ -754,8 +756,11 @@
 
 .userDetailsBtn {
   display: flex;
-  align-items: start;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  width: 100%;
+  height: 100%;
+  flex-wrap: wrap;
 }
 
 /* .userDetailsBtn {
@@ -1636,9 +1641,7 @@ align-items: center;
   .navbar-collapse {
     display: none;
   }
-  .userDetailsBtn {
-    align-items: start;
-  }
+
   .topSearchSectionInner {
     display: initial;
   }
@@ -1887,6 +1890,25 @@ align-items: center;
   }
   .userDetailsProfileInner h1 {
     width: 90%;
+  }
+
+  /* resetbtn */
+  .userDetailsBtn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    /* width: 100%; */
+    /* height: 100%; */
+    /* flex-wrap: wrap; */
+  }
+  .filterBtn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .resetBtn {
+    width: 100%;
   }
 }
 
@@ -2253,6 +2275,10 @@ align-items: center;
   .mmm .modal-dialog {
     margin: 17px 13px 17px 17px !important;
     width: 91% !important;
+  }
+
+  .userDetailsBtn {
+    margin-top: 6px;
   }
 }
 

@@ -265,7 +265,7 @@ const Dashboard = () => {
                       value={filterByTrackJob}
                       onChange={(value) => trackingStatus(value)}
                     >
-                      <option key={0} hidden>
+                      <option key={0} value="">
                         {t("SELECT_STATUS")}{" "}
                       </option>
                       {jobTrackingStatus.map((item, index) => {
@@ -278,7 +278,7 @@ const Dashboard = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col className="mb-3">
+                  <Col className="mb-3" xl={3}>
                     <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                     <Form.Select
                       aria-label="Default select example"
@@ -286,7 +286,7 @@ const Dashboard = () => {
                       value={filterByJobStatus}
                       onChange={(value) => JobStatusSet(value)}
                     >
-                      <option key={0} hidden>
+                      <option key={0} value="">
                         {t("SELECT_PAYMENT_STATUS")}
                       </option>
                       {jobStatus.map((item, index) => {
@@ -308,7 +308,7 @@ const Dashboard = () => {
                       value={filterByCategory}
                       onChange={(value) => ChangeCategory(value)}
                     >
-                      <option key={0} hidden>
+                      <option key={0} value="">
                         {t("SELECT_CATEGORY")}
                       </option>
                       {categegory &&
@@ -323,7 +323,7 @@ const Dashboard = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col className="mb-3">
+                  <Col className="mb-3 " xs={12} sm={6} md={6} lg={5}>
                     <div className="userDetailsBtn">
                       <button
                         className="filterBtn"

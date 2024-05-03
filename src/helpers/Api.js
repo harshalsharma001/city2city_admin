@@ -447,20 +447,16 @@ class SwiftVanApi {
   }
 
   /* -----GET driver-review-list -----*/
-  // static async getDriverReviewList(
-  //   authToken,
-  //   page_no,
-  //   driver_id,
-  // ) {
-  //   let header = { "access-token": `${authToken}` };
-  //   let res = await this.request(
-  //     `/driver-review-list?page_no=${page_no}&driver_id=${driver_id}`,
-  //     "",
-  //     "get",
-  //     header
-  //   );
-  //   return res;
-  // }
+  static async getDriverReviewList(authToken, page_no, driver_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/driver-review-list?page_no=${page_no}&driver_id=${driver_id}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
 
   /* ----payment-release-----*/
   static async paymentRelease(data, authToken) {
@@ -469,12 +465,24 @@ class SwiftVanApi {
     return res;
   }
 
-  // /admin/service-charge-data
   /* ---------service-charge-data------------*/
   static async serviceChargeData(authToken) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(`/service-charge-data`, "", "get", header);
     return res;
   }
+
+  /* --------post-service-charge-data-------------*/
+  static async postServiceChargeData(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/update-service-charge-data`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
 }
+
 export default SwiftVanApi;

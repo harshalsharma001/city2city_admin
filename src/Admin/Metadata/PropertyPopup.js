@@ -31,6 +31,20 @@ const PropertyPopup = ({
       mode: "onChange",
     });
 
+  const [timeInput, setTimeInput] = useState("");
+
+  // mange time validation
+  const handleInputChange = (e) => {
+    const inputValue = e.target.value;
+    if (
+      inputValue == "" ||
+      (/^\d+$/.test(inputValue) && inputValue >= 1 && inputValue <= 600)
+    ) {
+      setValue("minimumTime", inputValue, { shouldValidate: true });
+      setTimeInput(inputValue);
+    }
+  };
+
   const clearData = () => {
     setValue("PropertyTypes", "");
   };
@@ -48,6 +62,7 @@ const PropertyPopup = ({
       setValue("PropertyTypes", propertyUpdate.value_name);
     } else {
       setValue("PropertyTypes", "");
+      setValue("TimeType", "");
     }
   }, [propertyUpdate, propertyshow]);
 
@@ -56,6 +71,7 @@ const PropertyPopup = ({
   };
 
   const createApi = (data) => {
+    console.log("data", data);
     const trimmedPropertyName =
       data && data.PropertyTypes && data.PropertyTypes.trim();
 
@@ -63,6 +79,8 @@ const PropertyPopup = ({
     PostData.append("master_id", propertyUpdate.id ? propertyUpdate.id : "");
     PostData.append("name", trimmedPropertyName);
     PostData.append("keyName", "property_types");
+    PostData.append("time", Number(timeInput));
+
     setIsLoading(true);
     let res = SwiftVanApi.postMasterDataList(authToken, PostData);
     res.then((data) => {
@@ -105,6 +123,7 @@ const PropertyPopup = ({
     PostData.append("master_id", propertyUpdate.id ? propertyUpdate.id : "");
     PostData.append("name", trimmedPropertyName);
     PostData.append("keyName", "property_types");
+    PostData.append("time", Number(timeInput));
     setIsLoading(true);
     let res = SwiftVanApi.UpdateMasterDataList(authToken, PostData);
     res.then((data) => {
@@ -162,7 +181,10 @@ const PropertyPopup = ({
               <Form onSubmit={handleSubmit(onSubmit)}>
                 <Row>
                   <Col lg={12}>
-                    <Form.Group className="popupInput">
+                    <Form.Group
+                      className="popupInput"
+                      style={{ marginBottom: "30px" }}
+                    >
                       <Form.Label>{t("PROPERTY_TYPE")}</Form.Label>
                       <Form.Control
                         type="text"
@@ -181,6 +203,68 @@ const PropertyPopup = ({
                           {t(formState.errors.PropertyTypes.message)}
                         </p>
                       )}
+                    </Form.Group>
+                  </Col>
+                  {/* <Col lg={12}>
+                    <Form.Group className="popupInput">
+                      <Form.Label>{t("Time")}</Form.Label>
+                      <Form.Control
+                        type="text"
+                        name="TimeType"
+                        // {...register("TimeType", Validation.PropertyTypes)}
+                        onChange={(e) => {
+                          setValue("TimeType", e.target.value, {
+                            shouldValidate: true,
+                          });
+                        }}
+                        placeholder={t("ENTER_PROPERTY_TYPE")}
+                        autoComplete="off"
+                      />
+                      {formState.errors.PropertyTypes && (
+                        <p style={{ color: "red", mb: 1 }}>
+                          {t(formState.errors.PropertyTypes.message)}
+                        </p>
+                      )}
+                    </Form.Group>
+                  </Col> */}
+                  <Col lg={12}>
+                    <Form.Group className="CreateInput">
+                      <Form.Label>{t("MINIMUM_TIME")}</Form.Label>
+                      <div style={{ display: "flex", position: "relative" }}>
+                        <div style={{ width: "100%" }}>
+                          <Form.Control
+                            type="text"
+                            name="minimumTime"
+                            value={timeInput}
+                            placeholder={`${t("MINIMUM_TIME_INPUT")}`}
+                            {...register("minimumTime", {
+                              required: {
+                                value: true,
+                                message: `${t("ENTER_MINIMUM_TIME")}`,
+                              },
+                            })}
+                            onChange={handleInputChange}
+                            min={1}
+                            max={600}
+                          />
+
+                          {formState.errors.minimumTime && (
+                            <p style={{ color: "red" }}>
+                              {t(formState.errors.minimumTime.message)}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className={Styles.minTimeInput}>
+                          <div className={Styles.CategoryDevider}></div>
+                          <div className={Styles.SelectDuration}>
+                            <div className={Styles.SelectDurationInner}>
+                              {t("MIN")}
+                              <p></p>{" "}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </Form.Group>
                   </Col>
                 </Row>

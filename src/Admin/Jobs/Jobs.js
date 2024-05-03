@@ -45,6 +45,7 @@ const Jobs = () => {
   const [categegory, setCategegory] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
   const [isLoading, setIsLoading] = useState(false);
+  const [placeholder, setPlaceHolder] = useState(["Start date", "End date"]);
 
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -53,6 +54,7 @@ const Jobs = () => {
 
   const handleDateRangeChange = (dates) => {
     if (!dates) {
+      resetJobList();
       // Handle null or undefined case
       return;
     }
@@ -132,6 +134,8 @@ const Jobs = () => {
       setJobList(data && data.data && data.data.jobList);
       setTotalRecords(data && data.data && data.data.jobListCount);
       setIsLoading(false);
+      setFilterByEndDate("");
+      setFilterByStartDate("");
     } else if (
       data &&
       data.data &&
@@ -156,6 +160,8 @@ const Jobs = () => {
     setFilterByCategory("");
     setPageNumber(1);
     getJobLists(true);
+    setPlaceHolder(["Start date", "End date"]);
+    // document.querySelector(".ant-picker-input input").placeholder = "";
   }
 
   function applyFilterCall() {
@@ -238,30 +244,16 @@ const Jobs = () => {
                 {/* ---userDetail---dropdown-dateall */}
                 <div className="UserDetailDropMenu">
                   <Row xs={1} sm={1} md={2} lg={2} xl={4}>
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("DATE")}</Form.Label>
                       <Form.Group className={Styles.selectDateRange}>
-                        {/* <DatePicker
-                          selected={filterByStartDate}
-                          startDate={filterByStartDate}
-                          endDate={filterByEndDate}
-                          onChange={handleDateRangeChange}
-                          selectsRange={true} // Use selectsRange prop to enable range selection
-                          isClearable={
-                            filterByStartDate || filterByEndDate ? true : false
-                          }
-                          placeholderText={t("SELECT_DATE_PICKER")}
-                          dateFormat="dd/MM/yyyy"
-                          // required
-                          pattern="\d{2}-\d{2}-\d{4}"
-                          inputReadOnly={false}
-                        /> */}
                         <Space
                           direction="vertical"
                           size={12}
                           style={{ width: "100%" }}
                         >
                           <RangePicker
+                            placeholder={placeholder}
                             inputReadOnly={true}
                             className="ant-picker-outlined"
                             presets={rangePresets}
@@ -274,7 +266,7 @@ const Jobs = () => {
                       </Form.Group>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("JOB_TRACK")}</Form.Label>
                       <Form.Select
                         className="inputDrop"
@@ -283,7 +275,7 @@ const Jobs = () => {
                         value={filterByTrackJob}
                         onChange={(value) => trackingStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_STATUS")}{" "}
                         </option>
                         {jobTrackingStatus.map((item, index) => {
@@ -296,7 +288,7 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -304,7 +296,7 @@ const Jobs = () => {
                         value={filterByJobStatus}
                         onChange={(value) => JobStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_PAYMENT_STATUS")}
                         </option>
                         {jobStatus.map((item, index) => {
@@ -318,7 +310,7 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("CATEGORY")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -326,7 +318,7 @@ const Jobs = () => {
                         value={filterByCategory}
                         onChange={(value) => ChangeCategory(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_CATEGORY")}
                         </option>
                         {categegory &&
@@ -341,8 +333,11 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3" xs={12} sm={12} md={6} lg={4} xl={4}>
-                      <div className="userDetailsBtn">
+                    <Col className="mb-3" xs={12} sm={12} md={6} lg={6} xl={4}>
+                      <div
+                        className="userDetailsBtn"
+                        style={{ marginTop: "5px" }}
+                      >
                         <button
                           className="filterBtn"
                           onClick={() => applyFilterCall()}

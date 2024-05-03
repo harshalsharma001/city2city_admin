@@ -536,5 +536,7 @@
   "FLATE_VALUE": "Flat value",
   "PERCENT_VALUE": "Percent value",
   "FLATE_VALUE_INPUT": "Please enter flat value.",
-  "PERCENT_VALUE_INPUT": "Please enter percent value."
+  "PERCENT_VALUE_INPUT": "Please enter percent value.",
+  "UPDATE_PAYMENT_SERVICE_SUCCESSFULLY": "Payment service charge updated successfully.",
+  "ENTER_PERCENT_VALUE": "Enter percent value"
 }

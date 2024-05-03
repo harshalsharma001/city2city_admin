@@ -68,7 +68,7 @@
 }
 .reviewTopLeft {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
   gap: 17px;
@@ -91,6 +91,7 @@
   font-size: 13px;
   font-weight: 400;
   color: #626262;
+  word-break: break-all;
 }
 .TopRightSection p {
   font-family: Inter;
@@ -337,10 +338,13 @@
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 425px) {
   .reviewTopLeft {
-    justify-content: start;
+    justify-content: flex-start;
   }
+}
+
+@media (max-width: 375px) {
   .userDetailsProfileInner {
     padding: 50px 0px 25px 0px;
   }

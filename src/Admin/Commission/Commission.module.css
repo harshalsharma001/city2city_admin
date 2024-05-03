@@ -36,27 +36,51 @@
   margin-top: 250px;
 }
 
- .minTimeInput {
+.minTimeInput {
   background-color: #ffffff !important;
   width: 38px;
   height: 38px;
   top: 13% !important;
   position: absolute;
-  right:2%;
+  right: 2%;
   z-index: 9999;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: default !important;
 }
- .minTimeInput svg {
+.minTimeInput svg {
   width: 22px !important;
   height: 22px !important;
   color: #333333 !important;
+}
+
+.serviceChargeBtn button {
+  width: 100%;
+  padding: 10px 0px;
+  background: #0f7dff;
+  border-radius: 4px;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  margin-top: 70px;
 }
 
 @media (max-width: 991px) {
   .commissionMainSection {
     min-width: 100%;
   }
+}
+
+.checkBoxSwitch input {
+  width: 51px !important;
+  height: 25px;
+  border: 2px solid gray;
+  cursor: pointer;
+}
+
+.checkBoxSwitch input:focus {
+  box-shadow: unset !important;
 }

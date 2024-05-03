@@ -24,7 +24,7 @@ import moment from "moment";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-import DatePicker from "react-datepicker";
+import { DatePicker, Space } from "antd";
 import dayjs from "dayjs";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
@@ -55,8 +55,12 @@ const UserDetails = () => {
     setPageNumber(newPageNumber);
   };
 
-  // function for set date
   const handleDateRangeChange = (dates) => {
+    if (!dates) {
+      // Handle null or undefined case
+      return;
+    }
+
     const [start, end] = dates;
     setFilterByStartDate(start);
     setFilterByEndDate(end);
@@ -196,6 +200,45 @@ const UserDetails = () => {
     getJobLists();
   }
 
+  const { RangePicker } = DatePicker;
+
+  const rangePresets = [
+    {
+      label: "Today",
+      value: [dayjs().startOf("day"), dayjs().endOf("day")],
+    },
+    {
+      label: "Yesterday",
+      value: [
+        dayjs().subtract(1, "day").startOf("day"),
+        dayjs().subtract(1, "day").endOf("day"),
+      ],
+    },
+    {
+      label: "Last 7 Days",
+      value: [dayjs().subtract(6, "day").startOf("day"), dayjs().endOf("day")],
+    },
+    {
+      label: "Last 30 Days",
+      value: [dayjs().subtract(29, "day").startOf("day"), dayjs().endOf("day")],
+    },
+    {
+      label: "This Month",
+      value: [dayjs().startOf("month"), dayjs().endOf("month")],
+    },
+    {
+      label: "Last Month",
+      value: [
+        dayjs().subtract(1, "month").startOf("month"),
+        dayjs().subtract(1, "month").endOf("month"),
+      ],
+    },
+    {
+      label: "Last 90 Days",
+      value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
+    },
+  ];
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -322,26 +365,29 @@ const UserDetails = () => {
 
                 {/* ---userDetail---dropdown-dateall */}
                 <div className="UserDetailDropMenu">
-                  <Row xs={1} sm={2} md={2} lg={3} xl={5}>
-                    <Col className="mb-3">
+                  <Row xs={1} sm={2} md={2} lg={3} xl={4}>
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("DATE")}</Form.Label>
                       <Form.Group className={Styles.selectDateRange}>
-                        <DatePicker
-                          selected={filterByStartDate}
-                          startDate={filterByStartDate}
-                          endDate={filterByEndDate}
-                          onChange={handleDateRangeChange}
-                          selectsRange={true}
-                          isClearable={
-                            filterByStartDate || filterByEndDate ? true : false
-                          }
-                          placeholderText={t("SELECT_DATE_PICKER")}
-                          dateFormat="dd/MM/yyyy"
-                        />
+                        <Space
+                          direction="vertical"
+                          size={12}
+                          style={{ width: "100%" }}
+                        >
+                          <RangePicker
+                            inputReadOnly={true}
+                            className="ant-picker-outlined"
+                            presets={rangePresets}
+                            startDate={filterByStartDate}
+                            endDate={filterByEndDate}
+                            onChange={handleDateRangeChange}
+                            format="DD/MM/YYYY"
+                          />
+                        </Space>
                       </Form.Group>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("JOB_TRACK")}</Form.Label>
                       <Form.Select
                         className="inputDrop"
@@ -350,7 +396,7 @@ const UserDetails = () => {
                         value={filterByTrackJob}
                         onChange={(value) => trackingStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_STATUS")}{" "}
                         </option>
                         {jobTrackingStatus.map((item, index) => {
@@ -363,7 +409,7 @@ const UserDetails = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -371,7 +417,7 @@ const UserDetails = () => {
                         value={filterByJobStatus}
                         onChange={(value) => JobStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_PAYMENT_STATUS")}
                         </option>
                         {jobStatus.map((item, index) => {
@@ -384,7 +430,7 @@ const UserDetails = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("CATEGORY")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -392,7 +438,7 @@ const UserDetails = () => {
                         value={filterByCategory}
                         onChange={(value) => ChangeCategory(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_CATEGORY")}
                         </option>
                         {categegory &&
@@ -407,7 +453,12 @@ const UserDetails = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col
+                      className="mb-3"
+                      lg={4}
+                      xl={4}
+                      style={{ marginTop: "10px" }}
+                    >
                       <div className="userDetailsBtn">
                         <button
                           className="filterBtn"

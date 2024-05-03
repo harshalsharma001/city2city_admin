@@ -370,7 +370,7 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
-                <NavLink to="/processing-fee">
+                <NavLink to="/service-charge">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">
                       <div className=" gmeTLe eDStxa" index="0" role="button">
