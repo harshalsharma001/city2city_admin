@@ -154,7 +154,7 @@ const Router = () => {
           />
 
           <Route
-            path="/processing-fee"
+            path="/service-charge"
             element={<PrivateRoute>{<ServiceCharge />}</PrivateRoute>}
           />
 

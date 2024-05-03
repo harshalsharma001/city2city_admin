@@ -131,8 +131,6 @@ const Driver = () => {
     }
   }
 
-  console.log("driverList", driverList);
-
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -175,7 +173,7 @@ const Driver = () => {
                         value={rating}
                         onChange={(e) => setRating(e.target.value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_RATING")}
                         </option>
                         {ratingStatus.map((item, index) => {
@@ -196,7 +194,7 @@ const Driver = () => {
                         value={status}
                         onChange={(value) => statusChange(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT")}
                         </option>
                         {driverStatus.map((item, index) => {

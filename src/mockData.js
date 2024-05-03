@@ -560,8 +560,6 @@ export const jobStatus = [
   },
 ];
 
-
-
 export const jobTrackingStatus = [
   {
     id: "1",
@@ -593,29 +591,32 @@ export const jobTrackingStatus = [
 export const CouponCard = [
   {
     Title: "What is Lorem Ipsum?",
-    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
-    Rating:"★★★★★"
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
     Title: "What is Lorem Ipsum?",
-    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
-    Rating:"★★★★★"
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
     Title: "What is Lorem Ipsum?",
-    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
-    Rating:"★★★★★"
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
     Title: "What is Lorem Ipsum?",
-    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
-    Rating:"★★★★★"
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
     Title: "What is Lorem Ipsum?",
-    Description: "Contrary to popular belief, Lorem Ipsum is not simply random text.",
-    Rating:"★★★★★"
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
- 
-
 ];

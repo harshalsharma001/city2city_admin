@@ -17,7 +17,6 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { STATUS_CODES } from "../../Utils/StatusCode";
-import { PiCurrencyGbpBold } from "react-icons/pi";
 import { Rating } from "@mui/material";
 import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
@@ -27,6 +26,16 @@ import { GrFormSubtract } from "react-icons/gr";
 import AssignDriverPopup from "./AssignDriverPopup";
 import { Form } from "react-bootstrap";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import Box from "@mui/material/Box";
+import Stepper from "@mui/material/Stepper";
+import Step from "@mui/material/Step";
+import StepLabel from "@mui/material/StepLabel";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import SettingsIcon from "@mui/icons-material/Settings";
+import GroupAddIcon from "@mui/icons-material/GroupAdd";
+import VideoLabelIcon from "@mui/icons-material/VideoLabel";
+import { MdLocationOn } from "react-icons/md";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -38,11 +47,12 @@ const JobDetails = () => {
   const [jobData, setJobData] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  console.log("jobData", jobData.jobTrackList);
+
   // --coupon show popoup
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
   const AssignDriverHandleClose = () => SetAssignDriverShow(false);
   const AssignDriverHandleShow = () => SetAssignDriverShow(true);
-
 
   // function for get job details api calling
   async function jobDetails() {
@@ -91,6 +101,69 @@ const JobDetails = () => {
     return job.is_custom_item === 1;
   });
 
+  //---------------------//------------------------------------
+  // const isStepFailed = (step) => {
+  //   return step === 1;
+  // };
+
+  function formatDateTime() {
+    const date = new Date();
+    const formattedDate = `${date.toLocaleDateString(undefined, {
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric",
+    })}, ${date.toLocaleTimeString(undefined, {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true, // Add this option to ensure time is displayed in 12-hour format
+    })}`;
+    return formattedDate;
+  }
+
+  const ColorlibStepIconRoot = styled("div")(({ theme, ownerState }) => ({
+    // backgroundColor:
+    //   theme.palette.mode === "dark" ? theme.palette.grey[0] : "#ccc",
+    zIndex: 1,
+    color: "#fff",
+    width: 50,
+    height: 50,
+    display: "flex",
+    borderRadius: "50%",
+    justifyContent: "center",
+    alignItems: "center",
+    ...(ownerState.active &&
+      {
+        // backgroundImage:
+        //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
+        // boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
+      }),
+    ...(ownerState.completed &&
+      {
+        // backgroundImage:
+        //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
+      }),
+  }));
+
+  function ColorlibStepIcon(props) {
+    const { active, completed, className } = props;
+
+    const icons = {
+      1: <img src={PickupOrderImg2} />,
+      2: <img src={PickupOrderImg1} />,
+      3: <img src={PickupOrderImg4} />,
+      4: <img src={PickupOrderImg3} />,
+      5: <img src={PickupOrderImg2} />,
+    };
+
+    return (
+      <ColorlibStepIconRoot
+        ownerState={{ completed, active }}
+        className={className}
+      >
+        {icons[String(props.icon)]}
+      </ColorlibStepIconRoot>
+    );
+  }
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -196,7 +269,7 @@ const JobDetails = () => {
                   {/* ---Pickup Order--- */}
                   <div className={Styles.pickupOrderStatus}>
                     <div className={Styles.pickupOrderStatusInner}>
-                      <div className={Styles.statusInnerPickup}>
+                      {/* <div className={Styles.statusInnerPickup}>
                         <div className={Styles.statusPickupLeft}>
                           <span>
                             <img src={PickupOrderImg1} />
@@ -236,7 +309,41 @@ const JobDetails = () => {
                           <h1>{t("DELIVERED")}</h1>
                           <p>Today’s 12:25 PM</p>
                         </div>
-                      </div>
+                      </div> */}
+
+                      {/* ----------------------------------//------------------------------------- */}
+                      <Box sx={{ width: "100%" }}>
+                        <Stepper activeStep={1}>
+                          {jobData &&
+                            jobData.jobTrackList.map((label, index) => {
+                              // const labelProps = {};
+                              // // if (isStepFailed(index)) {
+                              // labelProps.optional = (
+                              //   <Typography variant="caption" color="error">
+                              //     Alert message
+                              //   </Typography>
+                              // );
+
+                              // labelProps.error = true;
+                              // }
+
+                              return (
+                                <Step key={index}>
+                                  <StepLabel
+                                    StepIconComponent={ColorlibStepIcon}
+                                  >
+                                    <div className={Styles.statusInnerPickup}>
+                                      <h1>{label.action}</h1>
+
+                                      <p>{formatDateTime(label.created_at)}</p>
+                                    </div>
+                                  </StepLabel>
+                                </Step>
+                              );
+                            })}
+                        </Stepper>
+                      </Box>
+                      {/* ----------------------------------//------------------------------------- */}
                     </div>
                   </div>
 
@@ -244,321 +351,363 @@ const JobDetails = () => {
                     <Col lg={8}>
                       <div className={Styles.furnitureMain}>
                         {/* ---Furniture & Other Items-- */}
-                        <div>
-                          <div className={Styles.furnitureinnerTopText}>
-                            <h1>{jobData && jobData.name}</h1>
-                          </div>
+                        {updatedTableList && updatedTableList.length > 0 ? (
+                          <>
+                            <div>
+                              <div className={Styles.furnitureinnerTopText}>
+                                <h1>{jobData && jobData.name}</h1>
+                              </div>
 
-                          <div className="tableMainSection">
-                            <div className="tableMainInnerNew">
-                              <div className="jobdetailsTableInner">
-                                <Table className="mb-0" striped responsive="lg">
-                                  <thead>
-                                    <tr className="align-middle">
-                                      <th className="jobDettable subCategoryPadding">
-                                        {t("SUB_CATEGORY")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("ITEM_NAME")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("WIDTH")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("HEIGHT")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("DEPTH")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("WEIGHT")}
-                                      </th>
-                                      <th className="jobDettable tablethRight ">
-                                        {t("QUANTITY")}
-                                      </th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {updatedTableList &&
-                                    updatedTableList.length > 0 ? (
-                                      updatedTableList.map((item, index) => {
-                                        return (
-                                          <tr
-                                            key={index}
-                                            className="align-middle"
-                                          >
+                              <div className="tableMainSection">
+                                <div className="tableMainInnerNew">
+                                  <div className="jobdetailsTableInner">
+                                    <Table
+                                      className="mb-0"
+                                      striped
+                                      responsive="lg"
+                                    >
+                                      <thead>
+                                        <tr className="align-middle">
+                                          <th className="jobDettable subCategoryPadding">
+                                            {t("SUB_CATEGORY")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("ITEM_NAME")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("WIDTH")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("HEIGHT")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("DEPTH")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("WEIGHT")}
+                                          </th>
+                                          <th className="jobDettable tablethRight ">
+                                            {t("QUANTITY")}
+                                          </th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        {updatedTableList &&
+                                        updatedTableList.length > 0 ? (
+                                          updatedTableList.map(
+                                            (item, index) => {
+                                              return (
+                                                <tr
+                                                  key={index}
+                                                  className="align-middle"
+                                                >
+                                                  <td
+                                                    className="jobDettabletableTdText  subCategoryPadding"
+                                                    style={{
+                                                      minWidth: "150px",
+                                                    }}
+                                                  >
+                                                    {item &&
+                                                    item.category_name ? (
+                                                      <>
+                                                        {capitalizeFirstLetter(
+                                                          item &&
+                                                            item.category_name
+                                                        )}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{
+                                                      minWidth: "150px",
+                                                    }}
+                                                  >
+                                                    {item && item.item ? (
+                                                      <>
+                                                        {capitalizeFirstLetter(
+                                                          item && item.item
+                                                        )}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item && item.width ? (
+                                                      <>
+                                                        {item && item.width}
+                                                        {item && item.unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item && item.height ? (
+                                                      <>
+                                                        {item && item.height}
+                                                        {item && item.unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item && item.depth ? (
+                                                      <>
+                                                        {item && item.depth}
+                                                        {item && item.unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item &&
+                                                    item.estimated_weight ? (
+                                                      <>
+                                                        {item &&
+                                                          item.estimated_weight}
+                                                        {item &&
+                                                          item.weight_unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText text-center"
+                                                    style={{ minWidth: "50px" }}
+                                                  >
+                                                    {item && item.quantity ? (
+                                                      <>
+                                                        {item && item.quantity}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )
+                                        ) : (
+                                          <tr>
                                             <td
-                                              className="jobDettabletableTdText  subCategoryPadding"
-                                              style={{ minWidth: "150px" }}
+                                              colSpan="7"
+                                              className="centeredCell"
                                             >
-                                              {item && item.category_name ? (
-                                                <>
-                                                  {capitalizeFirstLetter(
-                                                    item && item.category_name
-                                                  )}
-                                                </>
-                                              ) : (
-                                                "NA"
-                                              )}
-                                            </td>
-                                            <td
-                                              className="jobDettabletableTdText"
-                                              style={{ minWidth: "150px" }}
-                                            >
-                                              {item && item.item ? (
-                                                <>
-                                                  {capitalizeFirstLetter(
-                                                    item && item.item
-                                                  )}
-                                                </>
-                                              ) : (
-                                                "NA"
-                                              )}
-                                            </td>
-                                            <td
-                                              className="jobDettabletableTdText"
-                                              style={{ minWidth: "60px" }}
-                                            >
-                                              {item && item.width ? (
-                                                <>
-                                                  {item && item.width}
-                                                  {item && item.unit}
-                                                </>
-                                              ) : (
-                                                "NA"
-                                              )}
-                                            </td>
-                                            <td
-                                              className="jobDettabletableTdText"
-                                              style={{ minWidth: "60px" }}
-                                            >
-                                              {item && item.height ? (
-                                                <>
-                                                  {item && item.height}
-                                                  {item && item.unit}
-                                                </>
-                                              ) : (
-                                                "NA"
-                                              )}
-                                            </td>
-                                            <td
-                                              className="jobDettabletableTdText"
-                                              style={{ minWidth: "60px" }}
-                                            >
-                                              {item && item.depth ? (
-                                                <>
-                                                  {item && item.depth}
-                                                  {item && item.unit}
-                                                </>
-                                              ) : (
-                                                "NA"
-                                              )}
-                                            </td>
-                                            <td
-                                              className="jobDettabletableTdText"
-                                              style={{ minWidth: "60px" }}
-                                            >
-                                              {item && item.estimated_weight ? (
-                                                <>
-                                                  {item &&
-                                                    item.estimated_weight}
-                                                  {item && item.weight_unit}
-                                                </>
-                                              ) : (
-                                                "NA"
-                                              )}
-                                            </td>
-                                            <td
-                                              className="jobDettabletableTdText text-center"
-                                              style={{ minWidth: "50px" }}
-                                            >
-                                              {item && item.quantity ? (
-                                                <>{item && item.quantity}</>
-                                              ) : (
-                                                "NA"
-                                              )}
+                                              <div className="dataRecord">
+                                                {t("NO_REC_FOUND")}
+                                              </div>
                                             </td>
                                           </tr>
-                                        );
-                                      })
-                                    ) : (
-                                      <tr>
-                                        <td
-                                          colSpan="7"
-                                          className="centeredCell"
-                                        >
-                                          <div className="dataRecord">
-                                            {t("NO_REC_FOUND")}
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    )}
-                                  </tbody>
-                                </Table>
+                                        )}
+                                      </tbody>
+                                    </Table>
+                                  </div>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        </div>
-                        <hr className={Styles.jobDetailsline} />
+                            <hr className={Styles.jobDetailsline} />
+                          </>
+                        ) : (
+                          ""
+                        )}
 
                         {/* --Own Item-- */}
                         <div className={Styles.ownItemTable}>
-                          <div className={Styles.furnitureinnerTopText}>
-                            <h1>{t("OWN_ITEM")}</h1>
-                          </div>
-
-                          <div className="tableMainSection">
-                            <div className="tableMainInnerNew">
-                              <div className="jobdetailsTableInner">
-                                <Table className="mb-0" striped responsive="lg">
-                                  <thead>
-                                    <tr className="align-middle">
-                                      <th className="jobDettable subCategoryPadding">
-                                        {t("SUB_CATEGORY")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("ITEM_NAME")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("WIDTH")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("HEIGHT")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("DEPTH")}
-                                      </th>
-                                      <th className="jobDettable">
-                                        {t("WEIGHT")}
-                                      </th>
-                                      <th className="jobDettable tablethRight ">
-                                        {t("QUANTITY")}
-                                      </th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {updatedOwnItemTableList &&
-                                    updatedOwnItemTableList.length > 0 ? (
-                                      updatedOwnItemTableList.map(
-                                        (item, index) => {
-                                          return (
-                                            <tr
-                                              key={index}
-                                              className="align-middle"
-                                            >
-                                              <td
-                                                className="jobDettabletableTdText  subCategoryPadding"
-                                                style={{ minWidth: "150px" }}
-                                              >
-                                                {item && item.category_name ? (
-                                                  <>
-                                                    {capitalizeFirstLetter(
-                                                      item && item.category_name
-                                                    )}
-                                                  </>
-                                                ) : (
-                                                  "NA"
-                                                )}
-                                              </td>
-                                              <td
-                                                className="jobDettabletableTdText"
-                                                style={{ minWidth: "150px" }}
-                                              >
-                                                {item && item.item ? (
-                                                  <>
-                                                    {capitalizeFirstLetter(
-                                                      item && item.item
-                                                    )}
-                                                  </>
-                                                ) : (
-                                                  "NA"
-                                                )}
-                                              </td>
-                                              <td
-                                                className="jobDettabletableTdText"
-                                                style={{ minWidth: "60px" }}
-                                              >
-                                                {item && item.width ? (
-                                                  <>
-                                                    {item && item.width}
-                                                    {item && item.unit}
-                                                  </>
-                                                ) : (
-                                                  "NA"
-                                                )}
-                                              </td>
-                                              <td
-                                                className="jobDettabletableTdText"
-                                                style={{ minWidth: "60px" }}
-                                              >
-                                                {item && item.height ? (
-                                                  <>
-                                                    {item && item.height}
-                                                    {item && item.unit}
-                                                  </>
-                                                ) : (
-                                                  "NA"
-                                                )}
-                                              </td>
-                                              <td
-                                                className="jobDettabletableTdText"
-                                                style={{ minWidth: "60px" }}
-                                              >
-                                                {item && item.depth ? (
-                                                  <>
-                                                    {item && item.depth}
-                                                    {item && item.unit}
-                                                  </>
-                                                ) : (
-                                                  "NA"
-                                                )}
-                                              </td>
-                                              <td
-                                                className="jobDettabletableTdText"
-                                                style={{ minWidth: "60px" }}
-                                              >
-                                                {item &&
-                                                item.estimated_weight ? (
-                                                  <>
-                                                    {item &&
-                                                      item.estimated_weight}
-                                                    {item && item.weight_unit}
-                                                  </>
-                                                ) : (
-                                                  "NA"
-                                                )}
-                                              </td>
-                                              <td
-                                                className="jobDettabletableTdText text-center"
-                                                style={{ minWidth: "50px" }}
-                                              >
-                                                {item && item.quantity ? (
-                                                  <>{item && item.quantity}</>
-                                                ) : (
-                                                  "NA"
-                                                )}
-                                              </td>
-                                            </tr>
-                                          );
-                                        }
-                                      )
-                                    ) : (
-                                      <tr>
-                                        <td
-                                          colSpan="7"
-                                          className="centeredCellJobDetails"
-                                        >
-                                          <div className="jobDetailsTableRecode">
-                                            {t("NO_REC_FOUND")}
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    )}
-                                  </tbody>
-                                </Table>
+                          {updatedOwnItemTableList &&
+                          updatedOwnItemTableList.length > 0 ? (
+                            <>
+                              <div className={Styles.furnitureinnerTopText}>
+                                <h1>{t("OWN_ITEM")}</h1>
                               </div>
-                            </div>
-                          </div>
+
+                              <div className="tableMainSection">
+                                <div className="tableMainInnerNew">
+                                  <div className="jobdetailsTableInner">
+                                    <Table
+                                      className="mb-0"
+                                      striped
+                                      responsive="lg"
+                                    >
+                                      <thead>
+                                        <tr className="align-middle">
+                                          <th className="jobDettable subCategoryPadding">
+                                            {t("SUB_CATEGORY")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("ITEM_NAME")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("WIDTH")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("HEIGHT")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("DEPTH")}
+                                          </th>
+                                          <th className="jobDettable">
+                                            {t("WEIGHT")}
+                                          </th>
+                                          <th className="jobDettable tablethRight ">
+                                            {t("QUANTITY")}
+                                          </th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        {updatedOwnItemTableList &&
+                                        updatedOwnItemTableList.length > 0 ? (
+                                          updatedOwnItemTableList.map(
+                                            (item, index) => {
+                                              return (
+                                                <tr
+                                                  key={index}
+                                                  className="align-middle"
+                                                >
+                                                  <td
+                                                    className="jobDettabletableTdText  subCategoryPadding"
+                                                    style={{
+                                                      minWidth: "150px",
+                                                    }}
+                                                  >
+                                                    {item &&
+                                                    item.category_name ? (
+                                                      <>
+                                                        {capitalizeFirstLetter(
+                                                          item &&
+                                                            item.category_name
+                                                        )}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{
+                                                      minWidth: "150px",
+                                                    }}
+                                                  >
+                                                    {item && item.item ? (
+                                                      <>
+                                                        {capitalizeFirstLetter(
+                                                          item && item.item
+                                                        )}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item && item.width ? (
+                                                      <>
+                                                        {item && item.width}
+                                                        {item && item.unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item && item.height ? (
+                                                      <>
+                                                        {item && item.height}
+                                                        {item && item.unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item && item.depth ? (
+                                                      <>
+                                                        {item && item.depth}
+                                                        {item && item.unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText"
+                                                    style={{ minWidth: "60px" }}
+                                                  >
+                                                    {item &&
+                                                    item.estimated_weight ? (
+                                                      <>
+                                                        {item &&
+                                                          item.estimated_weight}
+                                                        {item &&
+                                                          item.weight_unit}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                  <td
+                                                    className="jobDettabletableTdText text-center"
+                                                    style={{ minWidth: "50px" }}
+                                                  >
+                                                    {item && item.quantity ? (
+                                                      <>
+                                                        {item && item.quantity}
+                                                      </>
+                                                    ) : (
+                                                      "NA"
+                                                    )}
+                                                  </td>
+                                                </tr>
+                                              );
+                                            }
+                                          )
+                                        ) : (
+                                          <tr>
+                                            <td
+                                              colSpan="7"
+                                              className="centeredCellJobDetails"
+                                            >
+                                              <div className="jobDetailsTableRecode">
+                                                {t("NO_REC_FOUND")}
+                                              </div>
+                                            </td>
+                                          </tr>
+                                        )}
+                                      </tbody>
+                                    </Table>
+                                  </div>
+                                </div>
+                              </div>
+                            </>
+                          ) : (
+                            ""
+                          )}
                         </div>
 
                         <div className={Styles.paymentStatus}>
@@ -714,7 +863,9 @@ const JobDetails = () => {
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    <span className={Styles.naClass}>0.00</span>
+                                    <span className={Styles.naClass}>
+                                      £0.00
+                                    </span>
                                   )}
                                 </div>
                               </div>
@@ -736,7 +887,9 @@ const JobDetails = () => {
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    <span className={Styles.naClass}>0.00</span>
+                                    <span className={Styles.naClass}>
+                                      £0.00
+                                    </span>
                                   )}
                                 </div>
                               </div>
@@ -763,7 +916,7 @@ const JobDetails = () => {
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    "0.00"
+                                    "£0.00"
                                   )}
                                 </div>
                               </div>
@@ -1018,11 +1171,7 @@ const JobDetails = () => {
                               />{" "}
                               <h5>{jobData.rating[0].rating}</h5>
                             </div>
-                            <p>
-                              {jobData.rating[0].review}
-                              {/* Lorem Ipsum is simply dummy text of the printing
-                              and typesetting industry. */}
-                            </p>
+                            <p>{jobData.rating[0].review}</p>
                           </div>
                         )}
                     </Col>

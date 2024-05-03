@@ -79,7 +79,6 @@ const Metadata = () => {
     SetVanDeteteShow(true);
   };
 
-
   const [colorshow, setShowColor] = useState(false);
   const colorClosePopup = () => setShowColor(false);
   const colorShowPopup = () => setShowColor(true);
@@ -109,12 +108,7 @@ const Metadata = () => {
   // ---left Time state
   const [leftTimeInput, setLeftTimeInput] = useState("");
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState,
-  } = useForm({
+  const { register, handleSubmit, setValue, formState } = useForm({
     mode: "onChange",
   });
 
@@ -1215,6 +1209,12 @@ const Metadata = () => {
                                             >
                                               {t("STATUS_ITEM")}
                                             </th>
+                                            <th
+                                              className="floorTableTitle"
+                                              style={{ minWidth: "250px" }}
+                                            >
+                                              {t("MINIMUM_TIME_Table")}
+                                            </th>
 
                                             <th
                                               className="floorTableTitle"
@@ -1232,6 +1232,9 @@ const Metadata = () => {
                                           masterList.length > 0 ? (
                                             masterList.map(
                                               (masterItemList, index) => {
+                                                const isStatic =
+                                                  masterItemList.value_code ===
+                                                  "static";
                                                 return (
                                                   <tr
                                                     style={{ height: "45px" }}
@@ -1268,6 +1271,17 @@ const Metadata = () => {
 
                                                     <td
                                                       style={{
+                                                        paddingLeft: "15px",
+                                                      }}
+                                                      className={
+                                                        Styles.floorTable
+                                                      }
+                                                    >
+                                                      {masterItemList.time}
+                                                    </td>
+
+                                                    <td
+                                                      style={{
                                                         textAlign: "center",
                                                       }}
                                                       className={
@@ -1287,7 +1301,7 @@ const Metadata = () => {
                                                           </Dropdown.Toggle>
 
                                                           <Dropdown.Menu className="dropDownOnlyOneList">
-                                                            <Dropdown.Item
+                                                            {/* <Dropdown.Item
                                                               onClick={() => {
                                                                 editPropertyPopup(
                                                                   masterItemList
@@ -1300,8 +1314,38 @@ const Metadata = () => {
                                                               {t(
                                                                 "EDIT_DROPDOWN"
                                                               )}
-                                                            </Dropdown.Item>
-                                                            <Dropdown.Item
+                                                            </Dropdown.Item> */}
+                                                            {!isStatic && ( // Conditionally render edit and delete buttons
+                                                              <>
+                                                                <Dropdown.Item
+                                                                  onClick={() => {
+                                                                    editPropertyPopup(
+                                                                      masterItemList
+                                                                    );
+                                                                    setIsUpdate(
+                                                                      true
+                                                                    );
+                                                                  }}
+                                                                >
+                                                                  {t(
+                                                                    "EDIT_DROPDOWN"
+                                                                  )}
+                                                                </Dropdown.Item>
+                                                                <Dropdown.Item
+                                                                  onClick={() => {
+                                                                    propertyDeleteHandleShow();
+                                                                    setId(
+                                                                      masterItemList.id
+                                                                    );
+                                                                  }}
+                                                                >
+                                                                  {t(
+                                                                    "DELETE_DROPDOWN"
+                                                                  )}
+                                                                </Dropdown.Item>
+                                                              </>
+                                                            )}
+                                                            {/* <Dropdown.Item
                                                               onClick={() => {
                                                                 propertyDeleteHandleShow();
                                                                 setId(
@@ -1312,7 +1356,7 @@ const Metadata = () => {
                                                               {t(
                                                                 "DELETE_DROPDOWN"
                                                               )}
-                                                            </Dropdown.Item>
+                                                            </Dropdown.Item> */}
                                                             <Dropdown.Item
                                                               onClick={() =>
                                                                 changeStatusMasterDataAll(
@@ -1973,12 +2017,11 @@ const Metadata = () => {
                   isUpdate={isUpdate}
                 />
                 <ColorDeletePopup
-                ColorDeleteHandleClose={ColorDeleteHandleClose}
-                colorDeteteShow={colorDeteteShow}
-                colorDataList={colorDataList}
-                id={id}
+                  ColorDeleteHandleClose={ColorDeleteHandleClose}
+                  colorDeteteShow={colorDeteteShow}
+                  colorDataList={colorDataList}
+                  id={id}
                 />
-
 
                 <Alert
                   alertShow={alertShow}

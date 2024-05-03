@@ -36,13 +36,11 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
-import { DatePicker, Space } from "antd";
+import { Space } from "antd";
 import dayjs from "dayjs";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
-
-// import DatePicker from "react-datepicker";
-// import 'antd/dist/antd.css';
+import { RangePicker, rangePresets } from "../../Utils/DateRange";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -54,8 +52,9 @@ const DriverDetails = () => {
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
   const [documentData, setDocumentData] = useState("");
-  const [pageNumber, setPageNumber] = useState(1);
+  const [pageNumber, setPageNumber] = useState();
   const [totalRecords, setTotalRecords] = useState();
+  const [totalRecordsReview, setTotalRecordsReview] = useState();
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
   const [filterByStartDate, setFilterByStartDate] = useState("");
@@ -72,9 +71,6 @@ const DriverDetails = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [scheduleList, setScheduleList] = useState([]);
   const [reviewList, setReviewList] = useState("");
-
-  console.log("filterByStartDate", filterByStartDate);
-  console.log("filterByEndDate", filterByEndDate);
 
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
@@ -115,8 +111,6 @@ const DriverDetails = () => {
       // Handle null or undefined case
       return;
     }
-
-    console.log("dates", dates);
 
     const [start, end] = dates;
     setFilterByStartDate(start);
@@ -281,72 +275,34 @@ const DriverDetails = () => {
   }, [driverData]);
 
   // function for review list
-  // async function getDriverReviewLists() {
-  //   setIsLoading(true);
-  //   const data = await SwiftVanApi.getDriverReviewList(
-  //     userToken,
-  //     pageNumber,
+  async function getDriverReviewLists() {
+    setIsLoading(true);
+    const data = await SwiftVanApi.getDriverReviewList(
+      userToken,
+      pageNumber,
+      id
+    );
+    if (data && data.code === STATUS_CODES.SUCCESS) {
+      setReviewList(data && data.data && data.data.reviewList);
+      setTotalRecordsReview(data && data.data && data.data.reviewCount);
+      setIsLoading(false);
+    } else if (
+      data &&
+      data.data &&
+      data.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+      setIsLoading(false);
+    }
+  }
 
-  //   );
-  //   if (data && data.code === STATUS_CODES.SUCCESS) {
-  //     setReviewList(data && data.data && data.data.jobList);
-  //     setIsLoading(false);
-  //   } else if (
-  //     data &&
-  //     data.data &&
-  //     data.data.code === STATUS_CODES.INVALID_TOKEN
-  //   ) {
-  //     dispatch(userLogoutClear());
-  //     Toster(t("SESSION_EXPIRED"), "error");
-  //     navigate("/");
-  //     setIsLoading(false);
-  //   }
-  // }
-
-  // useEffect(() => {
-  //   getDriverReviewLists();
-  // }, [pageNumber]);
+  useEffect(() => {
+    getDriverReviewLists();
+  }, [pageNumber]);
 
   //  -------DateRangePicker------
-
-  const { RangePicker } = DatePicker;
-
-  const rangePresets = [
-    {
-      label: "Today",
-      value: [dayjs().startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Yesterday",
-      value: [
-        dayjs().subtract(1, "day").startOf("day"),
-        dayjs().subtract(1, "day").endOf("day"),
-      ],
-    },
-    {
-      label: "Last 7 Days",
-      value: [dayjs().subtract(6, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Last 30 Days",
-      value: [dayjs().subtract(29, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "This Month",
-      value: [dayjs().startOf("month"), dayjs().endOf("month")],
-    },
-    {
-      label: "Last Month",
-      value: [
-        dayjs().subtract(1, "month").startOf("month"),
-        dayjs().subtract(1, "month").endOf("month"),
-      ],
-    },
-    {
-      label: "Last 90 Days",
-      value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
-    },
-  ];
 
   // ------------**------table check box function---------**------------
 
@@ -379,22 +335,20 @@ const DriverDetails = () => {
   };
 
   // ------paymentRelease api---------
-  // console.log("selectedRows", selectedRows);
   const paymentReleaseStatus = () => {
     setIsLoading(true);
     let requestData = new FormData();
-    requestData.append("job_id", selectedRows);
-    //   const checkedIds = Object.entries(checkedItems)
-    //   .filter(([id, isChecked]) => isChecked)
-    //   .map(([id]) => id);
-    // const inputId = checkedIds.join(",");
 
+    // Extracting job IDs from selectedRows
+    const jobIds = selectedRows.map((job) => job.id);
+
+    requestData.append("job_id", jobIds.join(","));
     let res = SwiftVanApi.paymentRelease(requestData, userToken);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        Toster(t("DRIVER_SERVICE_UPDATE_STATUS_SUCCESSFULLY"), "success");
+        Toster(t("PAYMENT_RELEASE_SUCCESSFULLY"), "success");
         // props.SetFurnitureShow(false);
         setIsLoading(false);
         // props.getDriverDetails();
@@ -420,7 +374,7 @@ const DriverDetails = () => {
     });
   };
 
-  console.log("joblist", jobList);
+  // console.log("joblist", jobList);
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -731,21 +685,30 @@ const DriverDetails = () => {
 
                               {/* ---userDetail---dropdown-dateall */}
                               <div className="UserDetailDropMenu">
-                                <div className={Styles.driverDetailFilter}>
-                                  <Space direction="vertical" size={12}>
-                                    <RangePicker
-                                      inputReadOnly={true}
-                                      className="ant-picker-outlined"
-                                      presets={rangePresets}
-                                      startDate={filterByStartDate}
-                                      endDate={filterByEndDate}
-                                      onChange={handleDateRangeChange}
-                                      format="DD/MM/YYYY"
-                                    />
-                                  </Space>
-                                </div>
-
                                 <Row xs={1} sm={2} md={2} lg={4} xl={4}>
+                                  <Col className="mb-3" xl={3}>
+                                    <Form.Label>{t("DATE")}</Form.Label>
+                                    <Form.Group
+                                      className={Styles.selectDateRange}
+                                    >
+                                      <Space
+                                        direction="vertical"
+                                        size={12}
+                                        style={{ width: "100%" }}
+                                      >
+                                        <RangePicker
+                                          inputReadOnly={true}
+                                          className="ant-picker-outlined"
+                                          presets={rangePresets}
+                                          startDate={filterByStartDate}
+                                          endDate={filterByEndDate}
+                                          onChange={handleDateRangeChange}
+                                          format="DD/MM/YYYY"
+                                        />
+                                      </Space>
+                                    </Form.Group>
+                                  </Col>
+
                                   <Col className="mb-3">
                                     <Form.Label>{t("JOB_TRACK")}</Form.Label>
                                     <Form.Select
@@ -757,7 +720,7 @@ const DriverDetails = () => {
                                         trackingStatus(value)
                                       }
                                     >
-                                      <option key={0} hidden>
+                                      <option key={0} value="">
                                         {t("SELECT_STATUS")}{" "}
                                       </option>
                                       {jobTrackingStatus.map((item, index) => {
@@ -783,7 +746,7 @@ const DriverDetails = () => {
                                       value={filterByJobStatus}
                                       onChange={(value) => JobStatus(value)}
                                     >
-                                      <option key={0} hidden>
+                                      <option key={0} value="">
                                         {t("SELECT_PAYMENT_STATUS")}
                                       </option>
                                       {jobStatus.map((item, index) => {
@@ -809,7 +772,7 @@ const DriverDetails = () => {
                                         ChangeCategory(value)
                                       }
                                     >
-                                      <option key={0} hidden>
+                                      <option key={0} value="">
                                         {t("SELECT_CATEGORY")}
                                       </option>
                                       {categegory &&
@@ -827,8 +790,18 @@ const DriverDetails = () => {
                                     </Form.Select>
                                   </Col>
 
-                                  <Col className="mb-3">
-                                    <div className="userDetailsBtn">
+                                  <Col
+                                    className="mb-3"
+                                    xs={12}
+                                    sm={12}
+                                    md={6}
+                                    lg={6}
+                                    xl={4}
+                                  >
+                                    <div
+                                      className="userDetailsBtn"
+                                      style={{ marginTop: "5px" }}
+                                    >
                                       <button
                                         className="filterBtn"
                                         onClick={() => applyFilterCall()}
@@ -1270,7 +1243,7 @@ const DriverDetails = () => {
                                         }
                                         marginPagesDisplayed={0}
                                         pageRangeDisplayed={
-                                          window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
+                                          window.innerWidth > 768 ? 10 : 2
                                         }
                                         onPageChange={handlePageChange}
                                       />
@@ -1300,24 +1273,21 @@ const DriverDetails = () => {
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "200px" }}
+                                            style={{ minWidth: "230px" }}
                                           >
                                             {t("PLATE_NUMBER")}
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "250px" }}
+                                            style={{ minWidth: "360px" }}
                                           >
                                             {t("DESCRIPTION")}
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "130px" }}
+                                            style={{ minWidth: "100px" }}
                                           >
                                             {t("STATUS")}
-                                          </th>
-                                          <th className="tableThBg tablethRight text-center">
-                                            {t("ACTION")}
                                           </th>
                                         </tr>
                                       </thead>
@@ -1429,17 +1399,6 @@ const DriverDetails = () => {
                                                         </div>
                                                       </div>
                                                     )}
-                                                </td>
-                                                <td
-                                                  className="text-center "
-                                                  style={{
-                                                    width: "100px",
-                                                    padding: "0px 20px",
-                                                  }}
-                                                >
-                                                  <div className="optionList">
-                                                    <SlOptions />
-                                                  </div>
                                                 </td>
                                               </tr>
                                             );
@@ -1916,162 +1875,102 @@ const DriverDetails = () => {
                               className="mt-5"
                             >
                               <div className={Styles.reviewMainSection}>
-                                {driverData.user_review_list &&
-                                  driverData.user_review_list.map(
-                                    (item, index) => {
-                                      return (
-                                        <div
-                                          className={Styles.reviewCard}
-                                          key={index}
-                                        >
-                                          <div className={Styles.reviewCardTop}>
+                                {reviewList && reviewList.length > 0 ? (
+                                  reviewList.map((item, index) => {
+                                    return (
+                                      <div
+                                        className={Styles.reviewCard}
+                                        key={index}
+                                      >
+                                        <div className={Styles.reviewCardTop}>
+                                          <div className={Styles.reviewTopLeft}>
                                             <div
-                                              className={Styles.reviewTopLeft}
+                                              className={Styles.TopLeftSection}
                                             >
-                                              <div
-                                                className={
-                                                  Styles.TopLeftSection
-                                                }
-                                              >
-                                                <img
-                                                  src={item.Img}
-                                                  alt="Image"
-                                                />
-                                              </div>
-                                              <div
-                                                className={`${Styles.TopRightSection} textUpperLatter `}
-                                              >
-                                                <h3>
-                                                  {item && item.first_name}
-                                                  &nbsp;
-                                                  {item && item.last_name}
-                                                </h3>
-                                                <h5>{item && item.email}</h5>
-                                                <p>
-                                                  {item && item.created_at ? (
-                                                    <>
-                                                      {moment(
-                                                        item && item.created_at
-                                                      ).format("DD/MM/YY")}
-                                                    </>
-                                                  ) : (
-                                                    "NA"
-                                                  )}
-                                                </p>
-                                              </div>
+                                              <img
+                                                src={item.profile_image}
+                                                alt="Image"
+                                              />
                                             </div>
+                                            <div
+                                              className={`${Styles.TopRightSection} textUpperLatter `}
+                                            >
+                                              <h3>
+                                                {item && item.first_name}
+                                                &nbsp;
+                                                {item && item.last_name}
+                                              </h3>
+                                              <h5>{item && item.email}</h5>
+                                              <p>
+                                                {item && item.created_at ? (
+                                                  <>
+                                                    {moment(
+                                                      item && item.created_at
+                                                    ).format("DD/MM/YYYY")}
+                                                  </>
+                                                ) : (
+                                                  "NA"
+                                                )}
+                                              </p>
+                                            </div>
+                                          </div>
 
-                                            <div className="reviewTopRight">
+                                          <div className="reviewTopRight">
+                                            <div className="ProfileTopInnerRight">
                                               <div className="ProfileTopInnerRight">
-                                                {/* <ul>
-                                                        <li>
-                                                          <svg
-                                                            width="21"
-                                                            height="20"
-                                                            viewBox="0 0 21 20"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                                              fill="#FD9700"
-                                                            />
-                                                          </svg>
-                                                        </li>
-                                                        <li>
-                                                          <svg
-                                                            width="21"
-                                                            height="20"
-                                                            viewBox="0 0 21 20"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                                              fill="#FD9700"
-                                                            />
-                                                          </svg>
-                                                        </li>
-                                                        <li>
-                                                          <svg
-                                                            width="21"
-                                                            height="20"
-                                                            viewBox="0 0 21 20"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                                              fill="#FD9700"
-                                                            />
-                                                          </svg>
-                                                        </li>
-                                                        <li>
-                                                          <svg
-                                                            width="22"
-                                                            height="20"
-                                                            viewBox="0 0 22 20"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                                              fill="#CCCCCC"
-                                                            />
-                                                          </svg>
-                                                        </li>
-                                                        <li>
-                                                          <svg
-                                                            width="22"
-                                                            height="20"
-                                                            viewBox="0 0 22 20"
-                                                            fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                          >
-                                                            <path
-                                                              d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                                              fill="#CCCCCC"
-                                                            />
-                                                          </svg>
-                                                        </li>
-                                                      </ul> */}
-                                                <div className="ProfileTopInnerRight">
-                                                  <Rating
-                                                    name="read-only"
-                                                    value={item && item.rating}
-                                                    precision={0.5}
-                                                    readOnly
-                                                  />
-                                                  {/* <h5>
-                                {t("RATING")}{" "}
-                                <span>
-                                  (
-                                  {driverData &&
-                                    driverData.rating &&
-                                    driverData.rating.average_rating &&
-                                    formatNumberOneDigit(
-                                      driverData &&
-                                        driverData.rating &&
-                                        driverData.rating.average_rating
-                                    )}
-                                  )
-                                </span>
-                              </h5> */}
-                                                </div>
+                                                <Rating
+                                                  name="read-only"
+                                                  value={item && item.rating}
+                                                  precision={0.5}
+                                                  readOnly
+                                                />
                                               </div>
                                             </div>
                                           </div>
-                                          <p
-                                            className={
-                                              Styles.reviewCardDescription
-                                            }
-                                          >
-                                            {item && item.review}
-                                          </p>
                                         </div>
-                                      );
+                                        <p
+                                          className={
+                                            Styles.reviewCardDescription
+                                          }
+                                        >
+                                          {item && item.review}
+                                        </p>
+                                      </div>
+                                    );
+                                  })
+                                ) : (
+                                  <div className="dataRecord">
+                                    {t("NO_REC_FOUND")}
+                                  </div>
+                                )}
+                              </div>
+
+                              {/* pagination */}
+                              <div className="tablePaginationDash">
+                                {totalRecordsReview > itemsPerPage && (
+                                  <ReactPaginate
+                                    previousLabel={<MdKeyboardArrowLeft />}
+                                    nextLabel={<MdKeyboardArrowRight />}
+                                    pageClassName="page-item"
+                                    pageLinkClassName="page-link"
+                                    previousLinkClassName="page-link"
+                                    nextLinkClassName="page-link"
+                                    breakLinkClassName="page-link"
+                                    containerClassName="pagination"
+                                    activeClassName="active"
+                                    pageCount={Math.ceil(
+                                      totalRecordsReview / itemsPerPage
+                                    )}
+                                    breakLabel={
+                                      <span className="page-link">...</span>
                                     }
-                                  )}
+                                    marginPagesDisplayed={0}
+                                    pageRangeDisplayed={
+                                      window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
+                                    }
+                                    onPageChange={handlePageChange}
+                                  />
+                                )}
                               </div>
                             </Tab>
                           </Tabs>

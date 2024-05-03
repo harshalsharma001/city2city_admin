@@ -14,8 +14,16 @@ import { useDispatch, useSelector } from "react-redux";
 import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useForm } from "react-hook-form";
-import { COMMISSION_TYPE, OPTION_NAME } from "../../Utils/Constant";
+import {
+  COMMISSION_TYPE,
+  OPTION_NAME,
+  messageValidation,
+} from "../../Utils/Constant";
 import Loader from "../../Validation/LoadingSpinner";
+import {
+  messageLengthValidationValueMax,
+  messageLengthValidtionValueMin,
+} from "../../mockData";
 
 const PrivacyPolicy = () => {
   const { t } = useTranslation();
@@ -38,18 +46,17 @@ const PrivacyPolicy = () => {
     if (trimmedValue.trim().length === 0) {
       setIsError(true);
       setErrorMessage(t("TEXT_IS_REQUIRED"));
-    } else if (trimmedValue.length < 3) {
+    } else if (trimmedValue.length < messageValidation.Min) {
       setIsError(true);
       setErrorMessage(t("TEXT_MUST_BE_AT_LEAST_3_CHARACTERS"));
-    } else if (trimmedValue.length > 10000) {
+    } else if (trimmedValue.length > messageValidation.Max) {
       setIsError(true);
-      setErrorMessage(t("TEXT_MUST_MUST_10000_CHARACTERS"));
+      setErrorMessage(t("TEXT_MUST_MUST_20000_CHARACTERS"));
     } else {
       setIsError(false);
       setErrorMessage("");
     }
   };
-
 
   const formats = [
     "header",

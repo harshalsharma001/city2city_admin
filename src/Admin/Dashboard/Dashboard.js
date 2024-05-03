@@ -46,8 +46,6 @@ const Dashboard = () => {
     setPageNumber(newPageNumber);
   };
 
-  console.log("totalRecords", totalRecords);
-
   // function for change category
   const ChangeCategory = (e) => {
     setFilterByCategory(e.target.value);
@@ -102,7 +100,6 @@ const Dashboard = () => {
   }, []);
 
   // function for get job list
-  // function for get job list
   async function getJobLists(reset = false) {
     setIsLoading(true);
     const data = await SwiftVanApi.getJobList(
@@ -128,8 +125,6 @@ const Dashboard = () => {
         const itemDate = new Date(item.date).toISOString().split("T")[0];
         return itemDate === currentDate;
       });
-
-      console.log("filteredJobList", filteredJobList);
 
       // Set the total number of records to the length of the filtered list
       setTotalRecords(filteredJobList.length);
@@ -265,7 +260,7 @@ const Dashboard = () => {
                       value={filterByTrackJob}
                       onChange={(value) => trackingStatus(value)}
                     >
-                      <option key={0} hidden>
+                      <option key={0} value="">
                         {t("SELECT_STATUS")}{" "}
                       </option>
                       {jobTrackingStatus.map((item, index) => {
@@ -278,7 +273,7 @@ const Dashboard = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col className="mb-3">
+                  <Col className="mb-3" xl={3}>
                     <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                     <Form.Select
                       aria-label="Default select example"
@@ -286,7 +281,7 @@ const Dashboard = () => {
                       value={filterByJobStatus}
                       onChange={(value) => JobStatusSet(value)}
                     >
-                      <option key={0} hidden>
+                      <option key={0} value="">
                         {t("SELECT_PAYMENT_STATUS")}
                       </option>
                       {jobStatus.map((item, index) => {
@@ -308,7 +303,7 @@ const Dashboard = () => {
                       value={filterByCategory}
                       onChange={(value) => ChangeCategory(value)}
                     >
-                      <option key={0} hidden>
+                      <option key={0} value="">
                         {t("SELECT_CATEGORY")}
                       </option>
                       {categegory &&
@@ -323,7 +318,7 @@ const Dashboard = () => {
                     </Form.Select>
                   </Col>
 
-                  <Col className="mb-3">
+                  <Col className="mb-3 " xs={12} sm={6} md={6} lg={5}>
                     <div className="userDetailsBtn">
                       <button
                         className="filterBtn"
@@ -425,8 +420,10 @@ const Dashboard = () => {
                           </tr>
                         </thead>
                         <tbody>
-                          {dashboardList && dashboardList.length > 0 ? (
+                          {dashboardList &&
+                            dashboardList.length > 0 &&
                             dashboardList
+
                               .filter((item) => {
                                 // Extract the date from the item and compare it with the current date
                                 const itemDate = new Date(item.date)
@@ -435,6 +432,7 @@ const Dashboard = () => {
                                 const currentDate = new Date()
                                   .toISOString()
                                   .split("T")[0];
+
                                 return itemDate === currentDate; // Filter only items with the current date
                               })
                               .map((item, index) => {
@@ -650,8 +648,8 @@ const Dashboard = () => {
                                     </td>
                                   </tr>
                                 );
-                              })
-                          ) : (
+                              })}
+                          {totalRecords === 0 && (
                             <tr>
                               <td colSpan="7" className="centeredCell">
                                 <div className="dataRecord">
@@ -686,11 +684,6 @@ const Dashboard = () => {
                         onPageChange={handlePageChange} // Update this function to handle pagination based on current date
                       />
                     )}
-
-                    {/* pageRangeDisplayed={1} */}
-                    {/* onPageChange={handlePageChange} */}
-                    {/* /> */}
-                    {/* )} */}
                   </div>
                 </div>
               </div>
