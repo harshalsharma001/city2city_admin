@@ -73,6 +73,9 @@ const DriverDetails = () => {
   const [scheduleList, setScheduleList] = useState([]);
   const [reviewList, setReviewList] = useState("");
 
+  console.log("filterByStartDate", filterByStartDate);
+  console.log("filterByEndDate", filterByEndDate);
+
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
   const [vehicleStatus, setVehicleStatus] = useState("");
@@ -83,6 +86,9 @@ const DriverDetails = () => {
 
   // --Date Range show popoup
   const [dateRangeShow, SetDateRangeShow] = useState(false);
+  const [selectTotalAmount, setSelectTotalAmount] = useState();
+  console.log(selectTotalAmount, "selectTotal Amount to be paid");
+
   const DateRangeHandleClose = () => SetDateRangeShow(false);
   const DateRangeHandleShow = () => SetDateRangeShow(true);
 
@@ -109,6 +115,8 @@ const DriverDetails = () => {
       // Handle null or undefined case
       return;
     }
+
+    console.log("dates", dates);
 
     const [start, end] = dates;
     setFilterByStartDate(start);
@@ -251,8 +259,8 @@ const DriverDetails = () => {
     setFilterByJobStatus("");
     setFilterByCategory("");
     getJobLists(true);
-    setFilterByEndDate(null);
-    setFilterByStartDate(null);
+    setFilterByStartDate("");
+    setFilterByEndDate("");
   }
 
   function applyFilterCall() {
@@ -340,78 +348,79 @@ const DriverDetails = () => {
     },
   ];
 
-  // ------------**------amount--calculate--------**------------
-
-  // Function to calculate the total amount with discount applied
-  const calculateTotalAmountWithDiscount = (job, type) => {
-    let amount = 0;
-    let afterDiscount = 0;
-    let driverEarning = 0;
-    let discount = 0;
-    let adminComRs = 0;
-
-    if (
-      job.payment_summary &&
-      job.payment_summary[0] &&
-      job.payment_summary[0].amount
-    ) {
-      // Get the amount and coupon code value
-      amount = parseFloat(job.payment_summary[0].amount);
-      const couponCodeValue = job.payment_summary[0].coupon_code_value;
-
-      discount = amount * (couponCodeValue / 100);
-
-      // Calculate the discounted total amount
-      const adminComPer = parseFloat(job.payment_summary[0].admin_commission);
-
-      afterDiscount = amount - discount;
-
-      adminComRs = afterDiscount * (adminComPer / 100);
-
-      if (type == "commission") {
-        return adminComRs.toFixed(2);
-      } else {
-        driverEarning = afterDiscount - adminComRs;
-        return driverEarning.toFixed(2);
-      }
-    } else {
-      return 0;
-    }
-  };
-
   // ------------**------table check box function---------**------------
 
   const [selectedRows, setSelectedRows] = useState([]);
+  console.log(selectedRows, "selectedRows11");
+
+  useEffect(() => {
+    const total = selectedRows?.reduce((acc, job) => acc + job.amount, 0);
+    setSelectTotalAmount(total);
+  }, [selectedRows]);
 
   // Function to handle checkbox change
-  const handleCheckboxChange = (id) => {
+  const handleCheckboxChange = (selectedItem) => {
     // Check if the row is already selected
-    const isSelected = selectedRows.includes(id);
+    const isSelected = selectedRows.some((row) => row.id === selectedItem.id);
 
     if (isSelected) {
-      setSelectedRows(selectedRows.filter((rowId) => rowId !== id));
+      // If the row is already selected, remove it from the selectedRows array
+      setSelectedRows(selectedRows.filter((row) => row.id !== selectedItem.id));
     } else {
-      setSelectedRows([...selectedRows, id]);
+      // If the row is not selected, add it to the selectedRows array
+      setSelectedRows([...selectedRows, selectedItem]);
     }
   };
 
-  // Function to retrieve payment summary for selected rows
-  const getPaymentSummary = () => {
-    const paymentSummaries = [];
-
-    // Map through selectedRows and retrieve payment summary for each selected row
-    selectedRows.forEach((id) => {
-      const selectedRow = jobList.find((item) => item.id === id);
-      if (selectedRow && selectedRow.payment_summary) {
-        paymentSummaries.push(selectedRow.payment_summary[0]); // Push the first payment summary object
-      }
-    });
-
-    return paymentSummaries;
+  const getCalculatedAmount = () => {
+    const totalAmount = jobList?.reduce((acc, job) => acc + job.amount, 0);
+    console.log("Total Earning:", totalAmount);
+    return typeof totalAmount === "number" ? totalAmount.toFixed(2) : "0.00";
   };
 
-  console.log("selectedRows", selectedRows);
+  // ------paymentRelease api---------
+  // console.log("selectedRows", selectedRows);
+  const paymentReleaseStatus = () => {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("job_id", selectedRows);
+    //   const checkedIds = Object.entries(checkedItems)
+    //   .filter(([id, isChecked]) => isChecked)
+    //   .map(([id]) => id);
+    // const inputId = checkedIds.join(",");
 
+    let res = SwiftVanApi.paymentRelease(requestData, userToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("DRIVER_SERVICE_UPDATE_STATUS_SUCCESSFULLY"), "success");
+        // props.SetFurnitureShow(false);
+        setIsLoading(false);
+        // props.getDriverDetails();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  console.log("joblist", jobList);
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -946,32 +955,26 @@ const DriverDetails = () => {
                                                       }
                                                     >
                                                       {item.payment_release ===
-                                                      null ? (
+                                                        "request_payment" && (
                                                         <input
                                                           type="checkbox"
                                                           className={
                                                             Styles.tableCheckTdInput
                                                           }
-                                                          checked={selectedRows.includes(
-                                                            item
-                                                              .payment_summary[0]
+                                                          checked={selectedRows.some(
+                                                            (row) =>
+                                                              row.id === item.id
                                                           )}
                                                           onChange={() =>
                                                             handleCheckboxChange(
                                                               item
-                                                                .payment_summary[0]
                                                             )
                                                           }
-                                                          onClick={() =>
-                                                            getPaymentSummary()
-                                                          }
                                                         />
-                                                      ) : (
-                                                        ""
                                                       )}
                                                     </div>
                                                   </td>
-                                                  <td className="dashboardTdSource leftsidepadding">
+                                                  <td className="dashboardTdSource ">
                                                     <div className="tableTextThreeLine">
                                                       {item &&
                                                       item.source_location ? (
@@ -1219,14 +1222,31 @@ const DriverDetails = () => {
                                     </div>
                                     <div className={Styles.releasePaymentBtn}>
                                       <span>
-                                        <p>
-                                          {t("TOTAL_EARNING")} {""}:
-                                        </p>
-                                        £
+                                        <p>{t("TOTAL_EARNING")}&nbsp;:</p>£
+                                        {getCalculatedAmount()}
                                       </span>
-                                      {/* <button onClick={handleReleasePayment}>
-                                        {t("RELEASE_PAYMENT")}
-                                      </button> */}
+
+                                      {selectedRows.length !== 0 && (
+                                        <div
+                                          className={
+                                            Styles.releasePaymentBtnCheckBox
+                                          }
+                                        >
+                                          <span>
+                                            <p>
+                                              {t("AMOUNT_TO_BE_PAID")}&nbsp;:
+                                            </p>
+                                            £{selectTotalAmount}
+                                          </span>
+                                          <button
+                                            onClick={() => {
+                                              paymentReleaseStatus();
+                                            }}
+                                          >
+                                            {t("RELEASE_PAYMENT")}
+                                          </button>
+                                        </div>
+                                      )}
                                     </div>
                                   </div>
                                   {/* pagination */}

@@ -31,6 +31,7 @@ import AboutUs from "../Admin/AboutUs/AboutUs";
 import TermAndCondition from "../Admin/TermAndCondition/TermAndCondition";
 import PrivacyPolicy from "../Admin/PrivacyPolicy/PrivacyPolicy";
 import Tutorial from "../Admin/Tutorial/Tutorial";
+import ServiceCharge from "../Admin/ServiceCharge/ServiceCharge";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -150,6 +151,11 @@ const Router = () => {
           <Route
             path="/tutorials"
             element={<PrivateRoute>{<Tutorial />}</PrivateRoute>}
+          />
+
+          <Route
+            path="/processing-fee"
+            element={<PrivateRoute>{<ServiceCharge />}</PrivateRoute>}
           />
 
           <Route exact path="*" element={<NotFound />} />

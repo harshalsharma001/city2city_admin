@@ -26,6 +26,7 @@ import MapView from "./MapView";
 import { GrFormSubtract } from "react-icons/gr";
 import AssignDriverPopup from "./AssignDriverPopup";
 import { Form } from "react-bootstrap";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -41,6 +42,7 @@ const JobDetails = () => {
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
   const AssignDriverHandleClose = () => SetAssignDriverShow(false);
   const AssignDriverHandleShow = () => SetAssignDriverShow(true);
+
 
   // function for get job details api calling
   async function jobDetails() {
@@ -686,7 +688,7 @@ const JobDetails = () => {
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    "NA"
+                                    "0.00"
                                   )}
                                 </div>
                               </div>
@@ -712,7 +714,7 @@ const JobDetails = () => {
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    <span className={Styles.naClass}>NA</span>
+                                    <span className={Styles.naClass}>0.00</span>
                                   )}
                                 </div>
                               </div>
@@ -734,7 +736,7 @@ const JobDetails = () => {
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    <span className={Styles.naClass}>NA</span>
+                                    <span className={Styles.naClass}>0.00</span>
                                   )}
                                 </div>
                               </div>
@@ -752,14 +754,16 @@ const JobDetails = () => {
                                           jobData.payment_summary[0]
                                             .currency_symbol}
                                       </span>
+
                                       {parseFloat(
-                                        jobData &&
-                                          jobData.payment_summary[0]
-                                            .admin_commission
+                                        calculateTotalAmountWithDiscount(
+                                          jobData,
+                                          "commission"
+                                        )
                                       ).toFixed(2)}
                                     </p>
                                   ) : (
-                                    "NA"
+                                    "0.00"
                                   )}
                                 </div>
                               </div>

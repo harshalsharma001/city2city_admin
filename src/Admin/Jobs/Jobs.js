@@ -23,9 +23,10 @@ import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-import DatePicker from "react-datepicker";
+// import DatePicker from "react-datepicker";
 import dayjs from "dayjs";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import { DatePicker, Space } from "antd";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -51,6 +52,13 @@ const Jobs = () => {
   };
 
   const handleDateRangeChange = (dates) => {
+    if (!dates) {
+      // Handle null or undefined case
+      return;
+    }
+
+    console.log("dates", dates);
+
     const [start, end] = dates;
     setFilterByStartDate(start);
     setFilterByEndDate(end);
@@ -155,6 +163,47 @@ const Jobs = () => {
     getJobLists();
   }
 
+  //  -------DateRangePicker------
+
+  const { RangePicker } = DatePicker;
+
+  const rangePresets = [
+    {
+      label: "Today",
+      value: [dayjs().startOf("day"), dayjs().endOf("day")],
+    },
+    {
+      label: "Yesterday",
+      value: [
+        dayjs().subtract(1, "day").startOf("day"),
+        dayjs().subtract(1, "day").endOf("day"),
+      ],
+    },
+    {
+      label: "Last 7 Days",
+      value: [dayjs().subtract(6, "day").startOf("day"), dayjs().endOf("day")],
+    },
+    {
+      label: "Last 30 Days",
+      value: [dayjs().subtract(29, "day").startOf("day"), dayjs().endOf("day")],
+    },
+    {
+      label: "This Month",
+      value: [dayjs().startOf("month"), dayjs().endOf("month")],
+    },
+    {
+      label: "Last Month",
+      value: [
+        dayjs().subtract(1, "month").startOf("month"),
+        dayjs().subtract(1, "month").endOf("month"),
+      ],
+    },
+    {
+      label: "Last 90 Days",
+      value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
+    },
+  ];
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -188,11 +237,11 @@ const Jobs = () => {
 
                 {/* ---userDetail---dropdown-dateall */}
                 <div className="UserDetailDropMenu">
-                  <Row xs={1} sm={2} md={2} lg={3} xl={5}>
+                  <Row xs={1} sm={1} md={2} lg={2} xl={4}>
                     <Col className="mb-3">
                       <Form.Label>{t("DATE")}</Form.Label>
                       <Form.Group className={Styles.selectDateRange}>
-                        <DatePicker
+                        {/* <DatePicker
                           selected={filterByStartDate}
                           startDate={filterByStartDate}
                           endDate={filterByEndDate}
@@ -203,8 +252,25 @@ const Jobs = () => {
                           }
                           placeholderText={t("SELECT_DATE_PICKER")}
                           dateFormat="dd/MM/yyyy"
-                          required pattern="\d{2}-\d{2}-\d{4}"
-                        />
+                          // required
+                          pattern="\d{2}-\d{2}-\d{4}"
+                          inputReadOnly={false}
+                        /> */}
+                        <Space
+                          direction="vertical"
+                          size={12}
+                          style={{ width: "100%" }}
+                        >
+                          <RangePicker
+                            inputReadOnly={true}
+                            className="ant-picker-outlined"
+                            presets={rangePresets}
+                            startDate={filterByStartDate}
+                            endDate={filterByEndDate}
+                            onChange={handleDateRangeChange}
+                            format="DD/MM/YYYY"
+                          />
+                        </Space>
                       </Form.Group>
                     </Col>
 
@@ -275,7 +341,7 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xs={12} sm={12} md={6} lg={4} xl={4}>
                       <div className="userDetailsBtn">
                         <button
                           className="filterBtn"
@@ -544,11 +610,11 @@ const Jobs = () => {
                                                     </span>
 
                                                     {parseFloat(
-                                                          calculateTotalAmountWithDiscount(
-                                                            item,
-                                                            "commission"
-                                                          )
-                                                        ).toFixed(2)}
+                                                      calculateTotalAmountWithDiscount(
+                                                        item,
+                                                        "commission"
+                                                      )
+                                                    ).toFixed(2)}
                                                   </span>
                                                 ) : (
                                                   "NA "

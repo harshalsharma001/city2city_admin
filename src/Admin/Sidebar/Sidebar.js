@@ -15,7 +15,7 @@ import LogoutPopup from "../../authComponent/LogoutPopup";
 import { MdOutlinePrivacyTip } from "react-icons/md";
 import { PiVideoFill } from "react-icons/pi";
 import { MdOutlinePolicy } from "react-icons/md";
-
+import { MdPayment } from "react-icons/md";
 import { LuFileTerminal } from "react-icons/lu";
 export const sidebaricon = [{}];
 
@@ -370,6 +370,24 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
+                <NavLink to="/processing-fee">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <MdPayment />
+                        </i>
+                        <span className="item-content">
+                          {t("PROCESSING_FEE")}
+                        </span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+
                 <NavLink to="/about-us">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">
@@ -414,7 +432,6 @@ const Sidebar = () => {
                         >
                           {/* <MdOutlinePrivacyTip /> */}
                           <MdOutlinePolicy />
-                   
                         </i>
 
                         <span className="item-content">
@@ -471,7 +488,7 @@ const Sidebar = () => {
                           data-test="fa"
                           className="sidebarAction  fa  fa-md side-icon"
                         >
-                        <PiVideoFill />
+                          <PiVideoFill />
                         </i>
 
                         <span className="item-content"> {t("TUTORIALS")}</span>

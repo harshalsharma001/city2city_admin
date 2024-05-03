@@ -41,9 +41,9 @@ const PrivacyPolicy = () => {
     } else if (trimmedValue.length < 3) {
       setIsError(true);
       setErrorMessage(t("TEXT_MUST_BE_AT_LEAST_3_CHARACTERS"));
-    } else if (trimmedValue.length > 5000) {
+    } else if (trimmedValue.length > 10000) {
       setIsError(true);
-      setErrorMessage(t("TEXT_MUST_MUST_5000_CHARACTERS"));
+      setErrorMessage(t("TEXT_MUST_MUST_10000_CHARACTERS"));
     } else {
       setIsError(false);
       setErrorMessage("");
