@@ -1213,7 +1213,7 @@ const Metadata = () => {
                                               className="floorTableTitle"
                                               style={{ minWidth: "250px" }}
                                             >
-                                              {t("Time")}
+                                              {t("MINIMUM_TIME_Table")}
                                             </th>
 
                                             <th

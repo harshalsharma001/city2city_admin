@@ -27,6 +27,7 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import dayjs from "dayjs";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 import { DatePicker, Space } from "antd";
+import { RangePicker, rangePresets } from "../../Utils/DateRange";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -45,7 +46,7 @@ const Jobs = () => {
   const [categegory, setCategegory] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
   const [isLoading, setIsLoading] = useState(false);
-  const [placeholder, setPlaceHolder] = useState(["Start date", "End date"]);
+  // const [placeholder, setPlaceHolder] = useState(["Start date", "End date"]);
 
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -160,7 +161,7 @@ const Jobs = () => {
     setFilterByCategory("");
     setPageNumber(1);
     getJobLists(true);
-    setPlaceHolder(["Start date", "End date"]);
+    // setPlaceHolder(["Start date", "End date"]);
     // document.querySelector(".ant-picker-input input").placeholder = "";
   }
 
@@ -168,47 +169,6 @@ const Jobs = () => {
     setPageNumber(1);
     getJobLists();
   }
-
-  //  -------DateRangePicker------
-
-  const { RangePicker } = DatePicker;
-
-  const rangePresets = [
-    {
-      label: "Today",
-      value: [dayjs().startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Yesterday",
-      value: [
-        dayjs().subtract(1, "day").startOf("day"),
-        dayjs().subtract(1, "day").endOf("day"),
-      ],
-    },
-    {
-      label: "Last 7 Days",
-      value: [dayjs().subtract(6, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Last 30 Days",
-      value: [dayjs().subtract(29, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "This Month",
-      value: [dayjs().startOf("month"), dayjs().endOf("month")],
-    },
-    {
-      label: "Last Month",
-      value: [
-        dayjs().subtract(1, "month").startOf("month"),
-        dayjs().subtract(1, "month").endOf("month"),
-      ],
-    },
-    {
-      label: "Last 90 Days",
-      value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
-    },
-  ];
 
   return (
     <>
@@ -253,7 +213,7 @@ const Jobs = () => {
                           style={{ width: "100%" }}
                         >
                           <RangePicker
-                            placeholder={placeholder}
+                            // placeholder={placeholder}
                             inputReadOnly={true}
                             className="ant-picker-outlined"
                             presets={rangePresets}

@@ -41,15 +41,14 @@ const PrivacyPolicy = () => {
     } else if (trimmedValue.length < 3) {
       setIsError(true);
       setErrorMessage(t("TEXT_MUST_BE_AT_LEAST_3_CHARACTERS"));
-    } else if (trimmedValue.length > 10000) {
+    } else if (trimmedValue.length > 20000) {
       setIsError(true);
-      setErrorMessage(t("TEXT_MUST_MUST_10000_CHARACTERS"));
+      setErrorMessage(t("TEXT_MUST_MUST_20000_CHARACTERS"));
     } else {
       setIsError(false);
       setErrorMessage("");
     }
   };
-
 
   const formats = [
     "header",

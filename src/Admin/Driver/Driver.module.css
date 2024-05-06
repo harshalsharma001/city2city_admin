@@ -107,6 +107,10 @@
   color: #333333;
   max-width: 80%;
   margin-bottom: 30px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
 }
 
 .jobListName {

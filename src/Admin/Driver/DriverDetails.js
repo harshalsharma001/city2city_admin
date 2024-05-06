@@ -36,13 +36,11 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
-import { DatePicker, Space } from "antd";
+import { Space } from "antd";
 import dayjs from "dayjs";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
-
-// import DatePicker from "react-datepicker";
-// import 'antd/dist/antd.css';
+import { RangePicker, rangePresets } from "../../Utils/DateRange";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -54,8 +52,11 @@ const DriverDetails = () => {
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
   const [documentData, setDocumentData] = useState("");
-  const [pageNumber, setPageNumber] = useState(1);
+  const [pageNumber, setPageNumber] = useState();
   const [totalRecords, setTotalRecords] = useState();
+  const [totalRecordsReview, setTotalRecordsReview] = useState();
+
+  console.log("totalRecordsReview", totalRecordsReview);
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
   const [filterByStartDate, setFilterByStartDate] = useState("");
@@ -289,7 +290,7 @@ const DriverDetails = () => {
     );
     if (data && data.code === STATUS_CODES.SUCCESS) {
       setReviewList(data && data.data && data.data.reviewList);
-      setTotalRecords(data && data.data && data.data.reviewCount);
+      setTotalRecordsReview(data && data.data && data.data.reviewCount);
       setIsLoading(false);
     } else if (
       data &&
@@ -308,45 +309,6 @@ const DriverDetails = () => {
   }, [pageNumber]);
 
   //  -------DateRangePicker------
-
-  const { RangePicker } = DatePicker;
-
-  const rangePresets = [
-    {
-      label: "Today",
-      value: [dayjs().startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Yesterday",
-      value: [
-        dayjs().subtract(1, "day").startOf("day"),
-        dayjs().subtract(1, "day").endOf("day"),
-      ],
-    },
-    {
-      label: "Last 7 Days",
-      value: [dayjs().subtract(6, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Last 30 Days",
-      value: [dayjs().subtract(29, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "This Month",
-      value: [dayjs().startOf("month"), dayjs().endOf("month")],
-    },
-    {
-      label: "Last Month",
-      value: [
-        dayjs().subtract(1, "month").startOf("month"),
-        dayjs().subtract(1, "month").endOf("month"),
-      ],
-    },
-    {
-      label: "Last 90 Days",
-      value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
-    },
-  ];
 
   // ------------**------table check box function---------**------------
 
@@ -383,9 +345,15 @@ const DriverDetails = () => {
   const paymentReleaseStatus = () => {
     setIsLoading(true);
     let requestData = new FormData();
-    requestData.append("job_id", selectedRows);
-    //   const checkedIds = Object.entries(checkedItems)
-    //   .filter(([id, isChecked]) => isChecked)
+
+    // Extracting job IDs from selectedRows
+    const jobIds = selectedRows.map((job) => job.id);
+
+    requestData.append("job_id", jobIds.join(","));
+
+    // requestData.append("job_id", selectedRows);
+    //   const checkedIds = Object.entries(selectedRows)
+    //   .filter(([id, isChecked]) => selectedRows)
     //   .map(([id]) => id);
     // const inputId = checkedIds.join(",");
 
@@ -394,7 +362,7 @@ const DriverDetails = () => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        Toster(t("DRIVER_SERVICE_UPDATE_STATUS_SUCCESSFULLY"), "success");
+        Toster(t("PAYMENT_RELEASE_SUCCESSFULLY"), "success");
         // props.SetFurnitureShow(false);
         setIsLoading(false);
         // props.getDriverDetails();
@@ -1289,7 +1257,7 @@ const DriverDetails = () => {
                                         }
                                         marginPagesDisplayed={0}
                                         pageRangeDisplayed={
-                                          window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
+                                          window.innerWidth > 768 ? 10 : 2
                                         }
                                         onPageChange={handlePageChange}
                                       />
@@ -1932,7 +1900,7 @@ const DriverDetails = () => {
                               className="mt-5"
                             >
                               <div className={Styles.reviewMainSection}>
-                                {reviewList &&
+                                {reviewList && reviewList.length > 0 ? (
                                   reviewList.map((item, index) => {
                                     return (
                                       <div
@@ -1994,12 +1962,17 @@ const DriverDetails = () => {
                                         </p>
                                       </div>
                                     );
-                                  })}
+                                  })
+                                ) : (
+                                  <div className="dataRecord">
+                                    {t("NO_REC_FOUND")}
+                                  </div>
+                                )}
                               </div>
 
                               {/* pagination */}
                               <div className="tablePaginationDash">
-                                {totalRecords > itemsPerPage && (
+                                {totalRecordsReview > itemsPerPage && (
                                   <ReactPaginate
                                     previousLabel={<MdKeyboardArrowLeft />}
                                     nextLabel={<MdKeyboardArrowRight />}
@@ -2011,7 +1984,7 @@ const DriverDetails = () => {
                                     containerClassName="pagination"
                                     activeClassName="active"
                                     pageCount={Math.ceil(
-                                      totalRecords / itemsPerPage
+                                      totalRecordsReview / itemsPerPage
                                     )}
                                     breakLabel={
                                       <span className="page-link">...</span>

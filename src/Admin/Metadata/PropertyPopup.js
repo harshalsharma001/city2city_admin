@@ -227,7 +227,7 @@ const PropertyPopup = ({
                       )}
                     </Form.Group>
                   </Col> */}
-                  <Col lg={12}>
+                  <Col lg={12} style={{ marginBottom: "20px" }}>
                     <Form.Group className="CreateInput">
                       <Form.Label>{t("MINIMUM_TIME")}</Form.Label>
                       <div style={{ display: "flex", position: "relative" }}>

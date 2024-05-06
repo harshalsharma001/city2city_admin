@@ -36,10 +36,16 @@ const ServiceCharge = () => {
 
   const handleInputFlateValue = (e) => {
     const inputValue = e.target.value;
-    // setValue("FlateValue", inputValue);
-    // setFlateValue(inputValue);
 
-    if (inputValue == "" || /^\d*\.?\d+$/.test(inputValue)) {
+    // if (inputValue == "" || /^\d*\.?\d+$/.test(inputValue)) {
+    //   setValue("FlateValue", inputValue);
+    //   setFlateValue(inputValue);
+    // }
+
+    if (
+      inputValue == "" ||
+      (/^\d+$/.test(inputValue) && inputValue >= 0 && inputValue <= 999)
+    ) {
       setValue("FlateValue", inputValue);
       setFlateValue(inputValue);
     }
@@ -181,6 +187,8 @@ const ServiceCharge = () => {
                                 value={flateValue}
                                 onChange={handleInputFlateValue}
                                 placeholder={`${t("FLATE_VALUE")}`}
+                                min={0}
+                                max={999}
                               />
 
                               {formState.errors.FlateValue && (
