@@ -71,7 +71,6 @@ const PropertyPopup = ({
   };
 
   const createApi = (data) => {
-    console.log("data", data);
     const trimmedPropertyName =
       data && data.PropertyTypes && data.PropertyTypes.trim();
 
@@ -205,28 +204,7 @@ const PropertyPopup = ({
                       )}
                     </Form.Group>
                   </Col>
-                  {/* <Col lg={12}>
-                    <Form.Group className="popupInput">
-                      <Form.Label>{t("Time")}</Form.Label>
-                      <Form.Control
-                        type="text"
-                        name="TimeType"
-                        // {...register("TimeType", Validation.PropertyTypes)}
-                        onChange={(e) => {
-                          setValue("TimeType", e.target.value, {
-                            shouldValidate: true,
-                          });
-                        }}
-                        placeholder={t("ENTER_PROPERTY_TYPE")}
-                        autoComplete="off"
-                      />
-                      {formState.errors.PropertyTypes && (
-                        <p style={{ color: "red", mb: 1 }}>
-                          {t(formState.errors.PropertyTypes.message)}
-                        </p>
-                      )}
-                    </Form.Group>
-                  </Col> */}
+
                   <Col lg={12} style={{ marginBottom: "20px" }}>
                     <Form.Group className="CreateInput">
                       <Form.Label>{t("MINIMUM_TIME")}</Form.Label>

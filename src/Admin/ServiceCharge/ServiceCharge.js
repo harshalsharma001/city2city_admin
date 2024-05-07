@@ -36,12 +36,6 @@ const ServiceCharge = () => {
 
   const handleInputFlateValue = (e) => {
     const inputValue = e.target.value;
-
-    // if (inputValue == "" || /^\d*\.?\d+$/.test(inputValue)) {
-    //   setValue("FlateValue", inputValue);
-    //   setFlateValue(inputValue);
-    // }
-
     if (
       inputValue == "" ||
       (/^\d+$/.test(inputValue) && inputValue >= 0 && inputValue <= 999)
@@ -66,7 +60,6 @@ const ServiceCharge = () => {
     setIsLoading(true);
     let res = SwiftVanApi.serviceChargeData(authToken);
     res.then((data) => {
-      console.log("data", data.data[0].is_active);
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {

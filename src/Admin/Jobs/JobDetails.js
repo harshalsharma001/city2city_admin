@@ -17,7 +17,6 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { STATUS_CODES } from "../../Utils/StatusCode";
-import { PiCurrencyGbpBold } from "react-icons/pi";
 import { Rating } from "@mui/material";
 import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
@@ -90,9 +89,6 @@ const JobDetails = () => {
   const updatedOwnItemTableList = jobData?.items?.filter((job) => {
     return job.is_custom_item === 1;
   });
-
-  console.log("updatedOwnItemTableList", updatedOwnItemTableList);
-  console.log("updatedTableList1", updatedTableList);
 
   return (
     <>

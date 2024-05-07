@@ -23,10 +23,9 @@ import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-// import DatePicker from "react-datepicker";
 import dayjs from "dayjs";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
-import { DatePicker, Space } from "antd";
+import { Space } from "antd";
 import { RangePicker, rangePresets } from "../../Utils/DateRange";
 
 const Jobs = () => {
@@ -46,7 +45,6 @@ const Jobs = () => {
   const [categegory, setCategegory] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
   const [isLoading, setIsLoading] = useState(false);
-  // const [placeholder, setPlaceHolder] = useState(["Start date", "End date"]);
 
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -59,8 +57,6 @@ const Jobs = () => {
       // Handle null or undefined case
       return;
     }
-
-    console.log("dates", dates);
 
     const [start, end] = dates;
     setFilterByStartDate(start);
@@ -117,7 +113,6 @@ const Jobs = () => {
       formattedStartDate = dayjs(filterByStartDate).format("YYYY-MM-DD");
       formattedEndDate = dayjs(filterByEndDate).format("YYYY-MM-DD");
     }
-
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
@@ -161,8 +156,6 @@ const Jobs = () => {
     setFilterByCategory("");
     setPageNumber(1);
     getJobLists(true);
-    // setPlaceHolder(["Start date", "End date"]);
-    // document.querySelector(".ant-picker-input input").placeholder = "";
   }
 
   function applyFilterCall() {

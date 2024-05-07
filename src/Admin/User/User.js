@@ -76,11 +76,6 @@ const User = () => {
     getUserList(pageNumber);
   }, [pageNumber, search]);
 
-  // useEffect(() => {
-
-  //   getUserList(pageNumber);
-  // }, [pageNumber, search]);
-
   // function for change user status api calling
   async function changeUserStatus(id) {
     setIsLoading(true);

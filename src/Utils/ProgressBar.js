@@ -16,7 +16,6 @@ const steps = [
 ];
 
 export const HorizontalNonLinearStepper = ({ jobData }) => {
-  console.log("jobpp", jobData);
   const [activeStep, setActiveStep] = React.useState(0);
   const [completed, setCompleted] = React.useState({});
   const { t } = useTranslation();

@@ -55,8 +55,6 @@ const DriverDetails = () => {
   const [pageNumber, setPageNumber] = useState();
   const [totalRecords, setTotalRecords] = useState();
   const [totalRecordsReview, setTotalRecordsReview] = useState();
-
-  console.log("totalRecordsReview", totalRecordsReview);
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
   const [filterByStartDate, setFilterByStartDate] = useState("");
@@ -73,8 +71,6 @@ const DriverDetails = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [scheduleList, setScheduleList] = useState([]);
   const [reviewList, setReviewList] = useState("");
-
-  console.log("reviewList", reviewList);
 
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
@@ -115,8 +111,6 @@ const DriverDetails = () => {
       // Handle null or undefined case
       return;
     }
-
-    console.log("dates", dates);
 
     const [start, end] = dates;
     setFilterByStartDate(start);
@@ -341,7 +335,6 @@ const DriverDetails = () => {
   };
 
   // ------paymentRelease api---------
-  // console.log("selectedRows", selectedRows);
   const paymentReleaseStatus = () => {
     setIsLoading(true);
     let requestData = new FormData();
@@ -350,13 +343,6 @@ const DriverDetails = () => {
     const jobIds = selectedRows.map((job) => job.id);
 
     requestData.append("job_id", jobIds.join(","));
-
-    // requestData.append("job_id", selectedRows);
-    //   const checkedIds = Object.entries(selectedRows)
-    //   .filter(([id, isChecked]) => selectedRows)
-    //   .map(([id]) => id);
-    // const inputId = checkedIds.join(",");
-
     let res = SwiftVanApi.paymentRelease(requestData, userToken);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
@@ -1414,17 +1400,6 @@ const DriverDetails = () => {
                                                       </div>
                                                     )}
                                                 </td>
-                                                {/* <td
-                                                  className="text-center "
-                                                  style={{
-                                                    width: "100px",
-                                                    padding: "0px 20px",
-                                                  }}
-                                                >
-                                                  <div className="optionList">
-                                                    <SlOptions />
-                                                  </div>
-                                                </td> */}
                                               </tr>
                                             );
                                           })
