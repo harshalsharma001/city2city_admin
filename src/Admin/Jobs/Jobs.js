@@ -54,7 +54,6 @@ const Jobs = () => {
   const handleDateRangeChange = (dates) => {
     if (!dates) {
       resetJobList();
-      // Handle null or undefined case
       return;
     }
 
@@ -130,8 +129,6 @@ const Jobs = () => {
       setJobList(data && data.data && data.data.jobList);
       setTotalRecords(data && data.data && data.data.jobListCount);
       setIsLoading(false);
-      setFilterByEndDate("");
-      setFilterByStartDate("");
     } else if (
       data &&
       data.data &&
@@ -206,12 +203,10 @@ const Jobs = () => {
                           style={{ width: "100%" }}
                         >
                           <RangePicker
-                            // placeholder={placeholder}
                             inputReadOnly={true}
                             className="ant-picker-outlined"
                             presets={rangePresets}
-                            startDate={filterByStartDate}
-                            endDate={filterByEndDate}
+                            value={[filterByStartDate, filterByEndDate]}
                             onChange={handleDateRangeChange}
                             format="DD/MM/YYYY"
                           />

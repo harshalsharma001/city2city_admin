@@ -6,10 +6,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import Styles from "../Jobs/jobs.module.css";
 import { Col, Row } from "react-bootstrap";
 import Table from "react-bootstrap/Table";
-import PickupOrderImg1 from "../../Assests/Images/progress_1Icon.png";
-import PickupOrderImg2 from "../../Assests/Images/progress_2Icon.png";
-import PickupOrderImg3 from "../../Assests/Images/progress_3Icon.png";
-import PickupOrderImg4 from "../../Assests/Images/progress_4Icon.png";
 import Footer from "../Footer/Footer";
 import SwiftVanApi from "../../helpers/Api";
 import Toster from "../../Utils/Toster";
@@ -26,16 +22,19 @@ import { GrFormSubtract } from "react-icons/gr";
 import AssignDriverPopup from "./AssignDriverPopup";
 import { Form } from "react-bootstrap";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
-import Box from "@mui/material/Box";
 import Stepper from "@mui/material/Stepper";
 import Step from "@mui/material/Step";
 import StepLabel from "@mui/material/StepLabel";
-import Typography from "@mui/material/Typography";
 import { styled } from "@mui/material/styles";
-import SettingsIcon from "@mui/icons-material/Settings";
-import GroupAddIcon from "@mui/icons-material/GroupAdd";
-import VideoLabelIcon from "@mui/icons-material/VideoLabel";
-import { MdLocationOn } from "react-icons/md";
+// -----today----
+import StepConnector, {
+  stepConnectorClasses,
+} from "@mui/material/StepConnector";
+import Stack from "@mui/material/Stack";
+import FmdGoodRoundedIcon from "@mui/icons-material/FmdGoodRounded";
+import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
+import AllInboxRoundedIcon from "@mui/icons-material/AllInboxRounded";
+import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -46,16 +45,18 @@ const JobDetails = () => {
   const { userToken } = useSelector((state) => state.user);
   const [jobData, setJobData] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
-  console.log("jobData", jobData.jobTrackList);
+  const [activeStepNumber, setActiveStepNumber] = useState(null);
 
   // --coupon show popoup
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
   const AssignDriverHandleClose = () => SetAssignDriverShow(false);
   const AssignDriverHandleShow = () => SetAssignDriverShow(true);
 
+  const steps = ["Start", "Pickup", "On the way", "Reached", "Delivered"];
+  console.log("jobData", jobData.jobTrackList);
+
   // function for get job details api calling
-  async function jobDetails() {
+  async function fetchJobDetail() {
     let requestData = new FormData();
     requestData.append("job_id", id);
     setIsLoading(true);
@@ -65,6 +66,13 @@ const JobDetails = () => {
       STATUS_MSG[details && details.data && details.data.code];
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setJobData(details && details.data);
+      if (details.data.jobTrackList && details.data.jobTrackList.length > 0) {
+        setActiveStepNumber(
+          details.data.jobTrackList && details.data.jobTrackList.length
+        );
+      } else {
+        setActiveStepNumber(0);
+      }
       setIsLoading(false);
     } else if (
       details &&
@@ -90,7 +98,7 @@ const JobDetails = () => {
   }
 
   useEffect(() => {
-    jobDetails();
+    fetchJobDetail();
   }, []);
 
   const updatedTableList = jobData?.items?.filter((job) => {
@@ -102,57 +110,58 @@ const JobDetails = () => {
   });
 
   //---------------------//------------------------------------
-  // const isStepFailed = (step) => {
-  //   return step === 1;
-  // };
-
-  function formatDateTime() {
-    const date = new Date();
+  function formatDateTime(dateTimeString) {
+    const date = new Date(dateTimeString);
     const formattedDate = `${date.toLocaleDateString(undefined, {
       month: "2-digit",
       day: "2-digit",
       year: "numeric",
-    })}, ${date.toLocaleTimeString(undefined, {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true, // Add this option to ensure time is displayed in 12-hour format
-    })}`;
+    })}, ${date
+      .toLocaleTimeString(undefined, {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      })
+      .toUpperCase()}`;
     return formattedDate;
   }
 
   const ColorlibStepIconRoot = styled("div")(({ theme, ownerState }) => ({
-    // backgroundColor:
-    //   theme.palette.mode === "dark" ? theme.palette.grey[0] : "#ccc",
-    zIndex: 1,
-    color: "#fff",
-    width: 50,
-    height: 50,
+    backgroundColor:
+      theme.palette.mode === "dark" ? theme.palette.grey[0] : "#eeeeee",
+    color: "#BBBBBB",
+    width: 60,
+    height: 60,
     display: "flex",
     borderRadius: "50%",
     justifyContent: "center",
     alignItems: "center",
-    ...(ownerState.active &&
-      {
-        // backgroundImage:
-        //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
-        // boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
-      }),
-    ...(ownerState.completed &&
-      {
-        // backgroundImage:
-        //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
-      }),
+    ...(ownerState.active && {
+      backgroundColor: "#0F7DFF21",
+      color: "#0F7DFF",
+      // backgroundImage:
+      //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
+      boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
+    }),
+    ...(ownerState.completed && {
+      backgroundColor: "#0F7DFF21",
+      // backgroundColor: "white",
+      color: "#0F7DFF",
+
+      // backgroundImage:
+      //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
+    }),
   }));
 
   function ColorlibStepIcon(props) {
     const { active, completed, className } = props;
 
     const icons = {
-      1: <img src={PickupOrderImg2} />,
-      2: <img src={PickupOrderImg1} />,
-      3: <img src={PickupOrderImg4} />,
-      4: <img src={PickupOrderImg3} />,
-      5: <img src={PickupOrderImg2} />,
+      1: <KeyboardArrowRightRoundedIcon />,
+      2: <FmdGoodRoundedIcon />,
+      3: <HomeRoundedIcon />,
+      4: <HomeRoundedIcon />,
+      5: <AllInboxRoundedIcon />,
     };
 
     return (
@@ -164,6 +173,35 @@ const JobDetails = () => {
       </ColorlibStepIconRoot>
     );
   }
+
+  // -----------today work 08/05--------------------
+  const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
+    [`&.${stepConnectorClasses.alternativeLabel}`]: {
+      top: 30,
+    },
+    [`&.${stepConnectorClasses.active}`]: {
+      [`& .${stepConnectorClasses.line}`]: {
+        // backgroundImage:
+        //   "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
+        backgroundColor: "#0F7DFF",
+      },
+    },
+    [`&.${stepConnectorClasses.completed}`]: {
+      [`& .${stepConnectorClasses.line}`]: {
+        // backgroundImage:
+        //   "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
+        backgroundColor: "#0F7DFF",
+      },
+    },
+    [`& .${stepConnectorClasses.line}`]: {
+      height: 3,
+      border: 0,
+      backgroundColor:
+        theme.palette.mode === "dark" ? theme.palette.grey[800] : "#eaeaf0",
+      borderRadius: 1,
+    },
+  }));
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -268,82 +306,35 @@ const JobDetails = () => {
 
                   {/* ---Pickup Order--- */}
                   <div className={Styles.pickupOrderStatus}>
-                    <div className={Styles.pickupOrderStatusInner}>
-                      {/* <div className={Styles.statusInnerPickup}>
-                        <div className={Styles.statusPickupLeft}>
-                          <span>
-                            <img src={PickupOrderImg1} />
-                          </span>
-                          <div>
-                            <h1>{t("PICKUP_ORDER")}</h1>
-                            <p>Today’s 12:25 PM</p>
-                          </div>
-                        </div>
-                      </div>
+                    <div className="ProgressBar">
+                      {/* ------today-08/05-------- */}
 
-                      <div className={Styles.statusInnerPickup}>
-                        <span>
-                          <img src={PickupOrderImg4} />
-                        </span>
-                        <div>
-                          <h1>{t("ON_THE_WAY")}</h1>
-                          <p>Today’s 12:25 PM</p>
-                        </div>
-                      </div>
-
-                      <div className={Styles.statusInnerPickup}>
-                        <span>
-                          <img src={PickupOrderImg3} />
-                        </span>
-                        <div>
-                          <h1>{t("REACHED")}</h1>
-                          <p>Today’s 12:25 PM</p>
-                        </div>
-                      </div>
-
-                      <div className={Styles.statusInnerPickup}>
-                        <span>
-                          <img src={PickupOrderImg2} />
-                        </span>
-                        <div>
-                          <h1>{t("DELIVERED")}</h1>
-                          <p>Today’s 12:25 PM</p>
-                        </div>
-                      </div> */}
-
-                      {/* ----------------------------------//------------------------------------- */}
-                      <Box sx={{ width: "100%" }}>
-                        <Stepper activeStep={1}>
-                          {jobData &&
-                            jobData.jobTrackList.map((label, index) => {
-                              // const labelProps = {};
-                              // // if (isStepFailed(index)) {
-                              // labelProps.optional = (
-                              //   <Typography variant="caption" color="error">
-                              //     Alert message
-                              //   </Typography>
-                              // );
-
-                              // labelProps.error = true;
-                              // }
-
-                              return (
-                                <Step key={index}>
-                                  <StepLabel
-                                    StepIconComponent={ColorlibStepIcon}
-                                  >
-                                    <div className={Styles.statusInnerPickup}>
-                                      <h1>{label.action}</h1>
-
-                                      <p>{formatDateTime(label.created_at)}</p>
-                                    </div>
-                                  </StepLabel>
-                                </Step>
-                              );
-                            })}
-                        </Stepper>
-                      </Box>
-                      {/* ----------------------------------//------------------------------------- */}
+                      <Stack sx={{ width: "100%" }}>
+                        {activeStepNumber != null && (
+                          <Stepper
+                            alternativeLabel
+                            activeStep={activeStepNumber}
+                            connector={<ColorlibConnector />}
+                          >
+                            {steps.map((label, index) => (
+                              <Step key={index}>
+                                <StepLabel StepIconComponent={ColorlibStepIcon}>
+                                  <div className={Styles.statusInnerPickup}>
+                                    <h1>{label}</h1>
+                                    <p>
+                                      {jobData.jobTrackList &&
+                                        jobData.jobTrackList[index] &&
+                                        formatDateTime(
+                                          jobData.jobTrackList[index].created_at
+                                        )}
+                                    </p>
+                                  </div>
+                                </StepLabel>
+                              </Step>
+                            ))}
+                          </Stepper>
+                        )}
+                      </Stack>
                     </div>
                   </div>
 

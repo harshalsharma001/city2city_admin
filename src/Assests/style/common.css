@@ -1582,6 +1582,17 @@ align-items: center;
   z-index: 10;
 }
 
+/* progressbar */
+.ProgressBar .css-7mey6j-MuiStepConnector-root {
+  -webkit-flex: 1 1 auto;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  position: absolute;
+  top: 12px;
+  left: calc(-46% + 20px);
+  right: calc(54% + 20px);
+}
+
 /* ----------- */
 
 .optionTopMain svg {
@@ -1635,6 +1646,13 @@ align-items: center;
 }
 
 @media (max-width: 1024px) {
+  .ProgressBar .css-7mey6j-MuiStepConnector-root {
+    flex: 1 1 auto;
+    position: absolute;
+    top: 12px;
+    left: calc(-43% + 20px);
+    right: calc(58% + 20px);
+  }
 }
 
 @media (max-width: 991px) {
@@ -2324,3 +2342,12 @@ align-items: center;
   padding: 9px 18px;
   width: 100%;
 }
+
+/* .ProgressBar .css-ascpo7-MuiStepLabel-root {
+  align-items: flex-start;
+}
+
+.ProgressBar
+  .css-1vyamtt-MuiStepLabel-labelContainer.MuiStepLabel-alternativeLabel {
+  text-align: start;
+} */

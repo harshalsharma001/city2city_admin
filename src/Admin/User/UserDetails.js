@@ -42,8 +42,8 @@ const UserDetails = () => {
   const [totalRecords, setTotalRecords] = useState();
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
-  const [filterByStartDate, setFilterByStartDate] = useState("");
-  const [filterByEndDate, setFilterByEndDate] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState(null);
+  const [filterByEndDate, setFilterByEndDate] = useState(null);
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByCategory, setFilterByCategory] = useState("");
@@ -58,7 +58,7 @@ const UserDetails = () => {
 
   const handleDateRangeChange = (dates) => {
     if (!dates) {
-      // Handle null or undefined case
+      resetJobList();
       return;
     }
 
@@ -340,8 +340,7 @@ const UserDetails = () => {
                             inputReadOnly={true}
                             className="ant-picker-outlined"
                             presets={rangePresets}
-                            startDate={filterByStartDate}
-                            endDate={filterByEndDate}
+                            value={[filterByStartDate, filterByEndDate]}
                             onChange={handleDateRangeChange}
                             format="DD/MM/YYYY"
                           />

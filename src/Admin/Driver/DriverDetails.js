@@ -57,8 +57,8 @@ const DriverDetails = () => {
   const [totalRecordsReview, setTotalRecordsReview] = useState();
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
-  const [filterByStartDate, setFilterByStartDate] = useState("");
-  const [filterByEndDate, setFilterByEndDate] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState(null);
+  const [filterByEndDate, setFilterByEndDate] = useState(null);
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByCategory, setFilterByCategory] = useState("");
@@ -108,7 +108,7 @@ const DriverDetails = () => {
   // function for set date
   const handleDateRangeChange = (dates) => {
     if (!dates) {
-      // Handle null or undefined case
+      getJobLists();
       return;
     }
 
@@ -268,7 +268,7 @@ const DriverDetails = () => {
       time_slots: JSON.parse(item.time_slots).map((slot) => ({
         start_time: moment(slot.start_time, "HH:mm:ss").format("hh:mm A"),
         end_time: moment(slot.end_time, "HH:mm:ss").format("hh:mm A"),
-      })), // Parsing the string to JSON and converting time format
+      })),
       is_available: item.is_available,
     }));
     setScheduleList(formattedData);
@@ -374,7 +374,6 @@ const DriverDetails = () => {
     });
   };
 
-  // console.log("joblist", jobList);
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -700,8 +699,10 @@ const DriverDetails = () => {
                                           inputReadOnly={true}
                                           className="ant-picker-outlined"
                                           presets={rangePresets}
-                                          startDate={filterByStartDate}
-                                          endDate={filterByEndDate}
+                                          value={[
+                                            filterByStartDate,
+                                            filterByEndDate,
+                                          ]}
                                           onChange={handleDateRangeChange}
                                           format="DD/MM/YYYY"
                                         />
