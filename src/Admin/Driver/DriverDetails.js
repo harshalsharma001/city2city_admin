@@ -83,7 +83,6 @@ const DriverDetails = () => {
   // --Date Range show popoup
   const [dateRangeShow, SetDateRangeShow] = useState(false);
   const [selectTotalAmount, setSelectTotalAmount] = useState();
-  console.log(selectTotalAmount, "selectTotal Amount to be paid");
 
   const DateRangeHandleClose = () => SetDateRangeShow(false);
   const DateRangeHandleShow = () => SetDateRangeShow(true);
@@ -330,7 +329,7 @@ const DriverDetails = () => {
 
   const getCalculatedAmount = () => {
     const totalAmount = jobList?.reduce((acc, job) => acc + job.amount, 0);
-    console.log("Total Earning:", totalAmount);
+    // console.log("Total Earning:", totalAmount);
     return typeof totalAmount === "number" ? totalAmount.toFixed(2) : "0.00";
   };
 
@@ -338,10 +337,8 @@ const DriverDetails = () => {
   const paymentReleaseStatus = () => {
     setIsLoading(true);
     let requestData = new FormData();
-
     // Extracting job IDs from selectedRows
     const jobIds = selectedRows.map((job) => job.id);
-
     requestData.append("job_id", jobIds.join(","));
     let res = SwiftVanApi.paymentRelease(requestData, userToken);
     res.then((data) => {
@@ -349,9 +346,9 @@ const DriverDetails = () => {
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         Toster(t("PAYMENT_RELEASE_SUCCESSFULLY"), "success");
-        // props.SetFurnitureShow(false);
+        getJobLists();
         setIsLoading(false);
-        // props.getDriverDetails();
+        setSelectedRows([]);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
@@ -836,7 +833,9 @@ const DriverDetails = () => {
                                               style={{
                                                 minWidth: "40px",
                                               }}
-                                            ></th>
+                                            >
+                                              {" "}
+                                            </th>
                                             <th
                                               className="tableThBg  "
                                               style={{
@@ -1208,7 +1207,8 @@ const DriverDetails = () => {
                                         >
                                           <span>
                                             <p>
-                                              {t("AMOUNT_TO_BE_PAID")}&nbsp;:
+                                              {t("AMOUNT_TO_BE_PAID")}
+                                              &nbsp;:
                                             </p>
                                             £{selectTotalAmount}
                                           </span>
@@ -1967,7 +1967,7 @@ const DriverDetails = () => {
                                     }
                                     marginPagesDisplayed={0}
                                     pageRangeDisplayed={
-                                      window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
+                                      window.innerWidth > 768 ? 10 : 2
                                     }
                                     onPageChange={handlePageChange}
                                   />

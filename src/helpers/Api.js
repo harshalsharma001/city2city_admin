@@ -483,6 +483,27 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ------assign-driver-list-------*/
+  static async assignDriverList(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/assign-driver-list`, data, "post", header);
+    return res;
+  }
+
+  /* ------update-job-amount-------*/
+  static async updateJobAmount(job_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/update-job-amount/${job_id}`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  // /admin/update-job-amount/{job_id}
 }
 
 export default SwiftVanApi;

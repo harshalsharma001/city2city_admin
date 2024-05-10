@@ -1,5 +1,5 @@
 export const PAGE = {
-  PAGE_COUNT: 10,
+  PAGE_COUNT: 20,
 };
 
 export const LIST_FOR = {

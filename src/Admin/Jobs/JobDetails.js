@@ -26,15 +26,21 @@ import Stepper from "@mui/material/Stepper";
 import Step from "@mui/material/Step";
 import StepLabel from "@mui/material/StepLabel";
 import { styled } from "@mui/material/styles";
-// -----today----
 import StepConnector, {
   stepConnectorClasses,
 } from "@mui/material/StepConnector";
 import Stack from "@mui/material/Stack";
-import FmdGoodRoundedIcon from "@mui/icons-material/FmdGoodRounded";
-import KeyboardArrowRightRoundedIcon from "@mui/icons-material/KeyboardArrowRightRounded";
-import AllInboxRoundedIcon from "@mui/icons-material/AllInboxRounded";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
+import { formatDateTime } from "../../Utils/FormateNumber";
+
+import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
+import LocalShippingIcon from "@mui/icons-material/LocalShipping";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+
+import progressImg4 from "../../Assests/Images/Reached.svg";
+import { useForm } from "react-hook-form";
+import { sanitizeHtmlTags } from "../../Utils/sanitizeHtmlTags";
+import { Validation } from "../../Validation/Validation";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -46,14 +52,20 @@ const JobDetails = () => {
   const [jobData, setJobData] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [activeStepNumber, setActiveStepNumber] = useState(null);
+  const [assignDriLists, setAssignDriLists] = useState("");
 
   // --coupon show popoup
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
   const AssignDriverHandleClose = () => SetAssignDriverShow(false);
   const AssignDriverHandleShow = () => SetAssignDriverShow(true);
 
+  const [jobAmountUpdate, setJobAmountUpdate] = useState();
+
+  const { setValue, register } = useForm({
+    mode: "onChange",
+  });
+
   const steps = ["Start", "Pickup", "On the way", "Reached", "Delivered"];
-  console.log("jobData", jobData.jobTrackList);
 
   // function for get job details api calling
   async function fetchJobDetail() {
@@ -109,23 +121,7 @@ const JobDetails = () => {
     return job.is_custom_item === 1;
   });
 
-  //---------------------//------------------------------------
-  function formatDateTime(dateTimeString) {
-    const date = new Date(dateTimeString);
-    const formattedDate = `${date.toLocaleDateString(undefined, {
-      month: "2-digit",
-      day: "2-digit",
-      year: "numeric",
-    })}, ${date
-      .toLocaleTimeString(undefined, {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      })
-      .toUpperCase()}`;
-    return formattedDate;
-  }
-
+  // ------------------progress-bar-----------------
   const ColorlibStepIconRoot = styled("div")(({ theme, ownerState }) => ({
     backgroundColor:
       theme.palette.mode === "dark" ? theme.palette.grey[0] : "#eeeeee",
@@ -139,17 +135,11 @@ const JobDetails = () => {
     ...(ownerState.active && {
       backgroundColor: "#0F7DFF21",
       color: "#0F7DFF",
-      // backgroundImage:
-      //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
       boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
     }),
     ...(ownerState.completed && {
       backgroundColor: "#0F7DFF21",
-      // backgroundColor: "white",
       color: "#0F7DFF",
-
-      // backgroundImage:
-      //   "linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)",
     }),
   }));
 
@@ -157,11 +147,11 @@ const JobDetails = () => {
     const { active, completed, className } = props;
 
     const icons = {
-      1: <KeyboardArrowRightRoundedIcon />,
-      2: <FmdGoodRoundedIcon />,
-      3: <HomeRoundedIcon />,
-      4: <HomeRoundedIcon />,
-      5: <AllInboxRoundedIcon />,
+      1: <HomeRoundedIcon />,
+      2: <LocationOnRoundedIcon />,
+      3: <LocalShippingIcon />,
+      4: <img src={progressImg4} />,
+      5: <CheckCircleIcon />,
     };
 
     return (
@@ -174,22 +164,17 @@ const JobDetails = () => {
     );
   }
 
-  // -----------today work 08/05--------------------
   const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
     [`&.${stepConnectorClasses.alternativeLabel}`]: {
       top: 30,
     },
     [`&.${stepConnectorClasses.active}`]: {
       [`& .${stepConnectorClasses.line}`]: {
-        // backgroundImage:
-        //   "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
         backgroundColor: "#0F7DFF",
       },
     },
     [`&.${stepConnectorClasses.completed}`]: {
       [`& .${stepConnectorClasses.line}`]: {
-        // backgroundImage:
-        //   "linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)",
         backgroundColor: "#0F7DFF",
       },
     },
@@ -201,6 +186,88 @@ const JobDetails = () => {
       borderRadius: 1,
     },
   }));
+
+  // ----------------assign-driver-list---------------
+
+  const AssignDriverLists = () => {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("job_id", jobData.id);
+    let res = SwiftVanApi.assignDriverList(requestData, userToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        console.log("data", data.data);
+        setAssignDriLists(data.data);
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  // useEffect(() => {
+  //   if (Object.keys(jobData.id).length > 0) {
+  //     setValue("JobAmount", 20);
+  //   } else {
+  //     setValue("JobAmount", "");
+  //   }
+  // }, []);
+
+  // ----------------assign-driver-list---------------
+
+  const JobAmountUpdate = (data) => {
+    var PostData = new FormData();
+    PostData.append("job_id", jobData.id ? jobData.id : "");
+    PostData.append("amount", 23);
+    setIsLoading(true);
+    let res = SwiftVanApi.updateJobAmount(jobData.id, PostData, userToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("Update amout"), "success");
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  // updateJobAmount
 
   return (
     <>
@@ -306,9 +373,7 @@ const JobDetails = () => {
 
                   {/* ---Pickup Order--- */}
                   <div className={Styles.pickupOrderStatus}>
-                    <div className="ProgressBar">
-                      {/* ------today-08/05-------- */}
-
+                    <div className="progressBar">
                       <Stack sx={{ width: "100%" }}>
                         {activeStepNumber != null && (
                           <Stepper
@@ -734,7 +799,7 @@ const JobDetails = () => {
                                 </span>
                               </div>
                             </Col>
-                            <Col lg={12}>
+                            <Col>
                               <div className={Styles.customerInfo}>
                                 <h1>{t("CUSTOMER_INFO")}</h1>
                                 <div className={Styles.customerInfoInner}>
@@ -756,56 +821,64 @@ const JobDetails = () => {
                                 </div>
                               </div>
                             </Col>
-                            {/* <Col lg={6}>
-                              <div className={Styles.customerInfo}>
-                                <h1>{t("DRIVER_INFO")}</h1>
-                                <div className={Styles.customerInfoInner}>
-                                  <span>
-                                    <img
-                                      src={
-                                        jobData && jobData.driver_profile_image
-                                      }
-                                    />
-                                  </span>
-                                  <div className={Styles.customerText}>
-                                    <h1>
-                                      {jobData && jobData.driver_first_name}{" "}
-                                      {jobData && jobData.driver_last_name}
-                                    </h1>
-                                    <p>{jobData && jobData.driver_email}</p>
+
+                            {jobData && jobData.request_status === "accept" && (
+                              <Col lg={6}>
+                                <div className={Styles.customerInfo}>
+                                  <h1>{t("DRIVER_INFO")}</h1>
+                                  <div className={Styles.customerInfoInner}>
+                                    <span>
+                                      <img
+                                        src={
+                                          jobData &&
+                                          jobData.driver_profile_image
+                                        }
+                                      />
+                                    </span>
+                                    <div className={Styles.customerText}>
+                                      <h1>
+                                        {jobData && jobData.driver_first_name}{" "}
+                                        {jobData && jobData.driver_last_name}
+                                      </h1>
+                                      <p>{jobData && jobData.driver_email}</p>
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                            </Col> */}
+                              </Col>
+                            )}
                           </Row>
                         </div>
 
-                        <div className={Styles.driverInfoMain}>
-                          <div className={Styles.driverInfoInner}>
-                            <div className={Styles.driverInfoMainInnerTop}>
-                              <p>{t("DRIVER_INFO")}</p>{" "}
-                              <span>{t("REJECTED_BTN")}</span>
-                            </div>
+                        {jobData &&
+                          jobData.request_status === "reject_driver" && (
+                            <div className={Styles.driverInfoMain}>
+                              <div className={Styles.driverInfoInner}>
+                                <div className={Styles.driverInfoMainInnerTop}>
+                                  <p>{t("DRIVER_INFO")}</p>{" "}
+                                  <span>{t("REJECTED_BTN")}</span>
+                                </div>
 
-                            <div className={Styles.driverInfoBootomMian}>
-                              <span>
-                                <img
-                                  src={
-                                    jobData && jobData.customer_profile_image
-                                  }
-                                />
-                                <button
-                                  onClick={() => {
-                                    AssignDriverHandleShow();
-                                  }}
-                                >
-                                  {t("ASSIGN_DRIVER")}
-                                </button>
-                              </span>
+                                <div className={Styles.driverInfoBootomMian}>
+                                  <span>
+                                    <img
+                                      src={
+                                        jobData &&
+                                        jobData.customer_profile_image
+                                      }
+                                    />
+                                    <button
+                                      onClick={() => {
+                                        AssignDriverHandleShow();
+                                        AssignDriverLists();
+                                      }}
+                                    >
+                                      {t("ASSIGN_DRIVER")}
+                                    </button>
+                                  </span>
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                        </div>
-
+                          )}
                         <div className={Styles.paymentAmountSummary}>
                           <Row>
                             <Col lg={12}>
@@ -941,10 +1014,30 @@ const JobDetails = () => {
                                   <div className={Styles.totalAmoutRight}>
                                     <Form.Control
                                       type="text"
+                                      name="JobAmount"
+                                      // value={
+                                      //   jobData &&
+                                      //   jobData.payment_summary[0].total_amount
+                                      // }
+                                      {...register(
+                                        "JobAmount",
+                                        Validation.vehicleName
+                                      )}
+                                      onChange={(e) => {
+                                        setValue("JobAmount", e.target.value, {
+                                          shouldValidate: true,
+                                        });
+                                      }}
                                       className={Styles.formControlInput}
                                       placeholder={t("Enter Amount")}
                                     />
-                                    <p>Update</p>
+                                    <p
+                                      onClick={() => {
+                                        JobAmountUpdate();
+                                      }}
+                                    >
+                                      Update{" "}
+                                    </p>
                                   </div>
                                 </div>
                               </div>
@@ -1178,6 +1271,7 @@ const JobDetails = () => {
       <AssignDriverPopup
         assignDriverShow={assignDriverShow}
         AssignDriverHandleClose={AssignDriverHandleClose}
+        assignDriLists={assignDriLists}
       />
     </>
   );

@@ -40,3 +40,20 @@ export const handleInputChange = (e, field, setValueFunc, stateUpdateFunc) => {
     stateUpdateFunc(inputValue);
   }
 };
+
+//----------------//progressbar--jobTrackList----------------------------------
+export function formatDateTime(dateTimeString) {
+  const date = new Date(dateTimeString);
+  const formattedDate = `${date.toLocaleDateString(undefined, {
+    month: "2-digit",
+    day: "2-digit",
+    year: "numeric",
+  })}, ${date
+    .toLocaleTimeString(undefined, {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .toUpperCase()}`;
+  return formattedDate;
+}

@@ -21,12 +21,18 @@ import moment from "moment";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import { Icon } from "@mui/material";
 import { IoStar } from "react-icons/io5";
-import image from "../../Assests/Images/driver1.png"
+import image from "../../Assests/Images/driver1.png";
 
-const AssignDriverPopup = ({ assignDriverShow, AssignDriverHandleClose }) => {
+const AssignDriverPopup = ({
+  assignDriverShow,
+  AssignDriverHandleClose,
+  assignDriLists,
+}) => {
   const { t } = useTranslation();
 
   const [isLoading, setIsLoading] = useState(false);
+
+  console.log("assignDriLists", assignDriLists);
 
   return (
     <>
@@ -60,325 +66,95 @@ const AssignDriverPopup = ({ assignDriverShow, AssignDriverHandleClose }) => {
                 <div className={Styles.topContainer}>
                   <div className={Styles.subContainer}>
                     <Row>
-                      <Col lg={4} md={6} sm={6}  xs={12} className="mb-3">
-                        <div className={Styles.topDriverCard}>
-                          <div className={Styles.driverRating}>
-                            <div className={Styles.driverBooked}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* {driverInfo.jobs_booked} */}4,950
-                              </div>
-                              <div className={Styles.driverReviewCount}>
-                                {t("JOBS_BOOKED")}
-                              </div>
-                            </div>
-                            <div className={Styles.driverReviewContainer}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* <div>{driverInfo.rating.average_rating}</div> */}4.6
-                               
-                                  <IoStar 
-                                  />
-                                
-                              </div>
-                              <div className={Styles.driverReviewCount}>
-                                {/* {driverInfo.rating.rating_count}{" "} */}1,296{" "}
-                                {t("REVIEWS")}
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            className={Styles.driverCard}
-                            // onClick={() => viewDriverDetails(driverInfo.id)}
-                          >
-                            <div>
-                              <img
-                                src={image}
-                                className={Styles.driverImage}
-                                alt="driver-image"
-                              />
-                            </div>
-                            <div className={Styles.driverName}>
-                            Jeremy Renner
-                              {/* {driverInfo.first_name} {driverInfo.last_name} */}
-                            </div>
-                            <div className={Styles.driverTitle}>
-                            Lorem Ipsum is simply Dummy Text.
-                            </div>
-                            <div className={Styles.driverPrice}>
-                            $550.00
-                              {/* {driverInfo.currency_symbol} {driverInfo.amount} */}
-                            </div>
-                            <div className={Styles.driverExtraHours}>
-                              For the first{" "}
-                              <strong>
-                              2:00{" "}
-                                {/* {fifth.estimatedJobTime.hour}:
-                                  {Number(fifth.estimatedJobTime.min).toFixed()}{" "} */}
-                                hours{" "}
-                              </strong>
-                              and then{" "}
-                              <strong>
-                              $250.00 {" "}
-                                {/* {driverInfo.currency_symbol} */}
-                                {/* {driverInfo.extra_per_hours_price} */}
-                              </strong>
-                              per hour
-                            </div>
-                          </div>
-                          <div className={Styles.driverAccept}>
-                            <button
-                            // onClick={() =>
-                            //   handelAcceptJob(
-                            //     driverInfo.id,
-                            //     driverInfo.amount
-                            //   )
-                            // }
+                      {assignDriLists &&
+                        assignDriLists.map((item, index) => {
+                          return (
+                            <Col
+                              lg={4}
+                              md={6}
+                              sm={6}
+                              xs={12}
+                              className="mb-3"
+                              key={index}
                             >
-                             Send Request
-                            </button>
-                          </div>
-                        </div>
-                      </Col>
-                      <Col lg={4} md={6} sm={6} xs={12} className="mb-3">
-                        <div className={Styles.topDriverCard}>
-                          <div className={Styles.driverRating}>
-                            <div className={Styles.driverBooked}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* {driverInfo.jobs_booked} */}4,950
-                              </div>
-                              <div className={Styles.driverReviewCount}>
-                                {t("JOBS_BOOKED")}
-                              </div>
-                            </div>
-                            <div className={Styles.driverReviewContainer}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* <div>{driverInfo.rating.average_rating}</div> */}4.6
-                            
-                                  <IoStar 
-                                  />
-                               
-                              </div>
-                              <div className={Styles.driverReviewCount}>
-                                {/* {driverInfo.rating.rating_count}{" "} */}1,296{" "}
-                                {t("REVIEWS")}
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            className={Styles.driverCard}
-                            // onClick={() => viewDriverDetails(driverInfo.id)}
-                          >
-                            <div>
-                              <img
-                                src={image}
-                                className={Styles.driverImage}
-                                alt="driver-image"
-                              />
-                            </div>
-                            <div className={Styles.driverName}>
-                            Jeremy Renner
-                              {/* {driverInfo.first_name} {driverInfo.last_name} */}
-                            </div>
-                            <div className={Styles.driverTitle}>
-                            Lorem Ipsum is simply Dummy Text.
-                            </div>
-                            <div className={Styles.driverPrice}>
-                            $550.00
-                              {/* {driverInfo.currency_symbol} {driverInfo.amount} */}
-                            </div>
-                            <div className={Styles.driverExtraHours}>
-                              For the first{" "}
-                              <strong>
-                              2:00
-                                {/* {fifth.estimatedJobTime.hour}:
+                              <div className={Styles.topDriverCard}>
+                                <div className={Styles.driverRating}>
+                                  <div className={Styles.driverBooked}>
+                                    <div className={Styles.driverReviewRating}>
+                                      {/* {driverInfo.jobs_booked} */}4,950
+                                    </div>
+                                    <div className={Styles.driverReviewCount}>
+                                      {t("JOBS_BOOKED")}
+                                    </div>
+                                  </div>
+                                  <div className={Styles.driverReviewContainer}>
+                                    <div className={Styles.driverReviewRating}>
+                                      {/* <div>{driverInfo.rating.average_rating}</div> */}
+                                      4.6
+                                      <IoStar />
+                                    </div>
+                                    <div className={Styles.driverReviewCount}>
+                                      {/* {driverInfo.rating.rating_count}{" "} */}
+                                      1,296 {t("REVIEWS")}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div
+                                  className={Styles.driverCard}
+                                  // onClick={() => viewDriverDetails(driverInfo.id)}
+                                >
+                                  <div>
+                                    <img
+                                      src={item.image}
+                                      className={Styles.driverImage}
+                                      alt="driver-image"
+                                    />
+                                  </div>
+                                  <div className={Styles.driverName}>
+                                    {item.first_name} {item.last_name}
+                                  </div>
+                                  <div className={Styles.driverTitle}>
+                                    Lorem Ipsum is simply Dummy Text.
+                                  </div>
+                                  <div className={Styles.driverPrice}>
+                                    $550.00
+                                    {/* {driverInfo.currency_symbol} {driverInfo.amount} */}
+                                  </div>
+                                  <div className={Styles.driverExtraHours}>
+                                    For the first{" "}
+                                    <strong>
+                                      2:00{" "}
+                                      {/* {fifth.estimatedJobTime.hour}:
                                   {Number(fifth.estimatedJobTime.min).toFixed()}{" "} */}
-                                hours
-                              </strong>{" "}
-                              and then{" "}
-                              <strong>
-                              $250.00 
-                                {/* {driverInfo.currency_symbol} */}
-                                {/* {driverInfo.extra_per_hours_price} */}
-                              </strong>{" "}
-                              per hour
-                            </div>
-                          </div>
-                          <div className={Styles.driverAccept}>
-                            <button
-                            // onClick={() =>
-                            //   handelAcceptJob(
-                            //     driverInfo.id,
-                            //     driverInfo.amount
-                            //   )
-                            // }
-                            >
-                             Send Request
-                            </button>
-                          </div>
-                        </div>
-                      </Col>
-                      <Col lg={4} md={6} sm={6} xs={12} className="mb-3">
-                        <div className={Styles.topDriverCard}>
-                          <div className={Styles.driverRating}>
-                            <div className={Styles.driverBooked}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* {driverInfo.jobs_booked} */}4,950
+                                      hours{" "}
+                                    </strong>
+                                    and then{" "}
+                                    <strong>
+                                      $250.00{" "}
+                                      {/* {driverInfo.currency_symbol} */}
+                                      {/* {driverInfo.extra_per_hours_price} */}
+                                    </strong>
+                                    per hour
+                                  </div>
+                                </div>
+                                <div className={Styles.driverAccept}>
+                                  <button
+                                  // onClick={() =>
+                                  //   handelAcceptJob(
+                                  //     driverInfo.id,
+                                  //     driverInfo.amount
+                                  //   )
+                                  // }
+                                  >
+                                    Send Request
+                                  </button>
+                                </div>
                               </div>
-                              <div className={Styles.driverReviewCount}>
-                                {t("JOBS_BOOKED")}
-                              </div>
-                            </div>
-                            <div className={Styles.driverReviewContainer}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* <div>{driverInfo.rating.average_rating}</div> */}4.6
-                             
-                                  <IoStar 
-                                  />
-                           
-                              </div>
-                              <div className={Styles.driverReviewCount}>
-                                {/* {driverInfo.rating.rating_count}{" "} */}1,296{" "}
-                                {t("REVIEWS")}
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            className={Styles.driverCard}
-                            // onClick={() => viewDriverDetails(driverInfo.id)}
-                          >
-                            <div>
-                              <img
-                                src={image}
-                                className={Styles.driverImage}
-                                alt="driver-image"
-                              />
-                            </div>
-                            <div className={Styles.driverName}>
-                            Jeremy Renner
-                              {/* {driverInfo.first_name} {driverInfo.last_name} */}
-                            </div>
-                            <div className={Styles.driverTitle}>
-                            Lorem Ipsum is simply Dummy Text.
-                            </div>
-                            <div className={Styles.driverPrice}>
-                            $550.00
-                              {/* {driverInfo.currency_symbol} {driverInfo.amount} */}
-                            </div>
-                            <div className={Styles.driverExtraHours}>
-                              For the first{" "}
-                              <strong>
-                              2:00
-                                {/* {fifth.estimatedJobTime.hour}:
-                                  {Number(fifth.estimatedJobTime.min).toFixed()}{" "} */}
-                                hours
-                              </strong>{" "}
-                              and then{" "}
-                              <strong>
-                              $250.00 
-                                {/* {driverInfo.currency_symbol} */}
-                                {/* {driverInfo.extra_per_hours_price} */}
-                              </strong>{" "}
-                              per hour
-                            </div>
-                          </div>
-                          <div className={Styles.driverAccept}>
-                            <button
-                            // onClick={() =>
-                            //   handelAcceptJob(
-                            //     driverInfo.id,
-                            //     driverInfo.amount
-                            //   )
-                            // }
-                            >
-                             Send Request
-                            </button>
-                          </div>
-                        </div>
-                      </Col>
-                      <Col lg={4} md={6} sm={6} xs={12} className="mb-3">
-                        <div className={Styles.topDriverCard}>
-                          <div className={Styles.driverRating}>
-                            <div className={Styles.driverBooked}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* {driverInfo.jobs_booked} */}4,950
-                              </div>
-                              <div className={Styles.driverReviewCount}>
-                                {t("JOBS_BOOKED")}
-                              </div>
-                            </div>
-                            <div className={Styles.driverReviewContainer}>
-                              <div className={Styles.driverReviewRating}>
-                                {/* <div>{driverInfo.rating.average_rating}</div> */}4.6
-                             
-                                  <IoStar 
-                                  />
-                            
-                              </div>
-                              <div className={Styles.driverReviewCount}>
-                                {/* {driverInfo.rating.rating_count}{" "} */}1,296{" "}
-                                {t("REVIEWS")}
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            className={Styles.driverCard}
-                            // onClick={() => viewDriverDetails(driverInfo.id)}
-                          >
-                            <div>
-                              <img
-                                src={image}
-                                className={Styles.driverImage}
-                                alt="driver-image"
-                              />
-                            </div>
-                            <div className={Styles.driverName}>
-                            Jeremy Renner
-                              {/* {driverInfo.first_name} {driverInfo.last_name} */}
-                            </div>
-                            <div className={Styles.driverTitle}>
-                            Lorem Ipsum is simply Dummy Text.
-                            </div>
-                            <div className={Styles.driverPrice}>
-                            $550.00
-                              {/* {driverInfo.currency_symbol} {driverInfo.amount} */}
-                            </div>
-                            <div className={Styles.driverExtraHours}>
-                              For the first{" "}
-                              <strong>
-                              2:00{""}
-                                {/* {fifth.estimatedJobTime.hour}:
-                                  {Number(fifth.estimatedJobTime.min).toFixed()}{" "} */}
-                                hours
-                              </strong>{" "}
-                              and then{" "}
-                              <strong>
-                              $250.00 
-                                {/* {driverInfo.currency_symbol} */}
-                                {/* {driverInfo.extra_per_hours_price} */}
-                              </strong>{" "}
-                              per hour
-                            </div>
-                          </div>
-                          <div className={Styles.driverAccept}>
-                            <button
-                            // onClick={() =>
-                            //   handelAcceptJob(
-                            //     driverInfo.id,
-                            //     driverInfo.amount
-                            //   )
-                            // }
-                            >
-                             Send Request
-                            </button>
-                          </div>
-                        </div>
-                      </Col>
-               
-                  
-                    
+                            </Col>
+                          );
+                        })}
                     </Row>
-                
                   </div>
-                
                 </div>
               </div>
             </div>
