@@ -707,19 +707,21 @@
   font-weight: 600;
   text-align: left;
   color: #ffffff;
-  padding: 9px 22px;
-  margin-bottom: 10px;
+  padding: 9px 3px;
   border-radius: 3px;
   border: 0.8px solid #0094f6;
+  width: 51%;
+  text-align: center;
 }
 .resetBtn {
   color: #0094f6;
   font-family: Inter;
   font-size: 14px;
   font-weight: 500;
-  padding: 7px 38px;
+  padding: 9px 9px;
   border-radius: 3px;
   border: 0.8px solid #0094f6;
+  width: 46%;
 }
 
 .userDetailMain .topSearchSectionInner h1 {
@@ -754,8 +756,11 @@
 
 .userDetailsBtn {
   display: flex;
-  align-items: start;
-  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  width: 100%;
+  height: 100%;
+  flex-wrap: wrap;
 }
 
 /* .userDetailsBtn {
@@ -1577,6 +1582,22 @@ align-items: center;
   z-index: 10;
 }
 
+/* progressbar */
+.progressBar .css-7mey6j-MuiStepConnector-root {
+  -webkit-flex: 1 1 auto;
+  -ms-flex: 1 1 auto;
+  flex: 1 1 auto;
+  position: absolute;
+  top: 12px;
+  left: calc(-46% + 20px);
+  right: calc(54% + 20px);
+}
+
+.progressBar .css-i4bv87-MuiSvgIcon-root {
+  width: 28px;
+  height: 28px;
+}
+
 /* ----------- */
 
 .optionTopMain svg {
@@ -1630,15 +1651,20 @@ align-items: center;
 }
 
 @media (max-width: 1024px) {
+  .progressBar .css-7mey6j-MuiStepConnector-root {
+    flex: 1 1 auto;
+    position: absolute;
+    top: 12px;
+    left: calc(-43% + 20px);
+    right: calc(58% + 20px);
+  }
 }
 
 @media (max-width: 991px) {
   .navbar-collapse {
     display: none;
   }
-  .userDetailsBtn {
-    align-items: start;
-  }
+
   .topSearchSectionInner {
     display: initial;
   }
@@ -1887,6 +1913,25 @@ align-items: center;
   }
   .userDetailsProfileInner h1 {
     width: 90%;
+  }
+
+  /* resetbtn */
+  .userDetailsBtn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    /* width: 100%; */
+    /* height: 100%; */
+    /* flex-wrap: wrap; */
+  }
+  .filterBtn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .resetBtn {
+    width: 100%;
   }
 }
 
@@ -2141,17 +2186,6 @@ align-items: center;
   color: #555555;
 }
 
-@media (max-width: 350px) {
-  .tablePaginationDash {
-    padding: 10px 3px;
-    margin-bottom: 20px;
-  }
-
-  .page-link svg {
-    font-size: 25px;
-  }
-}
-
 .tableTextStartTop {
   vertical-align: top;
 }
@@ -2206,68 +2240,12 @@ align-items: center;
   border: 0.3px solid #d3d3d3;
 }
 
-/* Driver details Today Weekly Monthly filter tabs */
-/* .drDetailBtbFillter input[type="radio"] {
-  display: none;
-}
-.drDetailBtbFillter label {
-  display: block;
-  background: white;
-  text-align: center;
-  box-shadow: 0px 0px 2px 0px #00000026;
-  position: relative;
-  border: 0.3px solid #e9e9e9;
-  border-radius: 5px;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 10px;
-  margin-bottom: 25px;
-}
-.drDetailBtbFillter label p {
-  font-family: Inter;
-  font-size: 13px;
-  font-weight: 600;
-  color: #333333;
-  margin-bottom: 0px;
-}
-
-.drDetailBtbFillter input[type="radio"]:checked + label {
-  background: #0094f6;
-}
-
-.drDetailBtbFillter input[type="radio"]:checked + label p {
-  color: #ffffff !important;
-}
-
-.drDetailBtbFillter input[type="radio"]:checked + label svg {
-  fill: #ffffff !important;
-} */
-
-/* .drDetailBtbFillter input[type="radio"]:checked + label svg path {
-  fill: #ffffff !important;
-} */
-
-@media (max-width: 575px) {
-  .mmm .modal-dialog {
-    margin: 17px 13px 17px 17px !important;
-    width: 91% !important;
-  }
-}
-
 .tableMainInner .tableTdTextEmail {
   font-family: Inter;
   font-size: 13px;
   font-weight: 500;
   color: #202020;
 }
-
-/* .jobsMainSection .react-datepicker__close-icon {
-  top: -21px;
-  right: -12px;
-
-} */
 
 .jobsMainSection .react-datepicker__close-icon {
   cursor: pointer;
@@ -2297,4 +2275,56 @@ align-items: center;
   border-color: #d9d9d9;
   padding: 9px 18px;
   width: 100%;
+}
+
+@media (max-width: 350px) {
+  .tablePaginationDash {
+    padding: 10px 3px;
+    margin-bottom: 20px;
+  }
+
+  .page-link svg {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 575px) {
+  .mmm .modal-dialog {
+    margin: 17px 13px 17px 17px !important;
+    width: 91% !important;
+  }
+
+  .userDetailsBtn {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 888px) {
+  .progressBar .MuiStepConnector-alternativeLabel {
+    top: 25px !important;
+  }
+  .progressBar .css-i4bv87-MuiSvgIcon-root {
+    width: 20px;
+    height: 20px;
+  }
+  .progressBar .css-1jy689i {
+    width: 50px;
+    height: 50px;
+  }
+
+  .progressBar .css-1hdr14z {
+    color: #0f7dff;
+    width: 50px;
+    height: 50px;
+  }
+  .progressBar .css-19mloru {
+    color: #0f7dff;
+    width: 50px;
+    height: 50px;
+  }
+  .progressBar .css-7mey6j-MuiStepConnector-root {
+    top: 12px;
+    left: calc(-45% + 20px);
+    right: calc(55% + 20px);
+  }
 }

@@ -63,10 +63,8 @@ function MapView({ jobData }) {
       waypoints: stopss, // Add waypoints here
       travelMode: window.google.maps.TravelMode.DRIVING,
     });
-    // console.log(results, "ooprrrrr");
+
     setDirectionsResponse(results && results);
-    // console.log(results.routes[0].legs[0].distance.text);
-    // console.log(results.routes[0].legs[0].duration.text);
 
     const distance = results.routes[0].legs.reduce(
       (total, leg) => total + leg.distance.value,
@@ -76,9 +74,6 @@ function MapView({ jobData }) {
       (total, leg) => total + leg.duration.value,
       0
     );
-
-    // console.log(`Total distance: ${distance / 1000} meters`);
-    // console.log(`Total duration: ${duration / 60} seconds`);
   }
 
   const renderGoogleMap = () => {

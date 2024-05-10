@@ -23,10 +23,10 @@ import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-// import DatePicker from "react-datepicker";
 import dayjs from "dayjs";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
-import { DatePicker, Space } from "antd";
+import { Space } from "antd";
+import { RangePicker, rangePresets } from "../../Utils/DateRange";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -53,11 +53,9 @@ const Jobs = () => {
 
   const handleDateRangeChange = (dates) => {
     if (!dates) {
-      // Handle null or undefined case
+      resetJobList();
       return;
     }
-
-    console.log("dates", dates);
 
     const [start, end] = dates;
     setFilterByStartDate(start);
@@ -114,7 +112,6 @@ const Jobs = () => {
       formattedStartDate = dayjs(filterByStartDate).format("YYYY-MM-DD");
       formattedEndDate = dayjs(filterByEndDate).format("YYYY-MM-DD");
     }
-
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
@@ -163,47 +160,6 @@ const Jobs = () => {
     getJobLists();
   }
 
-  //  -------DateRangePicker------
-
-  const { RangePicker } = DatePicker;
-
-  const rangePresets = [
-    {
-      label: "Today",
-      value: [dayjs().startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Yesterday",
-      value: [
-        dayjs().subtract(1, "day").startOf("day"),
-        dayjs().subtract(1, "day").endOf("day"),
-      ],
-    },
-    {
-      label: "Last 7 Days",
-      value: [dayjs().subtract(6, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "Last 30 Days",
-      value: [dayjs().subtract(29, "day").startOf("day"), dayjs().endOf("day")],
-    },
-    {
-      label: "This Month",
-      value: [dayjs().startOf("month"), dayjs().endOf("month")],
-    },
-    {
-      label: "Last Month",
-      value: [
-        dayjs().subtract(1, "month").startOf("month"),
-        dayjs().subtract(1, "month").endOf("month"),
-      ],
-    },
-    {
-      label: "Last 90 Days",
-      value: [dayjs().subtract(89, "day").startOf("day"), dayjs().endOf("day")],
-    },
-  ];
-
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -238,24 +194,9 @@ const Jobs = () => {
                 {/* ---userDetail---dropdown-dateall */}
                 <div className="UserDetailDropMenu">
                   <Row xs={1} sm={1} md={2} lg={2} xl={4}>
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("DATE")}</Form.Label>
                       <Form.Group className={Styles.selectDateRange}>
-                        {/* <DatePicker
-                          selected={filterByStartDate}
-                          startDate={filterByStartDate}
-                          endDate={filterByEndDate}
-                          onChange={handleDateRangeChange}
-                          selectsRange={true} // Use selectsRange prop to enable range selection
-                          isClearable={
-                            filterByStartDate || filterByEndDate ? true : false
-                          }
-                          placeholderText={t("SELECT_DATE_PICKER")}
-                          dateFormat="dd/MM/yyyy"
-                          // required
-                          pattern="\d{2}-\d{2}-\d{4}"
-                          inputReadOnly={false}
-                        /> */}
                         <Space
                           direction="vertical"
                           size={12}
@@ -265,8 +206,7 @@ const Jobs = () => {
                             inputReadOnly={true}
                             className="ant-picker-outlined"
                             presets={rangePresets}
-                            startDate={filterByStartDate}
-                            endDate={filterByEndDate}
+                            value={[filterByStartDate, filterByEndDate]}
                             onChange={handleDateRangeChange}
                             format="DD/MM/YYYY"
                           />
@@ -274,7 +214,7 @@ const Jobs = () => {
                       </Form.Group>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("JOB_TRACK")}</Form.Label>
                       <Form.Select
                         className="inputDrop"
@@ -283,7 +223,7 @@ const Jobs = () => {
                         value={filterByTrackJob}
                         onChange={(value) => trackingStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_STATUS")}{" "}
                         </option>
                         {jobTrackingStatus.map((item, index) => {
@@ -296,7 +236,7 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -304,7 +244,7 @@ const Jobs = () => {
                         value={filterByJobStatus}
                         onChange={(value) => JobStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_PAYMENT_STATUS")}
                         </option>
                         {jobStatus.map((item, index) => {
@@ -318,7 +258,7 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("CATEGORY")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -326,7 +266,7 @@ const Jobs = () => {
                         value={filterByCategory}
                         onChange={(value) => ChangeCategory(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_CATEGORY")}
                         </option>
                         {categegory &&
@@ -341,8 +281,11 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3" xs={12} sm={12} md={6} lg={4} xl={4}>
-                      <div className="userDetailsBtn">
+                    <Col className="mb-3" xs={12} sm={12} md={6} lg={6} xl={4}>
+                      <div
+                        className="userDetailsBtn"
+                        style={{ marginTop: "5px" }}
+                      >
                         <button
                           className="filterBtn"
                           onClick={() => applyFilterCall()}
