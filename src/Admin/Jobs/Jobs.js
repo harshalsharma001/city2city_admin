@@ -27,6 +27,8 @@ import dayjs from "dayjs";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 import { Space } from "antd";
 import { RangePicker, rangePresets } from "../../Utils/DateRange";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import JobDetails from "./JobDetails";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -159,6 +161,38 @@ const Jobs = () => {
     setPageNumber(1);
     getJobLists();
   }
+
+  const CancelJobList = (id) => {
+    setIsLoading(true);
+    let res = SwiftVanApi.cancelJob(userToken, id);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
+        Toster(t("CANCEL_JOB_SUCCESSFULLY"), "success");
+        getJobLists();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
 
   return (
     <>
@@ -568,7 +602,8 @@ const Jobs = () => {
                                         )}
                                     </td>
                                     <td className={Styles.tableAmount}>
-                                      {item && item.amount ? (
+                                      {item &&
+                                      item.payment_summary[0].amount ? (
                                         <span>
                                           <span
                                             className={
@@ -581,7 +616,8 @@ const Jobs = () => {
                                           </span>
 
                                           {parseFloat(
-                                            item && item.amount
+                                            item &&
+                                              item.payment_summary[0].amount
                                           ).toFixed(2)}
                                         </span>
                                       ) : (
@@ -607,6 +643,18 @@ const Jobs = () => {
                                             >
                                               {t("VIEW_DROPDOWN")}
                                             </Dropdown.Item>
+                                            {item &&
+                                            item.job_status === "pending" ? (
+                                              <Dropdown.Item
+                                                onClick={() =>
+                                                  CancelJobList(item.id)
+                                                }
+                                              >
+                                                {t("CANCEL_JOB_BTN")}
+                                              </Dropdown.Item>
+                                            ) : (
+                                              ""
+                                            )}
                                           </Dropdown.Menu>
                                         </Dropdown>
                                       </div>
@@ -644,10 +692,8 @@ const Jobs = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          forcePage={pageNumber - 1} // Pass the current page as forcePage
-                          pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
-                          }
+                          forcePage={pageNumber - 1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

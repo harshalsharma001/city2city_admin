@@ -152,7 +152,6 @@ const EnquiryPopup = ({
                 <Modal.Title>{t("ADD_B2B_ENQUIRY_CATEGORY")}</Modal.Title>
               )}
 
-            
               <MdCancel onClick={enquiryClosePopup} />
             </Modal.Header>
 

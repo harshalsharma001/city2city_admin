@@ -80,7 +80,6 @@
 
 .adminPageInner_heading {
   padding: 30px;
-  /* ### */
   height: 90vh;
   overflow-y: scroll;
 }
@@ -407,7 +406,6 @@
 }
 
 /* --update--- */
-
 .eDStxa.toggled .item-content {
   width: 36px;
   display: initial;
@@ -472,16 +470,8 @@
 
 /* -----user-table---- */
 .SupporTableInner .UserTableInner {
-  height: 60vh;
-}
-
-.UserTableInner {
-  /* margin-bottom: 50px;
-  height: 60vh;
-  overflow-y: scroll; */
   max-height: 65vh;
   overflow-y: auto;
-  margin-bottom: 10px;
 }
 
 .UserTableInner::-webkit-scrollbar {
@@ -513,7 +503,7 @@
   position: -webkit-sticky;
   position: sticky !important;
   top: 0 !important;
-  z-index: 0 !important;
+  z-index: 5 !important;
 }
 
 .tableMainInner .tableTdText {
@@ -677,12 +667,6 @@
   margin-bottom: 20px;
 }
 
-/* .userDetailsBtn {
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-} */
-
 .inputDrop {
   height: 45px;
   font-family: "Inter";
@@ -762,12 +746,6 @@
   height: 100%;
   flex-wrap: wrap;
 }
-
-/* .userDetailsBtn {
-  display: flex;
-justify-content: space-between;
-align-items: center;
-} */
 
 .driverMainSection {
   overflow: hidden;
@@ -1582,20 +1560,16 @@ align-items: center;
   z-index: 10;
 }
 
-/* progressbar */
-.progressBar .css-7mey6j-MuiStepConnector-root {
-  -webkit-flex: 1 1 auto;
-  -ms-flex: 1 1 auto;
-  flex: 1 1 auto;
+.progressBar .MuiStepConnector-alternativeLabel {
+  top: 30px;
   position: absolute;
-  top: 12px;
   left: calc(-46% + 20px);
   right: calc(54% + 20px);
 }
 
-.progressBar .css-i4bv87-MuiSvgIcon-root {
-  width: 28px;
-  height: 28px;
+.progressBar .MuiSvgIcon-fontSizeMedium {
+  width: 30px;
+  height: 30px;
 }
 
 /* ----------- */
@@ -1632,7 +1606,7 @@ align-items: center;
   background-color: #ffffff;
 }
 
-.SearchMainSec .topSearchMain {
+.SearchMainSec .topSearch {
   border: 1px solid #d4d4d4;
   border-radius: 6px;
   display: flex;
@@ -1650,406 +1624,50 @@ align-items: center;
   width: 73% !important;
 }
 
-@media (max-width: 1024px) {
-  .progressBar .css-7mey6j-MuiStepConnector-root {
-    flex: 1 1 auto;
-    position: absolute;
-    top: 12px;
-    left: calc(-43% + 20px);
-    right: calc(58% + 20px);
-  }
+.addVanPopupMain .topSearch .form-control {
+  border: none;
+  background: #f3f3f3;
 }
 
-@media (max-width: 991px) {
-  .navbar-collapse {
-    display: none;
-  }
+/* ----support---- */
 
-  .topSearchSectionInner {
-    display: initial;
-  }
-  .topSearchMain {
-    justify-content: flex-start;
-  }
-  .topSearchMain .form-control {
-    width: 100%;
-  }
-  .driverDetaildCategory .nav-fill .nav-item .nav-link {
-    font-size: 16px;
-  }
-  .bellIconMessageSection {
-    display: none;
-  }
-
-  /* --new--- */
-  .topSearchSectionInner h1 {
-    font-size: 21px;
-  }
-  .userDetailsProfileInner {
-    padding: 85px 0px 25px 0px;
-  }
-  .userDetailsProfileInner .userDetailsProfileImg {
-    width: 125px;
-    height: 125px;
-  }
-  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
-    width: 125px;
-    height: 125px;
-  }
-  .userDetailsProfile {
-    padding: 75px 0px 0px 0px;
-  }
-  .userDetailsProfileInner h1 {
-    font-size: 26px;
-  }
-  .userDetailsProfileInner p {
-    font-size: 14px;
-  }
-  .userDetailsProfileInner h5 {
-    font-size: 13px;
-  }
-  .userDetailMain .topSearchSectionInner h1 {
-    font-size: 16px;
-  }
-  .userDetailsBackBtn span svg {
-    width: 40px;
-    height: 40px;
-  }
-  .userDetailsBackBtn h1 {
-    font-size: 20px;
-  }
-
-  .categoryMinSection .metaDataTitle h1 {
-    font-size: 16px;
-  }
-  .categoryMinSection .metadataTapLeft .nav-pills .nav-link span svg {
-    font-size: 25px;
-  }
-  .categoryMinSection .nav-item .nav-link p {
-    font-size: 14px;
-  }
-  .category_furnitureMainTop__Fef7Y h1 {
-    font-size: 16px;
-  }
-  .metaDataTitle h1 {
-    font-size: 18px;
-  }
-
-  .driverDetailsProfil .ProfileTopInnerRight h5 {
-    font-size: 14px;
-    gap: 7px;
-  }
-  .ProfileTopInnerRight ul li svg {
-    height: 20px;
-    width: 20px;
-  }
-  .ProfileTopInnerRight ul {
-    gap: 1px;
-  }
-
-  .driverDetaildCategory .nav-pills .categorybtn {
-    font-size: 15px !important;
-    margin-bottom: 12px;
-  }
-  /* .driverDetaildCategory .nav-pills .nav-link {
-    font-size: 13px;
-  } */
-
-  .UserDetailDropMenu .form-label {
-    font-size: 13px;
-  }
-  .SearchMainSec .topSearchMain {
-    width: 100%;
-  }
-  .userDetailsProfileInner h1 {
-    width: 50%;
-  }
+.supportTabsMain .userDetailsTabsMain .nav.nav-tabs.nav-justified {
+  padding: none !important;
+  border: 1px solid #cfcfcf !important;
+  border-radius: 5px !important;
+  height: 40px;
+  background-color: #f7f7f7;
 }
-@media (max-width: 768px) {
-  .userDetailsBackBtn h1 {
-    font-size: 18px;
-  }
-
-  .userDetailsProfileInner h5 {
-    font-size: 13px;
-  }
-  .userDetailsProfileInner h1 {
-    font-size: 24px;
-  }
-  .userDetailsProfileInner p {
-    font-size: 14px;
-  }
-
-  .userDetailsProfileInner .userDetailsProfileImg {
-    width: 115px;
-    height: 115px;
-  }
-  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
-    width: 115px;
-    height: 115px;
-  }
-  .driverDetailsImg img {
-    width: 115px;
-    height: 115px;
-  }
-  .userDetailsProfile {
-    padding: 66px 0px 0px 0px;
-  }
-  .userDetailsProfileInner {
-    padding: 65px 0px 25px 0px;
-  }
-  .UserDetailDropMenu .form-label {
-    font-size: 12px;
-  }
-  .topSearchSectionInner h1 {
-    font-size: 18px;
-  }
-  .metadataTapLeft .nav-pills .nav-link {
-    font-size: 14px;
-  }
-  .userDetailsProfileInner h1 {
-    width: 75%;
-  }
+.supportTabsMain .userDetailsTabsMain .nav-tabs .nav-link {
+  border-right: none !important;
+  padding: 0px !important;
+  border-top-right-radius: 0px !important;
+  border-top-left-radius: 0px !important;
+  border-top: 0px !important;
+  font-family: Inter !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #555555 !important;
+  border-bottom: none !important;
+  background-color: #f7f7f7;
 }
 
-@media (max-width: 775px) {
-  .topSearchMain .form-control {
-    width: 100%;
-  }
-
-  .driverDetaildTabBtn_Right {
-    gap: 10px;
-  }
-
-  .userProfileTop {
-    flex-direction: column;
-  }
-
-  .driverDetailsProfil .userDetailsProfileInner {
-    padding: 70px 25px 25px 25px;
-  }
-  .ProfileTopInnerLeft {
-    text-align: center;
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .ProfileTopInnerRight {
-    align-items: center;
-    /* margin-top: 9px; */
-  }
-
-  .footerSection .navbar-brand img {
-    width: 140px !important;
-    height: 55px;
-  }
-  .footerSection .nav-link {
-    font-size: 13px;
-  }
+.supportTabsMain .userDetailsTabsMain .nav-tabs .nav-link.active {
+  color: #0094f6 !important;
+  border-left: 1px solid white !important;
 }
 
-@media (max-width: 425px) {
-  .userDetailsProfileInner .userDetailsProfileImg {
-    width: 95px;
-    height: 95px;
-  }
-  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
-    width: 95px;
-    height: 95px;
-  }
-  .driverDetailsImg img {
-    width: 95px;
-    height: 95px;
-  }
-
-  .userDetailsProfile {
-    padding: 56px 0px 0px 0px;
-  }
-  .userDetailsProfileInner {
-    padding: 63px 0px 25px 0px;
-  }
-
-  .userDetailsProfileInner p {
-    font-size: 12px;
-  }
-  .userDetailsProfileInner h5 {
-    font-size: 13px;
-  }
-  .userDetailsBackBtn a svg {
-    width: 44px;
-    height: 44px;
-  }
-
-  .ProfileTopInnerRight ul li {
-    width: 20px;
-    margin-bottom: 2px;
-  }
-
-  .driverDetaildCategory .nav-fill .nav-item .nav-link {
-    font-size: 12px;
-  }
-
-  .headersection nav {
-    padding: 0px 20px;
-  }
-
-  .categoryMinSection .metadataTapLeft .nav-pills .nav-link span svg {
-    width: 30px;
-    height: 32px;
-  }
-
-  .driverDetailsProfil .userDetailsProfileInner {
-    padding: 60px 10px 10px 10px;
-  }
-  .ProfileTopInnerLeft h1 {
-    font-size: 16px;
-  }
-
-  .userDetailsProfileInner h1 {
-    font-size: 20px;
-  }
-  .userDetailsProfileInner h1 {
-    width: 90%;
-  }
-
-  /* resetbtn */
-  .userDetailsBtn {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: start;
-    /* width: 100%; */
-    /* height: 100%; */
-    /* flex-wrap: wrap; */
-  }
-  .filterBtn {
-    width: 100%;
-    margin-bottom: 10px;
-  }
-
-  .resetBtn {
-    width: 100%;
-  }
+button#justify-tab-example-tab-Driver_Support {
+  border-right: 1px solid #555555 !important;
 }
 
-@media (max-width: 375px) {
-  .adminPageInner_heading {
-    padding: 15px;
-  }
-  .dashboard_dashboard_card_inner {
-    margin-bottom: 15px;
-  }
-  .headersection nav {
-    padding: 0px 5px;
-  }
-  .jobDetailsInner {
-    padding: 10px 15px;
-  }
-  .ProfileTopInnerLeft h1 {
-    font-size: 12px;
-  }
-  .footerSection .nav-link {
-    font-size: 12px;
-  }
-
-  /* -- */
-  .userDetailsProfileInner .userDetailsProfileImg {
-    width: 85px;
-    height: 85px;
-  }
-  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
-    width: 85px;
-    height: 85px;
-  }
-
-  .driverDetailsProfil .userDetailsProfileInner {
-    padding: 45px 10px 10px 10px;
-  }
-  .userDetailsBackBtn span svg {
-    width: 35px;
-    height: 35px;
-  }
-  .userDetailsBackBtn h1 {
-    font-size: 16px;
-  }
-  .userDetailsProfileInner p {
-    font-size: 11px;
-  }
-  .userDetailsProfileInner h5 {
-    font-size: 12px;
-  }
-  .userDetailsProfileInner {
-    padding: 45px 0px 25px 0px;
-  }
-  .userDetailMain .topSearchSectionInner h1 {
-    font-size: 15px;
-  }
-  .driverDetailsProfil .ProfileTopInnerLeft h1 {
-    font-size: 14px;
-  }
-  .driverDetailsProfil .ProfileTopInnerRight h5 {
-    font-size: 13px;
-  }
-  .userDetailsProfileInner h1 {
-    width: 100%;
-  }
-}
-
-@media (max-width: 991.98px) {
-  .table-responsive-lg {
-    overflow-x: unset !important;
-  }
+.UserTableInner {
+  max-height: 65vh !important;
+  overflow-y: auto !important;
 }
 
 .page-link:focus {
   box-shadow: unset !important;
-}
-
-@media (max-width: 800px) {
-  .userDetailsTabsMain .nav.nav-tabs.nav-justified {
-    flex-direction: column;
-  }
-  .userDetailsTabsMain .nav-tabs .nav-link {
-    border-right: 0px solid #555555;
-    text-align: left;
-    padding: 8px;
-  }
-  .userDetailsTabsMain .nav-tabs .nav-link.active {
-    background-color: #eae5e5;
-    box-shadow: 0px 0px 1px 0px #000000;
-  }
-}
-
-/* category list responsive css */
-@media (max-width: 360px) {
-  .categoryMinSection .metadataTapLeft .nav-pills .nav-link img {
-    margin-right: 5px;
-    width: 30px;
-    height: 30px;
-  }
-  .categoryMinSection .nav-item .nav-link p {
-    font-size: 10px;
-  }
-  .categoryMinSection .nav-item .nav-link {
-    padding: 10px 5px;
-  }
-  .metadataTapLeft {
-    padding: 15px 0px 0px 0px;
-  }
-}
-
-@media only screen and (min-width: 361px) and (max-width: 450px) {
-  .categoryMinSection .metadataTapLeft .nav-pills .nav-link img {
-    margin-right: 5px;
-    width: 32px;
-    height: 32px;
-  }
-  .categoryMinSection .nav-item .nav-link p {
-    font-size: 13px;
-  }
 }
 
 .activeCls {
@@ -2092,48 +1710,6 @@ align-items: center;
 
 .ColorEditPopup .popupInput {
   margin-bottom: 20px;
-}
-
-@media (min-width: 767px) and (max-width: 800px) {
-  .driverDetDocumentTabInner h4 {
-    font-size: 15px;
-  }
-}
-
-@media (max-width: 767px) {
-  .driverDetCardImg {
-    text-align: center;
-  }
-  .driverDetCardImg img {
-    width: 100%;
-    max-width: 300px;
-  }
-
-  .driverDetCardImgOverlay span {
-    width: 100%;
-    max-width: 300px;
-  }
-
-  .driverDetDocumentTab {
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    width: 100%;
-    max-width: 300px;
-    margin: 0px auto;
-  }
-
-  .driverDetaildCategory .nav-pills .nav-link {
-    padding: 10px 8px;
-    font-size: 12px;
-  }
-}
-
-@media (min-width: 756px) and (max-width: 880px) {
-  .driverDetaildCategory .nav-pills .nav-link {
-    padding: 10px 8px;
-    font-size: 12px;
-  }
 }
 
 .textUpperLatter {
@@ -2277,25 +1853,138 @@ align-items: center;
   width: 100%;
 }
 
-@media (max-width: 350px) {
-  .tablePaginationDash {
-    padding: 10px 3px;
-    margin-bottom: 20px;
-  }
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-  .page-link svg {
-    font-size: 25px;
+.playIcon {
+  font-size: 4em;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .progressBar .MuiStepConnector-alternativeLabel {
+    top: 30px;
+    position: absolute;
+    left: calc(-43% + 20px);
+    right: calc(56% + 20px);
   }
 }
 
-@media (max-width: 575px) {
-  .mmm .modal-dialog {
-    margin: 17px 13px 17px 17px !important;
-    width: 91% !important;
+@media (max-width: 991px) {
+  .navbar-collapse {
+    display: none;
   }
 
-  .userDetailsBtn {
-    margin-top: 6px;
+  .topSearchSectionInner {
+    display: initial;
+  }
+  .topSearchMain {
+    justify-content: flex-start;
+  }
+  .topSearchMain .form-control {
+    width: 100%;
+  }
+  .driverDetaildCategory .nav-fill .nav-item .nav-link {
+    font-size: 16px;
+  }
+  .bellIconMessageSection {
+    display: none;
+  }
+
+  /* --new--- */
+  .topSearchSectionInner h1 {
+    font-size: 21px;
+  }
+  .userDetailsProfileInner {
+    padding: 85px 0px 25px 0px;
+  }
+  .userDetailsProfileInner .userDetailsProfileImg {
+    width: 125px;
+    height: 125px;
+  }
+  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
+    width: 125px;
+    height: 125px;
+  }
+  .userDetailsProfile {
+    padding: 75px 0px 0px 0px;
+  }
+  .userDetailsProfileInner h1 {
+    font-size: 26px;
+  }
+  .userDetailsProfileInner p {
+    font-size: 14px;
+  }
+  .userDetailsProfileInner h5 {
+    font-size: 13px;
+  }
+  .userDetailMain .topSearchSectionInner h1 {
+    font-size: 16px;
+  }
+  .userDetailsBackBtn span svg {
+    width: 40px;
+    height: 40px;
+  }
+  .userDetailsBackBtn h1 {
+    font-size: 20px;
+  }
+
+  .categoryMinSection .metaDataTitle h1 {
+    font-size: 16px;
+  }
+  .categoryMinSection .metadataTapLeft .nav-pills .nav-link span svg {
+    font-size: 25px;
+  }
+  .categoryMinSection .nav-item .nav-link p {
+    font-size: 14px;
+  }
+  .category_furnitureMainTop__Fef7Y h1 {
+    font-size: 16px;
+  }
+  .metaDataTitle h1 {
+    font-size: 18px;
+  }
+
+  .driverDetailsProfil .ProfileTopInnerRight h5 {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .ProfileTopInnerRight ul li svg {
+    height: 20px;
+    width: 20px;
+  }
+  .ProfileTopInnerRight ul {
+    gap: 1px;
+  }
+
+  .driverDetaildCategory .nav-pills .categorybtn {
+    font-size: 15px !important;
+    margin-bottom: 12px;
+  }
+  .UserDetailDropMenu .form-label {
+    font-size: 13px;
+  }
+  .SearchMainSec .topSearch {
+    width: 100%;
+  }
+  .userDetailsProfileInner h1 {
+    width: 50%;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .table-responsive-lg {
+    overflow-x: unset !important;
   }
 }
 
@@ -2303,10 +1992,15 @@ align-items: center;
   .progressBar .MuiStepConnector-alternativeLabel {
     top: 25px !important;
   }
-  .progressBar .css-i4bv87-MuiSvgIcon-root {
-    width: 20px;
-    height: 20px;
+  .progressBar .MuiSvgIcon-fontSizeMedium {
+    width: 22px;
+    height: 22px;
   }
+  .progressBar img {
+    width: 22px;
+    height: 22px;
+  }
+
   .progressBar .css-1jy689i {
     width: 50px;
     height: 50px;
@@ -2322,9 +2016,373 @@ align-items: center;
     width: 50px;
     height: 50px;
   }
-  .progressBar .css-7mey6j-MuiStepConnector-root {
-    top: 12px;
+  .progressBar .MuiStepConnector-alternativeLabel {
+    top: 30px;
+    position: absolute;
     left: calc(-45% + 20px);
     right: calc(55% + 20px);
+  }
+}
+
+@media (max-width: 768px) {
+  .userDetailsBackBtn h1 {
+    font-size: 18px;
+  }
+
+  .userDetailsProfileInner h5 {
+    font-size: 13px;
+  }
+  .userDetailsProfileInner h1 {
+    font-size: 24px;
+  }
+  .userDetailsProfileInner p {
+    font-size: 14px;
+  }
+
+  .userDetailsProfileInner .userDetailsProfileImg {
+    width: 115px;
+    height: 115px;
+  }
+  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
+    width: 115px;
+    height: 115px;
+  }
+  .driverDetailsImg img {
+    width: 115px;
+    height: 115px;
+  }
+  .userDetailsProfile {
+    padding: 66px 0px 0px 0px;
+  }
+  .userDetailsProfileInner {
+    padding: 65px 0px 25px 0px;
+  }
+  .UserDetailDropMenu .form-label {
+    font-size: 12px;
+  }
+  .topSearchSectionInner h1 {
+    font-size: 18px;
+  }
+  .metadataTapLeft .nav-pills .nav-link {
+    font-size: 14px;
+  }
+  .userDetailsProfileInner h1 {
+    width: 75%;
+  }
+}
+
+@media (max-width: 775px) {
+  .topSearchMain .form-control {
+    width: 100%;
+  }
+
+  .driverDetaildTabBtn_Right {
+    gap: 10px;
+  }
+
+  .userProfileTop {
+    flex-direction: column;
+  }
+
+  .driverDetailsProfil .userDetailsProfileInner {
+    padding: 70px 25px 25px 25px;
+  }
+  .ProfileTopInnerLeft {
+    text-align: center;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ProfileTopInnerRight {
+    align-items: center;
+  }
+
+  .footerSection .navbar-brand img {
+    width: 140px !important;
+    height: 55px;
+  }
+  .footerSection .nav-link {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 767px) and (max-width: 800px) {
+  .driverDetDocumentTabInner h4 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .driverDetCardImg {
+    text-align: center;
+  }
+  .driverDetCardImg img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .driverDetCardImgOverlay span {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .driverDetDocumentTab {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    margin: 0px auto;
+  }
+
+  .driverDetaildCategory .nav-pills .nav-link {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 756px) and (max-width: 880px) {
+  .driverDetaildCategory .nav-pills .nav-link {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .userDetailsTabsMain .nav.nav-tabs.nav-justified {
+    flex-direction: column;
+  }
+  .userDetailsTabsMain .nav-tabs .nav-link {
+    border-right: 0px solid #555555;
+    text-align: left;
+    padding: 8px;
+  }
+  .userDetailsTabsMain .nav-tabs .nav-link.active {
+    background-color: #eae5e5;
+    box-shadow: 0px 0px 1px 0px #000000;
+  }
+
+  .supportTabsMain .userDetailsTabsMain .nav.nav-tabs.nav-justified {
+    flex-direction: column !important;
+  }
+  .supportTabsMain .userDetailsTabsMain .nav-tabs .nav-link {
+    border-right: 0px solid #555555 !important;
+    text-align: left !important;
+    padding: 8px !important;
+  }
+  .supportTabsMain.userDetailsTabsMain .nav-tabs .nav-link.active {
+    background-color: #eae5e5 !important;
+    box-shadow: 0px 0px 1px 0px #000000 !important;
+  }
+  .supportTabsMain .userDetailsTabsMain .nav.nav-tabs.nav-justified {
+    padding: none !important;
+    border: 1px solid #cfcfcf !important;
+    border-radius: 5px !important;
+    background-color: #f7f7f7;
+    height: 100%;
+    display: flex;
+  }
+  button#justify-tab-example-tab-Driver_Support {
+    border-right: 0px solid #555555 !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .mmm .modal-dialog {
+    margin: 17px 13px 17px 17px !important;
+    width: 91% !important;
+  }
+
+  .userDetailsBtn {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 425px) {
+  .userDetailsProfileInner .userDetailsProfileImg {
+    width: 95px;
+    height: 95px;
+  }
+  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
+    width: 95px;
+    height: 95px;
+  }
+  .driverDetailsImg img {
+    width: 95px;
+    height: 95px;
+  }
+
+  .userDetailsProfile {
+    padding: 56px 0px 0px 0px;
+  }
+  .userDetailsProfileInner {
+    padding: 63px 0px 25px 0px;
+  }
+
+  .userDetailsProfileInner p {
+    font-size: 12px;
+  }
+  .userDetailsProfileInner h5 {
+    font-size: 13px;
+  }
+  .userDetailsBackBtn a svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ProfileTopInnerRight ul li {
+    width: 20px;
+    margin-bottom: 2px;
+  }
+
+  .driverDetaildCategory .nav-fill .nav-item .nav-link {
+    font-size: 12px;
+  }
+
+  .headersection nav {
+    padding: 0px 20px;
+  }
+
+  .categoryMinSection .metadataTapLeft .nav-pills .nav-link span svg {
+    width: 30px;
+    height: 32px;
+  }
+
+  .driverDetailsProfil .userDetailsProfileInner {
+    padding: 60px 10px 10px 10px;
+  }
+  .ProfileTopInnerLeft h1 {
+    font-size: 16px;
+  }
+
+  .userDetailsProfileInner h1 {
+    font-size: 20px;
+  }
+  .userDetailsProfileInner h1 {
+    width: 90%;
+  }
+
+  /* resetbtn */
+  .userDetailsBtn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    /* width: 100%; */
+    /* height: 100%; */
+    /* flex-wrap: wrap; */
+  }
+  .filterBtn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .resetBtn {
+    width: 100%;
+  }
+}
+
+@media only screen and (min-width: 361px) and (max-width: 450px) {
+  .categoryMinSection .metadataTapLeft .nav-pills .nav-link img {
+    margin-right: 5px;
+    width: 32px;
+    height: 32px;
+  }
+  .categoryMinSection .nav-item .nav-link p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 375px) {
+  .adminPageInner_heading {
+    padding: 15px;
+  }
+  .dashboard_dashboard_card_inner {
+    margin-bottom: 15px;
+  }
+  .headersection nav {
+    padding: 0px 5px;
+  }
+  .jobDetailsInner {
+    padding: 10px 15px;
+  }
+  .ProfileTopInnerLeft h1 {
+    font-size: 12px;
+  }
+  .footerSection .nav-link {
+    font-size: 12px;
+  }
+
+  /* -- */
+  .userDetailsProfileInner .userDetailsProfileImg {
+    width: 85px;
+    height: 85px;
+  }
+  .driverDetailsProfil .userDetailsProfileInner .userDetailsProfileImg {
+    width: 85px;
+    height: 85px;
+  }
+
+  .driverDetailsProfil .userDetailsProfileInner {
+    padding: 45px 10px 10px 10px;
+  }
+  .userDetailsBackBtn span svg {
+    width: 35px;
+    height: 35px;
+  }
+  .userDetailsBackBtn h1 {
+    font-size: 16px;
+  }
+  .userDetailsProfileInner p {
+    font-size: 11px;
+  }
+  .userDetailsProfileInner h5 {
+    font-size: 12px;
+  }
+  .userDetailsProfileInner {
+    padding: 45px 0px 25px 0px;
+  }
+  .userDetailMain .topSearchSectionInner h1 {
+    font-size: 15px;
+  }
+  .driverDetailsProfil .ProfileTopInnerLeft h1 {
+    font-size: 14px;
+  }
+  .driverDetailsProfil .ProfileTopInnerRight h5 {
+    font-size: 13px;
+  }
+  .userDetailsProfileInner h1 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .categoryMinSection .metadataTapLeft .nav-pills .nav-link img {
+    margin-right: 5px;
+    width: 30px;
+    height: 30px;
+  }
+  .categoryMinSection .nav-item .nav-link p {
+    font-size: 10px;
+  }
+  .categoryMinSection .nav-item .nav-link {
+    padding: 10px 5px;
+  }
+  .metadataTapLeft {
+    padding: 15px 0px 0px 0px;
+  }
+}
+
+@media (max-width: 350px) {
+  .tablePaginationDash {
+    padding: 10px 3px;
+    margin-bottom: 20px;
+  }
+
+  .page-link svg {
+    font-size: 25px;
   }
 }

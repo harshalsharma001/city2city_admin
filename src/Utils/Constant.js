@@ -40,3 +40,18 @@ export const VEHICLE_STATUS = {
   APPROVED: "approved",
   REJECTED: "rejected",
 };
+
+export const SUPPORT_TYPE = {
+  CUSTOMER: "customer",
+  DRIVER: "driver",
+};
+
+export const TUTORIAL_TYPE = {
+  ADD: "add",
+  UPDATE: "update",
+  DELETE: "delete",
+};
+
+export const ErrorCode = 243;
+export const ErrorCoTutorialVideoDelete = 242;
+export const ErrorCodeColorDelete = 185;

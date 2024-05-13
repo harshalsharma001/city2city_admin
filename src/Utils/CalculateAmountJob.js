@@ -22,13 +22,17 @@ export const calculateTotalAmountWithDiscount = (job, type) => {
 
     afterDiscount = amount - discount;
 
-    adminCommissionRs = afterDiscount * (adminComPer / 100);
+    adminCommissionRs = amount * (adminComPer / 100);
 
     if (type == "commission") {
       return adminCommissionRs.toFixed(2);
-    } else {
-      driverEarning = afterDiscount - adminCommissionRs;
+    } else if (type == "discount") {
+      return discount.toFixed(2);
+    } else if (type == "driver_earning") {
+      driverEarning = amount - adminCommissionRs;
       return driverEarning.toFixed(2);
+    } else {
+      return 0;
     }
   } else {
     return 0;

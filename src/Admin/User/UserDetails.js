@@ -61,7 +61,6 @@ const UserDetails = () => {
       resetJobList();
       return;
     }
-
     const [start, end] = dates;
     setFilterByStartDate(start);
     setFilterByEndDate(end);
@@ -688,7 +687,8 @@ const UserDetails = () => {
                                     </td>
 
                                     <td className={Styles.tableAmount}>
-                                      {item && item.amount ? (
+                                      {item &&
+                                      item.payment_summary[0].amount ? (
                                         <span className={Styles.currencySize}>
                                           <span
                                             className={Styles.currancySymbol}
@@ -698,7 +698,8 @@ const UserDetails = () => {
                                                 .currency_symbol}
                                           </span>
                                           {parseFloat(
-                                            item && item.amount
+                                            item &&
+                                              item.payment_summary[0].amount
                                           ).toFixed(2)}
                                         </span>
                                       ) : (
@@ -761,10 +762,8 @@ const UserDetails = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          forcePage={pageNumber - 1} // Pass the current page as forcePage
-                          pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
-                          }
+                          forcePage={pageNumber - 1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

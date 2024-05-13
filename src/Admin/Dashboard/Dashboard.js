@@ -125,10 +125,7 @@ const Dashboard = () => {
         const itemDate = new Date(item.date).toISOString().split("T")[0];
         return itemDate === currentDate;
       });
-
-      // Set the total number of records to the length of the filtered list
       setTotalRecords(filteredJobList.length);
-
       setIsLoading(false);
     } else if (
       data &&
@@ -425,7 +422,6 @@ const Dashboard = () => {
                             dashboardList
 
                               .filter((item) => {
-                                // Extract the date from the item and compare it with the current date
                                 const itemDate = new Date(item.date)
                                   .toISOString()
                                   .split("T")[0];
@@ -433,7 +429,7 @@ const Dashboard = () => {
                                   .toISOString()
                                   .split("T")[0];
 
-                                return itemDate === currentDate; // Filter only items with the current date
+                                return itemDate === currentDate;
                               })
                               .map((item, index) => {
                                 return (
@@ -604,7 +600,8 @@ const Dashboard = () => {
                                       )}
                                     </td>
                                     <td className={Styles.tableAmount}>
-                                      {item && item.amount ? (
+                                      {item &&
+                                      item.payment_summary[0].amount ? (
                                         <span className={Styles.currencySize}>
                                           <span
                                             className={Styles.currancySymbol}
@@ -614,7 +611,8 @@ const Dashboard = () => {
                                                 .currency_symbol}
                                           </span>
                                           {parseFloat(
-                                            item && item.amount
+                                            item &&
+                                              item.payment_summary[0].amount
                                           ).toFixed(2)}
                                         </span>
                                       ) : (
@@ -678,10 +676,8 @@ const Dashboard = () => {
                         pageCount={Math.ceil(totalRecords / itemsPerPage)}
                         breakLabel={<span className="page-link">...</span>}
                         marginPagesDisplayed={0}
-                        pageRangeDisplayed={
-                          window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
-                        }
-                        onPageChange={handlePageChange} // Update this function to handle pagination based on current date
+                        pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
+                        onPageChange={handlePageChange}
                       />
                     )}
                   </div>

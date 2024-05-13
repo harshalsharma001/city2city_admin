@@ -2,14 +2,12 @@ import Modal from "react-bootstrap/Modal";
 import styles from "../../Validation/Alert.module.css";
 import { MdCancel } from "react-icons/md";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Toster from "../../Utils/Toster";
 import SwiftVanApi from "../../helpers/Api";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
-import { VEHICLE_STATUS } from "../../Utils/Constant";
 import { useState } from "react";
 import Loader from "../../Validation/LoadingSpinner";
 
@@ -25,7 +23,6 @@ function VehicleStatusPopup(props) {
     let requestData = new FormData();
     requestData.append("id", id);
     requestData.append("status", status);
-    // requestData.append("status", VEHICLE_STATUS.REJECTED);
     let res = SwiftVanApi.driverVehicleStatus(requestData, userToken);
     res.then((data) => {
       const msg = data && data.data && data.data.message;

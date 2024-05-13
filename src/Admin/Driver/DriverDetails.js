@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import { useTranslation } from "react-i18next";
@@ -71,6 +71,8 @@ const DriverDetails = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [scheduleList, setScheduleList] = useState([]);
   const [reviewList, setReviewList] = useState("");
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [isAllChecked, setIsAllChecked] = useState(false);
 
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
@@ -82,7 +84,6 @@ const DriverDetails = () => {
 
   // --Date Range show popoup
   const [dateRangeShow, SetDateRangeShow] = useState(false);
-  const [selectTotalAmount, setSelectTotalAmount] = useState();
 
   const DateRangeHandleClose = () => SetDateRangeShow(false);
   const DateRangeHandleShow = () => SetDateRangeShow(true);
@@ -301,45 +302,86 @@ const DriverDetails = () => {
     getDriverReviewLists();
   }, [pageNumber]);
 
-  //  -------DateRangePicker------
-
   // ------------**------table check box function---------**------------
 
   const [selectedRows, setSelectedRows] = useState([]);
-  console.log(selectedRows, "selectedRows11");
 
-  useEffect(() => {
-    const total = selectedRows?.reduce((acc, job) => acc + job.amount, 0);
-    setSelectTotalAmount(total);
-  }, [selectedRows]);
+  const handleCheckboxChange = (selectedItem, type) => {
+    const getRows = jobList.filter(
+      (val) => val.payment_release == "request_payment"
+    );
+    if (type == "single") {
+      const isSelected = selectedRows.some((row) => row.id === selectedItem.id);
 
-  // Function to handle checkbox change
-  const handleCheckboxChange = (selectedItem) => {
-    // Check if the row is already selected
-    const isSelected = selectedRows.some((row) => row.id === selectedItem.id);
+      if (isSelected) {
+        setSelectedRows(
+          selectedRows.filter((row) => row.id !== selectedItem.id)
+        );
+      } else {
+        setSelectedRows([...selectedRows, selectedItem]);
+      }
+    }
 
-    if (isSelected) {
-      // If the row is already selected, remove it from the selectedRows array
-      setSelectedRows(selectedRows.filter((row) => row.id !== selectedItem.id));
+    if (type == "multiple") {
+      setSelectedRows(getRows);
+    }
+  };
+  const handleAllSelect = (value) => {
+    if (value) {
+      handleCheckboxChange([], "multiple");
+      setIsAllChecked(true);
     } else {
-      // If the row is not selected, add it to the selectedRows array
-      setSelectedRows([...selectedRows, selectedItem]);
+      setSelectedRows([]);
+      setIsAllChecked(false);
     }
   };
 
-  const getCalculatedAmount = () => {
-    const totalAmount = jobList?.reduce((acc, job) => acc + job.amount, 0);
-    // console.log("Total Earning:", totalAmount);
-    return typeof totalAmount === "number" ? totalAmount.toFixed(2) : "0.00";
+  useEffect(() => {
+    const ids = [];
+    selectedRows.map((val) => {
+      ids.push(val.id);
+    });
+    setSelectedIds(ids);
+
+    const getRows = jobList?.filter(
+      (val) => val.payment_release == "request_payment"
+    );
+    if (getRows?.length !== selectedRows.length) {
+      setIsAllChecked(false);
+    } else {
+      setIsAllChecked(true);
+    }
+  }, [selectedRows, jobList]);
+
+  const getCalculatedAmount = (jobList) => {
+    let newValue = 0;
+    if (jobList && jobList.length > 0) {
+      for (let n = 0; n < jobList.length; n++) {
+        const amount = calculateTotalAmountWithDiscount(
+          jobList[n],
+          "driver_earning"
+        );
+        if (amount !== undefined) {
+          newValue += parseFloat(amount);
+        }
+      }
+    }
+    return newValue;
   };
+
+  const totalReleaseAmount = useMemo(() => {
+    return getCalculatedAmount(selectedRows);
+  }, [selectedRows]);
+
+  const totalDriverEarning = useMemo(() => {
+    return getCalculatedAmount(jobList);
+  }, [jobList]);
 
   // ------paymentRelease api---------
   const paymentReleaseStatus = () => {
     setIsLoading(true);
     let requestData = new FormData();
-    // Extracting job IDs from selectedRows
-    const jobIds = selectedRows.map((job) => job.id);
-    requestData.append("job_id", jobIds.join(","));
+    requestData.append("job_id", selectedIds.join(","));
     let res = SwiftVanApi.paymentRelease(requestData, userToken);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
@@ -562,6 +604,10 @@ const DriverDetails = () => {
                             driverData && driverData.phone_number
                           )}
                         </h5>
+                        <div className={Styles.businessLocation}>
+                          <p>{driverData.company_name}</p>
+                          <h5>{driverData.location}</h5>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -828,14 +874,45 @@ const DriverDetails = () => {
                                       >
                                         <thead>
                                           <tr className="align-middle">
-                                            <th
-                                              className="tableThBg tablethleft leftsidepadding"
-                                              style={{
-                                                minWidth: "40px",
-                                              }}
-                                            >
-                                              {" "}
-                                            </th>
+                                            {jobList &&
+                                            jobList.some(
+                                              (item) =>
+                                                item.payment_release ===
+                                                "request_payment"
+                                            ) ? (
+                                              <th
+                                                className="tableThBg tablethleft leftsidepadding"
+                                                style={{ minWidth: "40px" }}
+                                              >
+                                                <div
+                                                  className={
+                                                    Styles.tableCheckTd
+                                                  }
+                                                >
+                                                  <input
+                                                    type="checkbox"
+                                                    className={
+                                                      Styles.tableCheckTdInputTh
+                                                    }
+                                                    checked={isAllChecked}
+                                                    onChange={(e) =>
+                                                      handleAllSelect(
+                                                        e.target.checked
+                                                      )
+                                                    }
+                                                  />
+                                                </div>
+                                              </th>
+                                            ) : (
+                                              <th className="tableThBg tablethleft ">
+                                                <div
+                                                  className={
+                                                    Styles.tableCheckTd
+                                                  }
+                                                ></div>
+                                              </th>
+                                            )}
+
                                             <th
                                               className="tableThBg  "
                                               style={{
@@ -860,6 +937,7 @@ const DriverDetails = () => {
                                             >
                                               {t("DRIVER")}
                                             </th>
+
                                             <th
                                               className="tableThBg"
                                               style={{
@@ -921,14 +999,14 @@ const DriverDetails = () => {
                                                   className="tableDashtd align-middle"
                                                   key={index}
                                                 >
-                                                  <td className="leftsidepadding">
-                                                    <div
-                                                      className={
-                                                        Styles.tableCheckTd
-                                                      }
-                                                    >
-                                                      {item.payment_release ===
-                                                        "request_payment" && (
+                                                  {item.payment_release ===
+                                                  "request_payment" ? (
+                                                    <td className="leftsidepadding">
+                                                      <div
+                                                        className={
+                                                          Styles.tableCheckTd
+                                                        }
+                                                      >
                                                         <input
                                                           type="checkbox"
                                                           className={
@@ -940,13 +1018,24 @@ const DriverDetails = () => {
                                                           )}
                                                           onChange={() =>
                                                             handleCheckboxChange(
-                                                              item
+                                                              item,
+                                                              "single"
                                                             )
                                                           }
                                                         />
-                                                      )}
-                                                    </div>
-                                                  </td>
+                                                      </div>
+                                                    </td>
+                                                  ) : (
+                                                    <>
+                                                      <td className="">
+                                                        <div
+                                                          className={
+                                                            Styles.tableCheckTd
+                                                          }
+                                                        ></div>
+                                                      </td>
+                                                    </>
+                                                  )}
                                                   <td className="dashboardTdSource ">
                                                     <div className="tableTextThreeLine">
                                                       {item &&
@@ -991,6 +1080,7 @@ const DriverDetails = () => {
                                                       "NA"
                                                     )}
                                                   </td>
+
                                                   <td
                                                     className={Styles.tableDate}
                                                     style={{
@@ -1131,7 +1221,9 @@ const DriverDetails = () => {
                                                       Styles.tableAmount
                                                     }
                                                   >
-                                                    {item && item.amount ? (
+                                                    {item &&
+                                                    item.payment_summary[0]
+                                                      .amount ? (
                                                       <span>
                                                         <span
                                                           className={
@@ -1143,9 +1235,11 @@ const DriverDetails = () => {
                                                               .payment_summary[0]
                                                               .currency_symbol}
                                                         </span>
-
                                                         {parseFloat(
-                                                          item && item.amount
+                                                          item &&
+                                                            item
+                                                              .payment_summary[0]
+                                                              .amount
                                                         ).toFixed(2)}
                                                       </span>
                                                     ) : (
@@ -1196,7 +1290,7 @@ const DriverDetails = () => {
                                     <div className={Styles.releasePaymentBtn}>
                                       <span>
                                         <p>{t("TOTAL_EARNING")}&nbsp;:</p>£
-                                        {getCalculatedAmount()}
+                                        {totalDriverEarning.toFixed(2)}
                                       </span>
 
                                       {selectedRows.length !== 0 && (
@@ -1210,7 +1304,7 @@ const DriverDetails = () => {
                                               {t("AMOUNT_TO_BE_PAID")}
                                               &nbsp;:
                                             </p>
-                                            £{selectTotalAmount}
+                                            £{totalReleaseAmount.toFixed(2)}
                                           </span>
                                           <button
                                             onClick={() => {
@@ -1266,7 +1360,7 @@ const DriverDetails = () => {
                                           <th
                                             className="tableThBg tablethleft"
                                             style={{
-                                              minWidth: "250px",
+                                              minWidth: "200px",
                                               padding: "0px 20px",
                                             }}
                                           >
@@ -1274,10 +1368,18 @@ const DriverDetails = () => {
                                           </th>
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "230px" }}
+                                            style={{ minWidth: "200px" }}
                                           >
                                             {t("PLATE_NUMBER")}
                                           </th>
+
+                                          <th
+                                            className="tableThBg"
+                                            style={{ minWidth: "150px" }}
+                                          >
+                                            {t("CATEGORY")}
+                                          </th>
+
                                           <th
                                             className="tableThBg"
                                             style={{ minWidth: "360px" }}
@@ -1323,13 +1425,32 @@ const DriverDetails = () => {
                                                 <td
                                                   className="tableTdText"
                                                   style={{
-                                                    width: "300px",
+                                                    width: "200px",
                                                   }}
                                                 >
                                                   {vehicle &&
                                                   vehicle.licence_plate_number
                                                     ? vehicle.licence_plate_number
                                                     : "NA"}
+                                                </td>
+                                                <td
+                                                  className="tableTdText"
+                                                  style={{
+                                                    width: "150px",
+                                                  }}
+                                                >
+                                                  {vehicle &&
+                                                  vehicle.status ===
+                                                    "approved" ? (
+                                                    <>
+                                                      {vehicle &&
+                                                      vehicle.vehicle_type_name
+                                                        ? vehicle.vehicle_type_name
+                                                        : "NA"}
+                                                    </>
+                                                  ) : (
+                                                    "NA"
+                                                  )}
                                                 </td>
                                                 <td className="tableTdText textDescription">
                                                   <div className="tableTextThreeLine">

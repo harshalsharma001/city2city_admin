@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdCancel } from "react-icons/md";
+import { ErrorCodeColorDelete } from "../../Utils/Constant";
 
 function CategoryDeletePopup({
   categoryModal,
@@ -87,7 +88,11 @@ function CategoryDeletePopup({
           response.data.code === STATUS_CODES.SERVER_VALIDATION
         ) {
           Toster(msg, "error");
-        } else if (response && response.data && response.data.code === 185) {
+        } else if (
+          response &&
+          response.data &&
+          response.data.code === ErrorCodeColorDelete
+        ) {
           Toster(t("CATEGORY_DELETE_POPUP_TOSTER_MESSAGE"), "error");
         } else {
           Toster(t(ResponseCode), "error");

@@ -11,7 +11,6 @@
   border: 0.8px solid #d0d0d0;
   z-index: 1;
 }
-
 .tableAmount {
   font-family: Inter;
   font-size: 13px;
@@ -46,8 +45,6 @@
   font-weight: 500;
   vertical-align: top;
 }
-
-/* ------ */
 .dote {
   text-align: start;
 }
@@ -74,11 +71,9 @@
   font-weight: 600;
   color: #202020;
 }
-
-.selectDateRange{
+.selectDateRange {
   display: grid;
 }
-
 .selectDateRange input {
   height: 45px;
   font-family: "Inter";
