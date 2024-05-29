@@ -32,6 +32,7 @@ import TermAndCondition from "../Admin/TermAndCondition/TermAndCondition";
 import PrivacyPolicy from "../Admin/PrivacyPolicy/PrivacyPolicy";
 import Tutorial from "../Admin/Tutorial/Tutorial";
 import ServiceCharge from "../Admin/ServiceCharge/ServiceCharge";
+import CreateJob from "../Admin/CreateJob/CreateJob";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -84,6 +85,10 @@ const Router = () => {
           <Route
             path="/jobs"
             element={<PrivateRoute>{<Jobs />}</PrivateRoute>}
+          />
+          <Route
+            path="/create-job"
+            element={<PrivateRoute>{<CreateJob />}</PrivateRoute>}
           />
           <Route
             path="/jobs/job-details/:id"
