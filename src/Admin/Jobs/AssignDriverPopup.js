@@ -3,36 +3,86 @@ import { Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "../Jobs/jobs.module.css";
 import { useTranslation } from "react-i18next";
-import { useForm } from "react-hook-form";
-import { Validation } from "../../Validation/Validation";
 import Loader from "../../Validation/LoadingSpinner";
-import { AiOutlinePercentage } from "react-icons/ai";
-import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { MdCancel, MdOutlineDateRange } from "react-icons/md";
-import Toster from "../../Utils/Toster";
-import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { MdCancel } from "react-icons/md";
+import InputSearch from "../../Assests/Images/uil_search.png";
+import { IoStar } from "react-icons/io5";
 import { STATUS_CODES } from "../../Utils/StatusCode";
+import Toster from "../../Utils/Toster";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
-import { COUPON } from "../../Utils/Constant";
-import moment from "moment";
-import InputSearch from "../../Assests/Images/uil_search.png";
-import { Icon } from "@mui/material";
-import { IoStar } from "react-icons/io5";
-import image from "../../Assests/Images/driver1.png";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import { convertToHourMinuteFormat } from "../../Utils/FormateNumber";
 
 const AssignDriverPopup = ({
   assignDriverShow,
   AssignDriverHandleClose,
-  assignDriLists,
+  assignDriver,
+  jobData,
+  fetchJobDetail,
 }) => {
   const { t } = useTranslation();
-
+  const { userToken } = useSelector((state) => state.user);
+  const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
 
-  console.log("assignDriLists", assignDriLists);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredDrivers, setFilteredDrivers] = useState([]);
+
+  const handleSearchInputChange = (e) => {
+    setSearchQuery(e.target.value);
+  };
+
+  useEffect(() => {
+    if (Array.isArray(assignDriver)) {
+      setFilteredDrivers(
+        assignDriver.filter((driver) =>
+          `${driver.first_name} ${driver.last_name}`
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase())
+        )
+      );
+    }
+  }, [searchQuery, assignDriver]);
+
+  const AssignJobRequest = (id) => {
+    var PostData = new FormData();
+    PostData.append("job_id", jobData.id);
+    PostData.append("driver_id", id);
+    setIsLoading(true);
+    let res = SwiftVanApi.assignJob(jobData.id, PostData, userToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("SEND_REQUEST_SUCCESSFULLY"), "success");
+        fetchJobDetail();
+        setIsLoading(false);
+        AssignDriverHandleClose();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
 
   return (
     <>
@@ -52,11 +102,13 @@ const AssignDriverPopup = ({
 
           <Modal.Body>
             <div className="SearchMainSec">
-              <div className="topSearchMain">
+              <div className="topSearch">
                 <img src={InputSearch} />
                 <Form.Control
                   type="search"
-                  placeholder={`${t("SEARCH_FOR_JOBS")}`}
+                  placeholder={`${t("SEARCH_DRIVER")}`}
+                  value={searchQuery}
+                  onChange={handleSearchInputChange}
                 />
               </div>
             </div>
@@ -66,8 +118,8 @@ const AssignDriverPopup = ({
                 <div className={Styles.topContainer}>
                   <div className={Styles.subContainer}>
                     <Row>
-                      {assignDriLists &&
-                        assignDriLists.map((item, index) => {
+                      {filteredDrivers && filteredDrivers.length > 0 ? (
+                        filteredDrivers.map((item, index) => {
                           return (
                             <Col
                               lg={4}
@@ -81,7 +133,7 @@ const AssignDriverPopup = ({
                                 <div className={Styles.driverRating}>
                                   <div className={Styles.driverBooked}>
                                     <div className={Styles.driverReviewRating}>
-                                      {/* {driverInfo.jobs_booked} */}4,950
+                                      {item.jobs_booked}
                                     </div>
                                     <div className={Styles.driverReviewCount}>
                                       {t("JOBS_BOOKED")}
@@ -89,20 +141,17 @@ const AssignDriverPopup = ({
                                   </div>
                                   <div className={Styles.driverReviewContainer}>
                                     <div className={Styles.driverReviewRating}>
-                                      {/* <div>{driverInfo.rating.average_rating}</div> */}
-                                      4.6
+                                      <div>
+                                        {item.rating.average_rating.toFixed(1)}
+                                      </div>
                                       <IoStar />
                                     </div>
                                     <div className={Styles.driverReviewCount}>
-                                      {/* {driverInfo.rating.rating_count}{" "} */}
-                                      1,296 {t("REVIEWS")}
+                                      {item.rating.rating_count} {t("REVIEWS")}
                                     </div>
                                   </div>
                                 </div>
-                                <div
-                                  className={Styles.driverCard}
-                                  // onClick={() => viewDriverDetails(driverInfo.id)}
-                                >
+                                <div className={Styles.driverCard}>
                                   <div>
                                     <img
                                       src={item.image}
@@ -113,46 +162,65 @@ const AssignDriverPopup = ({
                                   <div className={Styles.driverName}>
                                     {item.first_name} {item.last_name}
                                   </div>
-                                  <div className={Styles.driverTitle}>
-                                    Lorem Ipsum is simply Dummy Text.
-                                  </div>
+                                  {/* --- */}
+                                  {/* <div className={Styles.driverDiscount}>
+                                    {item.currency_symbol}
+                                    <span>
+                                      {parseFloat(
+                                        calculateTotalAmountWithDiscount(
+                                          item,
+                                          "commission"
+                                        )
+                                      ).toFixed(2)}
+                                    </span>
+                                  </div> */}
+                                  {/* --- */}
                                   <div className={Styles.driverPrice}>
-                                    $550.00
-                                    {/* {driverInfo.currency_symbol} {driverInfo.amount} */}
+                                    {item.currency_symbol}
+                                    {item && item.total_amount}
                                   </div>
                                   <div className={Styles.driverExtraHours}>
-                                    For the first{" "}
+                                    {t("FOR_THE_FIRST")}{" "}
                                     <strong>
-                                      2:00{" "}
-                                      {/* {fifth.estimatedJobTime.hour}:
-                                  {Number(fifth.estimatedJobTime.min).toFixed()}{" "} */}
-                                      hours{" "}
+                                      {convertToHourMinuteFormat(
+                                        jobData.estimated_time
+                                      )}{" "}
+                                      {t("HOURS")}{" "}
                                     </strong>
-                                    and then{" "}
+                                    {t("AND_THEN")} <br />{" "}
                                     <strong>
-                                      $250.00{" "}
-                                      {/* {driverInfo.currency_symbol} */}
-                                      {/* {driverInfo.extra_per_hours_price} */}
+                                      {item.currency_symbol}
+                                      {item.extra_per_hours_price}{" "}
                                     </strong>
-                                    per hour
+                                    {t("PER_HOUR")}
                                   </div>
                                 </div>
                                 <div className={Styles.driverAccept}>
-                                  <button
-                                  // onClick={() =>
-                                  //   handelAcceptJob(
-                                  //     driverInfo.id,
-                                  //     driverInfo.amount
-                                  //   )
-                                  // }
-                                  >
-                                    Send Request
-                                  </button>
+                                  {assignDriver &&
+                                  assignDriver[index].assigned_driver === 0 ? (
+                                    <button
+                                      onClick={() => AssignJobRequest(item.id)}
+                                    >
+                                      {t("SEND_REQUEST")}
+                                    </button>
+                                  ) : (
+                                    <button
+                                      disabled
+                                      style={{ backgroundColor: "#9cd5a9" }}
+                                    >
+                                      {t("SEND_REQUEST")}
+                                    </button>
+                                  )}
                                 </div>
                               </div>
                             </Col>
                           );
-                        })}
+                        })
+                      ) : (
+                        <div className="jobDetailsTableRecode">
+                          {t("NO_REC_FOUND")}
+                        </div>
+                      )}
                     </Row>
                   </div>
                 </div>

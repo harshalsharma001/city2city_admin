@@ -394,7 +394,6 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
-
                 <NavLink to="/about-us">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">

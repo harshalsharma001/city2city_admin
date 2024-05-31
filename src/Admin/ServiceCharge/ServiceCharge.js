@@ -235,7 +235,7 @@ const ServiceCharge = () => {
                         </Form.Group>
                       </Col>
 
-                      <Col>
+                      {/* <Col>
                         <Form>
                           <Form.Check
                             className={Styles.checkBoxSwitch}
@@ -245,7 +245,7 @@ const ServiceCharge = () => {
                             onChange={handleSwitchChange}
                           />
                         </Form>
-                      </Col>
+                      </Col> */}
                     </Row>
 
                     <div className={Styles.serviceChargeBtn}>

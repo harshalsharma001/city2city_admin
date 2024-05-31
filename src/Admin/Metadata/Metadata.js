@@ -454,7 +454,6 @@ const Metadata = () => {
   };
 
   // ---left-time-get-update-api
-
   const updateApi = (data) => {
     var PostData = new FormData();
     PostData.append("option_name", COMMISSION_TYPE.LIFT_TIME);
@@ -1132,24 +1131,6 @@ const Metadata = () => {
                                                         </Dropdown>
                                                       </div>
                                                     </td>
-
-                                                    {/* <td
-                                                    style={{ textAlign: "end" }}
-                                                    className={
-                                                      Styles.floorTable
-                                                    }
-                                                  >
-                                                    <button
-                                                      onClick={() => {
-                                                        floorShowPopup();
-                                                        setFloorUpdate(
-                                                          floorItemList
-                                                        );
-                                                      }}
-                                                    >
-                                                      {t("EDIT_BTN")}
-                                                    </button>
-                                                  </td> */}
                                                   </tr>
                                                 );
                                               }
@@ -1301,7 +1282,7 @@ const Metadata = () => {
                                                           </Dropdown.Toggle>
 
                                                           <Dropdown.Menu className="dropDownOnlyOneList">
-                                                            {/* <Dropdown.Item
+                                                            <Dropdown.Item
                                                               onClick={() => {
                                                                 editPropertyPopup(
                                                                   masterItemList
@@ -1314,23 +1295,9 @@ const Metadata = () => {
                                                               {t(
                                                                 "EDIT_DROPDOWN"
                                                               )}
-                                                            </Dropdown.Item> */}
-                                                            {!isStatic && ( // Conditionally render edit and delete buttons
+                                                            </Dropdown.Item>
+                                                            {!isStatic && (
                                                               <>
-                                                                <Dropdown.Item
-                                                                  onClick={() => {
-                                                                    editPropertyPopup(
-                                                                      masterItemList
-                                                                    );
-                                                                    setIsUpdate(
-                                                                      true
-                                                                    );
-                                                                  }}
-                                                                >
-                                                                  {t(
-                                                                    "EDIT_DROPDOWN"
-                                                                  )}
-                                                                </Dropdown.Item>
                                                                 <Dropdown.Item
                                                                   onClick={() => {
                                                                     propertyDeleteHandleShow();
@@ -1345,18 +1312,6 @@ const Metadata = () => {
                                                                 </Dropdown.Item>
                                                               </>
                                                             )}
-                                                            {/* <Dropdown.Item
-                                                              onClick={() => {
-                                                                propertyDeleteHandleShow();
-                                                                setId(
-                                                                  masterItemList.id
-                                                                );
-                                                              }}
-                                                            >
-                                                              {t(
-                                                                "DELETE_DROPDOWN"
-                                                              )}
-                                                            </Dropdown.Item> */}
                                                             <Dropdown.Item
                                                               onClick={() =>
                                                                 changeStatusMasterDataAll(

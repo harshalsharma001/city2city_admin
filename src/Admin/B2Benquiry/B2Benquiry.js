@@ -227,9 +227,7 @@ const Benquiry = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
-                          }
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

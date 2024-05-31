@@ -59,23 +59,10 @@
   align-items: center;
   cursor: default !important;
 }
-
 .minTimeInput svg {
   width: 22px !important;
   height: 22px !important;
   color: #333333 !important;
-}
-
-@media (max-width: 991) {
-  .couponHeading h1 {
-    font-size: 21px;
-  }
-}
-
-@media (max-width: 768) {
-  .couponHeading h1 {
-    font-size: 18px;
-  }
 }
 
 .date {
@@ -88,7 +75,6 @@
   height: 24px !important;
   z-index: 1;
 }
-
 .dateRageTO {
   width: 100%;
   display: flex;
@@ -102,9 +88,9 @@
   align-items: center;
 }
 
-.dateRageTO span svg{
+.dateRageTO span svg {
   fill: #828282 !important;
-height: 25px ;
+  height: 25px;
 }
 
 .dateRageTO span p {
@@ -124,4 +110,16 @@ height: 25px ;
   width: 24px !important;
   height: 24px !important;
   z-index: 1;
+}
+
+@media (max-width: 991) {
+  .couponHeading h1 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 768) {
+  .couponHeading h1 {
+    font-size: 18px;
+  }
 }

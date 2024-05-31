@@ -261,6 +261,12 @@ const Driver = () => {
                               </th>
                               <th
                                 className="tableThBg"
+                                style={{ minWidth: "180px" }}
+                              >
+                                {t("COMPONY_NAME")}
+                              </th>
+                              <th
+                                className="tableThBg"
                                 style={{ minWidth: "80px" }}
                               >
                                 {t("JOBS")}
@@ -331,6 +337,11 @@ const Driver = () => {
                                       ) : (
                                         "NA"
                                       )}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item && item.company_name
+                                        ? item.company_name
+                                        : "NA"}
                                     </td>
                                     <td className="tableTdText">
                                       {item && item.jobs_count}
@@ -447,10 +458,8 @@ const Driver = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          forcePage={pageNumber - 1} // Pass the current page as forcePage
-                          pageRangeDisplayed={
-                            window.innerWidth > 768 ? 10 : 2 // Adjust breakpoint as per your design
-                          }
+                          forcePage={pageNumber - 1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

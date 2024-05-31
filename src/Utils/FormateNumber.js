@@ -57,3 +57,13 @@ export function formatDateTime(dateTimeString) {
     .toUpperCase()}`;
   return formattedDate;
 }
+
+//--------------hours-Format--------------------------------
+export const convertToHourMinuteFormat = (estimatedTime) => {
+  const hours = Math.floor(estimatedTime / 60);
+  const minutes = estimatedTime % 60;
+  const formattedHours = hours < 10 ? `${hours}` : hours;
+  const formattedMinutes =
+    minutes === 0 ? "00" : minutes < 10 ? `0${minutes}` : minutes;
+  return `${formattedHours}:${formattedMinutes}`;
+};

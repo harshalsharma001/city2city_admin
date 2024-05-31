@@ -543,18 +543,18 @@ export const jobStatus = [
     text: "Complete",
     value: "complete",
   },
+  // {
+  //   id: "4",
+  //   text: "Cancel Driver",
+  //   value: "cancel_driver",
+  // },
+  // {
+  //   id: "5",
+  //   text: "Cancel Customer",
+  //   value: "cancel_customer",
+  // },
   {
     id: "4",
-    text: "Cancel Driver",
-    value: "cancel_driver",
-  },
-  {
-    id: "5",
-    text: "Cancel Customer",
-    value: "cancel_customer",
-  },
-  {
-    id: "6",
     text: "Cancel By Admin",
     value: "cancel_by_admin",
   },

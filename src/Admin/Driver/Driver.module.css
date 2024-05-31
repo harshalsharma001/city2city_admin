@@ -14,7 +14,6 @@
   color: #757575;
   background-repeat: no-repeat;
   background-position: 90%;
-  /* background-image: url(../../Assests/Images/uiw_date.png); */
   border: 0.8px solid #d0d0d0;
   z-index: 1;
 }
@@ -213,25 +212,6 @@
   text-decoration: underline;
 }
 
-/* .DetailFilterRight {
-  display: flex;
-  justify-content: end;
-}
-
-.DetailFilterRight p {
-  background-color: white;
-  width: 39px;
-  height: 39px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 0.8px solid #d0d0d0;
-  cursor: pointer;
-}
-.DetailFilterRight svg {
-  font-size: 23px;
-  fill: #0f7dff;
-} */
 .availabilityItem {
   display: flex;
   flex-wrap: wrap;
@@ -296,75 +276,6 @@
   justify-content: flex-start;
   align-items: center;
 }
-
-@media (max-width: 1200px) {
-  .colRemoveResponsive {
-    display: none;
-  }
-  .userDetailsBtn {
-    text-align: start;
-  }
-}
-@media (max-width: 991px) {
-  .driverDetDocumentTabRow {
-    display: flex;
-    justify-content: start;
-    align-items: flex-start;
-  }
-  .reviewCard p {
-    max-width: 100%;
-  }
-  .userDetailsHeading h1 {
-    font-size: 26px;
-  }
-  .userDetailsHeading h1 {
-    width: 50%;
-  }
-}
-@media (max-width: 768px) {
-  .userDetailsHeading h1 {
-    font-size: 24px;
-  }
-  .categegoryTabsInner p {
-    font-size: 14px;
-  }
-  .categegoryApprovedBtn {
-    font-size: 14px;
-  }
-  .categegoryRejectBtn {
-    font-size: 14px;
-  }
-  .vehicleTableBtn button {
-    padding: 4px 10px;
-  }
-  .userDetailsHeading h1 {
-    width: 75%;
-  }
-}
-
-@media (max-width: 425px) {
-  .reviewTopLeft {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 375px) {
-  .userDetailsProfileInner {
-    padding: 50px 0px 25px 0px;
-  }
-  .userDetailsHeading h1 {
-    font-size: 18px;
-  }
-}
-@media (max-width: 327px) {
-  .categegoryTabsInner p {
-    margin-bottom: 10px;
-  }
-  .userDetailsHeading h1 {
-    width: 100%;
-  }
-}
-
 .vehicleTableBtn button {
   padding: 6px 10px;
   font-family: Inter;
@@ -481,11 +392,102 @@
   z-index: 0 !important;
   cursor: pointer;
 }
+
+.tableCheckTdInputTh {
+  position: absolute !important;
+  bottom: 4%;
+  z-index: 5 !important;
+  cursor: pointer;
+  margin-bottom: -7px;
+}
+
 .releasePaymentBtnCheckBox {
   display: flex;
   justify-content: end;
   align-items: center;
   flex-wrap: wrap;
+}
+
+/* ----businessLocation--- */
+.businessLocation {
+  margin-top: 10px;
+  width: 250px;
+  margin-bottom: 10px;
+}
+.businessLocation p {
+  color: #3f3e3e;
+}
+.businessLocation h5 {
+  margin-bottom: 0px;
+  color: #626262;
+}
+
+@media (max-width: 1200px) {
+  .colRemoveResponsive {
+    display: none;
+  }
+  .userDetailsBtn {
+    text-align: start;
+  }
+}
+@media (max-width: 991px) {
+  .driverDetDocumentTabRow {
+    display: flex;
+    justify-content: start;
+    align-items: flex-start;
+  }
+  .reviewCard p {
+    max-width: 100%;
+  }
+  .userDetailsHeading h1 {
+    font-size: 26px;
+  }
+  .userDetailsHeading h1 {
+    width: 50%;
+  }
+}
+@media (max-width: 768px) {
+  .userDetailsHeading h1 {
+    font-size: 24px;
+  }
+  .categegoryTabsInner p {
+    font-size: 14px;
+  }
+  .categegoryApprovedBtn {
+    font-size: 14px;
+  }
+  .categegoryRejectBtn {
+    font-size: 14px;
+  }
+  .vehicleTableBtn button {
+    padding: 4px 10px;
+  }
+  .userDetailsHeading h1 {
+    width: 75%;
+  }
+}
+
+@media (max-width: 425px) {
+  .reviewTopLeft {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 375px) {
+  .userDetailsProfileInner {
+    padding: 50px 0px 25px 0px;
+  }
+  .userDetailsHeading h1 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 327px) {
+  .categegoryTabsInner p {
+    margin-bottom: 10px;
+  }
+  .userDetailsHeading h1 {
+    width: 100%;
+  }
 }
 
 @media (max-width: 425px) {
@@ -516,5 +518,8 @@
   }
   .releasePaymentBtn button {
     font-size: 13px;
+  }
+  .businessLocation {
+    width: 190px;
   }
 }

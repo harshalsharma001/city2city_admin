@@ -123,7 +123,12 @@ const PropertyPopup = ({
 
     var PostData = new FormData();
     PostData.append("master_id", propertyUpdate.id ? propertyUpdate.id : "");
-    PostData.append("name", trimmedPropertyName);
+    if (propertyUpdate && propertyUpdate.value_code !== "static") {
+      PostData.append("name", trimmedPropertyName);
+    } else {
+      PostData.append("name", propertyUpdate.value_name);
+    }
+    // PostData.append("name", trimmedPropertyName);
     PostData.append("keyName", "property_types");
     PostData.append("time", Number(timeInput));
     setIsLoading(true);
@@ -164,6 +169,13 @@ const PropertyPopup = ({
     reset();
   }, []);
 
+  function isPropertyTypeDisabled() {
+    if (propertyUpdate && propertyUpdate.value_code === "static") {
+      return true;
+    }
+    return false;
+  }
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -190,15 +202,16 @@ const PropertyPopup = ({
                       <Form.Label>{t("PROPERTY_TYPE")}</Form.Label>
                       <Form.Control
                         type="text"
+                        placeholder={t("ENTER_PROPERTY_TYPE")}
+                        autoComplete="off"
                         name="PropertyTypes"
+                        disabled={isPropertyTypeDisabled()}
                         {...register("PropertyTypes", Validation.PropertyTypes)}
                         onChange={(e) => {
                           setValue("PropertyTypes", e.target.value, {
                             shouldValidate: true,
                           });
                         }}
-                        placeholder={t("ENTER_PROPERTY_TYPE")}
-                        autoComplete="off"
                       />
                       {formState.errors.PropertyTypes && (
                         <p style={{ color: "red", mb: 1 }}>

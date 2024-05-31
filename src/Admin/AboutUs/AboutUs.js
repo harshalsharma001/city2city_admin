@@ -20,10 +20,6 @@ import {
   messageValidation,
 } from "../../Utils/Constant";
 import Loader from "../../Validation/LoadingSpinner";
-import {
-  messageLengthValidationValueMedium,
-  messageLengthValidtionValueMin,
-} from "../../mockData";
 
 const AboutUs = () => {
   const { t } = useTranslation();

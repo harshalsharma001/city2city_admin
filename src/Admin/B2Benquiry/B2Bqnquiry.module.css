@@ -1,11 +1,9 @@
-
 .b2bEnquiryTopTitle {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
 }
-
 .b2bEnquiryTopTitle h5 {
   font-family: Inter;
   font-size: 24px;

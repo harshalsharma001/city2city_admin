@@ -20,10 +20,6 @@ import {
   messageValidation,
 } from "../../Utils/Constant";
 import Loader from "../../Validation/LoadingSpinner";
-import {
-  messageLengthValidationValueMax,
-  messageLengthValidtionValueMin,
-} from "../../mockData";
 
 const PrivacyPolicy = () => {
   const { t } = useTranslation();

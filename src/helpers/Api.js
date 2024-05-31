@@ -503,7 +503,74 @@ class SwiftVanApi {
     return res;
   }
 
-  // /admin/update-job-amount/{job_id}
+  /* ------assign-job-------*/
+  static async assignJob(job_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/assign-job/${job_id}`, data, "put", header);
+    return res;
+  }
+
+  /* ------delete--remove--assigned--user-------*/
+  static async removeAssignedUser(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/remove-assigned-user/${id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ---------get support------------*/
+  static async supportList(authToken, list_type) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/support-list?list_type=${list_type}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------delete-support-list------*/
+  static async deteteSupportUser(authToken, support_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/delete-support-data?support_id=${support_id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ---------get-fetch-tutorial------------*/
+  static async getTutorial(authToken, category_type) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/fetch-tutorial?category_type=${category_type}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ---------post-fetch-tutorial-----------*/
+  static async postTutorialData(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/update-tutorial`, data, "post", header);
+    return res;
+  }
+
+  /* ------cancel--job-------*/
+  static async cancelJob(authToken, job_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/cancel-job/${job_id}`, "", "patch", header);
+    return res;
+  }
 }
 
 export default SwiftVanApi;

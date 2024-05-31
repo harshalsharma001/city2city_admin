@@ -44,7 +44,11 @@ function ColorDeletePopup(props) {
           data.data.code === STATUS_CODES.SERVER_VALIDATION
         ) {
           Toster(msg, "error");
-        } else if (data && data.data && data.data.code === 185) {
+        } else if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.MASTER_DATA_NOT_DELETE
+        ) {
           Toster(t("COLOR_DELETE_POPUP_TOSTER_MESSAGE"), "error");
         } else {
           Toster(t(ResponseCode), "error");

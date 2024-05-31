@@ -58,7 +58,6 @@ const CouponPopup = ({
   };
   const minDate = new Date();
 
-
   useEffect(() => {
     if (isUpdate === false) {
       reset();

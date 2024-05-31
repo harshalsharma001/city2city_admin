@@ -67,13 +67,6 @@
   border: none;
   margin-top: 70px;
 }
-
-@media (max-width: 991px) {
-  .commissionMainSection {
-    min-width: 100%;
-  }
-}
-
 .checkBoxSwitch input {
   width: 51px !important;
   height: 25px;
@@ -83,4 +76,10 @@
 
 .checkBoxSwitch input:focus {
   box-shadow: unset !important;
+}
+
+@media (max-width: 991px) {
+  .commissionMainSection {
+    min-width: 100%;
+  }
 }
