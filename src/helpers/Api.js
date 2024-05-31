@@ -307,14 +307,15 @@ class SwiftVanApi {
     list_for,
     driver_id,
     customer_id,
-    filter_by_date,
+    filter_by_start_date,
+    filter_by_end_date,
     filter_by_category,
     filter_by_job_status,
     filter_by_track_job
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_date=${filter_by_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
+      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_start_date=${filter_by_start_date}&filter_by_end_date=${filter_by_end_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
       "",
       "get",
       header
@@ -340,19 +341,236 @@ class SwiftVanApi {
     return res;
   }
 
-
   /* -----GET COUPON LIST -----*/
-  static async getCouponData(authToken) {
+  static async getCouponData(authToken, page_no) {
     let header = { "access-token": `${authToken}` };
-    let res = await this.request(`/coupon-list?`, "", "get", header);
+    let res = await this.request(
+      `/coupon-list?page_no=${page_no}`,
+      "",
+      "get",
+      header
+    );
     return res;
   }
 
-   // ------------CHANGE COUPON STATUS-----------
-   static async changeCouponStatus(data, authToken) {
+  // ------------CHANGE COUPON STATUS-----------
+  static async changeCouponStatus(data, authToken) {
     let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(`/change-coupon-status`,data, "patch", header);
+    let res = await this.request(
+      `/change-coupon-status`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  // ------------POST-COUPON-------------
+  static async postCoupon(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/add-coupon`, data, "post", header);
+    return res;
+  }
+
+  // ------------DELETE--COUPON------------
+  static async deleteCoupon(authToken, coupon_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/delete-coupon?coupon_id=${coupon_id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  // -------------GET--REVIEW--LIST---------
+  static async getReviewData(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/rating-list`, "", "get", header);
+    return res;
+  }
+
+  // ------------POST-COUPON-------------
+  static async postReviewData(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/update-rating`, data, "post", header);
+    return res;
+  }
+
+  /* ---------GET-SETTING-OPTION-DATA-(Commission)------------*/
+  static async settingOptionList(authToken, type) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/setting-options?type=${type}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* --------POST-SETTING-OPTION-DATA-(Commission)-------------*/
+  static async postSettingOptionList(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/update-setting-option`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* -----CHANGE DRIVER VEHICLE STATUS -----*/
+  static async driverVehicleStatus(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/change-driver-vehicle-status`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* -----CHANGE DRIVER Service STATUS -----*/
+  static async driverServiceStatus(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/change-driver-service-status`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* -----GET driver-review-list -----*/
+  static async getDriverReviewList(authToken, page_no, driver_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/driver-review-list?page_no=${page_no}&driver_id=${driver_id}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ----payment-release-----*/
+  static async paymentRelease(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/payment-release`, data, "patch", header);
+    return res;
+  }
+
+  /* ---------service-charge-data------------*/
+  static async serviceChargeData(authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/service-charge-data`, "", "get", header);
+    return res;
+  }
+
+  /* --------post-service-charge-data-------------*/
+  static async postServiceChargeData(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/update-service-charge-data`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* ------assign-driver-list-------*/
+  static async assignDriverList(data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/assign-driver-list`, data, "post", header);
+    return res;
+  }
+
+  /* ------update-job-amount-------*/
+  static async updateJobAmount(job_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/update-job-amount/${job_id}`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* ------assign-job-------*/
+  static async assignJob(job_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/assign-job/${job_id}`, data, "put", header);
+    return res;
+  }
+
+  /* ------delete--remove--assigned--user-------*/
+  static async removeAssignedUser(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/remove-assigned-user/${id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ---------get support------------*/
+  static async supportList(authToken, list_type) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/support-list?list_type=${list_type}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------delete-support-list------*/
+  static async deteteSupportUser(authToken, support_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/delete-support-data?support_id=${support_id}`,
+      undefined,
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ---------get-fetch-tutorial------------*/
+  static async getTutorial(authToken, category_type) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/fetch-tutorial?category_type=${category_type}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ---------post-fetch-tutorial-----------*/
+  static async postTutorialData(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/update-tutorial`, data, "post", header);
+    return res;
+  }
+
+  /* ------cancel--job-------*/
+  static async cancelJob(authToken, job_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/cancel-job/${job_id}`, "", "patch", header);
     return res;
   }
 }
+
 export default SwiftVanApi;

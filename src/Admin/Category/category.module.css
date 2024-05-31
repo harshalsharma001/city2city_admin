@@ -19,7 +19,6 @@
   margin-bottom: 15px;
   text-transform: capitalize;
 }
-
 .furnitureMainTop button {
   font-size: 14px;
   font-weight: 600;
@@ -30,7 +29,6 @@
   padding: 6px 18px;
   margin-bottom: 20px;
 }
-
 .furnitureDiv {
   display: flex;
   justify-content: start;
@@ -45,14 +43,12 @@
 .furnitureDiv span svg path {
   fill: #333333;
 }
-
 .furnitureDiv:hover {
   cursor: pointer;
   border: 1px solid #0f7dff;
   transition: 0.3s ease-out;
   color: #0094f6;
 }
-
 .furnitureDiv {
   padding: 10px;
   margin: 5px;
@@ -60,36 +56,25 @@
   border: 1px solid #ccc;
   cursor: pointer;
 }
-
 .furnitureDiv p:hover {
   color: #0094f6;
   transition: 0.3s ease-out;
 }
-
 .furnitureDiv:hover span svg path {
   fill: #0094f6;
   transition: 0.3s ease-out;
 }
-
 .furnitureDiv span svg {
   width: 24px;
   height: 24px;
   margin-right: 10px;
 }
-
 .furnitureDiv p {
   font-family: Inter;
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 0px;
-  margin-left: 16px;
 }
-
-/* .furnitureDiv h5 {
-  position: absolute;
-  top: -14px;
-  right: -7px;
-} */
 .furnitureDiv svg {
   color: red;
   font-size: 25px;
@@ -99,12 +84,10 @@
   top: -14px;
   right: -7px;
 }
-
 .furnitureBottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+  align-items: flex-start;
   border: 0.3px solid #555555;
   box-shadow: 0px 1px 2px 0px #00000026;
   border-radius: 4px;
@@ -119,6 +102,8 @@
   font-size: 13px;
   font-weight: 500;
   color: #333333;
+  word-break: break-all;
+  margin-right: 10px;
 }
 .furnitureBottom span svg {
   width: 19px !important;
@@ -158,8 +143,6 @@
   padding: 10px 80px;
   border-radius: 4px;
 }
-
-/* ---- */
 .AddVanBtn button {
   width: 100%;
   padding: 10px 0px;
@@ -214,32 +197,11 @@
 .SelectDurationInner p {
   margin-bottom: 0px;
 }
-@media (max-width: 991px) {
-  .furnitureMainTop h1 {
-    font-size: 16px;
-  }
-  .furnitureMainTop button {
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 425px) {
-  .furnitureUpdate button {
-    width: 100%;
-    padding: 10px 0px;
-  }
-  .furnitureMainTop h1 {
-    font-size: 14px !important;
-  }
-
-  .furnitureMainTop button {
-    padding: 6px 8px;
-  }
-}
 
 .furnitureDiv img {
   width: 30px;
   height: 30px;
+  margin-right: 16px;
 }
 
 .uploadSection {
@@ -326,33 +288,20 @@
   margin-right: 3px !important;
   margin-top: -4px;
 }
-
-/* .uploadIcon {
-  text-align: center;
-  position: absolute;
-  bottom: 30px;
-  text-align: center;
-  left: 0;
-  right: 0;
-} */
-
 .itemScroll {
   max-height: 200px;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 7px 11px;
 }
-
 .itemScroll::-webkit-scrollbar {
   width: 5px;
   height: 9px;
 }
-
 .itemScroll::-webkit-scrollbar-track {
   background: transparent;
   border-radius: 50px;
 }
-
 .itemScroll::-webkit-scrollbar-thumb {
   background: rgb(187, 186, 186);
   border-radius: 50px;
@@ -360,19 +309,6 @@
 
 .itemScrollSpace {
   padding: 7px 11px;
-}
-
-@media (max-width: 768px) {
-  .furnitureDiv img {
-    width: 27px;
-    height: 27px;
-  }
-}
-
-@media (max-width: 360px) {
-  .furnitureMainSection {
-    padding: 15px 7px 0px 7px;
-  }
 }
 
 .minTimeInput {
@@ -383,4 +319,40 @@
   position: absolute;
   right: 1%;
   z-index: 9999;
+}
+
+@media (max-width: 991px) {
+  .furnitureMainTop h1 {
+    font-size: 16px;
+  }
+  .furnitureMainTop button {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .furnitureDiv img {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+@media (max-width: 425px) {
+  .furnitureUpdate button {
+    width: 100%;
+    padding: 10px 0px;
+  }
+  .furnitureMainTop h1 {
+    font-size: 14px !important;
+  }
+
+  .furnitureMainTop button {
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .furnitureMainSection {
+    padding: 15px 7px 0px 7px;
+  }
 }

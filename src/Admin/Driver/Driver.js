@@ -24,6 +24,7 @@ import "../../Assests/style/common.css";
 import Loader from "../../Validation/LoadingSpinner";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 
 //---function for driver list------
 const Driver = () => {
@@ -54,6 +55,7 @@ const Driver = () => {
   // function for handle search
   const hadleSearch = (e) => {
     setSearch(e.target.value);
+    setPageNumber(1);
   };
 
   // function for get driver list api calling
@@ -89,7 +91,13 @@ const Driver = () => {
   function resetDriverList() {
     setStatus("");
     setRating("");
+    setPageNumber(1);
     getDriverList(true);
+  }
+
+  function applyFilterCall() {
+    setPageNumber(1);
+    getDriverList();
   }
 
   // function for change user status api calling
@@ -165,7 +173,7 @@ const Driver = () => {
                         value={rating}
                         onChange={(e) => setRating(e.target.value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_RATING")}
                         </option>
                         {ratingStatus.map((item, index) => {
@@ -186,7 +194,7 @@ const Driver = () => {
                         value={status}
                         onChange={(value) => statusChange(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT")}
                         </option>
                         {driverStatus.map((item, index) => {
@@ -205,7 +213,7 @@ const Driver = () => {
                       <div className="userDetailsBtn">
                         <button
                           className="filterBtn"
-                          onClick={() => getDriverList()}
+                          onClick={() => applyFilterCall()}
                         >
                           {t("APPLY_FILTER")}
                         </button>
@@ -250,6 +258,12 @@ const Driver = () => {
                                 style={{ minWidth: "180px" }}
                               >
                                 {t("CONTACT_NUMBER")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "180px" }}
+                              >
+                                {t("COMPONY_NAME")}
                               </th>
                               <th
                                 className="tableThBg"
@@ -316,11 +330,18 @@ const Driver = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                          {item && item.phone_number}
+                                          {formatPhoneNumber(
+                                            item && item.phone_number
+                                          )}
                                         </>
                                       ) : (
                                         "NA"
                                       )}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item && item.company_name
+                                        ? item.company_name
+                                        : "NA"}
                                     </td>
                                     <td className="tableTdText">
                                       {item && item.jobs_count}
@@ -437,7 +458,8 @@ const Driver = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
+                          forcePage={pageNumber - 1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

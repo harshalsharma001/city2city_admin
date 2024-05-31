@@ -14,7 +14,7 @@ function LogoutPopup(props) {
 
   const handelLogout = () => {
     dispatch(userLogoutClear());
-    Toster(t("LOGOUT_SUCCESSFULLY"), "success");
+    // Toster(t("LOGOUT_SUCCESSFULLY"), "success");
     navigate("/");
   };
 

@@ -543,18 +543,18 @@ export const jobStatus = [
     text: "Complete",
     value: "complete",
   },
+  // {
+  //   id: "4",
+  //   text: "Cancel Driver",
+  //   value: "cancel_driver",
+  // },
+  // {
+  //   id: "5",
+  //   text: "Cancel Customer",
+  //   value: "cancel_customer",
+  // },
   {
     id: "4",
-    text: "Cancel Driver",
-    value: "cancel_driver",
-  },
-  {
-    id: "5",
-    text: "Cancel Customer",
-    value: "cancel_customer",
-  },
-  {
-    id: "6",
     text: "Cancel By Admin",
     value: "cancel_by_admin",
   },
@@ -590,64 +590,33 @@ export const jobTrackingStatus = [
 
 export const CouponCard = [
   {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
+    Title: "What is Lorem Ipsum?",
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
+    Title: "What is Lorem Ipsum?",
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
+    Title: "What is Lorem Ipsum?",
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
+    Title: "What is Lorem Ipsum?",
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
   {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
+    Title: "What is Lorem Ipsum?",
+    Description:
+      "Contrary to popular belief, Lorem Ipsum is not simply random text.",
+    Rating: "★★★★★",
   },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-  {
-    Title: "Flat 5% Discount",
-    Code: "CITYNEW015",
-    Discount: "5%",
-    Valid_Date: "25/05/2024",
-  },
-
 ];

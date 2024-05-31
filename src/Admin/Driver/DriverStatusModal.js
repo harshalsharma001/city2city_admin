@@ -16,7 +16,6 @@ function DriverStatusModal({
   showAlertModal,
   setShowAlertModal,
   getDriverDetails,
-  driverDocument,
   documentId,
   documentStatus,
   title,

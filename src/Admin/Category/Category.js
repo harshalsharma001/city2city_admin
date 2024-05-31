@@ -221,7 +221,7 @@ const Category = () => {
                                             <p>
                                               {subEventKeyValue && item1.name}
                                             </p>
-                                            {/* <h5> */}
+
                                             <MdCancel
                                               className="svgCls"
                                               onClick={() => {
@@ -230,23 +230,6 @@ const Category = () => {
                                                 setLevel(2);
                                               }}
                                             />
-                                            {/* <div className="TableDropdown">
-                                            <Dropdown>
-                                              <Dropdown.Toggle id="dropdown-basic">
-                                                <MdCancel className="svgCls" />
-                                              </Dropdown.Toggle>
-
-                                              <Dropdown.Menu>
-                                                <Dropdown.Item href="#/action-1">
-                                                  Edit
-                                                </Dropdown.Item>
-                                                <Dropdown.Item href="#/action-2">
-                                                  Delete
-                                                </Dropdown.Item>
-                                              </Dropdown.Menu>
-                                            </Dropdown>
-                                          </div> */}
-                                            {/* </h5> */}
                                           </div>
                                         </Col>
                                       );
@@ -278,8 +261,8 @@ const Category = () => {
                                       return (
                                         <Col
                                           lg={3}
-                                          md={4}
-                                          sm={4}
+                                          md={6}
+                                          sm={6}
                                           xs={12}
                                           key={index}
                                         >

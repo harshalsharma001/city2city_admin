@@ -17,14 +17,17 @@ import { useDispatch, useSelector } from "react-redux";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import Toster from "../../Utils/Toster";
 import { jobStatus, jobTrackingStatus } from "../../mockData";
-import { PiCurrencyGbpBold } from "react-icons/pi";
 import { PAGE } from "../../Utils/Constant";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import Loader from "../../Validation/LoadingSpinner";
-import { formatNumber } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import dayjs from "dayjs";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import { Space } from "antd";
+import { RangePicker, rangePresets } from "../../Utils/DateRange";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -35,7 +38,8 @@ const Jobs = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [totalRecords, setTotalRecords] = useState();
   const [search, setSearch] = useState("");
-  const [filterByDate, setFilterByDate] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState(null);
+  const [filterByEndDate, setFilterByEndDate] = useState(null);
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByCategory, setFilterByCategory] = useState("");
@@ -48,9 +52,15 @@ const Jobs = () => {
     setPageNumber(newPageNumber);
   };
 
-  // function for set date
-  const handleDateChange = (e) => {
-    setFilterByDate(e.target.value);
+  const handleDateRangeChange = (dates) => {
+    if (!dates) {
+      resetJobList();
+      return;
+    }
+
+    const [start, end] = dates;
+    setFilterByStartDate(start);
+    setFilterByEndDate(end);
   };
 
   // function for change category
@@ -95,6 +105,14 @@ const Jobs = () => {
   // function for get job list
   async function getJobLists(reset = false) {
     setIsLoading(true);
+
+    let formattedStartDate = "";
+    let formattedEndDate = "";
+
+    if (!reset && filterByStartDate && filterByEndDate) {
+      formattedStartDate = dayjs(filterByStartDate).format("YYYY-MM-DD");
+      formattedEndDate = dayjs(filterByEndDate).format("YYYY-MM-DD");
+    }
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
@@ -102,10 +120,11 @@ const Jobs = () => {
       "",
       "",
       "",
-      reset == true ? "" : filterByDate,
-      reset == true ? "" : filterByCategory,
-      reset == true ? "" : filterByJobStatus,
-      reset == true ? "" : filterByTrackJob
+      formattedStartDate,
+      formattedEndDate,
+      reset ? "" : filterByCategory,
+      reset ? "" : filterByJobStatus,
+      reset ? "" : filterByTrackJob
     );
     if (data && data.code === STATUS_CODES.SUCCESS) {
       setJobList(data && data.data && data.data.jobList);
@@ -128,12 +147,51 @@ const Jobs = () => {
   }, [pageNumber, search]);
 
   function resetJobList() {
-    setFilterByDate("");
+    setFilterByEndDate("");
+    setFilterByStartDate("");
     setFilterByTrackJob("");
     setFilterByJobStatus("");
     setFilterByCategory("");
+    setPageNumber(1);
     getJobLists(true);
   }
+
+  function applyFilterCall() {
+    setPageNumber(1);
+    getJobLists();
+  }
+
+  const CancelJobList = (id) => {
+    setIsLoading(true);
+    let res = SwiftVanApi.cancelJob(userToken, id);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
+        Toster(t("CANCEL_JOB_SUCCESSFULLY"), "success");
+        getJobLists();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
 
   return (
     <>
@@ -168,23 +226,28 @@ const Jobs = () => {
 
                 {/* ---userDetail---dropdown-dateall */}
                 <div className="UserDetailDropMenu">
-                  <Row xs={1} sm={2} md={2} lg={3} xl={5}>
-                    <Col className="mb-3">
+                  <Row xs={1} sm={1} md={2} lg={2} xl={4}>
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("DATE")}</Form.Label>
-                      <Form.Group>
-                        <Form.Control
-                          type="date"
-                          name="order"
-                          value={filterByDate}
-                          onChange={handleDateChange}
-                          className={Styles.userDetailsDate}
-                          placeholder={t("SELECT_DELIVERY_DATE")}
-                          autoComplete="off"
-                        />
+                      <Form.Group className={Styles.selectDateRange}>
+                        <Space
+                          direction="vertical"
+                          size={12}
+                          style={{ width: "100%" }}
+                        >
+                          <RangePicker
+                            inputReadOnly={true}
+                            className="ant-picker-outlined"
+                            presets={rangePresets}
+                            value={[filterByStartDate, filterByEndDate]}
+                            onChange={handleDateRangeChange}
+                            format="DD/MM/YYYY"
+                          />
+                        </Space>
                       </Form.Group>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("JOB_TRACK")}</Form.Label>
                       <Form.Select
                         className="inputDrop"
@@ -193,7 +256,7 @@ const Jobs = () => {
                         value={filterByTrackJob}
                         onChange={(value) => trackingStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_STATUS")}{" "}
                         </option>
                         {jobTrackingStatus.map((item, index) => {
@@ -206,7 +269,7 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -214,7 +277,7 @@ const Jobs = () => {
                         value={filterByJobStatus}
                         onChange={(value) => JobStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_PAYMENT_STATUS")}
                         </option>
                         {jobStatus.map((item, index) => {
@@ -228,7 +291,7 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" xl={3}>
                       <Form.Label>{t("CATEGORY")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -236,7 +299,7 @@ const Jobs = () => {
                         value={filterByCategory}
                         onChange={(value) => ChangeCategory(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_CATEGORY")}
                         </option>
                         {categegory &&
@@ -251,11 +314,14 @@ const Jobs = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
-                      <div className="userDetailsBtn">
+                    <Col className="mb-3" xs={12} sm={12} md={6} lg={6} xl={4}>
+                      <div
+                        className="userDetailsBtn"
+                        style={{ marginTop: "5px" }}
+                      >
                         <button
                           className="filterBtn"
-                          onClick={() => getJobLists()}
+                          onClick={() => applyFilterCall()}
                         >
                           {t("APPLY_FILTER")}
                         </button>
@@ -332,13 +398,19 @@ const Jobs = () => {
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "180px" }}
+                                style={{ minWidth: "200px" }}
                               >
                                 {t("CATEGORYTABLE")}
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "100px" }}
+                                style={{ minWidth: "120px" }}
+                              >
+                                {t("COMMISSION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "120px" }}
                               >
                                 {t("AMOUNT")}
                               </th>
@@ -409,7 +481,7 @@ const Jobs = () => {
                                       {item && item.date ? (
                                         <>
                                           {moment(item && item.date).format(
-                                            "DD/MM/YY"
+                                            "DD/MM/YYYY"
                                           )}
                                         </>
                                       ) : (
@@ -496,10 +568,56 @@ const Jobs = () => {
                                       {item && item.name ? item.name : "NA"}
                                     </td>
                                     <td className={Styles.tableAmount}>
-                                      {item && item.amount ? (
+                                      {item &&
+                                        item.payment_summary.map(
+                                          (com, index) => {
+                                            return (
+                                              <>
+                                                {com && com.admin_commission ? (
+                                                  <span key={index}>
+                                                    <span
+                                                      className={
+                                                        Styles.currancySymbolTable
+                                                      }
+                                                    >
+                                                      {item &&
+                                                        item.payment_summary[0]
+                                                          .currency_symbol}
+                                                    </span>
+
+                                                    {parseFloat(
+                                                      calculateTotalAmountWithDiscount(
+                                                        item,
+                                                        "commission"
+                                                      )
+                                                    ).toFixed(2)}
+                                                  </span>
+                                                ) : (
+                                                  "NA "
+                                                )}
+                                              </>
+                                            );
+                                          }
+                                        )}
+                                    </td>
+                                    <td className={Styles.tableAmount}>
+                                      {item &&
+                                      item.payment_summary[0].amount ? (
                                         <span>
-                                          <PiCurrencyGbpBold />
-                                          {formatNumber(item && item.amount)}
+                                          <span
+                                            className={
+                                              Styles.currancySymbolTable
+                                            }
+                                          >
+                                            {item &&
+                                              item.payment_summary[0]
+                                                .currency_symbol}
+                                          </span>
+
+                                          {parseFloat(
+                                            item &&
+                                              item.payment_summary[0].amount
+                                          ).toFixed(2)}
                                         </span>
                                       ) : (
                                         "NA"
@@ -524,6 +642,18 @@ const Jobs = () => {
                                             >
                                               {t("VIEW_DROPDOWN")}
                                             </Dropdown.Item>
+                                            {item &&
+                                            item.job_status === "pending" ? (
+                                              <Dropdown.Item
+                                                onClick={() =>
+                                                  CancelJobList(item.id)
+                                                }
+                                              >
+                                                {t("CANCEL_JOB_BTN")}
+                                              </Dropdown.Item>
+                                            ) : (
+                                              ""
+                                            )}
                                           </Dropdown.Menu>
                                         </Dropdown>
                                       </div>
@@ -561,7 +691,8 @@ const Jobs = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
+                          forcePage={pageNumber - 1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

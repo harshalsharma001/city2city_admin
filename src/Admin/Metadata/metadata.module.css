@@ -19,7 +19,7 @@
   border-radius: 50px;
 }
 
-.MetaDatVanTableInner_floor{
+.MetaDatVanTableInner_floor {
   margin-bottom: 30px;
   max-height: 75vh;
   overflow-y: auto;
@@ -62,7 +62,7 @@
   color: #ffffff;
 }
 
-.uploadBtnMain{
+.uploadBtnMain {
   position: absolute;
   bottom: 10px;
   left: 100px;
@@ -70,27 +70,22 @@
   z-index: 1;
 }
 
-
 /* ---floor--- */
-.floorTable{
+.floorTable {
   font-family: Inter;
-font-size: 15px;
-font-weight: 500;
-
+  font-size: 15px;
+  font-weight: 500;
 }
 
-
-
-.floorTable button{
-border: 0.5px solid #0f7dff54;
-border-radius: 4px;
-font-family: Inter;
-font-size: 13px;
-font-weight: 500;
-color: #0f7dff;
-padding: 6px 18px;
-background: #0F7DFF21;
-
+.floorTable button {
+  border: 0.5px solid #0f7dff54;
+  border-radius: 4px;
+  font-family: Inter;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0f7dff;
+  padding: 6px 18px;
+  background: #0f7dff21;
 }
 /* helper */
 
@@ -104,7 +99,6 @@ background: #0F7DFF21;
 }
 
 .helperTop {
-
   border-bottom: 0.3px solid #d3d3d3;
 }
 
@@ -122,7 +116,7 @@ background: #0F7DFF21;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-padding-right: 15px;
+  padding-right: 15px;
   border: 0.3px solid #d3d3d3;
   border-top: none;
 }
@@ -144,8 +138,7 @@ padding-right: 15px;
   font-weight: 500;
   color: #0f7dff;
   padding: 6px 18px;
-  background: #0F7DFF21;
- 
+  background: #0f7dff21;
 }
 
 .AddVanBtn button {
@@ -176,7 +169,7 @@ padding-right: 15px;
   margin-bottom: 20px;
 }
 .vanUploadBtnInner {
-  border: 1px solid #6cadd3;
+  border: 1px dotted #6cadd3;
   border-radius: 4px;
   width: 70%;
   height: 170px;
@@ -188,7 +181,12 @@ padding-right: 15px;
   margin-bottom: 6px;
   position: relative;
 }
-.vanUploadImgIcon{
+
+.tutorialPopupMain .vanUploadBtnInner {
+  margin-bottom: 15px;
+}
+
+.vanUploadImgIcon {
   text-align: center;
 }
 
@@ -248,29 +246,27 @@ padding-right: 15px;
   font-weight: 600;
 }
 
-
 .selectedColorBox {
   margin-bottom: 30px;
   display: flex;
   justify-content: center;
 }
 
-.theredotHorizontal{
+.theredotHorizontal {
   font-size: 20px;
   color: black;
 }
 
-.SketchPicker{
+.SketchPicker {
   width: 100% !important;
   padding: 10px !important;
 }
 
-.Minimum_time{
+.Minimum_time {
   font-family: Inter;
-font-size: 13px;
-font-weight: 600;
-color: #202020;
-
+  font-size: 13px;
+  font-weight: 600;
+  color: #202020;
 }
 
 /* ----van- */
@@ -299,48 +295,46 @@ color: #202020;
   padding: 0px 7px;
 }
 
-.SelectDurationInner{
+.SelectDurationInner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
 }
 
-
-.SelectDurationInner p{
+.SelectDurationInner p {
   margin-bottom: 0px;
 }
 
-.addVanPreviewImg{
+.addVanPreviewImg {
   width: 90%;
   height: 90%;
   position: relative;
 }
 
-.addVanPreviewImg img{
+.addVanPreviewImg img {
   width: 100%;
   height: 100%;
 }
-.previewImageCrossIcon{
+.previewImageCrossIcon {
   position: absolute;
   right: -37px;
   top: -23px;
   background-color: none;
   z-index: 999;
-
 }
-.vanUploadImg{
+.vanUploadImg {
   width: 200px;
-    height: 150px;
+  height: 150px;
 }
 
-.vanUploadImg img{
+.vanUploadImg img {
   width: 100%;
   height: 100%;
   /* object-fit: contain; */
 }
 
-.minTimeInput{
+.minTimeInput {
   background-color: #ffffff !important;
   width: 66px;
   height: 46px;
@@ -349,12 +343,73 @@ color: #202020;
   right: 1%;
   z-index: 9999;
 }
+.leftTimeMain {
+  padding: 15px;
+}
+.leftTimeBtn button {
+  width: 150px;
+  padding: 10px 0px;
+  background: #0f7dff;
+  border-radius: 4px;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+}
+
+/* -----tutorial-- */
+
+.tutorialPopupMain .vanUploadBtnInner {
+  border: 1px dotted #6cadd3;
+  border-radius: 4px;
+  width: 72%;
+  height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 10px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.tutorialPopupMain .vanUploadImg {
+  width: 265px;
+  height: 160px;
+  border-radius: 9px;
+}
 
 @media (max-width: 575px) {
-.uploadBtnMain{
-  left: initial;
+  .uploadBtnMain {
+    left: initial;
+  }
 }
-} 
+
+@media (max-width: 520px) {
+  .tutorialPopupMain .vanUploadBtnInner {
+    border: 1px dotted #6cadd3;
+    border-radius: 4px;
+    width: 80%;
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 10px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .tutorialPopupMain .vanUploadImg {
+    width: 270px;
+    height: 160px;
+    display: flex;
+    align-items: start;
+    align-items: flex-start;
+    border-radius: 9px;
+  }
+}
 
 @media (max-width: 425px) {
   .colorPopupInner {
@@ -366,7 +421,7 @@ color: #202020;
   .MetaDatVanTableInner {
     margin-bottom: 0px;
   }
-  
+
   .helperTableRowt h2 {
     font-family: Inter;
     font-size: 12px;
@@ -374,7 +429,7 @@ color: #202020;
     color: #202020;
     margin-bottom: 0px;
   }
-  
+
   .helperTableRowt button {
     border: 0.5px solid #0f7dff54;
     border-radius: 4px;
@@ -390,5 +445,60 @@ color: #202020;
       ),
       linear-gradient(0deg, rgba(15, 125, 255, 0.13), rgba(15, 125, 255, 0.13));
   }
+  .tutorialPopupMain .vanUploadBtnInner {
+    width: 100%;
+  }
 }
 
+@media (max-width: 375px) {
+  .tutorialPopupMain .vanUploadImg {
+    width: 250px !important;
+    height: 165px;
+    display: flex;
+    justify-content: center;
+    border-radius: 9px;
+  }
+  .tutorialPopupMain .vanUploadImg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .tutorialPopupMain .vanUploadImg video {
+    width: 250px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 350px) {
+  .tutorialPopupMain .vanUploadImg {
+    width: 230px !important;
+    height: 165px;
+  }
+  .tutorialPopupMain .vanUploadImg video {
+    width: 230px;
+    height: 140px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 330px) {
+  .tutorialPopupMain .vanUploadImg {
+    width: 220px !important;
+    height: 165px;
+    display: flex;
+    justify-content: center;
+    border-radius: 9px;
+  }
+  .tutorialPopupMain .vanUploadImg video {
+    width: 220px;
+    height: 130px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 320px) {
+  .tutorialPopupMain .vanUploadImg {
+    width: 200px !important;
+    height: 165px;
+  }
+}

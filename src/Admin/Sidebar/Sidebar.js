@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { HiUserGroup } from "react-icons/hi";
 import {
   CDBSidebar,
   CDBSidebarContent,
@@ -11,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import styles from "./sidebar.module.css";
 import profileimg from "../../Assests/Images/profileimg.png";
 import LogoutPopup from "../../authComponent/LogoutPopup";
+import { PiVideoFill } from "react-icons/pi";
 export const sidebaricon = [{}];
 
 const Sidebar = () => {
@@ -197,6 +199,33 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
+                <NavLink to="/review">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <svg
+                            width="22"
+                            height="16"
+                            viewBox="0 0 22 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M11 17.6082L16.3348 20.8348C17.3118 21.4261 18.5073 20.552 18.2502 19.4465L16.8362 13.3789L21.554 9.29098C22.4153 8.54539 21.9525 7.13133 20.8212 7.04135L14.6123 6.51429L12.1827 0.780944C11.7456 -0.260315 10.2544 -0.260315 9.81734 0.780944L7.38773 6.50144L1.17875 7.02849C0.047509 7.11848 -0.415273 8.53253 0.446015 9.27812L5.16381 13.366L3.74976 19.4336C3.49266 20.5391 4.68818 21.4133 5.66516 20.8219L11 17.6082Z"
+                              fill="white"
+                            />
+                          </svg>
+                        </i>
+
+                        <span className="item-content"> {t("REVIEW")}</span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
                 <NavLink to="/benquiry">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">
@@ -337,6 +366,114 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
+                <NavLink to="/service-charge">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <svg
+                            version="1.1"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="30"
+                            height="30"
+                          >
+                            <path
+                              d="M0 0 C0.84304688 -0.00128906 1.68609375 -0.00257813 2.5546875 -0.00390625 C3.86953125 0.00189453 3.86953125 0.00189453 5.2109375 0.0078125 C6.09523438 0.00394531 6.97953125 0.00007812 7.890625 -0.00390625 C9.15132812 -0.00197266 9.15132812 -0.00197266 10.4375 0 C11.20916504 0.00112793 11.98083008 0.00225586 12.77587891 0.00341797 C14.5859375 0.1328125 14.5859375 0.1328125 15.5859375 1.1328125 C15.65865491 3.48594805 15.66964618 5.84114918 15.6484375 8.1953125 C15.63941406 9.48566406 15.63039063 10.77601562 15.62109375 12.10546875 C15.60949219 13.10449219 15.59789063 14.10351562 15.5859375 15.1328125 C14.4721875 15.2359375 13.3584375 15.3390625 12.2109375 15.4453125 C11.0146875 15.6721875 9.8184375 15.8990625 8.5859375 16.1328125 C7.9259375 17.1228125 7.2659375 18.1128125 6.5859375 19.1328125 C2.42067256 20.3228882 -1.12566569 20.02984034 -5.37890625 19.390625 C-8.40785362 19.00691957 -11.36430927 19.06927597 -14.4140625 19.1328125 C-14.4140625 18.4728125 -14.4140625 17.8128125 -14.4140625 17.1328125 C-13.77339844 17.04644531 -13.13273438 16.96007812 -12.47265625 16.87109375 C-6.15392085 15.84465238 -2.34977245 14.21013811 2.5859375 10.1328125 C-0.3840625 10.7928125 -3.3540625 11.4528125 -6.4140625 12.1328125 C-6.4140625 9.8228125 -6.4140625 7.5128125 -6.4140625 5.1328125 C-7.8371875 6.1228125 -7.8371875 6.1228125 -9.2890625 7.1328125 C-12.4140625 9.1328125 -12.4140625 9.1328125 -14.4140625 9.1328125 C-12.91928136 5.32791505 -10.71964036 3.47090415 -7.4140625 1.1328125 C-4.61533644 0.19990381 -2.89417305 0.00421803 0 0 Z M-2.4140625 2.1328125 C-2.4140625 2.4628125 -2.4140625 2.7928125 -2.4140625 3.1328125 C2.8659375 3.1328125 8.1459375 3.1328125 13.5859375 3.1328125 C13.5859375 2.8028125 13.5859375 2.4728125 13.5859375 2.1328125 C8.3059375 2.1328125 3.0259375 2.1328125 -2.4140625 2.1328125 Z M-3.4140625 6.1328125 C-3.0840625 7.1228125 -2.7540625 8.1128125 -2.4140625 9.1328125 C0.2259375 8.4728125 2.8659375 7.8128125 5.5859375 7.1328125 C5.2559375 9.1128125 4.9259375 11.0928125 4.5859375 13.1328125 C7.5559375 13.1328125 10.5259375 13.1328125 13.5859375 13.1328125 C13.5859375 10.8228125 13.5859375 8.5128125 13.5859375 6.1328125 C7.9759375 6.1328125 2.3659375 6.1328125 -3.4140625 6.1328125 Z M1.5859375 15.1328125 C2.5859375 17.1328125 2.5859375 17.1328125 2.5859375 17.1328125 Z "
+                              fill="white"
+                              transform="translate(14.4140625,4.8671875)"
+                            />
+                          </svg>
+                        </i>
+                        <span className="item-content">
+                          {t("PROCESSING_FEE")}
+                        </span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+                <NavLink to="/about-us">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <HiUserGroup />
+                        </i>
+
+                        <span className="item-content"> {t("ABOUT_US")}</span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+                <NavLink to="/term-condition">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <svg
+                            version="1.1"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="30"
+                            height="30"
+                          >
+                            <path
+                              d="M0 0 C12.52604828 -0.7090216 12.52604828 -0.7090216 16.265625 1.08984375 C19.38654913 3.94564083 19.95937004 5.58015705 20.375 9.875 C20.25125 10.90625 20.1275 11.9375 20 13 C19.38125 12.855625 18.7625 12.71125 18.125 12.5625 C13.77462983 11.77943337 9.39978093 11.40153341 5 11 C5 11.66 5 12.32 5 13 C5.56847656 12.98839844 6.13695312 12.97679687 6.72265625 12.96484375 C11.5763998 12.90812221 16.22035217 13.02456167 21 14 C23.52120169 16.52120169 23.43256735 18.48021276 23.75390625 21.9296875 C24.00228055 24.01918557 24.4495876 25.9712072 25 28 C24.20078125 27.855625 23.4015625 27.71125 22.578125 27.5625 C21.47984375 27.376875 20.3815625 27.19125 19.25 27 C18.18265625 26.814375 17.1153125 26.62875 16.015625 26.4375 C10.70650842 25.85907485 5.34053317 26 0 26 C0 17.42 0 8.84 0 0 Z M12 3 C12.33 4.65 12.66 6.3 13 8 C14.32 7.67 15.64 7.34 17 7 C15.35 5.68 13.7 4.36 12 3 Z M5 15 C5 15.66 5 16.32 5 17 C6.65 17 8.3 17 10 17 C10 17.66 10 18.32 10 19 C8.35 19 6.7 19 5 19 C5 19.66 5 20.32 5 21 C6.65 21 8.3 21 10 21 C10.33 21.66 10.66 22.32 11 23 C11.33 20.36 11.66 17.72 12 15 C9.69 15 7.38 15 5 15 Z M15 17 C14.67 18.65 14.34 20.3 14 22 C16.475 22.495 16.475 22.495 19 23 C19.33 21.35 19.66 19.7 20 18 C18.35 17.67 16.7 17.34 15 17 Z "
+                              fill="white"
+                              transform="translate(5,2)"
+                            />
+                          </svg>
+                        </i>
+
+                        <span className="item-content">
+                          {t("TERMS_CONDITIONS_SIDEBAR")}
+                        </span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+                <NavLink to="/privacy-policy">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <svg
+                            version="1.1"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="30"
+                            height="30"
+                          >
+                            <path
+                              d="M0 0 C2.72103626 1.24134866 5.37480151 2.56746783 8 4 C8.47419254 11.16557619 8.48470388 17.1034449 4 23 C0.82124403 25.83323902 -0.78667908 27 -5.0625 27 C-9.86182023 25.36618886 -12.23068755 23.29987276 -14.8125 18.9375 C-16.67818259 14.13703582 -16.24713162 9.06162168 -16 4 C-5.46218487 -2.01863354 -5.46218487 -2.01863354 0 0 Z M-12 6 C-12 9.3 -12 12.6 -12 16 C-6.72 16 -1.44 16 4 16 C4 12.7 4 9.4 4 6 C-2.44521214 2.48442974 -5.55478786 2.48442974 -12 6 Z M-9 19 C-8.01 20.32 -7.02 21.64 -6 23 C-3.56282742 22.72965366 -3.56282742 22.72965366 -1 22 C-0.34 21.01 0.32 20.02 1 19 C-2.3 19 -5.6 19 -9 19 Z "
+                              fill="white"
+                              transform="translate(19,2)"
+                            />
+                            <path
+                              d="M0 0 C3.125 -0.1875 3.125 -0.1875 6 0 C7.1875 2.25 7.1875 2.25 8 5 C6.625 7.3125 6.625 7.3125 5 9 C2.625 8.8125 2.625 8.8125 0 8 C-1.4375 5.625 -1.4375 5.625 -2 3 C-1.34 2.01 -0.68 1.02 0 0 Z "
+                              fill="white"
+                              transform="translate(12,7)"
+                            />
+                          </svg>
+                        </i>
+
+                        <span className="item-content">
+                          {" "}
+                          {t("PRIVACY_POLICY_SIDEBAR")}
+                        </span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
                 <NavLink to="/broadcasting">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">
@@ -371,6 +508,22 @@ const Sidebar = () => {
                           {" "}
                           {t("BROADCASTING")}
                         </span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+                <NavLink to="/tutorials">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <PiVideoFill />
+                        </i>
+
+                        <span className="item-content"> {t("TUTORIALS")}</span>
                       </div>
                     </CDBSidebarMenuItem>
                   </li>

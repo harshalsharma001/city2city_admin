@@ -43,8 +43,9 @@
 }
 
 .loginLogoIn img {
-  width: 112px;
-  height: 92px;
+  width: 157px;
+  height: 157px;
+  object-fit: contain;
 }
 
 .loginLable {

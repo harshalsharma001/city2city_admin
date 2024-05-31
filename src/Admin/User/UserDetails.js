@@ -19,13 +19,16 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { useDispatch, useSelector } from "react-redux";
 import { SlOptions } from "react-icons/sl";
 import { LIST_FOR, PAGE } from "../../Utils/Constant";
-import { PiCurrencyGbpBold } from "react-icons/pi";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
-import { formatNumber } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { DatePicker, Space } from "antd";
+import dayjs from "dayjs";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import { RangePicker, rangePresets } from "../../Utils/DateRange";
 
 //-----function for user details-------
 const UserDetails = () => {
@@ -39,7 +42,8 @@ const UserDetails = () => {
   const [totalRecords, setTotalRecords] = useState();
   const [jobList, setJobList] = useState();
   const [search, setSearch] = useState("");
-  const [filterByDate, setFilterByDate] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState(null);
+  const [filterByEndDate, setFilterByEndDate] = useState(null);
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("");
   const [filterByCategory, setFilterByCategory] = useState("");
@@ -52,9 +56,14 @@ const UserDetails = () => {
     setPageNumber(newPageNumber);
   };
 
-  // function for set date
-  const handleDateChange = (e) => {
-    setFilterByDate(e.target.value);
+  const handleDateRangeChange = (dates) => {
+    if (!dates) {
+      resetJobList();
+      return;
+    }
+    const [start, end] = dates;
+    setFilterByStartDate(start);
+    setFilterByEndDate(end);
   };
 
   // function for change category
@@ -137,14 +146,23 @@ const UserDetails = () => {
 
   // function for get job list
   async function getJobLists(reset = false) {
+    let formattedStartDate = "";
+    let formattedEndDate = "";
+
+    if (!reset && filterByStartDate && filterByEndDate) {
+      formattedStartDate = dayjs(filterByStartDate).format("YYYY-MM-DD");
+      formattedEndDate = dayjs(filterByEndDate).format("YYYY-MM-DD");
+    }
     const data = await SwiftVanApi.getJobList(
       userToken,
       pageNumber,
       search,
       LIST_FOR.CUSTOMER,
       "",
+
       id,
-      reset == true ? "" : filterByDate,
+      formattedStartDate,
+      formattedEndDate,
       reset == true ? "" : filterByCategory,
       reset == true ? "" : filterByJobStatus,
       reset == true ? "" : filterByTrackJob
@@ -168,11 +186,18 @@ const UserDetails = () => {
   }, [pageNumber, search]);
 
   function resetJobList() {
-    setFilterByDate("");
     setFilterByTrackJob("");
     setFilterByJobStatus("");
     setFilterByCategory("");
     getJobLists(true);
+    setFilterByEndDate("");
+    setFilterByStartDate("");
+    setPageNumber(1);
+  }
+
+  function applyFilterCall() {
+    setPageNumber(1);
+    getJobLists();
   }
 
   return (
@@ -278,7 +303,7 @@ const UserDetails = () => {
                       !userData.dial_code.includes("+")
                         ? `+${userData && userData.dial_code}`
                         : `${userData && userData.dial_code}`}{" "}
-                      {userData && userData.phone_number}
+                      {formatPhoneNumber(userData && userData.phone_number)}
                     </h5>
                   </div>
                 </div>
@@ -301,23 +326,28 @@ const UserDetails = () => {
 
                 {/* ---userDetail---dropdown-dateall */}
                 <div className="UserDetailDropMenu">
-                  <Row xs={1} sm={2} md={2} lg={3} xl={5}>
-                    <Col className="mb-3">
+                  <Row xs={1} sm={2} md={2} lg={3} xl={4}>
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("DATE")}</Form.Label>
-                      <Form.Group>
-                        <Form.Control
-                          type="date"
-                          name="order"
-                          value={filterByDate}
-                          onChange={handleDateChange}
-                          className={Styles.userDetailsDate}
-                          placeholder={t("SELECT_DELIVERY_DATE")}
-                          autoComplete="off"
-                        />
+                      <Form.Group className={Styles.selectDateRange}>
+                        <Space
+                          direction="vertical"
+                          size={12}
+                          style={{ width: "100%" }}
+                        >
+                          <RangePicker
+                            inputReadOnly={true}
+                            className="ant-picker-outlined"
+                            presets={rangePresets}
+                            value={[filterByStartDate, filterByEndDate]}
+                            onChange={handleDateRangeChange}
+                            format="DD/MM/YYYY"
+                          />
+                        </Space>
                       </Form.Group>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("JOB_TRACK")}</Form.Label>
                       <Form.Select
                         className="inputDrop"
@@ -326,7 +356,7 @@ const UserDetails = () => {
                         value={filterByTrackJob}
                         onChange={(value) => trackingStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_STATUS")}{" "}
                         </option>
                         {jobTrackingStatus.map((item, index) => {
@@ -339,7 +369,7 @@ const UserDetails = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -347,7 +377,7 @@ const UserDetails = () => {
                         value={filterByJobStatus}
                         onChange={(value) => JobStatus(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_PAYMENT_STATUS")}
                         </option>
                         {jobStatus.map((item, index) => {
@@ -360,7 +390,7 @@ const UserDetails = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col className="mb-3" lg={4} xl={3}>
                       <Form.Label>{t("CATEGORY")}</Form.Label>
                       <Form.Select
                         aria-label="Default select example"
@@ -368,7 +398,7 @@ const UserDetails = () => {
                         value={filterByCategory}
                         onChange={(value) => ChangeCategory(value)}
                       >
-                        <option key={0} hidden>
+                        <option key={0} value="">
                           {t("SELECT_CATEGORY")}
                         </option>
                         {categegory &&
@@ -383,11 +413,16 @@ const UserDetails = () => {
                       </Form.Select>
                     </Col>
 
-                    <Col className="mb-3">
+                    <Col
+                      className="mb-3"
+                      lg={4}
+                      xl={4}
+                      style={{ marginTop: "10px" }}
+                    >
                       <div className="userDetailsBtn">
                         <button
                           className="filterBtn"
-                          onClick={() => getJobLists()}
+                          onClick={() => applyFilterCall()}
                         >
                           {t("APPLY_FILTER")}
                         </button>
@@ -459,7 +494,13 @@ const UserDetails = () => {
                               </th>
                               <th
                                 className="tableThBg"
-                                style={{ minWidth: "100px" }}
+                                style={{ minWidth: "120px" }}
+                              >
+                                {t("COMMISSION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "120px" }}
                               >
                                 {t("AMOUNT")}
                               </th>
@@ -478,28 +519,28 @@ const UserDetails = () => {
                                   >
                                     <td className="dashboardTdSource leftsidepadding ">
                                       <div className="tableTextThreeLine">
-                                      {item && item.source_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.source_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                        {item && item.source_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.source_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
                                       </div>
                                     </td>
                                     <td className="dashboardTdSource ">
-                                    <div className="tableTextThreeLine">
-                                      {item && item.destination_location ? (
-                                        <>
-                                          {capitalizeFirstLetter(
-                                            item && item.destination_location
-                                          )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
+                                      <div className="tableTextThreeLine">
+                                        {item && item.destination_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.destination_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
                                       </div>
                                     </td>
                                     <td
@@ -522,7 +563,7 @@ const UserDetails = () => {
                                       {item && item.date ? (
                                         <>
                                           {moment(item && item.date).format(
-                                            "DD/MM/YY"
+                                            "DD/MM/YYYY"
                                           )}
                                         </>
                                       ) : (
@@ -608,15 +649,64 @@ const UserDetails = () => {
                                     </td>
 
                                     <td className={Styles.tableAmount}>
-                                      {item && item.amount ? (
+                                      {item &&
+                                        item.payment_summary.map(
+                                          (com, index) => {
+                                            return (
+                                              <>
+                                                {com && com.admin_commission ? (
+                                                  <span
+                                                    className={
+                                                      Styles.currencySize
+                                                    }
+                                                    key={index}
+                                                  >
+                                                    <span
+                                                      className={
+                                                        Styles.currancySymbol
+                                                      }
+                                                    >
+                                                      {item &&
+                                                        item.payment_summary[0]
+                                                          .currency_symbol}
+                                                    </span>
+                                                    {parseFloat(
+                                                      calculateTotalAmountWithDiscount(
+                                                        item,
+                                                        "commission"
+                                                      )
+                                                    ).toFixed(2)}
+                                                  </span>
+                                                ) : (
+                                                  "NA "
+                                                )}
+                                              </>
+                                            );
+                                          }
+                                        )}
+                                    </td>
+
+                                    <td className={Styles.tableAmount}>
+                                      {item &&
+                                      item.payment_summary[0].amount ? (
                                         <span className={Styles.currencySize}>
-                                          <PiCurrencyGbpBold />
-                                          {formatNumber(item && item.amount)}
+                                          <span
+                                            className={Styles.currancySymbol}
+                                          >
+                                            {item &&
+                                              item.payment_summary[0]
+                                                .currency_symbol}
+                                          </span>
+                                          {parseFloat(
+                                            item &&
+                                              item.payment_summary[0].amount
+                                          ).toFixed(2)}
                                         </span>
                                       ) : (
                                         "NA"
                                       )}
                                     </td>
+
                                     <td className="text-center tableTextStartTop rightsidepadding">
                                       <div className="TableDropdown">
                                         <Dropdown>
@@ -672,7 +762,8 @@ const UserDetails = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
+                          forcePage={pageNumber - 1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

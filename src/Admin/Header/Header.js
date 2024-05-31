@@ -2,7 +2,6 @@ import React, { useRef, useState } from "react";
 import HeaderLogo from "../../Assests/Images/Header_logo.png";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-import { useTranslation } from "react-i18next";
 import BellIconMessage from "./BellIconMessage";
 import Styles from "../Header/header.module.css";
 import LogoutPopup from "../../authComponent/LogoutPopup";
@@ -23,9 +22,6 @@ const Header = () => {
         <Navbar.Brand href="#home">
           <img src={HeaderLogo} alt="" />
         </Navbar.Brand>
-
-        {/* BUTTOM TO OPEN SIDE BAR */}
-        {/* <Navbar.Toggle aria-controls="responsive-navbar-nav" /> */}
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav>
             <Nav.Link ref={target} onClick={() => setShow(!show)}>

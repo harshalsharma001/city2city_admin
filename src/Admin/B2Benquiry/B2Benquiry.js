@@ -19,6 +19,7 @@ import Styles from "./B2Bqnquiry.module.css";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -139,7 +140,7 @@ const Benquiry = () => {
                                         ? item.full_name
                                         : "NA"}
                                     </td>
-                                    <td className="tableTdText">
+                                    <td className="tableTdTextEmail">
                                       {item && item.email ? item.email : "NA"}
                                     </td>
                                     <td className="tableTdText">
@@ -150,7 +151,9 @@ const Benquiry = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                          {item && item.phone_number}
+                                          {formatPhoneNumber(
+                                            item && item.phone_number
+                                          )}
                                         </>
                                       ) : (
                                         "NA"
@@ -224,7 +227,7 @@ const Benquiry = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

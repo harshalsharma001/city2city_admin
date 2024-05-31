@@ -10,7 +10,6 @@ import { Validation } from "../../Validation/Validation";
 import Toster from "../../Utils/Toster";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogin } from "../../Redux/Slices/userSlice";
-import Loader from "../../Validation/LoadingSpinner";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 
@@ -24,7 +23,6 @@ const Login = () => {
     mode: "onChange",
   });
 
-  
   const onSubmit = (data) => {
     const trimmedEmail = data.email.trim();
     const trimmedPassword = data.password.trim();
@@ -36,20 +34,24 @@ const Login = () => {
 
     dispatch(userLogin(PostData)).then((res) => {
       const response = res.payload;
-        const msg = response && response.data && response.data.message;
-        const ResponseCode = STATUS_MSG[response && response.data && response.data.code];
+      const msg = response && response.data && response.data.message;
+      const ResponseCode =
+        STATUS_MSG[response && response.data && response.data.code];
       // const ResponseCode = STATUS_CODES[response.data.code];
       if (response && response.code === STATUS_CODES.SUCCESS) {
-        Toster(t("LOGIN_SUCCESSFULLY"), "success");
+        // Toster(t("LOGIN_SUCCESSFULLY"), "success");
         navigate("/dashboard");
       } else {
-        if (response && response.data && response.data.code === STATUS_CODES.SERVER_VALIDATION) {
-            Toster(msg, "error");
+        if (
+          response &&
+          response.data &&
+          response.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
         } else {
-            Toster(t(ResponseCode), "error");
+          Toster(t(ResponseCode), "error");
         }
       }
-      
     });
   };
 

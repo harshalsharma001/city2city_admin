@@ -87,6 +87,12 @@ function CategoryDeletePopup({
           response.data.code === STATUS_CODES.SERVER_VALIDATION
         ) {
           Toster(msg, "error");
+        } else if (
+          response &&
+          response.data &&
+          response.data.code === STATUS_CODES.MASTER_DATA_NOT_DELETE
+        ) {
+          Toster(t("CATEGORY_DELETE_POPUP_TOSTER_MESSAGE"), "error");
         } else {
           Toster(t(ResponseCode), "error");
         }

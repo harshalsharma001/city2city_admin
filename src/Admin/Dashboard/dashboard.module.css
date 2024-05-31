@@ -109,6 +109,9 @@
   .dashboardCardInner p {
     font-size: 14px;
   }
+  .tablePaginationDash {
+    color: red;
+  }
 }
 @media (max-width: 425px) {
   .dashboardCardInner span svg {
@@ -133,17 +136,10 @@
   }
 }
 
-.currencySize {
-  display: flex;
-  text-align: center;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.currencySize svg {
-  font-size: 15px;
-  margin-right: -2px;
-  font-weight: bold;
-  height: 13px;
+.currancySymbol{
+  font-family: Inter;
+  font-size: 13.3px;
+  font-weight: 600;
+  color: #202020;
 }
 

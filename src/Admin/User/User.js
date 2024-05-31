@@ -20,6 +20,8 @@ import { MdRemoveRedEye } from "react-icons/md";
 import { SlOptions } from "react-icons/sl";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
 
 const User = () => {
   const { t } = useTranslation();
@@ -47,31 +49,67 @@ const User = () => {
   };
 
   // function for get user list api calling
-  useEffect(() => {
-    async function getUserList(pageNumber) {
-      setIsLoading(true);
-      const details = await SwiftVanApi.getUserList(
-        userToken,
-        pageNumber,
-        search
-      );
-      if (details && details.code === STATUS_CODES.SUCCESS) {
-        setUserList(details && details.data && details.data.customerList);
-        setTotalRecords(details && details.data && details.data.customerCount);
-        setIsLoading(false);
-      } else if (
-        details &&
-        details.data &&
-        details.data.code === STATUS_CODES.INVALID_TOKEN
-      ) {
-        dispatch(userLogoutClear());
-        Toster(t("SESSION_EXPIRED"), "error");
-        navigate("/");
-        setIsLoading(false);
-      }
+  async function getUserList(pageNumber) {
+    setIsLoading(true);
+    const details = await SwiftVanApi.getUserList(
+      userToken,
+      pageNumber,
+      search
+    );
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      setUserList(details && details.data && details.data.customerList);
+      setTotalRecords(details && details.data && details.data.customerCount);
+      setIsLoading(false);
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+      setIsLoading(false);
     }
+  }
+
+  useEffect(() => {
     getUserList(pageNumber);
   }, [pageNumber, search]);
+
+  // function for change user status api calling
+  async function changeUserStatus(id) {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("user_id", id);
+    const details = await SwiftVanApi.changeUserStatus(requestData, userToken);
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      setIsLoading(false);
+      getUserList();
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+      setIsLoading(false);
+    } else {
+      setIsLoading(false);
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
 
   return (
     <>
@@ -121,6 +159,12 @@ const User = () => {
                                 {t("CONTACT_NUMBER")}
                               </th>
                               <th className="tableThBg">{t("JOBS")}</th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "80px" }}
+                              >
+                                {t("STATUS_ITEM")}
+                              </th>
                               <th className="tableThBg text-center">
                                 {t("VIEW")}
                               </th>
@@ -172,7 +216,9 @@ const User = () => {
                                           !item.dial_code.includes("+")
                                             ? `+${item && item.dial_code}`
                                             : `${item && item.dial_code}`}{" "}
-                                          {item && item.phone_number}
+                                          {formatPhoneNumber(
+                                            item && item.phone_number
+                                          )}
                                         </>
                                       ) : (
                                         "NA"
@@ -184,6 +230,18 @@ const User = () => {
                                     >
                                       {item && item.jobs_count}
                                     </td>
+                                    <td className="tableTdText">
+                                      {item && item.is_active === 1 ? (
+                                        <div className="activeClass">
+                                          {t("ACTIVE")}
+                                        </div>
+                                      ) : (
+                                        <div className="InactiveClass">
+                                          {t("INACTIVE")}
+                                        </div>
+                                      )}
+                                    </td>
+
                                     <td
                                       className="text-center"
                                       style={{ minWidth: "120px" }}
@@ -206,14 +264,19 @@ const User = () => {
                                             </div>
                                           </Dropdown.Toggle>
 
-                                          {/* <Dropdown.Menu className="dropDownOnlyOneList">
-                                            <Dropdown.Item >
-                                              {t("EDIT_DROPDOWN")}
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                changeUserStatus(
+                                                  item && item.id
+                                                )
+                                              }
+                                            >
+                                              {item && item.is_active === 1
+                                                ? `${t("INACTIVE")}`
+                                                : `${t("ACTIVE")}`}
                                             </Dropdown.Item>
-                                            <Dropdown.Item >
-                                              {t("DELETE_DROPDOWN")}
-                                            </Dropdown.Item>
-                                          </Dropdown.Menu> */}
+                                          </Dropdown.Menu>
                                         </Dropdown>
                                       </div>
                                     </td>
@@ -250,7 +313,7 @@ const User = () => {
                           pageCount={Math.ceil(totalRecords / itemsPerPage)}
                           breakLabel={<span className="page-link">...</span>}
                           marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
                           onPageChange={handlePageChange}
                         />
                       )}

@@ -5,7 +5,6 @@ import Footer from "../Footer/Footer";
 import { useTranslation } from "react-i18next";
 import Styles from "../Coupon/Coupon.module.css";
 import Table from "react-bootstrap/Table";
-import { CouponCard } from "../../mockData";
 import { Dropdown } from "react-bootstrap";
 import { SlOptions } from "react-icons/sl";
 import CouponPopup from "./CouponPopup";
@@ -17,9 +16,12 @@ import Toster from "../../Utils/Toster";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
-import moment from "moment";
 import { AiOutlinePercentage } from "react-icons/ai";
 import Loader from "../../Validation/LoadingSpinner";
+import ReactPaginate from "react-paginate";
+import { PAGE } from "../../Utils/Constant";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import moment from "moment";
 
 const Coupon = () => {
   const { t } = useTranslation();
@@ -29,33 +31,42 @@ const Coupon = () => {
   const authToken = useSelector((state) => state.user.userToken);
   const [isUpdate, setIsUpdate] = useState(false);
   const [couponUpdate, setCouponUpdate] = useState("");
+  const [couponEdit, setCouponEdit] = useState("");
+  const [id, setId] = useState("");
 
+  const [totalRecords, setTotalRecords] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const itemsPerPage = PAGE.PAGE_COUNT;
+
+  const handlePageChange = (selectedPage) => {
+    const newPageNumber = selectedPage.selected + 1;
+    setPageNumber(newPageNumber);
+  };
+
+  // --coupon show popoup
   const [couponPopupShow, SetCouponPopupShow] = useState(false);
   const CouponPopupHandleClose = () => SetCouponPopupShow(false);
-  const CouponPopupHandleShow = () => {
-    SetCouponPopupShow(true);
-  };
+  const CouponPopupHandleShow = () => SetCouponPopupShow(true);
 
+  // --coupon delete popoup
   const [couponDeletePopupShow, SetCouponDeletePopupShow] = useState(false);
   const CouponDeleteHandleClose = () => SetCouponDeletePopupShow(false);
-  const CouponDeleteHandleShow = () => {
-    SetCouponDeletePopupShow(true);
-  };
+  const CouponDeleteHandleShow = () => SetCouponDeletePopupShow(true);
 
   const EditCouponHandleShow = (data) => {
-    setCouponUpdate(data);
-    CouponPopupHandleShow();
+    setCouponEdit(data);
+    CouponPopupHandleShow(true);
   };
 
   const CouponDataList = () => {
     setIsLoading(true);
-    let res = SwiftVanApi.getCouponData(authToken);
+    let res = SwiftVanApi.getCouponData(authToken, pageNumber);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        setCouponUpdate(data.data);
-
+        setCouponUpdate(data.data.fetchCouponList);
+        setTotalRecords(data && data.data && data.data.getCouponCount);
         setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -79,6 +90,7 @@ const Coupon = () => {
     });
   };
 
+  // --coupon status change
   const changeStatus = (id) => {
     setIsLoading(true);
     let requestData = new FormData();
@@ -88,7 +100,7 @@ const Coupon = () => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       const SuccessCode = STATUS_MSG[data && data.code];
-      if (data && data.code === 227) {
+      if (data && data.code === STATUS_CODES.COUPON_STATUS_CHANGED_SUCCESS) {
         Toster(t(SuccessCode), "success");
         CouponDataList();
         setIsLoading(false);
@@ -114,15 +126,13 @@ const Coupon = () => {
     });
   };
 
-  // changeCouponStatus
-
   useEffect(() => {
     CouponDataList();
-  }, []);
+  }, [pageNumber]);
 
   return (
     <>
-         {isLoading ? <Loader /> : ""}
+      {isLoading ? <Loader /> : ""}
       <div className="adminPageWrapper">
         <div className="adminPageInner">
           <div className="adminPageInner_sidebar">
@@ -141,11 +151,11 @@ const Coupon = () => {
                 <div className={Styles.vanTabAddVanButtion}>
                   <button
                     onClick={() => {
-                      EditCouponHandleShow();
+                      EditCouponHandleShow("");
                       setIsUpdate(false);
                     }}
                   >
-                    {t("Add Coupon")}
+                    {t("ADD_COUPON")}
                   </button>
                 </div>
               </div>
@@ -192,7 +202,10 @@ const Coupon = () => {
                                   </td>
                                   <td
                                     className="tableTdText "
-                                    style={{ minWidth: "200px" }}
+                                    style={{
+                                      minWidth: "200px",
+                                      textTransform: "uppercase",
+                                    }}
                                   >
                                     {item && item.coupon_code
                                       ? item.coupon_code
@@ -217,8 +230,6 @@ const Coupon = () => {
                                     className="tableTdText"
                                     style={{ minWidth: "150px" }}
                                   >
-                                    {/* {item && item.value ? item.value :"NA"} */}
-
                                     {item && item.value ? (
                                       <span>
                                         {item && item.value}
@@ -236,8 +247,9 @@ const Coupon = () => {
                                     {item && item.expire_date ? (
                                       <>
                                         {moment(
-                                          item && item.expire_date
-                                        ).format("DD/MM/YY")}
+                                          item && item.expire_date,
+                                          "DD-MM-YYYY"
+                                        ).format("DD/MM/YYYY")}
                                       </>
                                     ) : (
                                       "NA"
@@ -256,16 +268,17 @@ const Coupon = () => {
                                         <Dropdown.Menu className="dropDownOnlyOneList">
                                           <Dropdown.Item
                                             onClick={() => {
-                                              EditCouponHandleShow();
+                                              EditCouponHandleShow(item);
                                               setIsUpdate(true);
                                             }}
                                           >
                                             {t("EDIT_DROPDOWN")}
                                           </Dropdown.Item>
                                           <Dropdown.Item
-                                            onClick={() =>
-                                              CouponDeleteHandleShow()
-                                            }
+                                            onClick={() => {
+                                              CouponDeleteHandleShow();
+                                              setId(item.id);
+                                            }}
                                           >
                                             {t("DELETE_DROPDOWN")}
                                           </Dropdown.Item>
@@ -300,26 +313,26 @@ const Coupon = () => {
                   </div>
 
                   {/* pagination */}
-                  {/* <div className="tablePaginationDash">
-                      {totalRecords > itemsPerPage && (
-                        <ReactPaginate
-                          previousLabel={<MdKeyboardArrowLeft />}
-                          nextLabel={<MdKeyboardArrowRight />}
-                          pageClassName="page-item"
-                          pageLinkClassName="page-link"
-                          previousLinkClassName="page-link"
-                          nextLinkClassName="page-link"
-                          breakLinkClassName="page-link"
-                          containerClassName="pagination"
-                          activeClassName="active"
-                          pageCount={Math.ceil(totalRecords / itemsPerPage)}
-                          breakLabel={<span className="page-link">...</span>}
-                          marginPagesDisplayed={0}
-                          pageRangeDisplayed={1}
-                          onPageChange={handlePageChange}
-                        />
-                      )}
-                    </div> */}
+                  <div className="tablePaginationDash">
+                    {totalRecords > itemsPerPage && (
+                      <ReactPaginate
+                        previousLabel={<MdKeyboardArrowLeft />}
+                        nextLabel={<MdKeyboardArrowRight />}
+                        pageClassName="page-item"
+                        pageLinkClassName="page-link"
+                        previousLinkClassName="page-link"
+                        nextLinkClassName="page-link"
+                        breakLinkClassName="page-link"
+                        containerClassName="pagination"
+                        activeClassName="active"
+                        pageCount={Math.ceil(totalRecords / itemsPerPage)}
+                        breakLabel={<span className="page-link">...</span>}
+                        marginPagesDisplayed={0}
+                        pageRangeDisplayed={window.innerWidth > 768 ? 10 : 3}
+                        onPageChange={handlePageChange}
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -331,13 +344,17 @@ const Coupon = () => {
       <CouponDeletePopup
         couponDeletePopupShow={couponDeletePopupShow}
         CouponDeleteHandleClose={CouponDeleteHandleClose}
+        CouponDataList={CouponDataList}
+        id={id}
       />
 
       <CouponPopup
         couponPopupShow={couponPopupShow}
         CouponPopupHandleClose={CouponPopupHandleClose}
         isUpdate={isUpdate}
-        couponUpdate={couponUpdate}
+        SetCouponPopupShow={SetCouponPopupShow}
+        couponEdit={couponEdit}
+        CouponDataList={CouponDataList}
       />
     </>
   );

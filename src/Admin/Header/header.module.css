@@ -1,5 +1,5 @@
 .bellmessageBox {
-  background-color: #EDEDED;
+  background-color: #ededed;
   border-radius: 4px;
   display: flex;
   justify-content: flex-start;
@@ -23,9 +23,8 @@
   height: 40px;
   border-radius: 100px;
 }
-.bellmessageBoxText{
-    text-align: start;
-
+.bellmessageBoxText {
+  text-align: start;
 }
 
 .bellmessageBoxText span {
@@ -53,15 +52,15 @@
   text-align: start;
   margin-bottom: 10px;
 }
- 
-.headerMessageicon svg{
-width: 35px;
-height: 35px;  
+
+.headerMessageicon svg {
+  width: 35px;
+  height: 35px;
 }
 
 @media (max-width: 1024px) {
-  .headerMessageicon svg{
+  .headerMessageicon svg {
     width: 32px;
-    height: 32px;  
-    }
+    height: 32px;
+  }
 }
