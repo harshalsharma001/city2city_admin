@@ -653,6 +653,37 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ----- GET-CUSTOMERS-LISTS -----*/
+  static async getCustomersLists(authToken, page_no, key) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/customer-list?page_no=${page_no}&search=${key}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----GET DRIVERS LIST -----*/
+  static async getDriversList(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/driver-quotation-list`,
+      data,
+      "post",
+      header
+    );
+    return res;
+  }
+
+  /* ----- CREATE-JOB-ADMIN -----*/
+  static async createJobAdmin(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/create-job`, data, "post", header);
+    return res;
+  }
 }
 
 export default SwiftVanApi;

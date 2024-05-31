@@ -434,7 +434,9 @@ function First() {
       Toster(t("SELECT_ALL_STOPS"), "error");
       return;
     }
-
+    if (createJobData && createJobData.activeCategory !== selectedCategory) {
+      dispatch(resetAllJobData(false));
+    }
     const finalData = {
       ...formData,
       sourceFloor,
@@ -466,7 +468,7 @@ function First() {
       setShowB2bOptions((pre) => ({ ...pre, show: true }));
     }
     setSelectedCategory(id);
-    dispatch(resetAllJobData(false));
+    // dispatch(resetAllJobData(false));
   };
 
   const handlePlaceSelected = (place, type) => {

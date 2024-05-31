@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { HiUserGroup } from "react-icons/hi";
 import {
   CDBSidebar,
@@ -7,7 +7,7 @@ import {
   CDBSidebarMenu,
   CDBSidebarMenuItem,
 } from "cdbreact";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./sidebar.module.css";
 import profileimg from "../../Assests/Images/profileimg.png";
@@ -17,12 +17,28 @@ export const sidebaricon = [{}];
 
 const Sidebar = () => {
   const { t } = useTranslation();
+  const location = useLocation();
 
+  const [isJobRoute, setIsJobRoute] = useState(false);
   const [logoutPopupShow, SetLogoutPopupShow] = useState(false);
   const LogoutPopupHandleClose = () => SetLogoutPopupShow(false);
   const LogoutPopupHandleShow = () => {
     SetLogoutPopupShow(true);
   };
+
+  useEffect(() => {
+    var pathName = location.pathname;
+    console.log(pathName, "pathName");
+    if (
+      pathName === "/job-summary" ||
+      pathName === "/customer-list" ||
+      pathName === "/hire-drivers"
+    ) {
+      setIsJobRoute(true);
+    } else {
+      setIsJobRoute(false);
+    }
+  }, [location]);
 
   return (
     <>
@@ -149,7 +165,15 @@ const Sidebar = () => {
                 <NavLink to="/create-job">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">
-                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                      <div
+                        className=" gmeTLe eDStxa"
+                        index="0"
+                        role="button"
+                        style={{
+                          background: isJobRoute && "white",
+                          color: isJobRoute && "#0094f6",
+                        }}
+                      >
                         <i
                           data-test="fa"
                           className="sidebarAction  fa  fa-md side-icon"

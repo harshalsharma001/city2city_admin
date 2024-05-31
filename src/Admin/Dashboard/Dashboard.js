@@ -11,7 +11,7 @@ import Footer from "../Footer/Footer";
 import { SlOptions } from "react-icons/sl";
 import SwiftVanApi from "../../helpers/Api";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Form from "react-bootstrap/Form";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import Toster from "../../Utils/Toster";
@@ -28,6 +28,7 @@ const Dashboard = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const location = useLocation();
   const { userToken } = useSelector((state) => state.user);
   const [dashboard, setDashboard] = useState("");
   const [dashboardList, setDashboardList] = useState("");

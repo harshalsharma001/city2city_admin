@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -33,6 +33,9 @@ import PrivacyPolicy from "../Admin/PrivacyPolicy/PrivacyPolicy";
 import Tutorial from "../Admin/Tutorial/Tutorial";
 import ServiceCharge from "../Admin/ServiceCharge/ServiceCharge";
 import CreateJob from "../Admin/CreateJob/CreateJob";
+import JobSummary from "../Admin/CreateJob/jobSummary";
+import Customers from "../Admin/CreateJob/Customers";
+import HireDrivers from "../Admin/CreateJob/Drivers/hireDrivers";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -45,7 +48,32 @@ const Router = () => {
     return null;
   };
 
+  const CurrentRoute = () => {
+    const previousLocationRef = useRef();
+
+    const location = useLocation();
+
+    useEffect(() => {
+      // Listen for changes to the current location.
+      const unlisten = () => {
+        // Store the previous location in the ref.
+        previousLocationRef.current = location;
+      };
+
+      // Cleanup the listener on component unmount.
+      return () => {
+        unlisten();
+      };
+    }, [location]);
+
+    if (previousLocationRef) {
+      var route = previousLocationRef?.current?.pathname;
+      localStorage.setItem("previousRoute", route);
+    }
+  };
+
   const isAuthenticated = useSelector((state) => state.user.userToken);
+  const { fifth } = useSelector((state) => state.createJob.createJobData);
 
   const PublicRoute = ({ children }) => {
     return !isAuthenticated ? children : <Navigate to="/dashboard" />;
@@ -55,10 +83,19 @@ const Router = () => {
     return isAuthenticated ? children : <Navigate to="/" />;
   };
 
+  const HasJobData = ({ children }) => {
+    if (!fifth.hasOwnProperty("isSubmit")) {
+      return <Navigate to="/create-job" />;
+    } else {
+      return children;
+    }
+  };
+
   return (
     <React.Fragment>
       <BrowserRouter basename="/">
         <ScrollToTop />
+        <CurrentRoute />
         <Routes>
           <Route path="/" element={<PublicRoute>{<Login />}</PublicRoute>} />
           <Route
@@ -89,6 +126,18 @@ const Router = () => {
           <Route
             path="/create-job"
             element={<PrivateRoute>{<CreateJob />}</PrivateRoute>}
+          />
+          <Route
+            path="/job-summary"
+            element={<HasJobData>{<JobSummary />}</HasJobData>}
+          />
+          <Route
+            path="/customer-list"
+            element={<HasJobData>{<Customers />}</HasJobData>}
+          />
+          <Route
+            path="/hire-drivers"
+            element={<HasJobData>{<HireDrivers />}</HasJobData>}
           />
           <Route
             path="/jobs/job-details/:id"

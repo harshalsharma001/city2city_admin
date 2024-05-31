@@ -301,7 +301,7 @@ export default function Fifth() {
 
   const getEstimatedTime = () => {
     const sourceToDestinationTime = 120;
-    const sourceFloorTime = first.sourceFloor.time;
+    const sourceFloorTime = first?.sourceFloor?.time;
     const destinationFloorTime = first.destinationFloor.time;
     const vehicleTime = fourth.selectedVehicle.time;
 

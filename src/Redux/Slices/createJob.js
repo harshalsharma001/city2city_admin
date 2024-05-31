@@ -11,6 +11,7 @@ const initialState = {
   unitTypesList: [],
   vehicleInfoList: [],
   selectedCoupon: "",
+  selectedCustomerId: "",
   createJobData: {
     first: {},
     second: {},
@@ -108,7 +109,10 @@ export const getDriversLists = createAsyncThunk(
   "job/driversLists",
   async (data, { rejectWithValue }) => {
     try {
-      const response = await SwiftVanApi.getDriversList(data);
+      const response = await SwiftVanApi.getDriversList(
+        data.userToken,
+        data.requestData
+      );
       return response;
     } catch (error) {
       return rejectWithValue(error);
@@ -149,6 +153,9 @@ const createJobSlice = createSlice({
     updateSelectedCoupon: (state, action) => {
       state.selectedCoupon = action.payload;
     },
+    updateSelectedCustomerId: (state, action) => {
+      state.selectedCustomerId = action.payload;
+    },
     resetAllJobData: (state, action) => {
       const resetAll = action.payload !== undefined ? action.payload : true;
       return {
@@ -161,6 +168,7 @@ const createJobSlice = createSlice({
           fifth: {},
         },
         selectedCoupon: "",
+        selectedCustomerId: "",
         isRedirect: false, // setting false when all job data reset
       };
     },
@@ -290,6 +298,7 @@ export const {
   setActiveCategory,
   updateJobData,
   updateSelectedCoupon,
+  updateSelectedCustomerId,
   resetAllJobData,
   updateIsRedirect,
   updateIsBackToFifth,
