@@ -370,7 +370,7 @@
   align-items: center;
   flex-direction: column;
   padding: 10px;
-  margin-bottom: 6px;
+  margin-bottom: 15px;
   position: relative;
 }
 
@@ -452,8 +452,8 @@
 
 @media (max-width: 375px) {
   .tutorialPopupMain .vanUploadImg {
-    width: 220px !important;
-    height: 185px;
+    width: 250px !important;
+    height: 165px;
     display: flex;
     justify-content: center;
     border-radius: 9px;
@@ -471,11 +471,8 @@
 
 @media (max-width: 350px) {
   .tutorialPopupMain .vanUploadImg {
-    width: 220px !important;
-    height: 185px;
-    display: flex;
-    justify-content: center;
-    border-radius: 9px;
+    width: 230px !important;
+    height: 165px;
   }
   .tutorialPopupMain .vanUploadImg video {
     width: 230px;
@@ -487,7 +484,7 @@
 @media (max-width: 330px) {
   .tutorialPopupMain .vanUploadImg {
     width: 220px !important;
-    height: 185px;
+    height: 165px;
     display: flex;
     justify-content: center;
     border-radius: 9px;
@@ -496,5 +493,12 @@
     width: 220px;
     height: 130px;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 320px) {
+  .tutorialPopupMain .vanUploadImg {
+    width: 200px !important;
+    height: 165px;
   }
 }

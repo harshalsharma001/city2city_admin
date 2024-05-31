@@ -88,7 +88,12 @@ function ReplacePopup({
           data.data.code === STATUS_CODES.SERVER_VALIDATION
         ) {
           Toster(msg, "error");
-        } else if (data && data.data && data.data.code === ErrorCode) {
+        } else if (
+          data &&
+          data.data &&
+          data.data.code ===
+            STATUS_CODES.TUTORIAL_FOR_THIS_CATEGORY_ALREADY_EXISTS
+        ) {
           Toster(t("TUTORIAL_VIDEO_ADD_ERROR_CODE"), "error");
         } else {
           Toster(t(ResponseCode), "error");

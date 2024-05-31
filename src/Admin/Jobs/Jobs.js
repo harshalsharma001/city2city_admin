@@ -28,7 +28,6 @@ import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob
 import { Space } from "antd";
 import { RangePicker, rangePresets } from "../../Utils/DateRange";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
-import JobDetails from "./JobDetails";
 
 const Jobs = () => {
   const { t } = useTranslation();

@@ -51,7 +51,3 @@ export const TUTORIAL_TYPE = {
   UPDATE: "update",
   DELETE: "delete",
 };
-
-export const ErrorCode = 243;
-export const ErrorCoTutorialVideoDelete = 242;
-export const ErrorCodeColorDelete = 185;

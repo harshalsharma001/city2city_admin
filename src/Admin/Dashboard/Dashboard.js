@@ -40,6 +40,8 @@ const Dashboard = () => {
   const [filterByCategory, setFilterByCategory] = useState("");
   const [categegory, setCategegory] = useState("");
 
+  const currentDate = new Date().toISOString().split("T")[0];
+
   // function for handle pagination
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -109,8 +111,8 @@ const Dashboard = () => {
       "",
       "",
       "",
-      "",
-      "",
+      currentDate,
+      currentDate,
       reset ? "" : filterByCategory,
       reset ? "" : filterByJobStatus,
       reset ? "" : filterByTrackJob
@@ -120,12 +122,7 @@ const Dashboard = () => {
       setDashboardList(jobList);
 
       // Filter jobList based on the current date
-      const currentDate = new Date().toISOString().split("T")[0];
-      const filteredJobList = jobList.filter((item) => {
-        const itemDate = new Date(item.date).toISOString().split("T")[0];
-        return itemDate === currentDate;
-      });
-      setTotalRecords(filteredJobList.length);
+      setTotalRecords(data && data.data && data.data.jobListCount);
       setIsLoading(false);
     } else if (
       data &&
@@ -419,234 +416,214 @@ const Dashboard = () => {
                         <tbody>
                           {dashboardList &&
                             dashboardList.length > 0 &&
-                            dashboardList
-
-                              .filter((item) => {
-                                const itemDate = new Date(item.date)
-                                  .toISOString()
-                                  .split("T")[0];
-                                const currentDate = new Date()
-                                  .toISOString()
-                                  .split("T")[0];
-
-                                return itemDate === currentDate;
-                              })
-                              .map((item, index) => {
-                                return (
-                                  <tr
-                                    className="tableDashtd align-middle "
-                                    key={index}
-                                  >
-                                    <td className="dashboardTdSource leftsidepadding">
-                                      <div className="tableTextThreeLine">
-                                        {item && item.source_location ? (
-                                          <>
-                                            {capitalizeFirstLetter(
-                                              item && item.source_location
-                                            )}
-                                          </>
-                                        ) : (
-                                          "NA"
-                                        )}
-                                      </div>
-                                    </td>
-                                    <td className="dashboardTdSource">
-                                      <div className="tableTextThreeLine">
-                                        {item && item.destination_location ? (
-                                          <>
-                                            {capitalizeFirstLetter(
-                                              item && item.destination_location
-                                            )}
-                                          </>
-                                        ) : (
-                                          "NA"
-                                        )}
-                                      </div>
-                                    </td>
-                                    <td className="textUpperLatter tableTextStartTop">
-                                      {item && item.customer_first_name ? (
+                            dashboardList.map((item, index) => {
+                              return (
+                                <tr
+                                  className="tableDashtd align-middle "
+                                  key={index}
+                                >
+                                  <td className="dashboardTdSource leftsidepadding">
+                                    <div className="tableTextThreeLine">
+                                      {item && item.source_location ? (
                                         <>
-                                          {item && item.customer_first_name}
-                                          &nbsp;
-                                          {item && item.customer_last_name}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
-                                    </td>
-                                    <td className="textUpperLatter tableTextStartTop">
-                                      {item && item.driver_first_name ? (
-                                        <>
-                                          {item && item.driver_first_name}&nbsp;
-                                          {item && item.driver_last_name}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
-                                    </td>
-                                    <td
-                                      className={Styles.tableDate}
-                                      style={{ Color: "#000000" }}
-                                    >
-                                      {item && item.date ? (
-                                        <>
-                                          {moment(item && item.date).format(
-                                            "DD/MM/YYYY"
+                                          {capitalizeFirstLetter(
+                                            item && item.source_location
                                           )}
                                         </>
                                       ) : (
                                         "NA"
                                       )}
-                                    </td>
-                                    <td className={Styles.tableStatus}>
-                                      {item && item.job_status ? (
+                                    </div>
+                                  </td>
+                                  <td className="dashboardTdSource">
+                                    <div className="tableTextThreeLine">
+                                      {item && item.destination_location ? (
                                         <>
-                                          {item &&
-                                            item.job_status == "pending" && (
-                                              <div className="PendingClass">
-                                                {t("PENDING")}
-                                              </div>
-                                            )}
-                                          {item &&
-                                            item.job_status == "inprogress" && (
-                                              <div>{t("INPROGRESS")}</div>
-                                            )}
-                                          {item &&
-                                            item.job_status == "complete" && (
-                                              <div className="activeClass">
-                                                {t("COMPLETE")}
-                                              </div>
-                                            )}
-                                          {item &&
-                                            item.job_status ==
-                                              "cancel_by_admin" && (
-                                              <div className="InactiveClass">
-                                                {t("CANCEL_ADMIN")}
-                                              </div>
-                                            )}
+                                          {capitalizeFirstLetter(
+                                            item && item.destination_location
+                                          )}
                                         </>
                                       ) : (
                                         "NA"
                                       )}
-                                    </td>
-
-                                    <td className="tableTdStops text-center">
-                                      {item && item.stops}
-                                    </td>
-                                    <td className={Styles.tableStatus}>
-                                      {item && item.track_status ? (
-                                        <>
-                                          {item &&
-                                            item.track_status ==
-                                              "on-the-way" && (
-                                              <div className="PendingClass">
-                                                {t("ON_THE_WAY")}
-                                              </div>
-                                            )}
-                                          {item &&
-                                            item.track_status == "pickup" && (
-                                              <div>{t("PICKUP")}</div>
-                                            )}
-                                          {item &&
-                                            item.track_status ==
-                                              "delivered" && (
-                                              <div className="activeClass">
-                                                {t("DELIVERED")}
-                                              </div>
-                                            )}
-                                          {item &&
-                                            item.track_status == "start" && (
-                                              <div className="PendingClass">
-                                                {t("START")}
-                                              </div>
-                                            )}
-                                          {item &&
-                                            item.track_status == "reached" && (
-                                              <div className="activeClass">
-                                                {t("REACHED")}
-                                              </div>
-                                            )}
-                                        </>
-                                      ) : (
-                                        "NA"
-                                      )}
-                                    </td>
-                                    <td className={Styles.tableCategory}>
-                                      {item && item.name ? item.name : "NA"}
-                                    </td>
-                                    <td className={Styles.tableAmount}>
-                                      {item && item.payment_summary ? (
-                                        <span
-                                          className={Styles.currencySize}
-                                          key={index}
-                                        >
-                                          <span
-                                            className={Styles.currancySymbol}
-                                          >
-                                            {item &&
-                                              item.payment_summary[0]
-                                                .currency_symbol}
-                                          </span>
-
-                                          {parseFloat(
-                                            calculateTotalAmountWithDiscount(
-                                              item,
-                                              "commission"
-                                            )
-                                          ).toFixed(2)}
-                                        </span>
-                                      ) : (
-                                        "NA "
-                                      )}
-                                    </td>
-                                    <td className={Styles.tableAmount}>
-                                      {item &&
-                                      item.payment_summary[0].amount ? (
-                                        <span className={Styles.currencySize}>
-                                          <span
-                                            className={Styles.currancySymbol}
-                                          >
-                                            {item &&
-                                              item.payment_summary[0]
-                                                .currency_symbol}
-                                          </span>
-                                          {parseFloat(
-                                            item &&
-                                              item.payment_summary[0].amount
-                                          ).toFixed(2)}
-                                        </span>
-                                      ) : (
-                                        "NA "
-                                      )}
-                                    </td>
-                                    <td className="text-center tableTextStartTop rightsidepadding">
-                                      <div className="TableDropdown">
-                                        <Dropdown>
-                                          <Dropdown.Toggle
-                                            type=""
-                                            id="dropdown-basic"
-                                          >
-                                            <div className="optionListNew">
-                                              <SlOptions />
+                                    </div>
+                                  </td>
+                                  <td className="textUpperLatter tableTextStartTop">
+                                    {item && item.customer_first_name ? (
+                                      <>
+                                        {item && item.customer_first_name}
+                                        &nbsp;
+                                        {item && item.customer_last_name}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+                                  <td className="textUpperLatter tableTextStartTop">
+                                    {item && item.driver_first_name ? (
+                                      <>
+                                        {item && item.driver_first_name}&nbsp;
+                                        {item && item.driver_last_name}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+                                  <td
+                                    className={Styles.tableDate}
+                                    style={{ Color: "#000000" }}
+                                  >
+                                    {item && item.date ? (
+                                      <>
+                                        {moment(item && item.date).format(
+                                          "DD/MM/YYYY"
+                                        )}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+                                  <td className={Styles.tableStatus}>
+                                    {item && item.job_status ? (
+                                      <>
+                                        {item &&
+                                          item.job_status == "pending" && (
+                                            <div className="PendingClass">
+                                              {t("PENDING")}
                                             </div>
-                                          </Dropdown.Toggle>
-                                          <Dropdown.Menu className="dropDownOnlyOneList">
-                                            <Dropdown.Item
-                                              onClick={() => {
-                                                navigate(
-                                                  `/jobs/job-details/${item.id}`
-                                                );
-                                              }}
-                                            >
-                                              {t("VIEW_DROPDOWN")}
-                                            </Dropdown.Item>
-                                          </Dropdown.Menu>
-                                        </Dropdown>
-                                      </div>
-                                    </td>
-                                  </tr>
-                                );
-                              })}
+                                          )}
+                                        {item &&
+                                          item.job_status == "inprogress" && (
+                                            <div>{t("INPROGRESS")}</div>
+                                          )}
+                                        {item &&
+                                          item.job_status == "complete" && (
+                                            <div className="activeClass">
+                                              {t("COMPLETE")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.job_status ==
+                                            "cancel_by_admin" && (
+                                            <div className="InactiveClass">
+                                              {t("CANCEL_ADMIN")}
+                                            </div>
+                                          )}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+
+                                  <td className="tableTdStops text-center">
+                                    {item && item.stops}
+                                  </td>
+                                  <td className={Styles.tableStatus}>
+                                    {item && item.track_status ? (
+                                      <>
+                                        {item &&
+                                          item.track_status == "on-the-way" && (
+                                            <div className="PendingClass">
+                                              {t("ON_THE_WAY")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "pickup" && (
+                                            <div>{t("PICKUP")}</div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "delivered" && (
+                                            <div className="activeClass">
+                                              {t("DELIVERED")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "start" && (
+                                            <div className="PendingClass">
+                                              {t("START")}
+                                            </div>
+                                          )}
+                                        {item &&
+                                          item.track_status == "reached" && (
+                                            <div className="activeClass">
+                                              {t("REACHED")}
+                                            </div>
+                                          )}
+                                      </>
+                                    ) : (
+                                      "NA"
+                                    )}
+                                  </td>
+                                  <td className={Styles.tableCategory}>
+                                    {item && item.name ? item.name : "NA"}
+                                  </td>
+                                  <td className={Styles.tableAmount}>
+                                    {item && item.payment_summary ? (
+                                      <span
+                                        className={Styles.currencySize}
+                                        key={index}
+                                      >
+                                        <span className={Styles.currancySymbol}>
+                                          {item &&
+                                            item.payment_summary[0]
+                                              .currency_symbol}
+                                        </span>
+
+                                        {parseFloat(
+                                          calculateTotalAmountWithDiscount(
+                                            item,
+                                            "commission"
+                                          )
+                                        ).toFixed(2)}
+                                      </span>
+                                    ) : (
+                                      "NA "
+                                    )}
+                                  </td>
+                                  <td className={Styles.tableAmount}>
+                                    {item && item.payment_summary[0].amount ? (
+                                      <span className={Styles.currencySize}>
+                                        <span className={Styles.currancySymbol}>
+                                          {item &&
+                                            item.payment_summary[0]
+                                              .currency_symbol}
+                                        </span>
+                                        {parseFloat(
+                                          item && item.payment_summary[0].amount
+                                        ).toFixed(2)}
+                                      </span>
+                                    ) : (
+                                      "NA "
+                                    )}
+                                  </td>
+                                  <td className="text-center tableTextStartTop rightsidepadding">
+                                    <div className="TableDropdown">
+                                      <Dropdown>
+                                        <Dropdown.Toggle
+                                          type=""
+                                          id="dropdown-basic"
+                                        >
+                                          <div className="optionListNew">
+                                            <SlOptions />
+                                          </div>
+                                        </Dropdown.Toggle>
+                                        <Dropdown.Menu className="dropDownOnlyOneList">
+                                          <Dropdown.Item
+                                            onClick={() => {
+                                              navigate(
+                                                `/jobs/job-details/${item.id}`
+                                              );
+                                            }}
+                                          >
+                                            {t("VIEW_DROPDOWN")}
+                                          </Dropdown.Item>
+                                        </Dropdown.Menu>
+                                      </Dropdown>
+                                    </div>
+                                  </td>
+                                </tr>
+                              );
+                            })}
                           {totalRecords === 0 && (
                             <tr>
                               <td colSpan="7" className="centeredCell">

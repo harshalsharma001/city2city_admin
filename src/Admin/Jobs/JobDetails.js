@@ -56,7 +56,7 @@ const JobDetails = () => {
   const [jobData, setJobData] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [activeStepNumber, setActiveStepNumber] = useState(null);
-  const [assignDriLists, setAssignDriLists] = useState("");
+  const [assignDriver, setAssignDriver] = useState("");
   const [driverid, setDriverId] = useState("");
 
   // --coupon show popoup
@@ -245,7 +245,7 @@ const JobDetails = () => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        setAssignDriLists(data.data);
+        setAssignDriver(data.data);
         setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -305,7 +305,6 @@ const JobDetails = () => {
   };
 
   // Time of job
-
   const formattedDate = moment(jobData.availability_date)
     .subtract(0, "year")
     .format("DD MMM YYYY");
@@ -1130,7 +1129,9 @@ const JobDetails = () => {
                                 <div className={Styles.helpertabs}>
                                   <h1>{t("TOTAL_AMOUNT")}</h1>
                                   <div className={Styles.totalAmoutRight}>
-                                    <InputGroup className="mb-3">
+                                    <InputGroup
+                                      className={Styles.inputGroupAmount}
+                                    >
                                       <InputGroup.Text
                                         className={
                                           Styles.formControlInputGroupText
@@ -1412,7 +1413,7 @@ const JobDetails = () => {
       <AssignDriverPopup
         assignDriverShow={assignDriverShow}
         AssignDriverHandleClose={AssignDriverHandleClose}
-        assignDriLists={assignDriLists}
+        assignDriver={assignDriver}
         jobData={jobData}
         fetchJobDetail={fetchJobDetail}
       />

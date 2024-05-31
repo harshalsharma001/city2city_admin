@@ -176,12 +176,11 @@ function TutorialPopup({
                           <div className={Styles.vanUploadInnerText}>
                             {previewVideo ? (
                               <div className={Styles.vanUploadImg}>
-                                <ReactPlayer
-                                  url={previewVideo}
+                                <video
+                                  src={URL.createObjectURL(previewVideo)}
                                   controls
                                   width="100%"
                                   height="100%"
-                                  playIcon
                                 />
                               </div>
                             ) : (

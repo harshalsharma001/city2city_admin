@@ -276,7 +276,10 @@ const Support = () => {
                                   <Table striped responsive="lg">
                                     <thead>
                                       <tr className="align-middle">
-                                        <th className="tableThBg tablethleft ">
+                                        {/* <th className="tableThBg tablethleft ">
+                                          {t("IMG")}
+                                        </th> */}
+                                        <th className="tableThBg tablethleft text-center">
                                           {t("IMG")}
                                         </th>
                                         <th className="tableThBg">

@@ -15,11 +15,12 @@ import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import { convertToHourMinuteFormat } from "../../Utils/FormateNumber";
 
 const AssignDriverPopup = ({
   assignDriverShow,
   AssignDriverHandleClose,
-  assignDriLists,
+  assignDriver,
   jobData,
   fetchJobDetail,
 }) => {
@@ -36,16 +37,16 @@ const AssignDriverPopup = ({
   };
 
   useEffect(() => {
-    if (Array.isArray(assignDriLists)) {
+    if (Array.isArray(assignDriver)) {
       setFilteredDrivers(
-        assignDriLists.filter((driver) =>
+        assignDriver.filter((driver) =>
           `${driver.first_name} ${driver.last_name}`
             .toLowerCase()
             .includes(searchQuery.toLowerCase())
         )
       );
     }
-  }, [searchQuery, assignDriLists]);
+  }, [searchQuery, assignDriver]);
 
   const AssignJobRequest = (id) => {
     var PostData = new FormData();
@@ -81,15 +82,6 @@ const AssignDriverPopup = ({
         }
       }
     });
-  };
-
-  const convertToHourMinuteFormat = (estimatedTime) => {
-    const hours = Math.floor(estimatedTime / 60);
-    const minutes = estimatedTime % 60;
-    const formattedHours = hours < 10 ? `${hours}` : hours;
-    const formattedMinutes =
-      minutes === 0 ? "00" : minutes < 10 ? `0${minutes}` : minutes;
-    return `${formattedHours}:${formattedMinutes}`;
   };
 
   return (
@@ -204,9 +196,8 @@ const AssignDriverPopup = ({
                                   </div>
                                 </div>
                                 <div className={Styles.driverAccept}>
-                                  {assignDriLists &&
-                                  assignDriLists[index].assigned_driver ===
-                                    0 ? (
+                                  {assignDriver &&
+                                  assignDriver[index].assigned_driver === 0 ? (
                                     <button
                                       onClick={() => AssignJobRequest(item.id)}
                                     >

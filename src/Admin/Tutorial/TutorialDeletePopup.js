@@ -10,10 +10,7 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { MdCancel } from "react-icons/md";
 import Loader from "../../Validation/LoadingSpinner";
-import {
-  ErrorCoTutorialVideoDelete,
-  TUTORIAL_TYPE,
-} from "../../Utils/Constant";
+import { TUTORIAL_TYPE } from "../../Utils/Constant";
 
 function TutorialDeletePopup(props) {
   const { userToken } = useSelector((state) => state.user);
@@ -26,7 +23,6 @@ function TutorialDeletePopup(props) {
     PostData.append("type", TUTORIAL_TYPE.DELETE);
     PostData.append("tutorial_id", props.tutorialId);
     PostData.append("vid_id", props.videoId);
-
     setIsLoading(true);
     let res = SwiftVanApi.postTutorialData(userToken, PostData);
     res.then((data) => {
@@ -55,7 +51,7 @@ function TutorialDeletePopup(props) {
         } else if (
           data &&
           data.data &&
-          data.data.code === ErrorCoTutorialVideoDelete
+          data.data.code === STATUS_CODES.AT_LEAST_1_VIDEO_REQUIRED
         ) {
           Toster(t("TUTORIAL_VIDEO_ADD_ERROR_CODE"), "error");
         } else {

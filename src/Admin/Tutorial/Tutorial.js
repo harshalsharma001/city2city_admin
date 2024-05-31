@@ -76,20 +76,18 @@ const Tutorial = () => {
     setIsLoading(true);
     let res = SwiftVanApi.getCategoryList(authToken);
     res.then((data) => {
+      setIsLoading(false);
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         setCategory(data && data.data);
-        setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-        setIsLoading(false);
       } else {
-        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -112,6 +110,7 @@ const Tutorial = () => {
     setIsLoading(true);
     let res = SwiftVanApi.getTutorial(authToken, eventKeyValue);
     res.then((data) => {
+      setIsLoading(false);
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
@@ -119,16 +118,13 @@ const Tutorial = () => {
           (val) => val.category_id == eventKeyValue
         );
         setSeletedTutorialData(selected);
-        setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-        setIsLoading(false);
       } else {
-        setIsLoading(false);
         if (
           data &&
           data.data &&

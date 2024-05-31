@@ -22,10 +22,10 @@ function DeleteSupportPopup(props) {
     setIsLoading(true);
     let res = SwiftVanApi.deteteSupportUser(userToken, Id);
     res.then((data) => {
+      setIsLoading(false);
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        setIsLoading(false);
         Toster(t("DELETE_SUPPORT_SUCCESSFULLY"), "success");
         props.SupportDeteteClosePopup();
         props.SupportDataList(props.supportType);
@@ -35,9 +35,7 @@ function DeleteSupportPopup(props) {
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-        setIsLoading(false);
       } else {
-        setIsLoading(false);
         if (
           data &&
           data.data &&

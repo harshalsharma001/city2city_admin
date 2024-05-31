@@ -57,6 +57,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.totalAmoutRight .inputGroupAmount {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: 100%;
 }
 
 .statusText button {
@@ -570,7 +579,6 @@
 
 .currancySymbolTable {
   font-family: Inter;
-  font-size: 13.3px;
   font-weight: 600;
   color: #202020;
 }

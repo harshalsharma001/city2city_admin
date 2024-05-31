@@ -10,7 +10,6 @@ import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { useState } from "react";
 import Loader from "../../Validation/LoadingSpinner";
-import { ErrorCodeColorDelete } from "../../Utils/Constant";
 
 function ColorDeletePopup(props) {
   const authToken = useSelector((state) => state.user.userToken);
@@ -48,7 +47,7 @@ function ColorDeletePopup(props) {
         } else if (
           data &&
           data.data &&
-          data.data.code === ErrorCodeColorDelete
+          data.data.code === STATUS_CODES.MASTER_DATA_NOT_DELETE
         ) {
           Toster(t("COLOR_DELETE_POPUP_TOSTER_MESSAGE"), "error");
         } else {
