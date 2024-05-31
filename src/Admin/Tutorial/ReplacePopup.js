@@ -13,7 +13,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import Styles from "../../Admin/Metadata/metadata.module.css";
 import FileImg from "../../Assests/Images/FileInput.png";
 import CameraImg from "../../Assests/Images/uploadCamera.png";
-import { ErrorCode, TUTORIAL_TYPE } from "../../Utils/Constant";
+import { TUTORIAL_TYPE } from "../../Utils/Constant";
 
 function ReplacePopup({
   ReplaceVideoPopupShow,

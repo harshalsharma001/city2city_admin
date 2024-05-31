@@ -117,13 +117,13 @@ const Dashboard = () => {
       reset ? "" : filterByJobStatus,
       reset ? "" : filterByTrackJob
     );
+    setIsLoading(false);
     if (data && data.code === STATUS_CODES.SUCCESS) {
       const jobList = data && data.data && data.data.jobList;
       setDashboardList(jobList);
 
       // Filter jobList based on the current date
       setTotalRecords(data && data.data && data.data.jobListCount);
-      setIsLoading(false);
     } else if (
       data &&
       data.data &&
@@ -132,7 +132,6 @@ const Dashboard = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
-      setIsLoading(false);
     }
   }
 

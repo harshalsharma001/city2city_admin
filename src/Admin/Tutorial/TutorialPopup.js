@@ -16,7 +16,6 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdCancel } from "react-icons/md";
 import { TUTORIAL_TYPE } from "../../Utils/Constant";
-import ReactPlayer from "react-player";
 
 function TutorialPopup({
   tutorialPopupShow,
@@ -95,6 +94,7 @@ function TutorialPopup({
     setIsLoading(true);
     let res = SwiftVanApi.postTutorialData(authToken, PostData);
     res.then((data) => {
+      setIsLoading(false);
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
@@ -103,7 +103,6 @@ function TutorialPopup({
             ? Toster(t("ADD_TUTORIAL_SUCCESSFULLY"), "success")
             : Toster(t("UPDATE_TUTORIAL_SUCCESSFULLY"), "success");
         }
-        setIsLoading(false);
         tutorialPopupHandleClose();
         TutorialList();
         reset();
@@ -113,9 +112,7 @@ function TutorialPopup({
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-        setIsLoading(false);
       } else {
-        setIsLoading(false);
         if (
           data &&
           data.data &&

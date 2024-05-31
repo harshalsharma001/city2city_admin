@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import Table from "react-bootstrap/Table";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
-import Styles from "../Support/support.module.css";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
 import { SUPPORT_TYPE } from "../../Utils/Constant";
@@ -106,7 +105,6 @@ const Support = () => {
                 <div className="supportTabsMain">
                   <div className="userDetailsTabsMain">
                     <Tabs
-                      // defaultActiveKey="Driver_Support"
                       id="justify-tab-example"
                       className="mb-3 borderSet"
                       onSelect={handleTabChange}
@@ -276,9 +274,6 @@ const Support = () => {
                                   <Table striped responsive="lg">
                                     <thead>
                                       <tr className="align-middle">
-                                        {/* <th className="tableThBg tablethleft ">
-                                          {t("IMG")}
-                                        </th> */}
                                         <th className="tableThBg tablethleft text-center">
                                           {t("IMG")}
                                         </th>

@@ -1200,4 +1200,7 @@
   .formControlInput {
     width: 100% !important;
   }
+  .formControlInput {
+    padding: 9px 9px;
+  }
 }

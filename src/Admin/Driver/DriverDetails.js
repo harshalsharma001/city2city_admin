@@ -143,6 +143,7 @@ const DriverDetails = () => {
     let requestData = new FormData();
     requestData.append("driver_id", id);
     const details = await SwiftVanApi.driverDetail(requestData, userToken);
+    setIsLoading(false);
     const msg = details && details.data && details.data.message;
     const ResponseCode =
       STATUS_MSG[details && details.data && details.data.code];
@@ -160,7 +161,6 @@ const DriverDetails = () => {
           details.data.driverData &&
           details.data.driverData.user_doc
       );
-      setIsLoading(false);
     } else if (
       details &&
       details.data &&
@@ -169,9 +169,7 @@ const DriverDetails = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
-      setIsLoading(false);
     } else {
-      setIsLoading(false);
       if (
         details &&
         details.data &&
@@ -282,10 +280,10 @@ const DriverDetails = () => {
       pageNumber,
       id
     );
+    setIsLoading(false);
     if (data && data.code === STATUS_CODES.SUCCESS) {
       setReviewList(data && data.data && data.data.reviewList);
       setTotalRecordsReview(data && data.data && data.data.reviewCount);
-      setIsLoading(false);
     } else if (
       data &&
       data.data &&
@@ -294,7 +292,6 @@ const DriverDetails = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
-      setIsLoading(false);
     }
   }
 
