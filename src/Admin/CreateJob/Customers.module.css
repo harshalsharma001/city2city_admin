@@ -7,10 +7,20 @@
   font-size: 22px;
   font-weight: 500;
 }
+.searchInput {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.guestAddBtn {
+  width: 100%;
+  margin-top: 8px;
+}
 .driverImage {
   height: 100px;
   width: 100px;
   border-radius: 50%;
+  object-fit: cover;
 }
 .topDriverCard {
   background-color: #f8f8f8;

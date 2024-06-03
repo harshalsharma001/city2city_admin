@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Col, Row } from "react-bootstrap";
+import { Button, Col, Form, Row } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 import styles from "./Customers.module.css";
 import Sidebar from "../Sidebar/Sidebar";
@@ -11,10 +11,12 @@ import { useNavigate } from "react-router-dom";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { STATUS_CODES } from "../../Utils/StatusCode";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Toster from "../../Utils/Toster";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import Loader from "../../Validation/LoadingSpinner";
 import { updateSelectedCustomerId } from "../../Redux/Slices/createJob";
+import AddGuestCustomer from "./Modals/addGuestCustomer";
 
 export default function Customers() {
   const { t } = useTranslation();
@@ -34,6 +36,7 @@ export default function Customers() {
   console.log(isLoadMore, "isLoadMore");
   console.log(customerList, "customerList");
   const [isLoading, setIsLoading] = useState(false);
+  const [showGuestCustomer, setShowGuestCustomer] = useState(false);
 
   const onBack = () => {
     navigate("/job-summary");
@@ -68,6 +71,57 @@ export default function Customers() {
     getCustomersLists();
   }, [pageNumber]);
 
+  useEffect(() => {
+    const getFilterdData = setTimeout(() => {
+      setIsLoading(true);
+      let res = SwiftVanApi.getCustomersLists(userToken, pageNumber, searchKey);
+      res.then((response) => {
+        const responseMsg = response && response.data && response.data.message;
+        const responseCode =
+          STATUS_MSG[response && response.data && response.data.code];
+        setIsLoading(false);
+        if (response.code === STATUS_CODES.SUCCESS) {
+          if (pageNumber > 1) {
+            setCustomerList((prev) => [...prev, ...response.data.customerList]);
+          } else {
+            setCustomerList(response && response.data.customerList);
+          }
+          setIsLoadMore(response.data.loadMore);
+        } else {
+          if (
+            response.code == STATUS_CODES.SERVER_VALIDATION ||
+            response.data.code == STATUS_CODES.SERVER_VALIDATION
+          ) {
+            Toster(responseMsg, "error");
+          }
+          if (
+            response.code == STATUS_CODES.INVALID_TOKEN ||
+            response.data.code == STATUS_CODES.INVALID_TOKEN
+          ) {
+            Toster(t(responseCode), "error");
+            dispatch(userLogoutClear());
+          } else {
+            Toster(t(responseCode), "error");
+          }
+        }
+      });
+      res.catch(() => {
+        setIsLoading(false);
+      });
+    }, 1000);
+
+    return () => clearTimeout(getFilterdData);
+  }, [searchKey]);
+
+  const handleSearchChange = (e) => {
+    const { value } = e.target;
+    setSearchKey(value);
+  };
+
+  const handleGuestCustomer = () => {
+    setShowGuestCustomer(true);
+  };
+
   const handelSelectCustomer = (cusId) => {
     dispatch(updateSelectedCustomerId(cusId));
     navigate("/hire-drivers");
@@ -100,6 +154,27 @@ export default function Customers() {
                   <div>
                     <span className={styles.headTitle}>{t("Customers")}</span>
                   </div>
+                </Col>
+              </Row>
+              <Row className={styles.searchInput}>
+                <Col lg={9} md={8} sm={9}>
+                  <Form.Group className="mb-3">
+                    <Form.Control
+                      type="search"
+                      className={styles.searchInput}
+                      placeholder={t("Search")}
+                      value={searchKey}
+                      onChange={(e) => handleSearchChange(e)}
+                    />
+                  </Form.Group>
+                </Col>
+                <Col lg={3} md={4} sm={3}>
+                  <Button
+                    className={styles.guestAddBtn}
+                    // onClick={() => handleGuestCustomer()}
+                  >
+                    {t("+ Guest customer")}
+                  </Button>
                 </Col>
               </Row>
               <Row>
@@ -233,6 +308,10 @@ export default function Customers() {
         </div>
         <Footer />
       </div>
+      <AddGuestCustomer
+        showGuestCustomer={showGuestCustomer}
+        setShowGuestCustomer={setShowGuestCustomer}
+      />
     </>
   );
 }

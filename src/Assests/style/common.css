@@ -2711,3 +2711,22 @@ button#justify-tab-example-tab-Driver_Support {
   min-height: calc(100vh - 242px);
   overflow-x: hidden;
 } */
+
+/* phone input css */
+
+.phoneInputSet .form-control {
+  color: #7a7a7a !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  line-height: 16.94px !important;
+  height: 45px !important;
+  box-shadow: 0px 3px 12px 0px #ffffff33 !important;
+  border: 1px solid #bfbfbf !important;
+  background: #ffffff !important;
+  width: 100% !important;
+}
+
+.phoneInputSet .react-tel-input .flag-dropdown {
+  border-right: none !important;
+  background: #ffffff !important;
+}
