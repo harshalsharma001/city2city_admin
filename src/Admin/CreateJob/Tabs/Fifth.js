@@ -14,11 +14,7 @@ import SelectDate from "../Modals/selectDate";
 import dayjs from "dayjs";
 import { useNavigate } from "react-router-dom";
 import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
-import {
-  LocalizationProvider,
-  // MobileTimePicker,
-  TimePicker,
-} from "@mui/x-date-pickers";
+import { DesktopTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import moment from "moment";
 import Toster from "../../../Utils/Toster";
@@ -463,7 +459,7 @@ export default function Fifth() {
                     <Form.Group className="formOrderSection fifthTab timePicker">
                       <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <DemoContainer components={["TimePicker"]}>
-                          <TimePicker
+                          <DesktopTimePicker
                             label={t("SELECT_TIME")}
                             value={selectTime}
                             disabled={!selectDate.val}

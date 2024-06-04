@@ -3,13 +3,11 @@ import "leaflet/dist/leaflet.css";
 import { GoogleMap, DirectionsRenderer } from "@react-google-maps/api";
 
 function MapView({ jobData }) {
-  // const { first } = useSelector((state) => state.createJob.createJobData);
-  const placeApiKey = process.env.REACT_APP_GOOGLE_PLACE_API_KEY;
   const [directionsResponse, setDirectionsResponse] = useState(null);
   const locations = [];
 
   useEffect(() => {
-    calculateRoute();
+    jobData && calculateRoute();
   }, [jobData]);
 
   locations.push({

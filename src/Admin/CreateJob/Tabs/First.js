@@ -353,22 +353,6 @@ function First() {
     );
   };
 
-  // const handleAddressSelect = (place, stopId) => {
-  //   console.log(place, "place");
-  //   setStops((prevStops) =>
-  //     prevStops.map((stop) =>
-  //       stop.id === stopId
-  //         ? {
-  //             ...stop,
-  //             location: autocomplete3.current?.getPlace()?.formatted_address,
-  //             lat: autocomplete3.current?.getPlace()?.geometry.location.lat(),
-  //             lng: autocomplete3.current?.getPlace()?.geometry.location.lng(),
-  //           }
-  //         : stop
-  //     )
-  //   );
-  // };
-
   const handleAddressSelect = (place, stopId, index) => {
     setStops((prevStops) =>
       prevStops.map((stop, i) =>

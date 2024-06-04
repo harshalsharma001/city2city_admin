@@ -3,7 +3,7 @@ import styles from "./Drivers.module.css";
 import { FiArrowLeft } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Button, Col, Row } from "react-bootstrap";
+import { Button, Col, Form, Row } from "react-bootstrap";
 // import driverImg from "../../../../assets/Images/driver.png";
 // import starIcon from "../../../../assets/Images/starIcon.png";
 import { useDispatch, useSelector } from "react-redux";
@@ -47,8 +47,10 @@ export default function HireDrivers() {
 
   const { userToken } = useSelector((state) => state.user);
   const [driversList, setDriversList] = useState([]);
+  const [filterDriversList, setFilterDriversList] = useState([]);
   const [propertTypesHide, setPropertTypesHide] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [searchKey, setSearchKey] = useState("");
 
   useEffect(() => {
     const data = { userToken, key: "property_types" };
@@ -78,6 +80,21 @@ export default function HireDrivers() {
       }
     });
   }, []);
+
+  const handleSearchChange = (e) => {
+    const { value } = e.target;
+    setSearchKey(value);
+    if (value) {
+      const filterList = filterDriversList.filter(
+        (val) =>
+          val.first_name.toLowerCase().includes(value.toLowerCase()) ||
+          val.last_name.toLowerCase().includes(value.toLowerCase())
+      );
+      setDriversList(filterList);
+    } else {
+      setDriversList(filterDriversList);
+    }
+  };
 
   const isSendFloorType = (type) => {
     if (jobData.activeCategory == "mbk5ez") {
@@ -192,6 +209,7 @@ export default function HireDrivers() {
         STATUS_MSG[response && response.data && response.data.code];
       if (response && response.code === STATUS_CODES.SUCCESS) {
         setDriversList(response.data);
+        setFilterDriversList(response.data);
       } else {
         if (
           response &&
@@ -411,6 +429,18 @@ export default function HireDrivers() {
                           {driversList.length !== 0 &&
                             "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's sta."}
                         </div>
+                        <Row>
+                          <Col lg={6} md={6} sm={6}>
+                            <Form.Group className="mb-3">
+                              <Form.Control
+                                type="search"
+                                placeholder={t("Search")}
+                                value={searchKey}
+                                onChange={(e) => handleSearchChange(e)}
+                              />
+                            </Form.Group>
+                          </Col>
+                        </Row>
                         <Row>
                           {driversList &&
                             driversList.map((driverInfo) => {

@@ -675,5 +675,8 @@
   "MAX_500_CHAR_ALLOWED": "Must be less than 500 characters.",
   "MAX_1000_CHAR_ALLOWED": "Must be less than 1000 characters.",
   "PLEASE_SELECT_RATING": "Please select rating.",
-  "PLEASE_CHOOSE_OPTION": "Please choose a option."
+  "PLEASE_CHOOSE_OPTION": "Please choose a option.",
+  "CUSTOMER_SUMMARY": "Customer Summary",
+  "DRIVER_SUMMARY": "Driver Summary",
+  "ADMIN_GIVEN_PRICE": "Admin Given Price"
 }

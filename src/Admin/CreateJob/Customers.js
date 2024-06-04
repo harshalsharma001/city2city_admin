@@ -27,14 +27,11 @@ export default function Customers() {
   const storedCustomerId = useSelector(
     (state) => state.createJob.selectedCustomerId
   );
-  console.log(storedCustomerId, "storedCustomerId");
 
   const [pageNumber, setPageNumber] = useState(1);
   const [searchKey, setSearchKey] = useState("");
   const [customerList, setCustomerList] = useState([]);
   const [isLoadMore, setIsLoadMore] = useState(false);
-  console.log(isLoadMore, "isLoadMore");
-  console.log(customerList, "customerList");
   const [isLoading, setIsLoading] = useState(false);
   const [showGuestCustomer, setShowGuestCustomer] = useState(false);
 
@@ -116,6 +113,7 @@ export default function Customers() {
   const handleSearchChange = (e) => {
     const { value } = e.target;
     setSearchKey(value);
+    setPageNumber(1);
   };
 
   const handleGuestCustomer = () => {
