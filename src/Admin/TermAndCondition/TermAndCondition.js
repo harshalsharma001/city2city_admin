@@ -89,7 +89,11 @@ const TermAndCondition = () => {
   //---get-api-function
   const SettingOption = () => {
     setIsLoading(true);
-    let res = SwiftVanApi.settingOptionList(authToken, COMMISSION_TYPE.PAGE);
+    let res = SwiftVanApi.settingOptionList(
+      authToken,
+      COMMISSION_TYPE.PAGE,
+      OPTION_NAME.TERM_AND_CONDITION
+    );
     res.then((data) => {
       setIsLoading(false);
       const msg = data && data.data && data.data.message;
