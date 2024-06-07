@@ -11,7 +11,6 @@ import Fifth from "./Tabs/Fifth";
 
 const CreateJob = () => {
   const activeTab = useSelector((state) => state.createJob.activeTab);
-  //   const activeTab = "first";
 
   const renderTab = (tabName) => {
     switch (tabName) {
@@ -34,7 +33,6 @@ const CreateJob = () => {
 
   return (
     <>
-      {/* {isLoading ? <Loader /> : ""} */}
       <div className="adminPageWrapper">
         <div className="adminPageInner">
           <div className="adminPageInner_sidebar">
@@ -46,7 +44,6 @@ const CreateJob = () => {
             </div>
 
             <div className="adminPageInner_heading">{renderTab(activeTab)}</div>
-            {/* <div>{renderTab(activeTab)}</div> */}
           </div>
         </div>
         <Footer />

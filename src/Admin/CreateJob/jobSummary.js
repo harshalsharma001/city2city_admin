@@ -616,20 +616,6 @@ function JobSummary() {
                           </div>
                         </div>
                         <div className={styles.estimatedTime}>
-                          {/* <div>
-                      {t("ESTIMATED_TIME_ARRIVAL")} -{" "}
-                      <span>
-                        {fifth.estimatedTime.days
-                          ? fifth.estimatedTime.days +
-                            (fifth.estimatedTime.days > 1 ? " days" : " day")
-                          : ""}{" "}
-                        {fifth.estimatedTime.hours
-                          ? fifth.estimatedTime.hours +
-                            (fifth.estimatedTime.hours > 1 ? " hours" : " hour")
-                          : ""}{" "}
-                        {fifth.estimatedTime.minutes} {"minutes"}
-                      </span>
-                    </div> */}
                           <div style={{ paddingTop: "0px" }}>
                             {t("ESTIMATED_TIME_JOB")} -{" "}
                             <span>

@@ -43,7 +43,7 @@ export default function SelectProperty({
       >
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>Select property type</Modal.Title>
+            <Modal.Title>{t("SELECT_PROPERTY")}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 setShowSelectProperty(false);

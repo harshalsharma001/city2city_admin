@@ -72,28 +72,6 @@ function AddGuestCustomer({ showGuestCustomer, setShowGuestCustomer }) {
     );
     requestData.append("phone_country_code", countryCode ? countryCode : "");
     requestData.append("phone_num", phoneNo ? phoneNo : "");
-
-    // dispatch(userSignup(requestData)).then((responsejson) => {
-    //   const response = responsejson.payload;
-
-    //   const msg = response && response.data && response.data.message;
-
-    //   const ResponseCode =
-    //     STATUS_MSG[response && response.data && response.data.code];
-    //   if (response.code === STATUS_CODES.SUCCESS) {
-    //     navigate("/hire-drivers");
-    //   } else {
-    //     if (
-    //       response &&
-    //       response.data &&
-    //       response.data.code === STATUS_CODES.SERVER_VALIDATION
-    //     ) {
-    //       Toster(msg, "error");
-    //     } else {
-    //       Toster(t(ResponseCode), "error");
-    //     }
-    //   }
-    // });
   };
 
   return (

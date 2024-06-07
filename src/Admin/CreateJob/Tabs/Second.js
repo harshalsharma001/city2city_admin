@@ -1,5 +1,4 @@
 import { Button, Col, Form, InputGroup, Row } from "react-bootstrap";
-// import "../../../../assets/Styles/Common.css";
 import { FiArrowLeft } from "react-icons/fi";
 import styles from "../CreateJob.module.css";
 import tabStyles from "./Tabs.module.css";
@@ -19,13 +18,6 @@ function Second() {
   const jobData = useSelector((state) => state.createJob);
 
   const [showSelectSofas, setShowSelectSofas] = useState({
-    show: false,
-    id: "",
-    title: "",
-    subItems: [],
-  });
-
-  const [showCustom, setShowCustom] = useState({
     show: false,
     id: "",
     title: "",
@@ -122,16 +114,6 @@ function Second() {
     }));
   };
 
-  const handleCustomModal = (id, name, subItems) => {
-    setShowCustom((pre) => ({
-      ...pre,
-      show: true,
-      id,
-      title: name,
-      subItems,
-    }));
-  };
-
   const handleSearchCategory = (value) => {
     const query = value.toLowerCase().trim();
     const filteredCategories = getActiveSubCategory.map((category) => {
@@ -184,15 +166,11 @@ function Second() {
           </div>
           <div className={styles.topSubContainer}>
             <div className={styles.topSubHead}>
-              {/* <div className={styles.topSubHeadTitle}>
-                Furniture & Other Items
-              </div> */}
               <div className={styles.topHeading}>
                 <div className={styles.backarrow}>
                   <FiArrowLeft onClick={() => onBack()} />
                 </div>
                 <div className={styles.topSubHeadTitle}>
-                  {/* {t("FURNITURE_AND_OTHER")} */}
                   {getCategoryName()}
                 </div>
                 <div className={styles.tabCounting}>
@@ -200,12 +178,7 @@ function Second() {
                   <span>/5</span>
                 </div>
               </div>
-              <div className={styles.topSubHeadDesc}>
-                {/* Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
-                text ever since the 1500s, when an unknown printer took a galley
-                of type. */}
-              </div>
+              <div className={styles.topSubHeadDesc}></div>
               <div className={styles.imageBox}>
                 {jobData.categoryList.map((list) => {
                   return (
@@ -234,7 +207,7 @@ function Second() {
             <div className={tabStyles.furnitureSection}>
               <div className={tabStyles.furnitureWrapper}>
                 <div className={tabStyles.furnitureHeading}>
-                  {t("FURNITURE_AND_OTHER")}
+                  {getCategoryName()}
                 </div>
                 <div className={tabStyles.furnitureFields}>
                   <div className={tabStyles.subFurnitureFields}>
@@ -384,9 +357,6 @@ function Second() {
                     </button>
                   </div>
                 </div>
-              </div>
-              <div className={tabStyles.chatFeatureSecond}>
-                {/* <img src={chatIcon} alt="chat-image" /> */}
               </div>
             </div>
           </div>

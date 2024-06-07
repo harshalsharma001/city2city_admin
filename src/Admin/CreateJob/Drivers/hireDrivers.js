@@ -452,9 +452,6 @@ export default function HireDrivers() {
                                         {driverInfo.first_name}{" "}
                                         {driverInfo.last_name}
                                       </div>
-                                      {/* <div className={styles.driverTitle}>
-                                        {"Lorem Ipsum is simply Dummy Text."}
-                                      </div> */}
                                       {driverInfo.discount !== 0 && (
                                         <div
                                           className={styles.driverPriceCancel}
@@ -501,42 +498,6 @@ export default function HireDrivers() {
                               );
                             })}
                         </Row>
-                        <Row>
-                          {[...Array(0)].map((driverInfo) => {
-                            return (
-                              <Col lg={3} md={4} sm={6} className="mb-3">
-                                <div className={styles.topDriverCard}>
-                                  <div className={styles.driverRating}>
-                                    <div>4.6</div>
-                                    <div>
-                                      {/* <img src={starIcon} alt="star-icon" /> */}
-                                    </div>
-                                  </div>
-                                  <div
-                                    className={styles.driverCard}
-                                    onClick={() => viewDriverDetails()}
-                                  >
-                                    <div>
-                                      {/* <img src={driverImg} alt="driver-image" /> */}
-                                    </div>
-                                    <div className={styles.driverName}>
-                                      {"Jeremy Renner"}
-                                    </div>
-                                    <div className={styles.driverTitle}>
-                                      {"Lorem Ipsum is simply Dummy Text."}
-                                    </div>
-                                    <div className={styles.driverPrice}>
-                                      {"$252.00"}
-                                    </div>
-                                  </div>
-                                  <div className={styles.driverAccept}>
-                                    <Button>{t("ACCEPT")}</Button>
-                                  </div>
-                                </div>
-                              </Col>
-                            );
-                          })}
-                        </Row>
                         {!jobData.isLoading && driversList.length == 0 && (
                           <Row>
                             <div className={styles.notFoundContainer}>
@@ -555,17 +516,11 @@ export default function HireDrivers() {
                           </Row>
                         )}
                       </div>
-                      {/* <div className={styles.nextBtnFooter}>
-                <div className={styles.chatFeature}>
-                  <img src={chatIcon} alt="chat-image" />
-                </div>
-              </div> */}
                     </div>
                   )}
                 </div>
               </div>
             </div>
-            {/* <div>{renderTab(activeTab)}</div> */}
           </div>
         </div>
         <Footer />

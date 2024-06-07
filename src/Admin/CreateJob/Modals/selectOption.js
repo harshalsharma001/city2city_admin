@@ -57,7 +57,7 @@ export default function SelectOption({ showB2bOptions, setShowB2bOptions }) {
       >
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>Choose Option</Modal.Title>
+            <Modal.Title>{t("CHOOSE_OPTION")}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 setShowB2bOptions((prevState) => ({
@@ -104,7 +104,7 @@ export default function SelectOption({ showB2bOptions, setShowB2bOptions }) {
               className={styles.floorSubmitBtn}
               onClick={() => handleSubmit()}
             >
-              Done
+              {t("DONE")}
             </Button>
           </Modal.Footer>
         </div>

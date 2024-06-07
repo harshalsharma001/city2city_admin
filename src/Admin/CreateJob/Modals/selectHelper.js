@@ -48,7 +48,7 @@ function SelectHelper({ helper, setHelper }) {
       >
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>Select</Modal.Title>
+            <Modal.Title>{t("SELECT")}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 onClose();
@@ -94,7 +94,7 @@ function SelectHelper({ helper, setHelper }) {
               className={styles.floorSubmitBtn}
               onClick={() => handleSubmit()}
             >
-              Done
+              {t("DONE")}
             </Button>
           </Modal.Footer>
         </div>

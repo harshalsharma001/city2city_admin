@@ -7,6 +7,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
 
 function SelectDate({
   selectDate,
@@ -15,6 +16,8 @@ function SelectDate({
   setIsDayToday,
   setShowTimeError,
 }) {
+  const { t } = useTranslation();
+
   const [currentValue, setCurrentValue] = useState(undefined);
 
   const currentTime = dayjs();
@@ -65,7 +68,7 @@ function SelectDate({
       >
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>Select date</Modal.Title>
+            <Modal.Title>{t("SELECT_DATE")}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 onClose();
@@ -89,7 +92,7 @@ function SelectDate({
               className={styles.floorSubmitBtn}
               onClick={() => handleSubmit()}
             >
-              Done
+              {t("DONE")}
             </Button>
           </Modal.Footer>
         </div>

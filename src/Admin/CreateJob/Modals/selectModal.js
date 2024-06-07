@@ -5,6 +5,7 @@ import styles from "./modal.module.css";
 import { Icon } from "@iconify/react";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 function SelectModal({
   showSelectSofas,
@@ -12,40 +13,11 @@ function SelectModal({
   selectedOptions,
   setSelectedOptions,
 }) {
+  const { t } = useTranslation();
   const [options, setOptions] = useState();
   const [filteredOptions, setFilteredOptions] = useState();
-  const jobData = useSelector((state) => state.createJob.createJobData);
-  useEffect(() => {
-    if (jobData.second.isSubmit) {
-      // setProducts(jobData.third.items);
-      // setProducts(modifiedItems);
-      // setProducts(allItems);
-    }
-  }, []);
 
   useEffect(() => {
-    // Assuming showSelectSofas.subItems is an array of objects with 'name' property
-    // const updatedOptions = showSelectSofas.subItems?.map((option) => ({
-    //   ...option,
-    //   quantity: 0, // Add quantity property with initial value of 0
-    // }));
-    // setOptions(updatedOptions);
-    // setFilteredOptions(updatedOptions);
-    // if (selectedOptions.length > 0) {
-    //   const updatedOptions = showSelectSofas.subItems?.map((option) => ({
-    //     ...option,
-    //     quantity: 0, // Add quantity property with initial value of 0
-    //   }));
-    //   setOptions(updatedOptions);
-    // } else {
-    //   const updatedOptions = showSelectSofas.subItems?.map((option) => ({
-    //     ...option,
-    //     quantity: 0, // Add quantity property with initial value of 0
-    //   }));
-    //   setOptions(updatedOptions);
-    //   setFilteredOptions(updatedOptions);
-    // }
-    // Clone the subItems array to avoid mutating the original data
     const getQuantity = (items, showSelectSofas, option) => {
       // Initialize total quantity
       let totalQuantity = 0;
@@ -56,25 +28,6 @@ function SelectModal({
           return (totalQuantity = el.quantity);
         }
       });
-      // });
-      // Iterate over items in showSelectSofas.subItems
-      // for (const item of items) {
-      //   // Check if the item exists in showSelectSofas.subItems
-      //   const matchingItem = showSelectSofas?.subItems?.find(
-      //     (selectedItem) => selectedItem.id === item.id
-      //   );
-      //   const get = selectedOptions[0].items.find(
-      //     (val) => val.id == matchingItem.id
-      //   );
-      //   // If a matching item is found, add its quantity to the total quantity
-      //   if (matchingItem) {
-      //     // totalQuantity += matchingItem.quantity;
-      //     // totalQuantity = matchingItem.quantity ? matchingItem.quantity : 0;
-      //     totalQuantity = get.quantity || 0;
-      //   }
-      // }
-
-      // Return the total quantity
       return totalQuantity;
     };
 
@@ -89,24 +42,6 @@ function SelectModal({
         : 0;
     };
 
-    // const updatedOptions = showSelectSofas.subItems?.map((option) => {
-    //   const selectedOption = selectedOptions.find(
-    //     (selectedOption) => selectedOption.id === showSelectSofas.id
-    //   );
-
-    //   // If a selected option with the same ID is found, update the quantity
-    //   if (selectedOption) {
-    //     return {
-    //       ...option,
-    //       quantity: getQuantity(selectedOption.items), // Use the quantity of the first item of the selected option
-    //     };
-    //   }
-    //   // If no selected option with the same ID is found, keep the quantity as 0
-    //   return {
-    //     ...option,
-    //     quantity: 0,
-    //   };
-    // });
     const updatedOptions = showSelectSofas.subItems?.map((option) => ({
       ...option,
       quantity: calculateQuantity(option, selectedOptions),
@@ -125,18 +60,6 @@ function SelectModal({
   }, [showSelectSofas.subItems, selectedOptions, showSelectSofas.show]);
 
   const handleQuantityChange = (id, value) => {
-    // setOptions((prevOptions) => {
-    //   const updatedOptions = prevOptions.map((option) => {
-    //     if (option.id === id) {
-    //       return {
-    //         ...option,
-    //         quantity: option.quantity + value,
-    //       };
-    //     }
-    //     return option;
-    //   });
-    //   return updatedOptions;
-    // });
     setFilteredOptions((prevOptions) => {
       const updatedOptions = prevOptions.map((option) => {
         if (option.id === id) {
@@ -199,25 +122,18 @@ function SelectModal({
 
   const handleSearchSubCategory = (value) => {
     const query = value.toLowerCase().trim();
-    // const filteredCategories = getActiveSubCategory.map((category) => {
-    //   return {
-    //     ...category,
-    //     subcategory: category.subcategory.filter((subItem) =>
-    //       subItem.name.toLowerCase().includes(query.toLowerCase())
-    //     ),
-    //   };
-    // });
     const filteredSubCategories = options?.filter((subItem) => {
       return subItem.name.toLowerCase().includes(query.toLowerCase());
     });
     setFilteredOptions(filteredSubCategories);
   };
+
   return (
     <>
       <Modal show={showSelectSofas.show} onHide={() => handleClose()}>
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>{showSelectSofas.title} </Modal.Title>
+            <Modal.Title>{showSelectSofas.title}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 handleClose();
@@ -246,7 +162,7 @@ function SelectModal({
                     type="search"
                     onChange={(e) => handleSearchSubCategory(e.target.value)}
                     // style={{ borderLeft: "none" }}
-                    placeholder="Enter your items here"
+                    placeholder={t("ENTER_ITEMS")}
                     aria-label="Username"
                     aria-describedby="basic-addon1"
                   />
@@ -303,9 +219,9 @@ function SelectModal({
                 </Col>
               ))}
               {options?.length == 0 ||
-                (!options && <div>Subcategory not available!</div>)}
+                (!options && <div>{t("SUBCATEGORY_NOT_AVAILABLE")}</div>)}
               {filteredOptions?.length == 0 && (
-                <div>Does not found any results.!</div>
+                <div>{t("NOT_FOUND_RESULTS")}</div>
               )}
             </Row>
           </Modal.Body>
@@ -314,7 +230,7 @@ function SelectModal({
               className={styles.floorSubmitBtn}
               onClick={() => handleSubmit()}
             >
-              Done
+              {t("DONE")}
             </Button>
           </Modal.Footer>
         </div>

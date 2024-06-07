@@ -14,7 +14,6 @@ function SelectUnits({ showUnitSelector, setShowUnitSelector, setProducts }) {
   useEffect(() => {
     if (showUnitSelector.show) {
       if (showUnitSelector.type == "dimension_units") {
-        // setCurrentValue(showUnitSelector.pro.unit);
         setCurrentValue((prev) => ({
           ...prev,
           val: showUnitSelector.pro.unit.val,
@@ -69,7 +68,7 @@ function SelectUnits({ showUnitSelector, setShowUnitSelector, setProducts }) {
       >
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>Select</Modal.Title>
+            <Modal.Title>{t("SELECT")}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 onClose();
@@ -121,7 +120,7 @@ function SelectUnits({ showUnitSelector, setShowUnitSelector, setProducts }) {
               className={styles.floorSubmitBtn}
               onClick={() => handleSubmit()}
             >
-              Done
+              {t("DONE")}
             </Button>
           </Modal.Footer>
         </div>

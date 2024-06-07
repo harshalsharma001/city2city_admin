@@ -150,7 +150,7 @@ export default function Customers() {
                 </Col>
                 <Col lg={7} md={7} sm={7} xs={9}>
                   <div>
-                    <span className={styles.headTitle}>{t("Customers")}</span>
+                    <span className={styles.headTitle}>{t("CUSTOMERS")}</span>
                   </div>
                 </Col>
               </Row>
@@ -167,11 +167,8 @@ export default function Customers() {
                   </Form.Group>
                 </Col>
                 <Col lg={3} md={4} sm={3}>
-                  <Button
-                    className={styles.guestAddBtn}
-                    // onClick={() => handleGuestCustomer()}
-                  >
-                    {t("+ Guest customer")}
+                  <Button className={styles.guestAddBtn}>
+                    {t("ADD_GUEST_CUSTOMER")}
                   </Button>
                 </Col>
               </Row>
@@ -195,30 +192,14 @@ export default function Customers() {
                               <div className={styles.driverReviewRating}>
                                 {customerInfo.jobs_booked}
                               </div>
-                              <div className={styles.driverReviewCount}>
-                                {/* {t("JOBS_BOOKED")} */}
-                              </div>
+                              <div className={styles.driverReviewCount}></div>
                             </div>
                             <div className={styles.driverReviewContainer}>
                               <div className={styles.driverReviewRating}>
-                                <div>
-                                  {/* {customerInfo.rating.average_rating?.toFixed(
-                                    1
-                                  )} */}
-                                </div>
-                                <div>
-                                  {/* <Icon
-                                    icon="material-symbols:star"
-                                    color="#0F7DFF"
-                                    width="22"
-                                    height="22"
-                                  /> */}
-                                </div>
+                                <div></div>
+                                <div></div>
                               </div>
-                              <div className={styles.driverReviewCount}>
-                                {/* {customerInfo.rating.rating_count}{" "} */}
-                                {/* {t("REVIEWS")} */}
-                              </div>
+                              <div className={styles.driverReviewCount}></div>
                             </div>
                           </div>
                           <div
@@ -235,33 +216,6 @@ export default function Customers() {
                             <div className={styles.driverName}>
                               {customerInfo.first_name} {customerInfo.last_name}
                             </div>
-                            {/* <div className={styles.driverTitle}>
-                              {"Lorem Ipsum is simply Dummy Text."}
-                            </div> */}
-                            {customerInfo.discount !== 0 && (
-                              <div className={styles.driverPriceCancel}>
-                                {customerInfo.currency_symbol}{" "}
-                                <strike>{customerInfo.amount}</strike>
-                              </div>
-                            )}
-                            <div className={styles.driverPrice}>
-                              {customerInfo.currency_symbol}{" "}
-                              {/* {customerInfo.total_amount.toFixed(2)} */}
-                            </div>
-                            {/* <div className={styles.driverExtraHours}>
-                              For the first{" "}
-                              <strong>
-                                {fifth.estimatedJobTime.hour}:
-                                {Number(fifth.estimatedJobTime.min).toFixed()}{" "}
-                                hours
-                              </strong>{" "}
-                              and then{" "}
-                              <strong>
-                                {customerInfo.currency_symbol}
-                                {customerInfo.extra_per_hours_price}
-                              </strong>{" "}
-                              per hour
-                            </div> */}
                           </div>
                           <div className={styles.driverAccept}>
                             <Button
@@ -270,8 +224,8 @@ export default function Customers() {
                               }
                             >
                               {storedCustomerId !== customerInfo.id
-                                ? t("Select")
-                                : t("Select")}
+                                ? t("SELECT")
+                                : t("SELECT")}
                             </Button>
                           </div>
                         </div>
@@ -291,14 +245,16 @@ export default function Customers() {
                       />
                     </div>
                     <div className={styles.notFoundMessage}>
-                      {t("Customers not found, please try again later!")}
+                      {t("CUSTOMER_NOT_FOUND")}
                     </div>
                   </div>
                 </Row>
               )}
               {isLoadMore && (
                 <div className={styles.loadMoreBtn}>
-                  <Button onClick={() => handleLoadMore()}>Load more</Button>
+                  <Button onClick={() => handleLoadMore()}>
+                    {t("LOAD_MORE")}
+                  </Button>
                 </div>
               )}
             </div>

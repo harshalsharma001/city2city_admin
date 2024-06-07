@@ -1,5 +1,4 @@
 import { Button, Col, Form, Row } from "react-bootstrap";
-// import "../../../../assets/Styles/Common.css";
 import { FiArrowLeft } from "react-icons/fi";
 import styles from "../CreateJob.module.css";
 import tabStyles from "./Tabs.module.css";
@@ -24,10 +23,6 @@ function Third() {
   const { userToken } = useSelector((state) => state.user);
   const jobData = useSelector((state) => state.createJob.createJobData);
   const activeTab = useSelector((state) => state.createJob.activeTab);
-  const [showSelectName, setShowSelectName] = useState({
-    show: false,
-    pro: {},
-  });
   const [showUnitSelector, setShowUnitSelector] = useState({
     show: false,
     type: "",
@@ -88,24 +83,6 @@ function Third() {
     return true; // If all keys have values in all objects, return true
   };
 
-  const hasProductSelect = (product) => {
-    // Iterate through each object in the array
-    for (const obj of product) {
-      // Check if the value corresponding to the 'proName' key is empty string or undefined
-      if (
-        !obj.hasOwnProperty("name") ||
-        obj["name"] === "" ||
-        obj["name"] === undefined ||
-        !obj.hasOwnProperty("quantity") ||
-        obj["quantity"] === "" ||
-        obj["quantity"] === undefined
-      ) {
-        return false; // If 'proName' is empty or undefined, return false
-      }
-    }
-    return true; // If all objects have 'proName' with non-empty value, return true
-  };
-
   const isDuplicateName = (name) => {
     const names = products.map((prod) => prod.name);
     const occurrences = names.filter((n) => n === name).length;
@@ -126,42 +103,6 @@ function Third() {
         return;
       }
 
-      // if (hasProductSelect(products)) {
-      // if (false) {
-      // dispatch(
-      //   updateJobData({
-      //     step: "third",
-      //     data: { isSubmit: true, items: products, isBack: false },
-      //   })
-      // );
-      // dispatch(setActiveTab("fourth"));
-      // const updateReduxArrayWithProducts = (products) => {
-      //   let array = [];
-      //   // Iterate through products array and append each product to reduxArray
-      //   products.map((productItem) => {
-      //     array.push(productItem);
-      //   });
-      //   return jobData.second.allItems; // Return the updated array
-      // };
-      // let newArray = jobData.second.allItems.map((val) => {
-      //   return products.map((productItem) => {
-      //     return { ...val, productItem };
-      //   });
-      // });
-      // Call this function when the button is clicked or whenever you want to update Redux array with products array data
-      // const updatedReduxArray = updateReduxArrayWithProducts(products);
-      // dispatch(
-      //   updateJobData({
-      //     step: "second",
-      //     data: {
-      //       items: jobData.second.items,
-      //       isSubmit: true,
-      //       isCustomItems: true,
-      //       allItems: products,
-      //       customItems: products,
-      //     },
-      //   })
-      // );
       dispatch(
         updateJobData({
           step: "third",
@@ -177,10 +118,6 @@ function Third() {
     } else {
       Toster(t("ENTER_PACKAGE_INFO"), "error");
     }
-  };
-
-  const handleShowName = (pro) => {
-    setShowSelectName((pre) => ({ ...pre, show: true, pro }));
   };
 
   const handleUnitSelector = (unitType, product) => {
@@ -212,12 +149,10 @@ function Third() {
         is_custom_item: 1,
       },
     ]);
-    // Toster("Package added successfully.", "success");
   };
 
   const handleDeleteProduct = (proId) => {
     setProducts((pre) => pre.filter((pro) => pro.id !== proId));
-    // Toster("Package removed successfully.", "error");
   };
 
   const handleChangeProduct = (key, value, productId) => {
@@ -254,9 +189,6 @@ function Third() {
           </div>
           <div className={styles.topSubContainer}>
             <div className={styles.topSubHead}>
-              {/* <div className={styles.topSubHeadTitle}>
-                SELECT YOUR PACKAGES INFO
-              </div> */}
               <div className={styles.topHeading}>
                 <div className={styles.backarrow}>
                   <FiArrowLeft onClick={() => onBack()} />
@@ -490,20 +422,9 @@ function Third() {
               <button className={styles.nextBtn} onClick={() => goToNext()}>
                 <span>{t("SUBMIT")}</span>
               </button>
-              <div className={styles.chatFeature}>
-                {/* <img src={chatIcon} alt="chat-image" /> */}
-              </div>
             </div>
           </div>
         </div>
-        {/* <SelectName
-          showSelectName={showSelectName}
-          setShowSelectName={setShowSelectName}
-          // selectedName={selectedName}
-          // setSelectedName={setSelectedName}
-          products={products}
-          setProducts={setProducts}
-        /> */}
         <SelectUnits
           showUnitSelector={showUnitSelector}
           setShowUnitSelector={setShowUnitSelector}

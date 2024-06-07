@@ -676,9 +676,17 @@
   "MAX_1000_CHAR_ALLOWED": "Must be less than 1000 characters.",
   "PLEASE_SELECT_RATING": "Please select rating.",
   "PLEASE_CHOOSE_OPTION": "Please choose a option.",
+  "CHOOSE_OPTION": "Choose Option",
+  "RIGHT_VEHICLE_SELECT_WARN": "Make sure you have selected right vehicle and checked van size guide.",
+  "CUSTOMERS": "Customers",
+  "NEXT": "Next",
+  "DONE": "Done",
+  "ADD_GUEST_CUSTOMER": "+ Guest customer",
   "CUSTOMER_SUMMARY": "Customer Summary",
   "DRIVER_SUMMARY": "Driver Summary",
   "ADMIN_GIVEN_PRICE": "Admin Given Price",
   "SEND_TO_ALL": "Send to all",
-  "JOB_CREATE_SUCCESS": "Job created successfully."
+  "CUSTOMER_NOT_FOUND": "Customers not found, please try again later!",
+  "JOB_CREATE_SUCCESS": "Job created successfully.",
+  "SUBCATEGORY_NOT_AVAILABLE!": "Subcategory not available!"
 }

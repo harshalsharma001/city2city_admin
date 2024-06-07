@@ -19,7 +19,6 @@ function Fourth() {
   const [selectedVehicle, setSelectedVehicle] = useState(null);
   const [openViewGuide, setOpenViewGuide] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  // const vehicleOptions = [];
 
   useEffect(() => {
     if (
@@ -99,12 +98,6 @@ function Fourth() {
           {!openViewGuide && (
             <div className={styles.topSubContainer}>
               <div className={styles.topSubHead}>
-                {/* <div
-                  className={styles.topSubHeadTitle}
-                  style={{ textTransform: "uppercase" }}
-                >
-                  {t("SELECT_VEHICLE_TYPE")}
-                </div> */}
                 <div className={styles.topHeading}>
                   <div className={styles.backarrow}>
                     <FiArrowLeft onClick={() => onBack()} />
@@ -333,18 +326,13 @@ function Fourth() {
                   <span>{t("NEXT")}</span>
                 </button>
               )}
-              <div className={styles.chatFeature}>
-                {/* <img src={chatIcon} alt="chat-image" /> */}
-              </div>
             </div>
           </div>
         </div>
       </div>
       <Confirm
         show={showConfirm}
-        subTitle={
-          "Make sure you have selected right vehicle and checked van size guide."
-        }
+        subTitle={t("RIGHT_VEHICLE_SELECT_WARN")}
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
       />

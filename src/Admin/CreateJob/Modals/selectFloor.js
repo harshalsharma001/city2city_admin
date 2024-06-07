@@ -54,7 +54,7 @@ function SelectFloor({
       >
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>Select Floor </Modal.Title>
+            <Modal.Title>{t("SELECT_FLOOR")}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 setShowSelectFloor(false);
