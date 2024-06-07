@@ -22,10 +22,10 @@ export default function SelectOption({ showB2bOptions, setShowB2bOptions }) {
       id: 1,
       val: "Job Creation",
     },
-    {
-      id: 2,
-      val: "Enquiry",
-    },
+    // {
+    //   id: 2,
+    //   val: "Enquiry",
+    // },
   ];
 
   useEffect(() => {

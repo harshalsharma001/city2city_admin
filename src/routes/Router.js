@@ -23,7 +23,7 @@ import DriverDetails from "../Admin/Driver/DriverDetails";
 import JobDetails from "../Admin/Jobs/JobDetails";
 import ForgotPassword from "../authComponent/ForgotPassword/ForgotPassword";
 import ResetPassword from "../authComponent/ResetPassword/ResetPassword";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import NotFound from "../Admin/NotFound/NotFound";
 import Coupon from "../Admin/Coupon/Coupon";
 import Review from "../Admin/Review/Review";
@@ -36,6 +36,7 @@ import CreateJob from "../Admin/CreateJob/CreateJob";
 import JobSummary from "../Admin/CreateJob/jobSummary";
 import Customers from "../Admin/CreateJob/Customers";
 import HireDrivers from "../Admin/CreateJob/Drivers/hireDrivers";
+import { resetAllJobData, setActiveTab } from "../Redux/Slices/createJob";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -49,27 +50,32 @@ const Router = () => {
   };
 
   const CurrentRoute = () => {
+    const location = useLocation();
+    const dispatch = useDispatch();
     const previousLocationRef = useRef();
 
-    const location = useLocation();
-
     useEffect(() => {
-      // Listen for changes to the current location.
+      var localPath = localStorage.getItem("previousRoute");
+      if (
+        (localPath == "/create-job" || localPath == "/job-summary") &&
+        location.pathname !== localPath &&
+        location.pathname !== "/create-job" &&
+        location.pathname !== "/job-summary" &&
+        location.pathname !== "/customer-list"
+      ) {
+        dispatch(resetAllJobData());
+        dispatch(setActiveTab("first"));
+      }
+
       const unlisten = () => {
-        // Store the previous location in the ref.
         previousLocationRef.current = location;
       };
 
-      // Cleanup the listener on component unmount.
       return () => {
         unlisten();
+        localStorage.setItem("previousRoute", location.pathname);
       };
     }, [location]);
-
-    if (previousLocationRef) {
-      var route = previousLocationRef?.current?.pathname;
-      localStorage.setItem("previousRoute", route);
-    }
   };
 
   const isAuthenticated = useSelector((state) => state.user.userToken);

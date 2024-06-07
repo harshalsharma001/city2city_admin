@@ -678,5 +678,7 @@
   "PLEASE_CHOOSE_OPTION": "Please choose a option.",
   "CUSTOMER_SUMMARY": "Customer Summary",
   "DRIVER_SUMMARY": "Driver Summary",
-  "ADMIN_GIVEN_PRICE": "Admin Given Price"
+  "ADMIN_GIVEN_PRICE": "Admin Given Price",
+  "SEND_TO_ALL": "Send to all",
+  "JOB_CREATE_SUCCESS": "Job created successfully."
 }

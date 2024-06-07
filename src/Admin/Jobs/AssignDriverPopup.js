@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Col, Form, Row } from "react-bootstrap";
+import { Button, Col, Form, Row } from "react-bootstrap";
 import Modal from "react-bootstrap/Modal";
 import Styles from "../Jobs/jobs.module.css";
 import { useTranslation } from "react-i18next";
@@ -31,10 +31,20 @@ const AssignDriverPopup = ({
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filteredDrivers, setFilteredDrivers] = useState([]);
+  const [allIds, setAllIds] = useState([]);
 
   const handleSearchInputChange = (e) => {
     setSearchQuery(e.target.value);
   };
+
+  useEffect(() => {
+    let ids = [];
+    const driverIds = filteredDrivers.filter((val) => val.assigned_driver == 0);
+    driverIds.map((val) => {
+      ids.push(val.id);
+    });
+    setAllIds(ids);
+  }, [filteredDrivers]);
 
   useEffect(() => {
     if (Array.isArray(assignDriver)) {
@@ -52,6 +62,42 @@ const AssignDriverPopup = ({
     var PostData = new FormData();
     PostData.append("job_id", jobData.id);
     PostData.append("driver_id", id);
+    setIsLoading(true);
+    let res = SwiftVanApi.assignJob(jobData.id, PostData, userToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("SEND_REQUEST_SUCCESSFULLY"), "success");
+        fetchJobDetail();
+        setIsLoading(false);
+        AssignDriverHandleClose();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  const handleSendToAll = () => {
+    var PostData = new FormData();
+    PostData.append("job_id", jobData.id);
+    PostData.append("driver_id", allIds.join(","));
     setIsLoading(true);
     let res = SwiftVanApi.assignJob(jobData.id, PostData, userToken);
     res.then((data) => {
@@ -110,6 +156,14 @@ const AssignDriverPopup = ({
                   value={searchQuery}
                   onChange={handleSearchInputChange}
                 />
+              </div>
+              <div>
+                <Button
+                  disabled={allIds.length == 0}
+                  onClick={() => handleSendToAll()}
+                >
+                  {t("SEND_TO_ALL")}
+                </Button>
               </div>
             </div>
 

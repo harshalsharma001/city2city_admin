@@ -4,9 +4,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import styles from "./jobSummary.module.css";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-// import chatIcon from "../../../assets/Images/chatIcon.png";
 import { useNavigate } from "react-router-dom";
-// import "../../../assets/Styles/Common.css";
 import MapView from "./MapView";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -166,17 +164,6 @@ function JobSummary() {
 
   const getCustomersList = () => {
     navigate("/customer-list");
-  };
-
-  const handleGetPrices = () => {
-    // dispatch(updateSelectedCoupon(selectedCoupon));
-    // if (userToken == null) {
-    //   Toster(t("CONTINUE_TO_PROCEED"), "info");
-    //   dispatch(updateIsRedirect(true));
-    //   navigate("/login");
-    //   return;
-    // }
-    // navigate("/hire-drivers");
   };
 
   const handleEditJob = () => {

@@ -1605,7 +1605,10 @@
 .ant-picker-outlined:hover {
   background-color: #ffffff;
 }
-
+.SearchMainSec {
+  display: flex;
+  justify-content: space-between;
+}
 .SearchMainSec .topSearch {
   border: 1px solid #d4d4d4;
   border-radius: 6px;
@@ -1973,9 +1976,6 @@ button#justify-tab-example-tab-Driver_Support {
   }
   .UserDetailDropMenu .form-label {
     font-size: 13px;
-  }
-  .SearchMainSec .topSearch {
-    width: 100%;
   }
   .userDetailsProfileInner h1 {
     width: 50%;

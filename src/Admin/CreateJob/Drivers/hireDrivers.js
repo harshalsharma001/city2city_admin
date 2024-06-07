@@ -4,21 +4,17 @@ import { FiArrowLeft } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button, Col, Form, Row } from "react-bootstrap";
-// import driverImg from "../../../../assets/Images/driver.png";
-// import starIcon from "../../../../assets/Images/starIcon.png";
 import { useDispatch, useSelector } from "react-redux";
 import dayjs from "dayjs";
-// import { STATUS_MSG } from "../../../../utils/StatusMsg";
 import {
   acceptJob,
   fetchMasterDataList,
   getDriversLists,
   resetAllJobData,
+  setActiveCategory,
   setActiveTab,
   updateIsRedirect,
 } from "../../../Redux/Slices/createJob";
-// import { STATUS_CODES } from "../../../../utils/StatusCode";
-// import { Icon } from "@iconify/react/dist/iconify.js";
 import { Icon } from "@iconify/react";
 import { userLogoutClear } from "../../../Redux/Slices/userSlice";
 import Loader from "../../../Validation/LoadingSpinner";
@@ -160,7 +156,6 @@ export default function HireDrivers() {
       isSendFloorType("source") &&
         requestData.append("source_floor_id", first.sourceFloor.id);
     }
-    // requestData.append("source_floor_id", first.sourceFloor.id);
     requestData.append("is_source_lift", first.hasSourceLift);
     requestData.append("destination_location", first.destinationLocation);
     requestData.append(
@@ -175,7 +170,6 @@ export default function HireDrivers() {
       isSendFloorType("destination") &&
         requestData.append("destination_floor_id", first.destinationFloor.id);
     }
-    // requestData.append("destination_floor_id", first.destinationFloor.id);
     requestData.append("is_destination_lift", first.hasDestinationLift);
     requestData.append("category_json", JSON.stringify(transformedData));
     requestData.append("add_stop", JSON.stringify(transformedStops));
@@ -243,8 +237,9 @@ export default function HireDrivers() {
       setIsLoading(false);
       if (response.code === STATUS_CODES.SUCCESS) {
         navigate("/jobs");
-        Toster("Job created successfully.", "success");
+        Toster(t("JOB_CREATE_SUCCESS"), "success");
         dispatch(resetAllJobData());
+        dispatch(setActiveCategory("lejRej"));
         dispatch(setActiveTab("first"));
       } else {
         if (
@@ -260,29 +255,9 @@ export default function HireDrivers() {
     res.catch(() => {
       setIsLoading(false);
     });
-
-    // setIsLoading(true);
-    // const response = await SwiftVanApi.createJobAdmin(token, postData);
-    // if (response && response.code === STATUS_CODES.SUCCESS) {
-    //   setIsLoading(false);
-    // } else if (
-    //   response &&
-    //   response.data &&
-    //   response.data.code === STATUS_CODES.INVALID_TOKEN
-    // ) {
-    //   dispatch(userLogoutClear());
-    //   Toster(t("SESSION_EXPIRED"), "error");
-    //   navigate("/");
-    // }
   };
 
   const handelAcceptJob = (id, amount) => {
-    // if (userToken == null) {
-    //   Toster("Please login to continue.", "info");
-    //   dispatch(updateIsRedirect(true));
-    //   navigate("/login");
-    //   return;
-    // }
     var mergedAllItems;
 
     if (third.isSubmit && second.isSubmit) {
@@ -361,34 +336,6 @@ export default function HireDrivers() {
     );
 
     createJobAdmin(requestData, userToken);
-    // dispatch(acceptJob(data)).then((responseJson) => {
-    //   const response = responseJson.payload;
-    //   const responseMsg = response && response.data && response.data.message;
-    //   const responseCode =
-    //     STATUS_MSG[response && response.data && response.data.code];
-    //   if (response && response.code === STATUS_CODES.SUCCESS) {
-    //     navigate("/payment", { state: response.data });
-    //   } else {
-    //     if (
-    //       response &&
-    //       response.data &&
-    //       response.data.code === STATUS_CODES.SERVER_VALIDATION
-    //     ) {
-    //       Toster(responseMsg, "error");
-    //     } else if (
-    //       response &&
-    //       response.data &&
-    //       response.data.code === STATUS_CODES.INVALID_TOKEN
-    //     ) {
-    //       dispatch(userLogoutClear());
-    //       Toster(t("SESSION_EXPIRED"), "error");
-    //       dispatch(updateIsRedirect(true));
-    //       navigate("/login");
-    //     } else {
-    //       Toster(t(responseCode), "error");
-    //     }
-    //   }
-    // });
   };
 
   return (
