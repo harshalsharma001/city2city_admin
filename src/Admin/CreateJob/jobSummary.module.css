@@ -1,0 +1,298 @@
+.topHeadSummmary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0f7dff;
+  color: white;
+  padding: 0px 90px 0px 90px;
+}
+.topHeadBackBtn {
+  padding: 12px 0px;
+}
+.topHeadBackBtn svg {
+  background-color: white;
+  color: black;
+  border-radius: 50%;
+  font-size: 40px;
+  padding: 8px;
+  cursor: pointer;
+}
+.topTitle {
+  font-weight: 600;
+  font-size: 20px;
+}
+.mainContainerWrapper {
+  background-color: #f8f8f8;
+}
+.mainContainer {
+  padding: 22px 30px 22px 30px;
+}
+.subContainer {
+  background-color: white;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-radius: 6px;
+}
+.titleName {
+  font-weight: 600;
+  font-size: 18px;
+}
+.titleNameDimension {
+  font-weight: 600;
+  font-size: 18px;
+  /* margin-bottom: 8px; */
+}
+.tabCount {
+  color: #828282;
+}
+.ownQuantity {
+  /* margin-top: 8px; */
+}
+.subTitleName {
+  font-weight: 500;
+  font-size: 16px;
+}
+.stopTitle {
+  font-weight: 500;
+  font-size: 14px;
+}
+.titleDescription {
+  font-weight: 300;
+  font-size: 14px;
+}
+.floorSection {
+  display: flex;
+  gap: 20px;
+}
+.floorSectionTitle {
+  font-size: 12px;
+  font-weight: 500;
+}
+.floorValue {
+  color: #0f7dff;
+  font-size: 12px;
+}
+.liftCheck {
+  color: #ff735c;
+  font-size: 12px;
+}
+.itemsSection {
+  display: flex;
+  justify-content: space-between;
+}
+/* .ownItemsSection {
+  display: flex;
+} */
+
+.itemsSubSection {
+  display: flex;
+}
+.furnitureName {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f7dff;
+}
+.dimensionType {
+  font-size: 14px;
+  font-weight: 600;
+  color: #626262;
+}
+.dimensionValue {
+  font-size: 14px;
+  font-weight: 600;
+}
+.titleHeading {
+  font-weight: 600;
+  font-size: 18px;
+  margin: 18px 0px 4px 0px;
+}
+
+.ownTitleHeading {
+  font-weight: 600;
+  font-size: 18px;
+  margin: 0px 0px 4px 0px;
+}
+
+.furnitureContainer {
+  background-color: white;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: 6px;
+}
+
+.furnitureContainerSlider {
+  background-color: white;
+  padding: 16px 40px;
+  border-radius: 6px;
+  display: flex !important;
+  flex-direction: column;
+  gap: 6px;
+}
+.singleFurnitureContainerSlider {
+  background-color: white;
+  padding: 16px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vehicleType {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.vehicleImage {
+  height: 60px;
+  width: 90px;
+  object-fit: contain;
+}
+/* .isHelper {
+  color: #ec3b1e;
+  font-size: 15px;
+  font-weight: 500;
+} */
+.isHelper {
+  display: flex;
+  font-size: 15px;
+  font-weight: 500;
+}
+.verticalDivider {
+  border-left: 1px solid grey;
+  margin: 5px;
+}
+.availabilityContainer {
+  margin-top: 12px;
+  background-color: white;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+}
+.availabilityDay {
+  color: #0f7dff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.estimatedTime {
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 18px;
+}
+.estimatedTime span {
+  color: #3159d2;
+  font-weight: 500;
+}
+.bottomBtnEdit {
+  font-weight: 600;
+  width: 100%;
+  padding: 12px;
+}
+.bottomBtnPrice {
+  font-weight: 600;
+  width: 100%;
+  background-color: transparent;
+  color: #0f7dff;
+  padding: 12px;
+}
+.chatFeature {
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-end;
+  margin: -44px -68px 0px 0px;
+}
+
+@media screen and (max-width: 550px) {
+  .mainContainer {
+    padding: 22px 60px 22px 60px;
+  }
+  .chatFeature {
+    margin: -44px -52px 0px 0px;
+  }
+  .topHeadSummmary {
+    padding: 0px 60px 0px 60px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .mainContainer {
+    padding: 22px;
+  }
+  .chatFeature {
+    margin: 0px;
+  }
+  .topHeadSummmary {
+    padding: 0px 22px 0px 22px;
+  }
+}
+.PrevSlickArrow {
+  position: absolute;
+  bottom: 42px;
+  left: 3px;
+  z-index: 99;
+}
+
+.NextSlickArrow {
+  position: absolute;
+  bottom: 42px;
+  right: 3px;
+  z-index: 99;
+}
+
+.PrevSlickArrowCustom {
+  position: absolute;
+  bottom: 80px;
+  left: 3px;
+  z-index: 99;
+}
+
+.NextSlickArrowCustom {
+  position: absolute;
+  bottom: 80px;
+  right: 3px;
+  z-index: 99;
+}
+
+.couponSection {
+  margin-bottom: 28px;
+}
+
+.selectedCouponView {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  border-radius: 5px;
+  height: 50px;
+  padding: 16px;
+}
+
+.selectedCode {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4770eb;
+}
+
+.selectedPercent {
+  font-size: 13px;
+  font-weight: 700;
+  color: #202020;
+}
+
+.selectedCoupon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selectedCoupon svg {
+  cursor: pointer;
+}
+
+.rightQuantity {
+  margin-right: 14px;
+}

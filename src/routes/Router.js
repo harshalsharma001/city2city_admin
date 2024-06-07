@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -23,7 +23,7 @@ import DriverDetails from "../Admin/Driver/DriverDetails";
 import JobDetails from "../Admin/Jobs/JobDetails";
 import ForgotPassword from "../authComponent/ForgotPassword/ForgotPassword";
 import ResetPassword from "../authComponent/ResetPassword/ResetPassword";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import NotFound from "../Admin/NotFound/NotFound";
 import Coupon from "../Admin/Coupon/Coupon";
 import Review from "../Admin/Review/Review";
@@ -32,6 +32,11 @@ import TermAndCondition from "../Admin/TermAndCondition/TermAndCondition";
 import PrivacyPolicy from "../Admin/PrivacyPolicy/PrivacyPolicy";
 import Tutorial from "../Admin/Tutorial/Tutorial";
 import ServiceCharge from "../Admin/ServiceCharge/ServiceCharge";
+import CreateJob from "../Admin/CreateJob/CreateJob";
+import JobSummary from "../Admin/CreateJob/jobSummary";
+import Customers from "../Admin/CreateJob/Customers";
+import HireDrivers from "../Admin/CreateJob/Drivers/hireDrivers";
+import { resetAllJobData, setActiveTab } from "../Redux/Slices/createJob";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -44,7 +49,37 @@ const Router = () => {
     return null;
   };
 
+  const CurrentRoute = () => {
+    const location = useLocation();
+    const dispatch = useDispatch();
+    const previousLocationRef = useRef();
+
+    useEffect(() => {
+      var localPath = localStorage.getItem("previousRoute");
+      if (
+        (localPath == "/create-job" || localPath == "/job-summary") &&
+        location.pathname !== localPath &&
+        location.pathname !== "/create-job" &&
+        location.pathname !== "/job-summary" &&
+        location.pathname !== "/customer-list"
+      ) {
+        dispatch(resetAllJobData());
+        dispatch(setActiveTab("first"));
+      }
+
+      const unlisten = () => {
+        previousLocationRef.current = location;
+      };
+
+      return () => {
+        unlisten();
+        localStorage.setItem("previousRoute", location.pathname);
+      };
+    }, [location]);
+  };
+
   const isAuthenticated = useSelector((state) => state.user.userToken);
+  const { fifth } = useSelector((state) => state.createJob.createJobData);
 
   const PublicRoute = ({ children }) => {
     return !isAuthenticated ? children : <Navigate to="/dashboard" />;
@@ -54,10 +89,19 @@ const Router = () => {
     return isAuthenticated ? children : <Navigate to="/" />;
   };
 
+  const HasJobData = ({ children }) => {
+    if (!fifth.hasOwnProperty("isSubmit")) {
+      return <Navigate to="/create-job" />;
+    } else {
+      return children;
+    }
+  };
+
   return (
     <React.Fragment>
       <BrowserRouter basename="/">
         <ScrollToTop />
+        <CurrentRoute />
         <Routes>
           <Route path="/" element={<PublicRoute>{<Login />}</PublicRoute>} />
           <Route
@@ -84,6 +128,22 @@ const Router = () => {
           <Route
             path="/jobs"
             element={<PrivateRoute>{<Jobs />}</PrivateRoute>}
+          />
+          <Route
+            path="/create-job"
+            element={<PrivateRoute>{<CreateJob />}</PrivateRoute>}
+          />
+          <Route
+            path="/job-summary"
+            element={<HasJobData>{<JobSummary />}</HasJobData>}
+          />
+          <Route
+            path="/customer-list"
+            element={<HasJobData>{<Customers />}</HasJobData>}
+          />
+          <Route
+            path="/hire-drivers"
+            element={<HasJobData>{<HireDrivers />}</HasJobData>}
           />
           <Route
             path="/jobs/job-details/:id"

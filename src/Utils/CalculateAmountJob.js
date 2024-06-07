@@ -12,7 +12,11 @@ export const calculateTotalAmountWithDiscount = (job, type) => {
     job.payment_summary[0].amount
   ) {
     // Get the amount and coupon code value
-    amount = parseFloat(job.payment_summary[0].amount);
+    if (job.payment_summary[0].admin_amount) {
+      amount = parseFloat(job.payment_summary[0].admin_amount);
+    } else {
+      amount = parseFloat(job.payment_summary[0].amount);
+    }
     const couponCodeValue = job.payment_summary[0].coupon_code_value;
 
     discount = amount * (couponCodeValue / 100);

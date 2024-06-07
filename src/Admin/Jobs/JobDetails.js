@@ -130,7 +130,7 @@ const JobDetails = () => {
       if (jobData?.payment_summary[0]?.admin_amount) {
         setJobAmount(jobData?.payment_summary[0]?.admin_amount);
       } else {
-        setJobAmount(jobData?.payment_summary[0]?.total_amount);
+        setJobAmount(jobData?.payment_summary[0]?.amount);
       }
     }
   }, [jobData]);
@@ -281,6 +281,7 @@ const JobDetails = () => {
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         Toster(t("UPDATE_JOBE_AMOUNT_SUCCESSFULLY"), "success");
+        fetchJobDetail();
         setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -1017,8 +1018,8 @@ const JobDetails = () => {
                         ) : (
                           ""
                         )}
-
                         <div className={Styles.paymentAmountSummary}>
+                          <h6>{t("CUSTOMER_SUMMARY")}</h6>
                           <Row>
                             <Col lg={12}>
                               <div
@@ -1081,17 +1082,15 @@ const JobDetails = () => {
                             <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
-                                  <h1>{t("DRIVER_EARNING")}</h1>
+                                  <h1>{t("PROCESSING_FEE")}</h1>
                                   <p>
                                     <span className={Styles.currancySymbol}>
                                       {jobData &&
                                         jobData.payment_summary[0]
                                           .currency_symbol}
                                     </span>
-                                    {calculateTotalAmountWithDiscount(
-                                      jobData,
-                                      "driver_earning"
-                                    )}
+                                    {jobData &&
+                                      jobData.payment_summary[0].processing_fee}
                                   </p>
                                 </div>
                               </div>
@@ -1099,23 +1098,16 @@ const JobDetails = () => {
                             <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
-                                  <h1>{t("ADMIN_COMMISSION")}</h1>
+                                  <h1>{t("TOTAL_AMOUNT")}</h1>
                                   {jobData &&
-                                  jobData.payment_summary[0]
-                                    .admin_commission ? (
+                                  jobData.payment_summary[0].total_amount ? (
                                     <p>
                                       <span className={Styles.currancySymbol}>
                                         {jobData &&
                                           jobData.payment_summary[0]
                                             .currency_symbol}
                                       </span>
-
-                                      {parseFloat(
-                                        calculateTotalAmountWithDiscount(
-                                          jobData,
-                                          "commission"
-                                        )
-                                      ).toFixed(2)}
+                                      {jobData.payment_summary[0].total_amount}
                                     </p>
                                   ) : (
                                     "£0.00"
@@ -1123,11 +1115,40 @@ const JobDetails = () => {
                                 </div>
                               </div>
                             </Col>
-
+                          </Row>
+                        </div>
+                        <div className={Styles.paymentAmountSummary}>
+                          <h6>{t("DRIVER_SUMMARY")}</h6>
+                          <Row>
+                            <Col lg={12}>
+                              <div
+                                className={Styles.paymentAmount}
+                                style={{ borderTopRightRadius: "4px" }}
+                              >
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("AMOUNT")}</h1>
+                                  {jobData && jobData.payment_summary ? (
+                                    <p>
+                                      <span className={Styles.currancySymbol}>
+                                        {jobData &&
+                                          jobData.payment_summary[0]
+                                            .currency_symbol}
+                                      </span>
+                                      {parseFloat(
+                                        jobData &&
+                                          jobData.payment_summary[0].amount
+                                      ).toFixed(2)}
+                                    </p>
+                                  ) : (
+                                    "0.00"
+                                  )}
+                                </div>
+                              </div>
+                            </Col>
                             <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
-                                  <h1>{t("TOTAL_AMOUNT")}</h1>
+                                  <h1>{t("ADMIN_GIVEN_PRICE")}</h1>
                                   <div className={Styles.totalAmoutRight}>
                                     <InputGroup
                                       className={Styles.inputGroupAmount}
@@ -1168,6 +1189,56 @@ const JobDetails = () => {
                                       ""
                                     )}
                                   </div>
+                                </div>
+                              </div>
+                            </Col>
+                            <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>
+                                    {t("ADMIN_COMMISSION")}&nbsp;(
+                                    {jobData &&
+                                      jobData.payment_summary[0]
+                                        .admin_commission}
+                                    %){" "}
+                                  </h1>
+                                  {jobData &&
+                                  jobData.payment_summary[0]
+                                    .admin_commission ? (
+                                    <p>
+                                      <span className={Styles.currancySymbol}>
+                                        {jobData &&
+                                          jobData.payment_summary[0]
+                                            .currency_symbol}
+                                      </span>
+                                      {parseFloat(
+                                        calculateTotalAmountWithDiscount(
+                                          jobData,
+                                          "commission"
+                                        )
+                                      ).toFixed(2)}
+                                    </p>
+                                  ) : (
+                                    "£0.00"
+                                  )}
+                                </div>
+                              </div>
+                            </Col>
+                            <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("DRIVER_EARNING")}</h1>
+                                  <p>
+                                    <span className={Styles.currancySymbol}>
+                                      {jobData &&
+                                        jobData.payment_summary[0]
+                                          .currency_symbol}
+                                    </span>
+                                    {calculateTotalAmountWithDiscount(
+                                      jobData,
+                                      "driver_earning"
+                                    )}
+                                  </p>
                                 </div>
                               </div>
                             </Col>

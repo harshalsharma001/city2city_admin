@@ -571,6 +571,119 @@ class SwiftVanApi {
     let res = await this.request(`/cancel-job/${job_id}`, "", "patch", header);
     return res;
   }
+
+  // Api's for create job section
+
+  /* -----GET CATEGORY LIST -----*/
+  static async fetchCategoryList(authToken, id, is_level) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/category-list?id=${id}&is_level=${true}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----FETCH MASTER DATA LIST -----*/
+  static async fetchMasterDataList(authToken, refKey) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/master-data-list?ref_key=${refKey}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----FETCH FLOOR OPTIONS -----*/
+  static async fetchFloorOptions(authToken) {
+    let header = { "access-token": `${authToken}` };
+
+    let res = await this.request(
+      `/master-data-list?ref_key=floors`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----FETCH VEHICLE INFO LIST -----*/
+  static async fetchVehicleInfoList(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/vehicle-type`, {}, "get", header);
+    return res;
+  }
+
+  /* -----FETCH UNIT TYPE LIST -----*/
+  static async fetchUnitTypes(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/master-data-list?ref_key=weight_units,dimension_units`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----FETCH HELPERS LIST -----*/
+  static async fetchHelpersList(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/master-data-list?ref_key=helpers`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ----- FETCH SETTINGS-OPTIONS LIST -----*/
+  static async fetchSettingsOptionsList(authToken, type) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/setting-options?type=${type}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ----- GET-CUSTOMERS-LISTS -----*/
+  static async getCustomersLists(authToken, page_no, key) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/customer-list?page_no=${page_no}&search=${key}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* -----GET DRIVERS LIST -----*/
+  static async getDriversList(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/driver-quotation-list`,
+      data,
+      "post",
+      header
+    );
+    return res;
+  }
+
+  /* ----- CREATE-JOB-ADMIN -----*/
+  static async createJobAdmin(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/create-job`, data, "post", header);
+    return res;
+  }
 }
 
 export default SwiftVanApi;

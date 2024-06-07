@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { HiUserGroup } from "react-icons/hi";
 import {
   CDBSidebar,
@@ -7,7 +7,7 @@ import {
   CDBSidebarMenu,
   CDBSidebarMenuItem,
 } from "cdbreact";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./sidebar.module.css";
 import profileimg from "../../Assests/Images/profileimg.png";
@@ -17,12 +17,28 @@ export const sidebaricon = [{}];
 
 const Sidebar = () => {
   const { t } = useTranslation();
+  const location = useLocation();
 
+  const [isJobRoute, setIsJobRoute] = useState(false);
   const [logoutPopupShow, SetLogoutPopupShow] = useState(false);
   const LogoutPopupHandleClose = () => SetLogoutPopupShow(false);
   const LogoutPopupHandleShow = () => {
     SetLogoutPopupShow(true);
   };
+
+  useEffect(() => {
+    var pathName = location.pathname;
+    console.log(pathName, "pathName");
+    if (
+      pathName === "/job-summary" ||
+      pathName === "/customer-list" ||
+      pathName === "/hire-drivers"
+    ) {
+      setIsJobRoute(true);
+    } else {
+      setIsJobRoute(false);
+    }
+  }, [location]);
 
   return (
     <>
@@ -142,6 +158,39 @@ const Sidebar = () => {
                           </svg>
                         </i>
                         <span className="item-content"> {t("JOBS")}</span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+                <NavLink to="/create-job">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div
+                        className=" gmeTLe eDStxa"
+                        index="0"
+                        role="button"
+                        style={{
+                          background: isJobRoute && "white",
+                          color: isJobRoute && "#0094f6",
+                        }}
+                      >
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1em"
+                            height="1em"
+                            viewBox="0 0 32 32"
+                          >
+                            <path
+                              fill="currentColor"
+                              d="M25 4.03c-.765 0-1.517.3-2.094.876L13 14.78l-.22.22l-.06.313l-.69 3.5l-.31 1.468l1.467-.31l3.5-.69l.313-.06l.22-.22l9.874-9.906A2.968 2.968 0 0 0 25 4.032zm0 1.94c.235 0 .464.12.688.343c.446.446.446.928 0 1.375L16 17.374l-1.72.344l.345-1.72l9.688-9.688c.223-.223.452-.343.687-.343zM4 8v20h20V14.812l-2 2V26H6V10h9.188l2-2z"
+                            />
+                          </svg>
+                        </i>
+                        <span className="item-content"> {t("Create job")}</span>
                       </div>
                     </CDBSidebarMenuItem>
                   </li>

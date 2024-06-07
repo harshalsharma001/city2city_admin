@@ -1,5 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import userSlice from "./Slices/userSlice";
+import createJob from "./Slices/createJob";
 import { persistStore, persistReducer, PERSIST } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import autoMergeLevel2 from "redux-persist/lib/stateReconciler/autoMergeLevel2";
@@ -9,6 +10,7 @@ import { combineReducers } from "redux";
 //redux method which combines reducer
 const rootReducer = combineReducers({
   user: userSlice,
+  createJob: createJob,
 });
 
 const persistConfig = {

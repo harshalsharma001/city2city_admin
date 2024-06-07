@@ -1605,7 +1605,10 @@
 .ant-picker-outlined:hover {
   background-color: #ffffff;
 }
-
+.SearchMainSec {
+  display: flex;
+  justify-content: space-between;
+}
 .SearchMainSec .topSearch {
   border: 1px solid #d4d4d4;
   border-radius: 6px;
@@ -1973,9 +1976,6 @@ button#justify-tab-example-tab-Driver_Support {
   }
   .UserDetailDropMenu .form-label {
     font-size: 13px;
-  }
-  .SearchMainSec .topSearch {
-    width: 100%;
   }
   .userDetailsProfileInner h1 {
     width: 50%;
@@ -2385,4 +2385,348 @@ button#justify-tab-example-tab-Driver_Support {
   .page-link svg {
     font-size: 25px;
   }
+}
+
+.tableTextStartTop {
+  vertical-align: top;
+}
+
+.optionListNew svg {
+  color: #333333;
+  position: absolute;
+  top: 0px;
+  left: 14px;
+}
+
+.tableTextThreeLine {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+}
+
+/* .dropDownOnlyOneList {
+  inset: auto 13px -35px auto !important;
+} */
+
+.dateMinDiv {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.react-datepicker-wrapper {
+  display: initial;
+}
+.react-datepicker-wrapper input {
+  border: none;
+  outline: 1px solid #d9d9d9;
+  border-radius: 5px;
+  padding: 10px 10px;
+  width: 100%;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.backarrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.backarrow svg {
+  box-shadow: 0px 0px 4px 0px #00000033;
+  border-radius: 50%;
+  font-size: 35px;
+  padding: 8px;
+  cursor: pointer;
+}
+.formOrderSection {
+  margin: 8px 0px;
+}
+
+.formOrderSection .form-control {
+  height: 50px;
+  color: #584d4d;
+}
+
+.formOrderSection label {
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 26.63px;
+  float: left;
+}
+
+.formOrderSection p {
+  display: flex;
+  align-items: center;
+  padding: 16px 12px;
+  height: 50px;
+  color: #584d4d;
+  font-size: 15px;
+  font-weight: 400;
+  border-radius: 5px;
+  border: 0.5px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+.orderSection {
+  position: relative;
+}
+
+.orderSectionLable {
+  text-align: left;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 26.63px;
+  margin-bottom: 10px;
+}
+
+.orderSection svg {
+  position: absolute;
+  top: 50px;
+  right: 13px;
+  font-size: 25px;
+  color: rgba(130, 130, 130, 0.85);
+  cursor: pointer;
+}
+.liftSelection .form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.liftSelection {
+  margin-top: -14px;
+}
+.liftSelection .form-check-input {
+  margin-top: 0px;
+  padding: 8px;
+  background-color: transparent !important;
+  border-color: white !important;
+  border-radius: 0% !important;
+}
+.stopsField {
+  position: relative;
+}
+.stopsField svg {
+  position: absolute;
+  top: 29px;
+  right: -3px;
+  font-size: 25px;
+  color: rgb(218 105 59);
+  cursor: pointer;
+}
+.selectModal .floorCheckboxes {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.selectModal .categoryCheckboxes {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #555555;
+}
+
+.selectModal label {
+  cursor: pointer;
+}
+
+.selectModal .modal-title {
+  color: #000;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.selectModal .modal-header svg {
+  font-size: 30px;
+  color: #0f7dff;
+  cursor: pointer;
+}
+
+.selectModal .modal-body {
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+.propertySection {
+  position: relative;
+}
+
+.propertySection svg {
+  position: absolute;
+  top: 15px;
+  right: 13px;
+  font-size: 25px;
+  color: rgba(130, 130, 130, 0.85);
+  cursor: pointer;
+}
+.thirdTab {
+  position: relative;
+}
+.thirdTab p {
+  height: 50px !important;
+}
+.thirdTab .form-control {
+  position: relative;
+  height: 50px !important;
+}
+.thirdTab svg {
+  position: absolute;
+  top: 15px;
+  right: 10px;
+  cursor: pointer;
+}
+
+.form-control.is-invalid {
+  background-image: none;
+  padding-right: unset;
+}
+
+/* confirm alert modal css */
+.confirmBox {
+  background: #0f7dff;
+  height: 70px;
+}
+.confirmIcon {
+  text-align: center;
+  border: 2px solid #0094f6;
+  border-image-source: linear-gradient(180deg, #0094f6 0%, #2fc2fe 100%),
+    linear-gradient(0deg, #ec3b1e, #ec3b1e);
+  border-radius: 50%;
+  width: 100%;
+  max-width: 85px;
+  height: 85px;
+  margin: 0px auto;
+  margin-top: -62px;
+  background: #ffffff;
+}
+
+.confirmIcon svg {
+  color: #ec3b1e;
+  margin: 20px auto;
+  font-size: 40px;
+}
+
+.confirmIconMsg {
+  text-align: center;
+  margin: 20px auto;
+  width: 100%;
+}
+
+.confirmIconMsg h4 {
+  color: #202020;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 42.36px;
+}
+
+.confirmIconMsg p {
+  color: #555555;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 25.41px;
+}
+
+.alertButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  gap: 12px;
+}
+.alertButton button.confirmLeftButton {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19.36px;
+  color: #ffffff;
+  border: 1px solid #0f7dff70;
+  background: #0f7dff;
+  height: 40px;
+  width: 100%;
+  border-radius: 45px;
+}
+.alertButton button.alertRightButton {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 19.36px;
+  color: #ffffff;
+  height: 40px;
+  width: 100%;
+  border-radius: 45px;
+  background: #ffffff;
+  border: 3px solid #0094f6;
+}
+
+.fifthTab {
+  position: relative;
+}
+.fifthTab svg {
+  position: absolute;
+  top: 15px;
+  right: 10px;
+  cursor: pointer;
+}
+
+.fifthTab p {
+  background-color: #f9f9f9;
+  height: 50px;
+  margin-bottom: 0px;
+}
+.timePicker .MuiFormControl-root {
+  width: 100%;
+}
+.timePicker .MuiFormControl-root .MuiSvgIcon-root {
+  top: 0px;
+}
+.timePicker label {
+  font-weight: unset;
+  font-size: 15px;
+  line-height: 26.63px;
+  float: left;
+}
+.packing_switch .form-check-input {
+  height: 20px;
+  width: 40px;
+}
+.validateError {
+  color: rgba(255, 0, 0, 0.877);
+  font-size: 14px;
+  margin-top: 4px;
+}
+/* @media only screen and (min-width: 992px) {
+  .spaceTopManage {
+    margin-top: 74px !important;
+  }
+}
+.main {
+  min-height: calc(100vh - 242px);
+  overflow-x: hidden;
+} */
+
+/* phone input css */
+
+.phoneInputSet .form-control {
+  color: #7a7a7a !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  line-height: 16.94px !important;
+  height: 45px !important;
+  box-shadow: 0px 3px 12px 0px #ffffff33 !important;
+  border: 1px solid #bfbfbf !important;
+  background: #ffffff !important;
+  width: 100% !important;
+}
+
+.phoneInputSet .react-tel-input .flag-dropdown {
+  border-right: none !important;
+  background: #ffffff !important;
 }

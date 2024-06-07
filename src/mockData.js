@@ -14,6 +14,7 @@ import liveChatImg3 from "./Assests/Images/liveChatImg3.png";
 import liveChatImg4 from "./Assests/Images/liveChatImg4.png";
 import liveChatImg5 from "./Assests/Images/liveChatImg5.png";
 import StatusImg from "./Assests/Images/Livechatpin.png";
+import lutonVan from "./Assests/Images/lutonVan.png";
 
 export const ReviewTap = [
   {
@@ -618,5 +619,32 @@ export const CouponCard = [
     Description:
       "Contrary to popular belief, Lorem Ipsum is not simply random text.",
     Rating: "★★★★★",
+  },
+];
+
+export const vehicleOptions = [
+  {
+    id: 1,
+    name: "LUTON VAN",
+    title: "Lorem Ipsum is simply dummy text",
+    image: lutonVan,
+  },
+  {
+    id: 2,
+    name: "LARGE VAN",
+    title: "Lorem Ipsum is simply dummy text",
+    image: lutonVan,
+  },
+  {
+    id: 3,
+    name: "MEDIUM VAN",
+    title: "Lorem Ipsum is simply dummy text",
+    image: lutonVan,
+  },
+  {
+    id: 4,
+    name: "SMALL VAN",
+    title: "Lorem Ipsum is simply dummy text",
+    image: lutonVan,
   },
 ];
