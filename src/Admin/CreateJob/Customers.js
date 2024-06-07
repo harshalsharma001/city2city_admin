@@ -166,11 +166,11 @@ export default function Customers() {
                     />
                   </Form.Group>
                 </Col>
-                <Col lg={3} md={4} sm={3}>
+                {/* <Col lg={3} md={4} sm={3}>
                   <Button className={styles.guestAddBtn}>
                     {t("ADD_GUEST_CUSTOMER")}
                   </Button>
-                </Col>
+                </Col> */}
               </Row>
               <Row>
                 {isLoading && <Loader />}
