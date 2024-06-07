@@ -6,7 +6,7 @@ import Styles from "../AboutUs/AboutUs.module.css";
 import { useTranslation } from "react-i18next";
 import Footer from "../Footer/Footer";
 import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css"; // Import the styles
+import "react-quill/dist/quill.snow.css";
 import SwiftVanApi from "../../helpers/Api";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { STATUS_CODES } from "../../Utils/StatusCode";
@@ -89,8 +89,13 @@ const TermAndCondition = () => {
   //---get-api-function
   const SettingOption = () => {
     setIsLoading(true);
-    let res = SwiftVanApi.settingOptionList(authToken, COMMISSION_TYPE.PAGE);
+    let res = SwiftVanApi.settingOptionList(
+      authToken,
+      COMMISSION_TYPE.PAGE,
+      OPTION_NAME.TERM_AND_CONDITION
+    );
     res.then((data) => {
+      setIsLoading(false);
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
@@ -100,17 +105,13 @@ const TermAndCondition = () => {
           });
           setTermConditionData(aboutUs[0].option_value);
         }
-
-        setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-        setIsLoading(false);
       } else {
-        setIsLoading(false);
         if (
           data &&
           data.data &&
@@ -148,19 +149,17 @@ const TermAndCondition = () => {
     res.then((data) => {
       const msg = data && data.data && data.data.message;
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      setIsLoading(false);
       if (data && data.code === STATUS_CODES.SUCCESS) {
         Toster(t("UPDATE_TERM_AND_CONDITION_SUCCESSFULLY"), "success");
         SettingOption();
-        setIsLoading(false);
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
       ) {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
-        setIsLoading(false);
       } else {
-        setIsLoading(false);
         if (
           data &&
           data.data &&

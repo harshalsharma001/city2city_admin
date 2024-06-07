@@ -56,10 +56,10 @@ const User = () => {
       pageNumber,
       search
     );
+    setIsLoading(false);
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setUserList(details && details.data && details.data.customerList);
       setTotalRecords(details && details.data && details.data.customerCount);
-      setIsLoading(false);
     } else if (
       details &&
       details.data &&
@@ -68,7 +68,6 @@ const User = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
-      setIsLoading(false);
     }
   }
 
@@ -82,11 +81,11 @@ const User = () => {
     let requestData = new FormData();
     requestData.append("user_id", id);
     const details = await SwiftVanApi.changeUserStatus(requestData, userToken);
+    setIsLoading(false);
     const msg = details && details.data && details.data.message;
     const ResponseCode =
       STATUS_MSG[details && details.data && details.data.code];
     if (details && details.code === STATUS_CODES.SUCCESS) {
-      setIsLoading(false);
       getUserList();
     } else if (
       details &&
@@ -96,9 +95,7 @@ const User = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
-      setIsLoading(false);
     } else {
-      setIsLoading(false);
       if (
         details &&
         details.data &&

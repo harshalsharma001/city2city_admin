@@ -399,10 +399,10 @@ class SwiftVanApi {
   }
 
   /* ---------GET-SETTING-OPTION-DATA-(Commission)------------*/
-  static async settingOptionList(authToken, type) {
+  static async settingOptionList(authToken, type, option_name) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
-      `/setting-options?type=${type}`,
+      `/setting-options?type=${type}&option_name=${option_name}`,
       "",
       "get",
       header

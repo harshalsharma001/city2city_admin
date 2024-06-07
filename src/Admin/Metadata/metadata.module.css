@@ -307,9 +307,9 @@
 }
 
 .addVanPreviewImg {
-  width: 90%;
+  width: 87%;
   height: 90%;
-  position: relative;
+  position: absolute;
 }
 
 .addVanPreviewImg img {
@@ -376,8 +376,11 @@
 
 .tutorialPopupMain .vanUploadImg {
   width: 265px;
-  height: 160px;
+  height: 150px;
   border-radius: 9px;
+  display: flex;
+  align-items: start;
+  align-items: flex-start;
 }
 
 @media (max-width: 575px) {
@@ -402,8 +405,23 @@
   }
 
   .tutorialPopupMain .vanUploadImg {
-    width: 270px;
-    height: 160px;
+    width: 250px;
+    height: 150px;
+    display: flex;
+    align-items: start;
+    align-items: flex-start;
+    border-radius: 9px;
+  }
+}
+
+@media (max-width: 475px) {
+  .tutorialPopupMain .vanUploadBtnInner {
+    width: 100%;
+  }
+
+  .tutorialPopupMain .vanUploadImg {
+    width: 100%;
+    height: 150px;
     display: flex;
     align-items: start;
     align-items: flex-start;
@@ -450,55 +468,32 @@
   }
 }
 
-@media (max-width: 375px) {
-  .tutorialPopupMain .vanUploadImg {
-    width: 250px !important;
-    height: 165px;
-    display: flex;
-    justify-content: center;
-    border-radius: 9px;
-  }
-  .tutorialPopupMain .vanUploadImg {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+@media (max-width: 400px) {
+  .tutorialPopupMain .vanUploadBtnInner {
+    height: 170px;
   }
   .tutorialPopupMain .vanUploadImg video {
-    width: 250px;
+    width: 270px;
     height: 150px;
   }
 }
 
-@media (max-width: 350px) {
-  .tutorialPopupMain .vanUploadImg {
-    width: 230px !important;
-    height: 165px;
+@media (max-width: 375px) {
+  .tutorialPopupMain .vanUploadImg video {
+    width: 250px;
   }
+}
+
+@media (max-width: 350px) {
   .tutorialPopupMain .vanUploadImg video {
     width: 230px;
     height: 140px;
-    align-items: flex-start;
   }
 }
 
-@media (max-width: 330px) {
-  .tutorialPopupMain .vanUploadImg {
-    width: 220px !important;
-    height: 165px;
-    display: flex;
-    justify-content: center;
-    border-radius: 9px;
-  }
+@media (max-width: 325px) {
   .tutorialPopupMain .vanUploadImg video {
-    width: 220px;
-    height: 130px;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 320px) {
-  .tutorialPopupMain .vanUploadImg {
-    width: 200px !important;
-    height: 165px;
+    width: 215px;
+    height: 140px;
   }
 }

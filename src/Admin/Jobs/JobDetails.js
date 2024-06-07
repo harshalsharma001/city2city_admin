@@ -1073,7 +1073,12 @@ const JobDetails = () => {
                                     </p>
                                   ) : (
                                     <span className={Styles.naClass}>
-                                      £0.00
+                                      <span className={Styles.currancySymbol}>
+                                        {jobData &&
+                                          jobData.payment_summary[0]
+                                            .currency_symbol}
+                                      </span>
+                                      0.00
                                     </span>
                                   )}
                                 </div>
@@ -1159,7 +1164,11 @@ const JobDetails = () => {
                                         }
                                         id="basic-addon1"
                                       >
-                                        £
+                                        <span className={Styles.currancySymbol}>
+                                          {jobData &&
+                                            jobData.payment_summary[0]
+                                              .currency_symbol}
+                                        </span>
                                       </InputGroup.Text>
                                       <Form.Control
                                         disabled={

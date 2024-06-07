@@ -68,10 +68,10 @@ const Driver = () => {
       reset == true ? "" : status,
       reset == true ? "" : rating
     );
+    setIsLoading(false);
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
       setTotalRecords(details && details.data && details.data.driverCount);
-      setIsLoading(false);
     } else if (
       details &&
       details.data &&
@@ -80,7 +80,6 @@ const Driver = () => {
       dispatch(userLogoutClear());
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
-      setIsLoading(false);
     }
   }
 
@@ -102,9 +101,11 @@ const Driver = () => {
 
   // function for change user status api calling
   async function changeUserStatus(id) {
+    setIsLoading(true);
     let requestData = new FormData();
     requestData.append("user_id", id);
     const details = await SwiftVanApi.changeUserStatus(requestData, userToken);
+    setIsLoading(false);
     const msg = details && details.data && details.data.message;
     const ResponseCode =
       STATUS_MSG[details && details.data && details.data.code];

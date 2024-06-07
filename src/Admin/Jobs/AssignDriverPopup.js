@@ -14,7 +14,6 @@ import { STATUS_MSG } from "../../Utils/StatusMsg";
 import SwiftVanApi from "../../helpers/Api";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
-import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 import { convertToHourMinuteFormat } from "../../Utils/FormateNumber";
 
 const AssignDriverPopup = ({
@@ -216,19 +215,7 @@ const AssignDriverPopup = ({
                                   <div className={Styles.driverName}>
                                     {item.first_name} {item.last_name}
                                   </div>
-                                  {/* --- */}
-                                  {/* <div className={Styles.driverDiscount}>
-                                    {item.currency_symbol}
-                                    <span>
-                                      {parseFloat(
-                                        calculateTotalAmountWithDiscount(
-                                          item,
-                                          "commission"
-                                        )
-                                      ).toFixed(2)}
-                                    </span>
-                                  </div> */}
-                                  {/* --- */}
+
                                   <div className={Styles.driverPrice}>
                                     {item.currency_symbol}
                                     {item && item.total_amount}
