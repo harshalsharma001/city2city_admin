@@ -203,9 +203,9 @@ const CouponPopup = ({
           <div className="addVanPopupMain">
             <Modal.Header>
               {couponEdit && couponEdit.id ? (
-                <Modal.Title>{t("UPDATE_COUPON")} </Modal.Title>
+                <Modal.Title>{t("UPDATE_PROMO")} </Modal.Title>
               ) : (
-                <Modal.Title>{t("ADD_COUPON")} </Modal.Title>
+                <Modal.Title>{t("ADD_PROMO")} </Modal.Title>
               )}
               <MdCancel onClick={CouponPopupHandleClose} />
             </Modal.Header>
@@ -347,9 +347,9 @@ const CouponPopup = ({
 
                 <div className={Styles.AddVanBtn}>
                   {couponEdit && couponEdit.id ? (
-                    <button type="submit">{t("UPDATE_COUPON")}</button>
+                    <button type="submit">{t("UPDATE_PROMO")}</button>
                   ) : (
-                    <button type="submit">{t("ADD_COUPON")}</button>
+                    <button type="submit">{t("ADD_PROMO")}</button>
                   )}
                 </div>
               </Form>

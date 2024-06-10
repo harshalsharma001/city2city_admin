@@ -243,7 +243,7 @@ const Sidebar = () => {
                           </svg>
                         </i>
 
-                        <span className="item-content"> {t("COUPON")}</span>
+                        <span className="item-content"> {t("PROMO")}</span>
                       </div>
                     </CDBSidebarMenuItem>
                   </li>
@@ -330,7 +330,7 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
-                <NavLink to="/livechat">
+                {/* <NavLink to="/livechat">
                   <li>
                     <CDBSidebarMenuItem cclassName="allBtnPaddingLeft">
                       <div className=" gmeTLe eDStxa" index="0" role="button">
@@ -362,7 +362,7 @@ const Sidebar = () => {
                       </div>
                     </CDBSidebarMenuItem>
                   </li>
-                </NavLink>
+                </NavLink> */}
                 <NavLink to="/support">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">
