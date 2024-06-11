@@ -71,6 +71,15 @@ const Benquiry = () => {
     getBtoBListEnquiry();
   }, [pageNumber, search]);
 
+  const handleReplyToMail = (email) => {
+    const subject = "";
+    const body = "";
+    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoLink;
+  };
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -182,6 +191,13 @@ const Benquiry = () => {
                                             </div>
                                           </Dropdown.Toggle>
                                           <Dropdown.Menu className="dropDownOnlyOneList">
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                handleReplyToMail(item.email);
+                                              }}
+                                            >
+                                              {t("REPLY")}
+                                            </Dropdown.Item>
                                             <Dropdown.Item
                                               onClick={() => {
                                                 b2bEnquiryDeleteShowPopup();

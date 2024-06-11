@@ -691,5 +691,6 @@
   "SEND_TO_ALL": "Send to all",
   "CUSTOMER_NOT_FOUND": "Customers not found, please try again later!",
   "JOB_CREATE_SUCCESS": "Job created successfully.",
-  "SUBCATEGORY_NOT_AVAILABLE!": "Subcategory not available!"
+  "SUBCATEGORY_NOT_AVAILABLE!": "Subcategory not available!",
+  "REPLY": "Reply"
 }
