@@ -147,7 +147,7 @@ const Coupon = () => {
               {/*---search-section---*/}
 
               <div className={Styles.couponHeading}>
-                <h1>{t("Promo List")}</h1>
+                <h1>{t("PROMO_LIST")}</h1>
                 <div className={Styles.vanTabAddVanButtion}>
                   <button
                     onClick={() => {

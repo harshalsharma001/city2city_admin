@@ -422,6 +422,7 @@
   "ARE_YOU_SURE_LOGOUT": "Are you sure you want to logout?",
   "ADD_COUPON": "Add Coupon",
   "ADD_PROMO": "Add Promo",
+  "PROMO_LIST": "Promo List",
   "CODE": "Code",
   "ENTER_CODE": "Enter code",
   "DISCOUNT": "Discount",
@@ -692,5 +693,10 @@
   "CUSTOMER_NOT_FOUND": "Customers not found, please try again later!",
   "JOB_CREATE_SUCCESS": "Job created successfully.",
   "SUBCATEGORY_NOT_AVAILABLE!": "Subcategory not available!",
-  "REPLY": "Reply"
+  "REPLY": "Reply",
+  "PLS_ENTER_SUBJECT": "Please enter subject",
+  "PLS_ENTER_DESC": "Please enter description",
+  "MAX_150_CHAR_ALLOEWD": "Maximun 150 character allowed.",
+  "SELECT_ATLEAST_ONE_USER": "Please select atleast one user.",
+  "NOTIFICATION_SEND_SUCCESS": "Notification send successfully."
 }
