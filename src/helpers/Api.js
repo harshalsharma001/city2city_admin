@@ -684,6 +684,30 @@ class SwiftVanApi {
     let res = await this.request(`/create-job`, data, "post", header);
     return res;
   }
+
+  /* ----- Broadcast user list -----*/
+  static async getBroadcastUsersList(authToken, userType, searchKey, page_no) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/broadcast-user-list?search=${searchKey}&user_type=${userType}&page_no=${page_no}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ----- Send Broadcast Notification -----*/
+  static async sendBroadCastNotification(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/send-broadcast-notification`,
+      data,
+      "post",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

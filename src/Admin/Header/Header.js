@@ -24,7 +24,7 @@ const Header = () => {
         </Navbar.Brand>
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav>
-            <Nav.Link ref={target} onClick={() => setShow(!show)}>
+            {/* <Nav.Link ref={target} onClick={() => setShow(!show)}>
               <span className={Styles.headerMessageicon}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -51,7 +51,7 @@ const Header = () => {
                   </defs>
                 </svg>
               </span>
-            </Nav.Link>
+            </Nav.Link> */}
 
             <Nav.Link onClick={() => LogoutPopupHandleShow()}>
               <span className={Styles.headerMessageicon}>

@@ -79,6 +79,15 @@ const Support = () => {
     }
   }
 
+  const handleReplyToMail = (email) => {
+    const subject = "";
+    const body = "";
+    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoLink;
+  };
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -230,6 +239,15 @@ const Support = () => {
                                                     <Dropdown.Menu className="dropDownOnlyOneList">
                                                       <Dropdown.Item
                                                         onClick={() => {
+                                                          handleReplyToMail(
+                                                            item.email
+                                                          );
+                                                        }}
+                                                      >
+                                                        {t("REPLY")}
+                                                      </Dropdown.Item>
+                                                      <Dropdown.Item
+                                                        onClick={() => {
                                                           SupportDeleteShowPopup();
                                                           setSupportId(item.id);
                                                         }}
@@ -365,6 +383,15 @@ const Support = () => {
                                                     </Dropdown.Toggle>
 
                                                     <Dropdown.Menu className="dropDownOnlyOneList">
+                                                      <Dropdown.Item
+                                                        onClick={() => {
+                                                          handleReplyToMail(
+                                                            item.email
+                                                          );
+                                                        }}
+                                                      >
+                                                        {t("REPLY")}
+                                                      </Dropdown.Item>
                                                       <Dropdown.Item
                                                         onClick={() => {
                                                           SupportDeleteShowPopup();

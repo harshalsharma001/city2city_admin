@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import { Col, Row } from "react-bootstrap";
@@ -6,12 +6,225 @@ import { useTranslation } from "react-i18next";
 import Form from "react-bootstrap/Form";
 import Styles from "../Broadcasting/Broadcasting.module.css";
 import InputSearch from "../../Assests/Images/uil_search.png";
-import image1 from "../../Assests/Images/UserTable1.png";
-import { BroadcastingCard } from "../../mockData";
 import Footer from "../Footer/Footer";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import Toster from "../../Utils/Toster";
+import { useForm } from "react-hook-form";
+import Loader from "../../Validation/LoadingSpinner";
 
 const Broadcasting = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const authToken = useSelector((state) => state.user.userToken);
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+
+  const [broadCastList, setBroadCastList] = useState([]);
+  const [totalDataCount, setTotalDataCount] = useState(0);
+  const [modifiedBroadCastList, setModifiedBroadCastList] = useState([]);
+  const [userType, setUserType] = useState("");
+  const [searchKey, setSearchKey] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadMore, setLoadMore] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [isAllChecked, setIsAllChecked] = useState(false);
+
+  useEffect(() => {
+    var modifiedArray;
+
+    if (isAllChecked) {
+      modifiedArray = broadCastList.map((user) => ({
+        ...user,
+        isChecked: true,
+      }));
+      setModifiedBroadCastList(modifiedArray);
+    } else {
+      modifiedArray = broadCastList.map((user) => ({
+        ...user,
+        isChecked: false,
+      }));
+    }
+    setModifiedBroadCastList(modifiedArray);
+  }, [broadCastList]);
+
+  useEffect(() => {
+    const selectedIds = modifiedBroadCastList
+      .filter((val) => val.isChecked) // Filter items that are checked
+      .map((val) => val.id); // Extract the ids of checked items
+    setSelectedIds(selectedIds);
+  }, [modifiedBroadCastList]);
+
+  const userOptions = [
+    {
+      user_role: "customer",
+      label: "Customer",
+    },
+    {
+      user_role: "driver",
+      label: "Driver",
+    },
+    {
+      user_role: "",
+      label: "All",
+    },
+  ];
+
+  const fetchBroadCastUserList = (isLoadMore = false) => {
+    let pageNo = pageNumber;
+    if (isLoadMore === true) {
+      setPageNumber((preState) => preState + 1);
+      pageNo = pageNo + 1;
+    }
+    !searchKey && setIsLoading(true);
+    let res = SwiftVanApi.getBroadcastUsersList(
+      authToken,
+      userType,
+      searchKey,
+      pageNo
+    );
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        setTotalDataCount(data.data.fetchUserListCount);
+        setBroadCastList(data.data.fetchUserList);
+        setLoadMore(data.data.loadMore);
+        if (isLoadMore == true) {
+          setBroadCastList([...broadCastList, ...data.data.fetchUserList]);
+        } else {
+          setBroadCastList(data.data.fetchUserList);
+        }
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  useEffect(() => {
+    fetchBroadCastUserList();
+  }, [userType, searchKey]);
+
+  const onUserSelect = (value) => {
+    setPageNumber(1);
+    setSearchKey("");
+    setIsAllChecked(false);
+    setUserType(value);
+  };
+
+  const handleAllChecked = (checked) => {
+    const updatedList = modifiedBroadCastList.map((user) => ({
+      ...user,
+      isChecked: checked,
+    }));
+    setModifiedBroadCastList(updatedList);
+    setIsAllChecked(checked);
+  };
+
+  const handleSingleChecked = (checked, id) => {
+    const updatedList = modifiedBroadCastList.map((user) =>
+      user.id === id ? { ...user, isChecked: checked } : user
+    );
+
+    setModifiedBroadCastList(updatedList);
+
+    // Update the state of "Select All" checkbox
+    const allChecked = updatedList.every((user) => user.isChecked);
+    setIsAllChecked(allChecked);
+  };
+
+  const handleLoadMore = () => {
+    // setPageNumber((preState) => preState + 1);
+    fetchBroadCastUserList(true);
+  };
+
+  const handleSearchChange = (key) => {
+    setPageNumber(1);
+    setSearchKey(key);
+  };
+
+  const handleSendBroadCastNotification = (formData) => {
+    setIsLoading(true);
+    var postData = new FormData();
+    postData.append("title", formData.subject);
+    postData.append("description", formData.description);
+    if (isAllChecked) {
+      postData.append("user_id", "");
+      postData.append("user_type", userType);
+    } else {
+      postData.append("user_id", selectedIds.join(","));
+      postData.append("user_type", userType);
+    }
+    let res = SwiftVanApi.sendBroadCastNotification(authToken, postData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        reset();
+        setIsAllChecked(false);
+        var modifiedArray = broadCastList.map((user) => ({
+          ...user,
+          isChecked: false,
+        }));
+        setModifiedBroadCastList(modifiedArray);
+        Toster(t("NOTIFICATION_SEND_SUCCESS"), "success");
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  const onSubmit = (formData) => {
+    const isSingleChecked = modifiedBroadCastList.some((val) => val.isChecked);
+    if (!isSingleChecked) {
+      Toster(t("SELECT_ATLEAST_ONE_USER"), "error");
+      return;
+    }
+    handleSendBroadCastNotification(formData);
+  };
 
   return (
     <div className="adminPageWrapper">
@@ -23,7 +236,7 @@ const Broadcasting = () => {
           <div className="headersection">
             <Header />
           </div>
-
+          {isLoading ? <Loader /> : ""}
           <div className="adminPageInner_heading">
             <div className="broadcasting">
               <Row>
@@ -41,210 +254,104 @@ const Broadcasting = () => {
                               )}`}
                               aria-label="Username"
                               aria-describedby="basic-addon1"
+                              value={searchKey}
+                              onChange={(e) =>
+                                handleSearchChange(e.target.value)
+                              }
                             />
                           </div>
                         </div>
                       </div>
 
+                      <div className={Styles.broadCastUserType}>
+                        <Form.Select
+                          aria-label="Default select example"
+                          className="inputDrop"
+                          value={userType}
+                          onChange={(e) => onUserSelect(e.target.value)}
+                        >
+                          {userOptions.map((item, index) => {
+                            return (
+                              <option key={index + 1} value={item.user_role}>
+                                {item.label}
+                              </option>
+                            );
+                          })}
+                        </Form.Select>
+                      </div>
+
                       {/* ----Select All---- */}
                       <div className={Styles.broadcastingSelect}>
                         <h5>{t("SELECT_ALL")}</h5>
-                        <Form.Check aria-label="option 1" />
+                        <Form.Check
+                          aria-label="option 1"
+                          checked={isAllChecked}
+                          onChange={(e) => handleAllChecked(e.target.checked)}
+                        />
                       </div>
                     </div>
                     <hr className={Styles.broadcastingSelectLine} />
-
-                    {BroadcastingCard.map((item, index) => {
+                    {modifiedBroadCastList.map((user, index) => {
                       return (
-                        <div className="broadcastingCard" key={index} >
-                          <div className={Styles.broadcastingLeft} >
+                        <div
+                          className="broadcastingCard"
+                          key={index}
+                          onScroll={(e) => {
+                            const element = e.target;
+
+                            if (
+                              Math.abs(
+                                element.scrollHeight -
+                                  element.scrollTop -
+                                  element.clientHeight
+                              ) <= 1 &&
+                              broadCastList.length > 0 &&
+                              loadMore == true
+                            ) {
+                              fetchBroadCastUserList(true);
+                            }
+                          }}
+                        >
+                          <div className={Styles.broadcastingLeft}>
                             <div className={Styles.broadLeftInner}>
-                              <img src={item.Img} />
+                              <img src={user.profile_image} />
                               <div className={Styles.broadLeftTitle}>
-                                <h3>{item.Name}</h3>
-                                <p>{item.Desc}</p>
+                                <h3>
+                                  {user.first_name} {user.last_name}{" "}
+                                </h3>
+                                <p>{user.email}</p>
                               </div>
                             </div>
-                            <div className={Styles.broadcastingStarRating}>
-                              <span>
-                                {t("RATING")} (<p>{item.Rating}</p>)
-                              </span>
-
-                              <ul>
-                                <li>
-                                  <svg
-                                    width="21"
-                                    height="20"
-                                    viewBox="0 0 21 20"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                      fill="#FD9700"
-                                    />
-                                  </svg>
-                                </li>
-                                <li>
-                                  <svg
-                                    width="21"
-                                    height="20"
-                                    viewBox="0 0 21 20"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                      fill="#FD9700"
-                                    />
-                                  </svg>
-                                </li>
-                                <li>
-                                  <svg
-                                    width="21"
-                                    height="20"
-                                    viewBox="0 0 21 20"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                      fill="#FD9700"
-                                    />
-                                  </svg>
-                                </li>
-                                <li>
-                                  <svg
-                                    width="22"
-                                    height="20"
-                                    viewBox="0 0 22 20"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                      fill="#CCCCCC"
-                                    />
-                                  </svg>
-                                </li>
-                                <li>
-                                  <svg
-                                    width="22"
-                                    height="20"
-                                    viewBox="0 0 22 20"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                      fill="#CCCCCC"
-                                    />
-                                  </svg>
-                                </li>
-                              </ul>
-                            </div>
                           </div>
-
                           <div className={Styles.broadcastingRight}>
-                            <Form.Check aria-label="option 1" />
+                            <Form.Check
+                              aria-label="option 1"
+                              checked={user.isChecked}
+                              onChange={(e) =>
+                                handleSingleChecked(e.target.checked, user.id)
+                              }
+                            />
                           </div>
                         </div>
                       );
                     })}
-
-                    <div className="broadcastingCard">
-                      <div className={Styles.broadcastingLeft}>
-                        <div className={Styles.broadLeftInner}>
-                          <img src={image1} />
-                          <div className={Styles.broadLeftTitle}>
-                            <h3>Jeremy Renner</h3>
-                            <p>Lorem Ipsum is simply.</p>
-                          </div>
-                        </div>
-                        <div className={Styles.broadcastingStarRating}>
-                          <span>
-                            Rating (<p>4.6</p>)
+                    {loadMore && (
+                      <>
+                        <hr className={Styles.broadcastingSelectLine} />
+                        <div className={Styles.loadMore}>
+                          <span onClick={() => handleLoadMore()}>
+                            {t("LOAD_MORE")}
                           </span>
-
-                          <ul>
-                            <li>
-                              <svg
-                                width="21"
-                                height="20"
-                                viewBox="0 0 21 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                  fill="#FD9700"
-                                />
-                              </svg>
-                            </li>
-                            <li>
-                              <svg
-                                width="21"
-                                height="20"
-                                viewBox="0 0 21 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                  fill="#FD9700"
-                                />
-                              </svg>
-                            </li>
-                            <li>
-                              <svg
-                                width="21"
-                                height="20"
-                                viewBox="0 0 21 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M20.1768 7.01137L13.9262 6.10295L11.132 0.438219C11.0557 0.283122 10.9301 0.157568 10.775 0.0812503C10.386 -0.110774 9.91336 0.0492462 9.71887 0.438219L6.92467 6.10295L0.674017 7.01137C0.501688 7.03599 0.344129 7.11723 0.223498 7.24032C0.0776619 7.39022 -0.00270043 7.59188 6.92912e-05 7.80099C0.00283901 8.0101 0.0885141 8.20957 0.238269 8.35554L4.7607 12.7647L3.69225 18.9908C3.6672 19.1356 3.68322 19.2845 3.73851 19.4207C3.79381 19.5569 3.88615 19.6749 4.00507 19.7613C4.124 19.8476 4.26475 19.899 4.41136 19.9094C4.55797 19.9199 4.70457 19.889 4.83455 19.8204L10.4254 16.8809L16.0163 19.8204C16.1689 19.9016 16.3462 19.9287 16.5161 19.8992C16.9444 19.8253 17.2325 19.4191 17.1586 18.9908L16.0902 12.7647L20.6126 8.35554C20.7357 8.23491 20.8169 8.07735 20.8415 7.90502C20.908 7.4742 20.6077 7.07538 20.1768 7.01137Z"
-                                  fill="#FD9700"
-                                />
-                              </svg>
-                            </li>
-                            <li>
-                              <svg
-                                width="22"
-                                height="20"
-                                viewBox="0 0 22 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                  fill="#CCCCCC"
-                                />
-                              </svg>
-                            </li>
-                            <li>
-                              <svg
-                                width="22"
-                                height="20"
-                                viewBox="0 0 22 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M20.7891 7.01137L14.5385 6.10295L11.7443 0.438219C11.668 0.283122 11.5424 0.157568 11.3873 0.0812503C10.9983 -0.110774 10.5257 0.0492462 10.3312 0.438219L7.53697 6.10295L1.28632 7.01137C1.11399 7.03599 0.956433 7.11723 0.835803 7.24032C0.689967 7.39022 0.609604 7.59188 0.612374 7.80099C0.615144 8.0101 0.700819 8.20957 0.850574 8.35554L5.373 12.7647L4.30456 18.9908C4.2795 19.1356 4.29553 19.2845 4.35082 19.4207C4.40611 19.5569 4.49845 19.6749 4.61738 19.7613C4.73631 19.8476 4.87705 19.899 5.02366 19.9094C5.17027 19.9199 5.31688 19.889 5.44686 19.8204L11.0377 16.8809L16.6286 19.8204C16.7812 19.9016 16.9585 19.9287 17.1284 19.8992C17.5567 19.8253 17.8448 19.4191 17.7709 18.9908L16.7025 12.7647L21.2249 8.35554C21.348 8.23491 21.4292 8.07735 21.4538 7.90502C21.5203 7.4742 21.22 7.07538 20.7891 7.01137Z"
-                                  fill="#CCCCCC"
-                                />
-                              </svg>
-                            </li>
-                          </ul>
                         </div>
-                      </div>
-
-                      <div className={Styles.broadcastingRight}>
-                        <Form.Check aria-label="option 1" />
-                      </div>
-                    </div>
+                      </>
+                    )}
+                    {searchKey && broadCastList.length == 0 && (
+                      <>
+                        <div className={Styles.loadMore}>
+                          <span>{t("USER_NOT_FOUND")}</span>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </Col>
 
@@ -252,37 +359,66 @@ const Broadcasting = () => {
                   <div className="commissionSectionnew">
                     <div className={Styles.commissionMainSection}>
                       <h5>{t("BROADCASTING")}</h5>
-
-                      <Row>
-                        <Col lg={12}>
-                          <Form.Group className="popupInput">
-                            <Form.Label>{t("SUBJECT")}</Form.Label>
-                            <Form.Control
-                              type="text"
-                              placeholder={`${t("ENTER_SUBJECT")}`}
-                              autoComplete="off"
-                            />
-                            <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
-                          </Form.Group>
-                        </Col>
-                        <Col lg={12}>
-                          <Form.Group className="popupInput">
-                            <Form.Label>{t("MESSAGE")}</Form.Label>
-
-                            <Form.Control
-                              as="textarea"
-                              rows={5}
-                              placeholder={`${t("ENTER_MESSAGE")}`}
-                              autoComplete="off"
-                            />
-                            <Form.Control.Feedback type="invalid"></Form.Control.Feedback>
-                          </Form.Group>
-                        </Col>
-                      </Row>
-
-                      <div className={Styles.AddVanBtn}>
-                        <button type="submit">{t("SEND")}</button>
-                      </div>
+                      <Form onSubmit={handleSubmit(onSubmit)}>
+                        <Row>
+                          <Col lg={12}>
+                            <Form.Group className="popupInput">
+                              <Form.Label>{t("SUBJECT")}</Form.Label>
+                              <Form.Control
+                                type="text"
+                                placeholder={`${t("ENTER_SUBJECT")}`}
+                                autoComplete="off"
+                                {...register("subject", {
+                                  required: {
+                                    value: true,
+                                    message: `${t("PLS_ENTER_SUBJECT")}`,
+                                  },
+                                  minLength: {
+                                    value: 2,
+                                    message: `${t("MIN_2_CHAR_REQUIRED")}`,
+                                  },
+                                  maxLength: {
+                                    value: 150,
+                                    message: `${t("MAX_150_CHAR_ALLOEWD")}`,
+                                  },
+                                })}
+                                isInvalid={!!errors.subject}
+                              />
+                              <Form.Control.Feedback type="invalid">
+                                {t(errors?.subject?.message)}
+                              </Form.Control.Feedback>{" "}
+                            </Form.Group>
+                          </Col>
+                          <Col lg={12}>
+                            <Form.Group className="popupInput">
+                              <Form.Label>{t("MESSAGE")}</Form.Label>
+                              <Form.Control
+                                as="textarea"
+                                rows={5}
+                                placeholder={`${t("ENTER_MESSAGE")}`}
+                                autoComplete="off"
+                                {...register("description", {
+                                  required: {
+                                    value: true,
+                                    message: `${t("PLS_ENTER_DESC")}`,
+                                  },
+                                  minLength: {
+                                    value: 2,
+                                    message: `${t("MIN_2_CHAR_REQUIRED")}`,
+                                  },
+                                })}
+                                isInvalid={!!errors.description}
+                              />
+                              <Form.Control.Feedback type="invalid">
+                                {t(errors?.description?.message)}
+                              </Form.Control.Feedback>
+                            </Form.Group>
+                          </Col>
+                        </Row>
+                        <div className={Styles.AddVanBtn}>
+                          <button type="submit">{t("SEND")}</button>
+                        </div>
+                      </Form>
                     </div>
                   </div>
                 </Col>
