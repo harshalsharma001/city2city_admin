@@ -10,9 +10,10 @@ import {
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./sidebar.module.css";
-import profileimg from "../../Assests/Images/profileimg.png";
+import profileimg from "../../Assests/Images/logo.png";
 import LogoutPopup from "../../authComponent/LogoutPopup";
 import { PiVideoFill } from "react-icons/pi";
+import { Icon } from "@iconify/react/dist/iconify.js";
 export const sidebaricon = [{}];
 
 const Sidebar = () => {
@@ -573,6 +574,22 @@ const Sidebar = () => {
                         </i>
 
                         <span className="item-content"> {t("TUTORIALS")}</span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+                <NavLink to="/faq">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <Icon icon="wpf:faq" />
+                        </i>
+
+                        <span className="item-content"> {t("FAQ")}</span>
                       </div>
                     </CDBSidebarMenuItem>
                   </li>

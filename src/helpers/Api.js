@@ -708,6 +708,32 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ----- Fetch FAQ Lists -----*/
+  static async fetchAdminFaqList(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/faq-list`, {}, "get", header);
+    return res;
+  }
+
+  /* ----- Fetch FAQ Lists -----*/
+  static async deleteAdminFaq(authToken, id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/delete-faq?question_id=${id}`,
+      {},
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ----- Fetch FAQ Lists -----*/
+  static async addAdminFaq(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/add-faq`, data, "put", header);
+    return res;
+  }
 }
 
 export default SwiftVanApi;

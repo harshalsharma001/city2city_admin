@@ -37,6 +37,7 @@ import JobSummary from "../Admin/CreateJob/jobSummary";
 import Customers from "../Admin/CreateJob/Customers";
 import HireDrivers from "../Admin/CreateJob/Drivers/hireDrivers";
 import { resetAllJobData, setActiveTab } from "../Redux/Slices/createJob";
+import Faq from "../Admin/FAQ/Faq";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -217,6 +218,7 @@ const Router = () => {
             path="/service-charge"
             element={<PrivateRoute>{<ServiceCharge />}</PrivateRoute>}
           />
+          <Route path="/faq" element={<PrivateRoute>{<Faq />}</PrivateRoute>} />
 
           <Route exact path="*" element={<NotFound />} />
         </Routes>

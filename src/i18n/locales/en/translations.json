@@ -698,5 +698,16 @@
   "PLS_ENTER_DESC": "Please enter description",
   "MAX_150_CHAR_ALLOEWD": "Maximun 150 character allowed.",
   "SELECT_ATLEAST_ONE_USER": "Please select atleast one user.",
-  "NOTIFICATION_SEND_SUCCESS": "Notification send successfully."
+  "NOTIFICATION_SEND_SUCCESS": "Notification send successfully.",
+  "FAQ": "FAQ",
+  "ADD_FAQ": "Add FAQ",
+  "QUESTION": "Question",
+  "ENTER_QUESTION": "Enter question",
+  "ENTER_ANSWER": "Enter answer",
+  "PLS_ENTER_QUESTION": "Please enter question",
+  "PLS_ENTER_ANSWER": "Please enter answer",
+  "FAQ_ADDED_SUCCESS": "FAQ added successfully.",
+  "FAQ_DELETE_SUCCESS": "FAQ deleted successfully.",
+  "QUESTION_ALREADY_EXISTS": "Question already exists.",
+  "SURE_DELETE_FAQ": "Are you sure to delete this FAQ."
 }
