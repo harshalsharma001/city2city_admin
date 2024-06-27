@@ -58,6 +58,8 @@ const JobDetails = () => {
   const [activeStepNumber, setActiveStepNumber] = useState(null);
   const [assignDriver, setAssignDriver] = useState("");
   const [driverid, setDriverId] = useState("");
+  const [pickupImages, setPickupImages] = useState([]);
+  const [deliveredImages, setDeliveredImages] = useState([]);
 
   // --coupon show popoup
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
@@ -124,6 +126,19 @@ const JobDetails = () => {
   useEffect(() => {
     fetchJobDetail();
   }, []);
+
+  useEffect(() => {
+    if (jobData && jobData.jobTrackList) {
+      jobData.jobTrackList.map((type) => {
+        if (type.action == "pickup") {
+          setPickupImages(type.image);
+        }
+        if (type.action == "delivered") {
+          setDeliveredImages(type.image);
+        }
+      });
+    }
+  }, [jobData]);
 
   useEffect(() => {
     if (jobData) {
@@ -358,6 +373,10 @@ const JobDetails = () => {
         }
       }
     });
+  };
+
+  const viewFullImage = (url) => {
+    window.open(url, "_blank", "noreferrer");
   };
 
   return (
@@ -1285,7 +1304,45 @@ const JobDetails = () => {
                           </div>
                         </div>
                       </div>
-
+                      {pickupImages.lenght != 0 && (
+                        <>
+                          <div className={Styles.pickUpTitle}>
+                            {t("PICKUP_IMAGE")}
+                          </div>
+                          <Row className={Styles.imageWrapper}>
+                            {pickupImages.map((el) => {
+                              return (
+                                <Col className="mb-2 mt-2">
+                                  <img
+                                    src={el}
+                                    className={Styles.pickUpImage}
+                                    onClick={() => viewFullImage(el)}
+                                  />
+                                </Col>
+                              );
+                            })}
+                          </Row>
+                        </>
+                      )}
+                      {deliveredImages.length != 0 && (
+                        <>
+                          <div className={Styles.pickUpTitle}>
+                            {t("DELIVERY_IMAGE")}
+                          </div>
+                          <Row className={Styles.imageWrapper}>
+                            {deliveredImages.map((val) => {
+                              return (
+                                <Col className="mb-2 mt-2">
+                                  <img
+                                    src={val}
+                                    className={Styles.pickUpImage}
+                                  />
+                                </Col>
+                              );
+                            })}
+                          </Row>
+                        </>
+                      )}
                       <div className={Styles.releasePaymentBtn}>
                         {jobData &&
                         jobData.payment_release === "request_payment" ? (

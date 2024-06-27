@@ -23,7 +23,6 @@ export default function Faq() {
   const [faqList, setFaqList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
-  console.log(showConfirm, "showConfirm");
 
   const fetchFaqList = () => {
     setIsLoading(true);

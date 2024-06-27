@@ -1204,3 +1204,14 @@
     padding: 9px 9px;
   }
 }
+.pickUpImage {
+  border-radius: 4px;
+  height: 80px;
+  width: 80px;
+  cursor: pointer;
+}
+.pickUpTitle {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
+}

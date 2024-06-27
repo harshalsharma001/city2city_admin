@@ -601,7 +601,11 @@ const DriverDetails = () => {
                             driverData && driverData.phone_number
                           )}
                         </h5>
+                        <div></div>
                         <div className={Styles.businessLocation}>
+                          <h5>
+                            {t("UNIQUE_ID")} - {driverData.unique_id}
+                          </h5>
                           <p>{driverData.company_name}</p>
                           <h5>{driverData.location}</h5>
                         </div>
@@ -1129,6 +1133,24 @@ const DriverDetails = () => {
                                                               )}
                                                             </div>
                                                           )}
+                                                        {item &&
+                                                          item.job_status ==
+                                                            "cancel_customer" && (
+                                                            <div className="InactiveClass">
+                                                              {t(
+                                                                "CANCEL_CUSTOMER"
+                                                              )}
+                                                            </div>
+                                                          )}
+                                                        {item &&
+                                                          item.job_status ==
+                                                            "cancel_driver" && (
+                                                            <div className="InactiveClass">
+                                                              {t(
+                                                                "CANCEL_DRIVER"
+                                                              )}
+                                                            </div>
+                                                          )}
                                                       </>
                                                     ) : (
                                                       "NA"
@@ -1411,6 +1433,7 @@ const DriverDetails = () => {
                                                     style={{
                                                       width: "77px",
                                                       height: "50px",
+                                                      objectFit: "cover",
                                                     }}
                                                     src={
                                                       vehicle &&
@@ -1436,17 +1459,13 @@ const DriverDetails = () => {
                                                     width: "150px",
                                                   }}
                                                 >
-                                                  {vehicle &&
-                                                  vehicle.status ===
-                                                    "approved" ? (
+                                                  {vehicle && (
                                                     <>
                                                       {vehicle &&
                                                       vehicle.vehicle_type_name
                                                         ? vehicle.vehicle_type_name
                                                         : "NA"}
                                                     </>
-                                                  ) : (
-                                                    "NA"
                                                   )}
                                                 </td>
                                                 <td className="tableTdText textDescription">

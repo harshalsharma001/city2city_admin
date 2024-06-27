@@ -516,6 +516,20 @@ const Jobs = () => {
                                                 {t("CANCEL_ADMIN")}
                                               </div>
                                             )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_customer" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_CUSTOMER")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_driver" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_DRIVER")}
+                                              </div>
+                                            )}
                                         </>
                                       ) : (
                                         "NA"
