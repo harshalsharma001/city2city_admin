@@ -694,6 +694,8 @@
   "JOB_CREATE_SUCCESS": "Job created successfully.",
   "SUBCATEGORY_NOT_AVAILABLE!": "Subcategory not available!",
   "REPLY": "Reply",
+  "REPLIED": "Replied",
+  "REPLIED_SUCCESS": "Replied successfully.",
   "PLS_ENTER_SUBJECT": "Please enter subject",
   "PLS_ENTER_DESC": "Please enter description",
   "MAX_150_CHAR_ALLOEWD": "Maximun 150 character allowed.",

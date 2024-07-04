@@ -734,6 +734,20 @@ class SwiftVanApi {
     let res = await this.request(`/add-faq`, data, "put", header);
     return res;
   }
+
+  /* ----- REPLY B2B ENQUIRY -----*/
+  static async replyB2bEnquiry(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/reply-enquiry`, data, "post", header);
+    return res;
+  }
+
+  /* ----- REPLY MAIL TO SUPPORT -----*/
+  static async replyToSupport(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/reply-support`, data, "post", header);
+    return res;
+  }
 }
 
 export default SwiftVanApi;

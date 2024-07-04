@@ -20,6 +20,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import ReplyMail from "./ReplyMail";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -37,6 +38,7 @@ const Benquiry = () => {
   const b2bEnquiryDeteteClosePopup = () => setShowB2bEnquiryDetete(false);
   const b2bEnquiryDeleteShowPopup = () => setShowB2bEnquiryDetete(true);
   const [id, setId] = useState("");
+  const [showReply, setShowReply] = useState({ show: false, id: "" });
 
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -71,13 +73,8 @@ const Benquiry = () => {
     getBtoBListEnquiry();
   }, [pageNumber, search]);
 
-  const handleReplyToMail = (email) => {
-    const subject = "";
-    const body = "";
-    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoLink;
+  const handleReplyToMail = (email, id) => {
+    setShowReply({ show: true, email, id });
   };
 
   return (
@@ -193,10 +190,16 @@ const Benquiry = () => {
                                           <Dropdown.Menu className="dropDownOnlyOneList">
                                             <Dropdown.Item
                                               onClick={() => {
-                                                handleReplyToMail(item.email);
+                                                handleReplyToMail(
+                                                  item.email,
+                                                  item.id
+                                                );
                                               }}
+                                              disabled={item.is_reply}
                                             >
-                                              {t("REPLY")}
+                                              {!item.is_reply
+                                                ? t("REPLY")
+                                                : t("REPLIED")}
                                             </Dropdown.Item>
                                             <Dropdown.Item
                                               onClick={() => {
@@ -261,6 +264,12 @@ const Benquiry = () => {
         b2bEnquiryDelete={b2bEnquiryDelete}
         getBtoBListEnquiry={getBtoBListEnquiry}
         id={id}
+      />
+      <ReplyMail
+        showReply={showReply}
+        setShowReply={setShowReply}
+        type={"b2b"}
+        onSubmitSuceess={getBtoBListEnquiry}
       />
     </>
   );
