@@ -748,6 +748,18 @@ class SwiftVanApi {
     let res = await this.request(`/reply-support`, data, "post", header);
     return res;
   }
+
+  /* ----- UN ASSIGN JOB -----*/
+  static async unAssignJob(authToken, job_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/unassign-job/${job_id}`,
+      {},
+      "patch",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

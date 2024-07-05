@@ -194,6 +194,14 @@
   box-shadow: 0px 0px 2px 0px #00000026;
   border-radius: 5px;
   margin-bottom: 15px;
+  position: relative;
+}
+.customerInfo svg {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  fill: red;
+  font-size: 20px;
 }
 .customerInfo h1 {
   font-family: Inter;

@@ -382,6 +382,12 @@ const Jobs = () => {
                                 className="tableThBg"
                                 style={{ minWidth: "100px" }}
                               >
+                                {t("REQUEST_STATUS_TEXT")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "100px" }}
+                              >
                                 {t("PAYMENT_STATUS")}
                               </th>
                               <th
@@ -482,6 +488,32 @@ const Jobs = () => {
                                         <>
                                           {moment(item && item.date).format(
                                             "DD/MM/YYYY"
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className={`${Styles.tableStatus} textUpperLatter`}
+                                    >
+                                      {item && item.request_status ? (
+                                        <>
+                                          {item.request_status == "pending" && (
+                                            <div className="PendingClass">
+                                              {item.request_status}
+                                            </div>
+                                          )}
+                                          {item.request_status == "accept" && (
+                                            <div className="activeClass">
+                                              {t("Accept")}
+                                            </div>
+                                          )}
+                                          {item.request_status ==
+                                            "reject_driver" && (
+                                            <div className="InactiveClass">
+                                              {t("REJECT_DRIVER")}
+                                            </div>
                                           )}
                                         </>
                                       ) : (
