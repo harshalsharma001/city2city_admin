@@ -1010,10 +1010,12 @@ const JobDetails = () => {
                             {jobData && jobData.request_status === "accept" && (
                               <Col>
                                 <div className={Styles.customerInfo}>
-                                  {/* <AiFillCloseSquare
-                                    onClick={() => handleShowConfirm()}
-                                    className={Styles.closeIconDriverInfo}
-                                  /> */}
+                                  {jobData.job_status == "pending" && (
+                                    <AiFillCloseSquare
+                                      onClick={() => handleShowConfirm()}
+                                      className={Styles.closeIconDriverInfo}
+                                    />
+                                  )}
                                   <h1>{t("DRIVER_INFO")}</h1>
 
                                   <div className={Styles.customerInfoInner}>

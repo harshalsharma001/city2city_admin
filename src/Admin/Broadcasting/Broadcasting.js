@@ -174,7 +174,7 @@ const Broadcasting = () => {
     var postData = new FormData();
     postData.append("title", formData.subject);
     postData.append("description", formData.description);
-    if (isAllChecked) {
+    if (isAllChecked && searchKey == "") {
       postData.append("user_id", "");
       postData.append("user_type", userType);
     } else {
@@ -188,6 +188,7 @@ const Broadcasting = () => {
       if (data && data.code === STATUS_CODES.SUCCESS) {
         reset();
         setIsAllChecked(false);
+        setSearchKey("");
         var modifiedArray = broadCastList.map((user) => ({
           ...user,
           isChecked: false,
