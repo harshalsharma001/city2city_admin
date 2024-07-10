@@ -93,7 +93,7 @@ function SelectUnits({ showUnitSelector, setShowUnitSelector, setProducts }) {
                 >
                   {checkbox.value_name}
                 </label>
-                <Button
+                {/* <Button
                   variant={
                     currentValue?.val === checkbox.value_name
                       ? "primary"
@@ -111,7 +111,7 @@ function SelectUnits({ showUnitSelector, setShowUnitSelector, setProducts }) {
                   {currentValue?.val === checkbox.value_name
                     ? t("SELECTED")
                     : t("SELECT")}
-                </Button>
+                </Button> */}
               </div>
             ))}
           </Modal.Body>

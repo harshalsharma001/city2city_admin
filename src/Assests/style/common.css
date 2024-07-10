@@ -2481,7 +2481,7 @@ button#justify-tab-example-tab-Driver_Support {
   font-weight: 600;
   font-size: 22px;
   line-height: 26.63px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .orderSection svg {
@@ -2518,13 +2518,19 @@ button#justify-tab-example-tab-Driver_Support {
   color: rgb(218 105 59);
   cursor: pointer;
 }
+
 .selectModal .floorCheckboxes {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   margin: 14px 0px;
   font-size: 20px;
   font-weight: 500;
   cursor: pointer;
+  background: #dcdcdc;
+  color: black;
+  height: 40px;
+  line-height: 41px;
+  border-radius: 4px;
 }
 
 .selectModal .categoryCheckboxes {
@@ -2559,6 +2565,7 @@ button#justify-tab-example-tab-Driver_Support {
 }
 .propertySection {
   position: relative;
+  margin-top: 42px;
 }
 
 .propertySection svg {
@@ -2737,4 +2744,44 @@ button#justify-tab-example-tab-Driver_Support {
 
 .form-control:disabled {
   background-color: #f1f1f1;
+}
+
+.timePicker .MuiFormControl-root {
+  width: 100%;
+}
+.timePicker .MuiFormControl-root .MuiSvgIcon-root {
+  top: 0px;
+}
+.timePicker label {
+  font-weight: unset;
+  font-size: 15px;
+  line-height: 26.63px;
+  float: left;
+}
+
+.customTimePicker .MuiInputBase-input {
+  width: 14%;
+}
+.customTimePicker .MuiInputBase-root {
+  padding-right: unset;
+}
+.customTimePicker .MuiSvgIcon-root {
+  display: none;
+}
+.customTimePicker .MuiInputAdornment-root {
+  width: 100% !important;
+  margin-left: -17%;
+  margin-right: unset;
+}
+.customTimePicker .MuiButtonBase-root {
+  width: 100% !important;
+  height: 50px !important;
+  border-radius: unset !important;
+  margin-right: unset;
+}
+
+@media only screen and (max-width: 500px) {
+  .customTimePicker .MuiInputBase-input {
+    width: unset;
+  }
 }

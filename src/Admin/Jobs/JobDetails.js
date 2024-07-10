@@ -1007,7 +1007,7 @@ const JobDetails = () => {
                               </div>
                             </Col>
 
-                            {jobData && jobData.request_status === "accept" && (
+                            {jobData && jobData.driver_email !== null && (
                               <Col>
                                 <div className={Styles.customerInfo}>
                                   {jobData.job_status == "pending" && (
@@ -1042,7 +1042,8 @@ const JobDetails = () => {
                         </div>
 
                         {jobData &&
-                          jobData.request_status === "reject_driver" && (
+                          (jobData.request_status === "reject_driver" ||
+                            jobData.driver_email == null) && (
                             <div className={Styles.driverInfoMain}>
                               <div className={Styles.driverInfoInner}>
                                 <div className={Styles.driverInfoMainInnerTop}>

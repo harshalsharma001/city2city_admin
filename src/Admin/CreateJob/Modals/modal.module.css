@@ -4,9 +4,13 @@
 }
 
 .activeFloor {
-  color: #0f7dff;
+  color: white;
+  background: #0f7dff;
+  width: 100%;
+  text-align: center;
+  height: 40px;
+  border-radius: 4px;
 }
-
 .selectedBtn {
   width: 100px;
   height: 38px;
@@ -124,4 +128,9 @@
   color: #626262;
   font-size: 12px;
   font-weight: 500;
+}
+.optionCounting {
+  padding: 4px 6px;
+  background-color: #efefef;
+  border-radius: 50px;
 }

@@ -2,7 +2,7 @@
   background-color: #fbfbfb;
 }
 .furnitureWrapper {
-  margin: 0px 90px;
+  margin: 0px 20px;
 }
 .furnitureHeading {
   font-size: 16;
@@ -45,7 +45,8 @@
 
 .thirdTabFieldsMain {
   background-color: #fbfbfb;
-  padding: 20px 90px 0px 90px;
+  /* padding: 20px 90px 0px 90px; */
+  padding: 20px 20px 0px 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -53,10 +54,10 @@
 
 @media screen and (max-width: 500px) {
   .furnitureWrapper {
-    margin: 0px 35px;
+    margin: 0px 10px;
   }
   .thirdTabFieldsMain {
-    padding: 20px 40px 0px 40px;
+    padding: 10px 10px 0px 10px;
   }
 }
 
@@ -96,14 +97,14 @@
   margin: 12px 0px;
 }
 .vehicleSectionWrapper {
-  margin: 20px 90px 20px 90px;
+  margin: 10px 20px 10px 20px;
 }
 
-@media screen and (max-width: 375px) {
+/* @media screen and (max-width: 375px) {
   .vehicleSectionWrapper {
     margin: 20px 40px 20px 40px;
   }
-}
+} */
 .vehicleSection {
   background-color: aqua;
   border: 1px solid #e6e6e6;
@@ -238,6 +239,8 @@
   margin-bottom: 20px;
   display: flex;
   justify-content: space-between;
+  gap: 4px;
+  align-items: center;
 }
 .fifthNextBtn {
   width: 100%;
@@ -257,7 +260,6 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  text-decoration: underline;
   font-weight: 600;
   color: #4770eb;
   cursor: pointer;
@@ -306,5 +308,19 @@
   .topHeadingVan {
     display: flex;
     justify-content: space-between;
+  }
+}
+.formateText {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.selectPeopleTitle {
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+@media screen and (max-width: 500px) {
+  .selectPeopleTitle {
+    font-size: 16px;
   }
 }

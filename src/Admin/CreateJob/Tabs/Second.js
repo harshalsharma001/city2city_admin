@@ -171,7 +171,8 @@ function Second() {
                   <FiArrowLeft onClick={() => onBack()} />
                 </div>
                 <div className={styles.topSubHeadTitle}>
-                  {getCategoryName()}
+                  {/* {getCategoryName()} */}
+                  {t("SELECT_YOUR_ITEMS")}
                 </div>
                 <div className={styles.tabCounting}>
                   <strong>{getActiveTab(jobData.activeTab)}</strong>
@@ -179,7 +180,7 @@ function Second() {
                 </div>
               </div>
               <div className={styles.topSubHeadDesc}></div>
-              <div className={styles.imageBox}>
+              {/* <div className={styles.imageBox}>
                 {jobData.categoryList.map((list) => {
                   return (
                     <>
@@ -198,6 +199,28 @@ function Second() {
                           }
                         />
                         <p>{t(list.name)}</p>
+                      </div>
+                    </>
+                  );
+                })}
+              </div> */}
+              <div className={styles.categoryListSection}>
+                {jobData.categoryList?.map((list) => {
+                  return (
+                    <>
+                      <div className={styles.tabContainer}>
+                        <p
+                          style={
+                            list.id == jobData.activeCategory
+                              ? {
+                                  background: "#4770EB",
+                                  color: "white",
+                                }
+                              : {}
+                          }
+                        >
+                          {t(list.name)}
+                        </p>
                       </div>
                     </>
                   );

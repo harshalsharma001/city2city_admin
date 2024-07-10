@@ -83,7 +83,7 @@ export default function SelectOption({ showB2bOptions, setShowB2bOptions }) {
                 >
                   {checkbox.val}
                 </label>
-                <Button
+                {/* <Button
                   variant={
                     currentValue?.val === checkbox.val ? "primary" : "secondary"
                   }
@@ -95,7 +95,7 @@ export default function SelectOption({ showB2bOptions, setShowB2bOptions }) {
                   {currentValue?.val === checkbox.val
                     ? t("SELECTED")
                     : t("SELECT")}
-                </Button>
+                </Button> */}
               </div>
             ))}
           </Modal.Body>
