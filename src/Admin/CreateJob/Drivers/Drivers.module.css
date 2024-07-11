@@ -21,7 +21,7 @@
 .topDriverCard {
   background-color: white;
   border-radius: 4px;
-  padding: 16px 8px;
+  padding: 6px;
 }
 .driverCard {
   display: flex;
@@ -395,4 +395,12 @@
   text-align: center;
 }
 .driverDiscountPrice {
+}
+
+.searchSection {
+  display: flex;
+  justify-content: flex-end;
+}
+.searchSection button {
+  border-radius: 16px;
 }

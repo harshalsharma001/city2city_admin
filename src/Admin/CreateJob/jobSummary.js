@@ -15,6 +15,8 @@ import {
   updateIsBackToFifth,
   updateIsRedirect,
   updateSelectedCoupon,
+  updateJobType,
+  updateCustomeTypes,
 } from "../../Redux/Slices/createJob";
 import dayjs from "dayjs";
 import { Icon } from "@iconify/react";
@@ -139,19 +141,32 @@ function JobSummary() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const { first, second, third, fourth, fifth } = useSelector(
     (state) => state.createJob.createJobData
   );
   const { activeCategory, categoryList } = useSelector(
     (state) => state.createJob
   );
+
   const storedCoupon = useSelector((state) => state.createJob.selectedCoupon);
+  const storedJobType = useSelector((state) => state.createJob.jobType);
+  const storedCustomTypes = useSelector((state) => state.createJob.customeType);
   const { userToken } = useSelector((state) => state.user);
   const [jobType, setJobType] = useState("");
+  const [price, setPrice] = useState();
+  const [commission, setCommission] = useState();
 
   useEffect(() => {
     if (storedCoupon) {
       setSelectedCoupon(storedCoupon);
+    }
+    if (storedJobType) {
+      setJobType(storedJobType);
+    }
+    if (storedJobType == "customJob") {
+      setPrice(storedCustomTypes.price);
+      setCommission(storedCustomTypes.commission);
     }
   }, []);
 
@@ -164,6 +179,23 @@ function JobSummary() {
   };
 
   const getCustomersList = () => {
+    if (!jobType) {
+      Toster("Please select job type.", "error");
+      return;
+    }
+    if (jobType == "customJob") {
+      if (!price || !commission) {
+        Toster("Please enter price & commission.", "error");
+        return;
+      }
+    }
+    dispatch(updateJobType(jobType));
+    dispatch(
+      updateCustomeTypes({
+        price,
+        commission,
+      })
+    );
     navigate("/customer-list");
   };
 
@@ -190,6 +222,18 @@ function JobSummary() {
 
   const handleJobTypeChange = (event) => {
     setJobType(event.target.value);
+  };
+
+  const handleChangeCustom = (event, type) => {
+    const value = event.target.value;
+    if (!isNaN(value)) {
+      if (type == "price") {
+        setPrice(value);
+      }
+      if (type == "commission") {
+        setCommission(value);
+      }
+    }
   };
 
   return (
@@ -683,6 +727,53 @@ function JobSummary() {
                             <label htmlFor="customJob">Custom Job</label>
                           </div>
                         </div>
+                        {jobType == "customJob" && (
+                          <Row>
+                            <Col lg={12}>
+                              <Form.Group className="popupInput">
+                                <Form.Label>{t("Price")}</Form.Label>
+                                <Form.Control
+                                  type="text"
+                                  name="email"
+                                  value={price}
+                                  onChange={(e) =>
+                                    handleChangeCustom(e, "price")
+                                  }
+                                  placeholder={t("Enter price")}
+                                  autoComplete="off"
+                                />
+                              </Form.Group>
+                            </Col>
+                            <Col lg={12}>
+                              <Form.Group className="popupInput">
+                                <Form.Label>{t("Commission (%)")}</Form.Label>
+                                <Form.Control
+                                  type="text"
+                                  placeholder={`${t("Enter commission")}`}
+                                  value={commission}
+                                  onChange={(e) =>
+                                    handleChangeCustom(e, "commission")
+                                  }
+                                  autoComplete="off"
+                                  // {...register("description", {
+                                  //   required: {
+                                  //     value: true,
+                                  //     message: `${t("PLS_ENTER_DESC")}`,
+                                  //   },
+                                  //   maxLength: {
+                                  //     value: 500,
+                                  //     message: `${t("MAX_500_CHAR_ALLOWED")}`,
+                                  //   },
+                                  // })}
+                                  // isInvalid={!!formState.errors.description}
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {/* {t(formState.errors?.description?.message)} */}
+                                </Form.Control.Feedback>
+                              </Form.Group>
+                            </Col>
+                          </Row>
+                        )}
                         {/* <Row className={styles.couponSection}>
                           <Col>
                             <div className={styles.titleHeading}>

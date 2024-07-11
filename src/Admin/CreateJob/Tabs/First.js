@@ -426,8 +426,12 @@ function First() {
       sourceFloor,
       source_latitude: sourceGeometry.lat,
       source_longitude: sourceGeometry.lng,
+      source_city: sourceGeometry.city,
+      source_postalcode: sourceGeometry.postalCode,
       destination_latitude: destinationGeometry.lat,
       destination_longitude: destinationGeometry.lng,
+      destination_city: destinationGeometry.city,
+      destination_postalcode: destinationGeometry.postalCode,
       destinationFloor,
       liftTime,
       propertyType: { sourceProperty, destinationProperty },
@@ -456,25 +460,44 @@ function First() {
   };
 
   const handlePlaceSelected = (place, type) => {
-    if (type == "sourceLocation") {
+    const getAddressComponent = (components, type) => {
+      return (
+        components.find((component) => component.types.includes(type))
+          ?.long_name || ""
+      );
+    };
+
+    if (type === "sourceLocation") {
+      const placeDetails = autocomplete.current.getPlace();
+      const addressComponents = placeDetails.address_components;
+      const city = getAddressComponent(addressComponents, "locality");
+      const postalCode = getAddressComponent(addressComponents, "postal_code");
       setValue(
         "sourceLocation",
         autocomplete.current.getPlace().formatted_address
       );
       setSourceGeometry({
-        address: autocomplete.current.getPlace().formatted_address,
-        lat: autocomplete.current.getPlace().geometry.location.lat(),
-        lng: autocomplete.current.getPlace().geometry.location.lng(),
+        address: placeDetails.formatted_address,
+        lat: placeDetails.geometry.location.lat(),
+        lng: placeDetails.geometry.location.lng(),
+        city: city,
+        postalCode: postalCode,
       });
-    } else if (type == "destinationLocation") {
+    } else if (type === "destinationLocation") {
+      const placeDetails = autocomplete2.current.getPlace();
+      const addressComponents = placeDetails.address_components;
+      const city = getAddressComponent(addressComponents, "locality");
+      const postalCode = getAddressComponent(addressComponents, "postal_code");
       setValue(
         "destinationLocation",
         autocomplete2.current.getPlace().formatted_address
       );
       setDestinationGeometry({
-        address: autocomplete2.current.getPlace().formatted_address,
-        lat: autocomplete2.current.getPlace().geometry.location.lat(),
-        lng: autocomplete2.current.getPlace().geometry.location.lng(),
+        address: placeDetails.formatted_address,
+        lat: placeDetails.geometry.location.lat(),
+        lng: placeDetails.geometry.location.lng(),
+        city: city,
+        postalCode: postalCode,
       });
     }
   };
