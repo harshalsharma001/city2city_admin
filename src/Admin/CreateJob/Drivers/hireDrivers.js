@@ -44,6 +44,8 @@ export default function HireDrivers() {
   const storedCustomeTypes = useSelector(
     (state) => state.createJob.customeType
   );
+  console.log(storedJobType, "storedJobType");
+  console.log(storedCustomeTypes, "storedCustomeTypes");
 
   const { userToken } = useSelector((state) => state.user);
   const [driversList, setDriversList] = useState([]);
@@ -430,8 +432,7 @@ export default function HireDrivers() {
                     <div className={styles.topContainer}>
                       <div className={styles.subContainer}>
                         <div className={styles.topSubHeadDesc}>
-                          {driversList.length !== 0 &&
-                            "Select the driver you would like to service your booking."}
+                          {driversList.length !== 0 && t("SELECT_DRIVER_TEXT")}
                         </div>
                         <Row>
                           <Col lg={6} md={6} sm={6} xs={8}>
@@ -446,9 +447,12 @@ export default function HireDrivers() {
                           </Col>
                           <Col lg={6} md={6} sm={6} xs={4}>
                             <div className={styles.searchSection}>
-                              <Button onClick={() => handleDoneClick()}>
-                                Done
-                              </Button>
+                              {!jobData.isLoading &&
+                                driversList.length !== 0 && (
+                                  <Button onClick={() => handleDoneClick()}>
+                                    Done
+                                  </Button>
+                                )}
                             </div>
                           </Col>
                         </Row>
@@ -528,6 +532,9 @@ export default function HireDrivers() {
                                         {driverInfo.first_name}{" "}
                                         {driverInfo.last_name}
                                       </div>
+                                      <div className={styles.vanType}>
+                                        {driverInfo.vehicle_name}
+                                      </div>
                                       {driverInfo.discount !== 0 && (
                                         <div
                                           className={styles.driverPriceCancel}
@@ -538,7 +545,11 @@ export default function HireDrivers() {
                                       )}
                                       <div className={styles.driverPrice}>
                                         {driverInfo.currency_symbol}{" "}
-                                        {driverInfo.total_amount.toFixed(2)}
+                                        {storedJobType == "systemJob"
+                                          ? driverInfo.total_amount.toFixed(2)
+                                          : Number(
+                                              storedCustomeTypes.price
+                                            ).toFixed(2)}
                                       </div>
                                       <div className={styles.driverExtraHours}>
                                         For the first{" "}

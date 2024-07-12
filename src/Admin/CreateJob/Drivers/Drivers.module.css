@@ -11,7 +11,7 @@
   background-color: #f8f8f8;
 }
 .subContainer {
-  margin: 0px 80px;
+  margin: 0px 20px;
 }
 .topSubHeadDesc {
   display: flex;
@@ -87,7 +87,7 @@
 .driverPrice {
   font-size: 16px;
   font-weight: 600;
-  margin: 8px 0px 10px 0px;
+  margin: 0px 0px 8px 0px;
   color: #4770eb;
 }
 .driverPriceCancel {
@@ -403,4 +403,9 @@
 }
 .searchSection button {
   border-radius: 16px;
+}
+.vanType {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 4px 0px;
 }

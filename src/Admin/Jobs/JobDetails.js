@@ -1048,7 +1048,10 @@ const JobDetails = () => {
                               <div className={Styles.driverInfoInner}>
                                 <div className={Styles.driverInfoMainInnerTop}>
                                   <p>{t("DRIVER_INFO")}</p>
-                                  <span>{t("REJECTED_BTN")}</span>
+                                  {jobData.request_status ==
+                                    "reject_driver" && (
+                                    <span>{t("REJECTED_BTN")}</span>
+                                  )}
                                 </div>
                                 <div className={Styles.driverInfoBootomMian}>
                                   <span>
@@ -1568,7 +1571,7 @@ const JobDetails = () => {
                           jobData.stops &&
                           jobData.stops.length > 0 && (
                             <div className={Styles.stopsBootom}>
-                              <h1>{t("STOPS")}</h1>
+                              <h1>{t("VIA")}</h1>
                               {jobData &&
                                 jobData.stops &&
                                 jobData.stops.length > 0 &&

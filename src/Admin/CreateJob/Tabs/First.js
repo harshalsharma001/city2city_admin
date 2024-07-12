@@ -612,27 +612,28 @@ function First() {
                   })}
                 </div> */}
                 <div className={styles.categoryListSection}>
-                  {createJobData?.categoryList?.map((list) => {
-                    return (
-                      <>
-                        <div className={styles.tabContainer}>
-                          <p
-                            onClick={() => handleCategory(list.id)}
-                            style={
-                              list.id == selectedCategory
-                                ? {
-                                    background: "#4770EB",
-                                    color: "white",
-                                  }
-                                : {}
-                            }
-                          >
-                            {t(list.name)}
-                          </p>
-                        </div>
-                      </>
-                    );
-                  })}
+                  {createJobData &&
+                    createJobData?.categoryList?.map((list) => {
+                      return (
+                        <>
+                          <div className={styles.tabContainer}>
+                            <p
+                              onClick={() => handleCategory(list.id)}
+                              style={
+                                list.id == selectedCategory
+                                  ? {
+                                      background: "#4770EB",
+                                      color: "white",
+                                    }
+                                  : {}
+                              }
+                            >
+                              {t(list.name)}
+                            </p>
+                          </div>
+                        </>
+                      );
+                    })}
                 </div>
                 {handleShowFields() && (
                   <div className={styles.mainFieldContainer}>

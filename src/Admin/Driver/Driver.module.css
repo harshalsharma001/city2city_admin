@@ -523,3 +523,11 @@
     width: 190px;
   }
 }
+.accountInfoSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 32px;
+}

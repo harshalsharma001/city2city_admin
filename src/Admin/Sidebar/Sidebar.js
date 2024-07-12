@@ -416,7 +416,7 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
-                <NavLink to="/service-charge">
+                {/* <NavLink to="/service-charge">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">
                       <div className=" gmeTLe eDStxa" index="0" role="button">
@@ -443,7 +443,7 @@ const Sidebar = () => {
                       </div>
                     </CDBSidebarMenuItem>
                   </li>
-                </NavLink>
+                </NavLink> */}
                 <NavLink to="/about-us">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">

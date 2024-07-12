@@ -2006,6 +2006,34 @@ const DriverDetails = () => {
                               </div>
                             </Tab>
 
+                            {/* ----Account Info----- */}
+                            <Tab
+                              eventKey="accountInfo"
+                              title={t("Account Info")}
+                              className="mt-5"
+                            >
+                              <div className={Styles.accountInfoSection}>
+                                <div>
+                                  {t("BANK_NAME")} :{" "}
+                                  {driverData &&
+                                    driverData.bankInfo &&
+                                    driverData.bankInfo[0].bank_name}
+                                </div>
+                                <div>
+                                  {t("ACCOUNT_NUMBER")} :{" "}
+                                  {driverData &&
+                                    driverData.bankInfo &&
+                                    driverData.bankInfo[0].bank_account_no}
+                                </div>
+                                <div>
+                                  {t("SORT_CODE")} :{" "}
+                                  {driverData &&
+                                    driverData.bankInfo &&
+                                    driverData.bankInfo[0].sort_code}
+                                </div>
+                              </div>
+                            </Tab>
+
                             {/* ----Review----- */}
                             <Tab
                               eventKey="Review"

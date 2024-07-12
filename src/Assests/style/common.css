@@ -1658,6 +1658,7 @@
 .supportTabsMain .userDetailsTabsMain .nav-tabs .nav-link.active {
   color: #0094f6 !important;
   border-left: 1px solid white !important;
+  border-right: 1px solid #555555 !important;
 }
 
 button#justify-tab-example-tab-Driver_Support {
