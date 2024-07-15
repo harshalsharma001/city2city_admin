@@ -679,6 +679,23 @@
   border: 0.8px solid #d0d0d0;
 }
 
+.vanDrop {
+  height: 45px;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 500;
+  background-size: auto;
+  border-radius: 4px;
+  color: #333333;
+  background-image: url(../Images/drop_Down_Arrow_icon.png);
+  border: 0.8px solid #d0d0d0;
+}
+
+.vanDrop :focus {
+  border: 0.8px solid #d0d0d0;
+  box-shadow: unset !important;
+}
+
 .DateIcon {
   background-size: auto;
   background-image: url(../Images/dateIcon.png);

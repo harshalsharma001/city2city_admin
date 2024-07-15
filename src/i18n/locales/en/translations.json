@@ -764,5 +764,7 @@
   "SMALL_LENGTH3": "Height: 1.2 m / 3.9 ft",
   "SMALL_LENGTH4": "Payload: 600-900 kg",
   "SMALL_LENGTH5": "Seats (inc driver): 2",
-  "SELECT_DRIVER_TEXT": "Select the driver you would like to service your booking."
+  "SELECT_DRIVER_TEXT": "Select the driver you would like to service your booking.",
+  "VAN_SIZE": "Van size",
+  "VAN_SIZE_List": "Van Size"
 }

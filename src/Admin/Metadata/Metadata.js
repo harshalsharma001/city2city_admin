@@ -590,6 +590,13 @@ const Metadata = () => {
                                           >
                                             {t("VEHICLE_NAME")}
                                           </th>
+
+                                          <th
+                                            className="tableThBg"
+                                            style={{ minWidth: "140px" }}
+                                          >
+                                            {t("VAN_SIZE")}
+                                          </th>
                                           <th
                                             className="tableThBg "
                                             style={{ minWidth: "230px" }}
@@ -654,6 +661,15 @@ const Metadata = () => {
                                                     {
                                                       vehicleListData.vehicle_name
                                                     }
+                                                  </td>
+
+                                                  <td
+                                                    className={`${Styles.Minimum_time} textUpperLatter`}
+                                                    style={{
+                                                      minWidth: "140px",
+                                                    }}
+                                                  >
+                                                    {vehicleListData.size}
                                                   </td>
                                                   <td
                                                     className="tableTdText textDescription "
