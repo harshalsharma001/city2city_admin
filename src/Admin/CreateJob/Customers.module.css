@@ -6,6 +6,7 @@
 .headTitle {
   font-size: 22px;
   font-weight: 500;
+  text-transform: uppercase;
 }
 .searchInput {
   display: flex;

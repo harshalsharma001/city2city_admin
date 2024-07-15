@@ -66,13 +66,13 @@ function SelectFloor({
               <div
                 key={checkbox.value_code}
                 className="floorCheckboxes"
-                // onClick={(e) => {
-                //   handleCheckboxChange(
-                //     checkbox.id,
-                //     checkbox.value_name,
-                //     checkbox.time
-                //   );
-                // }}
+                onClick={(e) => {
+                  handleCheckboxChange(
+                    checkbox.id,
+                    checkbox.value_name,
+                    checkbox.time
+                  );
+                }}
               >
                 <label
                   className={
@@ -87,7 +87,7 @@ function SelectFloor({
                   type="radio"
                   checked={currentValue?.val === checkbox.value_name}
                 /> */}
-                <Button
+                {/* <Button
                   variant={
                     currentValue?.val === checkbox.value_name
                       ? "primary"
@@ -105,7 +105,7 @@ function SelectFloor({
                   {currentValue?.val === checkbox.value_name
                     ? t("SELECTED")
                     : t("SELECT")}
-                </Button>
+                </Button> */}
               </div>
             ))}
           </Modal.Body>

@@ -57,7 +57,17 @@ function SelectHelper({ helper, setHelper }) {
           </Modal.Header>
           <Modal.Body>
             {jobData.helpersList.map((checkbox) => (
-              <div key={checkbox.id} className="floorCheckboxes">
+              <div
+                key={checkbox.id}
+                className="floorCheckboxes"
+                onClick={(e) => {
+                  handleCheckboxChange(
+                    checkbox.id,
+                    checkbox.value_name,
+                    checkbox.time
+                  );
+                }}
+              >
                 <label
                   className={
                     currentValue.val === checkbox.value_name
@@ -67,7 +77,7 @@ function SelectHelper({ helper, setHelper }) {
                 >
                   {checkbox.value_name}
                 </label>
-                <Button
+                {/* <Button
                   variant={
                     currentValue?.val === checkbox.value_name
                       ? "primary"
@@ -85,7 +95,7 @@ function SelectHelper({ helper, setHelper }) {
                   {currentValue?.val === checkbox.value_name
                     ? t("SELECTED")
                     : t("SELECT")}
-                </Button>
+                </Button> */}
               </div>
             ))}
           </Modal.Body>

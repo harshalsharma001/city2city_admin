@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setActiveTab, updateJobData } from "../../../Redux/Slices/createJob";
 import { getActiveTab } from "../helper";
 import { useEffect, useState } from "react";
-import { vehicleOptions } from "../../../../src/mockData";
+import { vehicleDescription, vehicleOptions } from "../../../../src/mockData";
 import Confirm from "../Modals/confirm";
 import Toster from "../../../Utils/Toster";
 
@@ -113,12 +113,12 @@ function Fourth() {
                     <span>/5</span>
                   </div>
                 </div>
-                <div className={styles.topSubHeadDesc}>
+                {/* <div className={styles.topSubHeadDesc}>
                   Lorem Ipsum is simply dummy text of the printing and
                   typesetting industry. Lorem Ipsum has been the industry's
                   standard dummy text ever since the 1500s, when an unknown
                   printer took a galley of type.
-                </div>
+                </div> */}
                 <div>
                   <div className={tabStyles.vehicleSectionWrapper}>
                     <div className={tabStyles.vanSizeGuide}>
@@ -193,11 +193,7 @@ function Fourth() {
                   </div>
                 </div>
                 <div className={styles.topSubHeadDesc}>
-                  Struggling to decide what size of moving van you need? Our
-                  support team are happy to advise you on the best size vehicle
-                  for your move but the following will give you an idea of the
-                  typical vehicle size requirements and uses. Or why not try
-                  our.
+                  {t("JOB_VAN_GUIDE")}
                 </div>
                 <div>
                   <div className={tabStyles.vehicleSectionWrapper}>
@@ -206,42 +202,25 @@ function Fourth() {
                         justifyContent: "left",
                       }}
                     >
-                      {vehicleOptions.map((vehicle, ind) => {
+                      {vehicleDescription.map((vehicle, ind) => {
                         return (
                           <>
                             {ind % 2 == 0 ? (
-                              <Row
-                                // style={{
-                                //   justifyContent: "space-between",
-                                //   alignItems: "center",
-                                // }}
-                                className={tabStyles.oddVehicleRow}
-                              >
+                              <Row className={tabStyles.oddVehicleRow}>
                                 <Col className="mb-3">
-                                  {/* <Col className={tabStyles.oddFirst}> */}
                                   <div className={tabStyles.vehicleTextView}>
                                     <div className={tabStyles.vehicleViewTitle}>
-                                      Typical Giant (Luton) Van Load Space
-                                      Specifications
+                                      {vehicle.title}
                                     </div>
                                     <div className={tabStyles.vehicleViewDesc}>
-                                      The Luton Van is the champion of 3 bedroom
-                                      flat/house removals, office relocations
-                                      and heavy item moves. The Luton Van
-                                      provides superb flexibility for bulky
-                                      items such as furniture and crates.Unlike
-                                      panel vans, the entire load space is above
-                                      the rear wheels, so the internal wheel
-                                      arches don't interfere with your loading
-                                      space. There is no better van for fitting
-                                      everything in on your moving day.
+                                      {vehicle.description}
                                     </div>
                                     <div className={tabStyles.vehicleViewInfo}>
-                                      <div> Length: 4.0 m / 13.1 ft </div>
-                                      <div> Width: 2.0 m / 6.5 ft</div>
-                                      <div> Height: 2.2 m / 7.2 ft</div>
-                                      <div> Payload: 1200-1600 kg</div>
-                                      <div> Seats (inc driver): 3</div>
+                                      {Object.entries(vehicle.dimention).map(
+                                        ([key, value]) => (
+                                          <div key={key}>{value}</div>
+                                        )
+                                      )}
                                     </div>
                                   </div>
                                 </Col>
@@ -256,14 +235,7 @@ function Fourth() {
                                 </Col>
                               </Row>
                             ) : (
-                              //  { ind + 1 < vehicleOptions.length && <hr />}
-                              <Row
-                                // style={{
-                                //   justifyContent: "space-between",
-                                //   alignItems: "center",
-                                // }}
-                                className={tabStyles.evenVehicleRow}
-                              >
+                              <Row className={tabStyles.evenVehicleRow}>
                                 <Col lg={3} md={4} sm={6} className="mb-3">
                                   <div>
                                     <img
@@ -279,37 +251,24 @@ function Fourth() {
                                     style={{ textAlign: "right" }}
                                   >
                                     <div className={tabStyles.vehicleViewTitle}>
-                                      Typical Giant (Luton) Van Load Space
-                                      Specifications
+                                      {vehicle.title}
                                     </div>
                                     <div className={tabStyles.vehicleViewDesc}>
-                                      The Luton Van is the champion of 3 bedroom
-                                      flat/house removals, office relocations
-                                      and heavy item moves. The Luton Van
-                                      provides superb flexibility for bulky
-                                      items such as furniture and crates.Unlike
-                                      panel vans, the entire load space is above
-                                      the rear wheels, so the internal wheel
-                                      arches don't interfere with your loading
-                                      space. There is no better van for fitting
-                                      everything in on your moving day.
+                                      {vehicle.description}
                                     </div>
-                                    <div
-                                      className={tabStyles.vehicleViewInfo}
-                                      style={{ justifyContent: "flex-end" }}
-                                    >
-                                      <div> Length: 4.0 m / 13.1 ft </div>
-                                      <div> Width: 2.0 m / 6.5 ft</div>
-                                      <div> Height: 2.2 m / 7.2 ft</div>
-                                      <div> Payload: 1200-1600 kg</div>
-                                      <div> Seats (inc driver): 3</div>
+                                    <div className={tabStyles.vehicleViewInfo}>
+                                      {Object.entries(vehicle.dimention).map(
+                                        ([key, value]) => (
+                                          <div key={key}>{value}</div>
+                                        )
+                                      )}
                                     </div>
                                   </div>
                                 </Col>
                               </Row>
                             )}
 
-                            {ind + 1 < vehicleOptions.length && <hr />}
+                            {ind + 1 < vehicleDescription.length && <hr />}
                           </>
                         );
                       })}

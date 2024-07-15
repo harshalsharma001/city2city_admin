@@ -174,7 +174,7 @@ function SelectModal({
                 <Col lg={6} className="mb-3">
                   <div className={styles.optionContainer}>
                     <div className={styles.optionName}>{option.name}</div>
-                    <div className={styles.optionCounts}>
+                    {/* <div className={styles.optionCounts}>
                       <div>
                         {option.quantity > 0 ? (
                           <Icon
@@ -213,6 +213,49 @@ function SelectModal({
                             onClick={() => handleQuantityChange(option.id, +1)}
                           />
                         )}
+                      </div>
+                    </div> */}
+                    <div className={styles.optionCounting}>
+                      <div className={styles.optionCounts}>
+                        {option.quantity > 0 ? (
+                          <Icon
+                            icon="ic:round-minus"
+                            color="#202020"
+                            width="19"
+                            height="19"
+                            onClick={() => handleQuantityChange(option.id, -1)}
+                          />
+                        ) : (
+                          <Icon
+                            icon="ic:round-minus"
+                            color="#828282"
+                            width="19"
+                            height="19"
+                          />
+                        )}
+                        <div className={styles.optionQuantity}>
+                          {option.quantity}
+                        </div>
+                        <div>
+                          {option.quantity >= 20 ? (
+                            <Icon
+                              icon="ic:round-plus"
+                              color="rgba(130, 130, 130, 0.8509803921568627)"
+                              width="20"
+                              height="20"
+                            />
+                          ) : (
+                            <Icon
+                              icon="ic:round-plus"
+                              color="#202020"
+                              width="20"
+                              height="20"
+                              onClick={() =>
+                                handleQuantityChange(option.id, +1)
+                              }
+                            />
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>

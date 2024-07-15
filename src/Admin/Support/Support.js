@@ -18,6 +18,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import DeleteSupportPopup from "./DeleteSupportPopup";
 import { SlOptions } from "react-icons/sl";
+import ReplyMail from "../B2Benquiry/ReplyMail";
 
 const Support = () => {
   const { t } = useTranslation();
@@ -30,6 +31,7 @@ const Support = () => {
   const [supportId, setSupportId] = useState("");
 
   const [supportDelete, setSupportDetete] = useState(false);
+  const [showReply, setShowReply] = useState({ show: false, id: "" });
   const SupportDeteteClosePopup = () => setSupportDetete(false);
   const SupportDeleteShowPopup = () => setSupportDetete(true);
 
@@ -79,13 +81,12 @@ const Support = () => {
     }
   }
 
-  const handleReplyToMail = (email) => {
-    const subject = "";
-    const body = "";
-    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoLink;
+  const handleReplyToMail = (email, id) => {
+    setShowReply({ show: true, email, id });
+  };
+
+  const onSubmitSuceess = () => {
+    SupportDataList(supportType);
   };
 
   return (
@@ -240,11 +241,15 @@ const Support = () => {
                                                       <Dropdown.Item
                                                         onClick={() => {
                                                           handleReplyToMail(
-                                                            item.email
+                                                            item.email,
+                                                            item.id
                                                           );
                                                         }}
+                                                        disabled={item.is_reply}
                                                       >
-                                                        {t("REPLY")}
+                                                        {!item.is_reply
+                                                          ? t("REPLY")
+                                                          : t("REPLIED")}
                                                       </Dropdown.Item>
                                                       <Dropdown.Item
                                                         onClick={() => {
@@ -386,11 +391,15 @@ const Support = () => {
                                                       <Dropdown.Item
                                                         onClick={() => {
                                                           handleReplyToMail(
-                                                            item.email
+                                                            item.email,
+                                                            item.id
                                                           );
                                                         }}
+                                                        disabled={item.is_reply}
                                                       >
-                                                        {t("REPLY")}
+                                                        {!item.is_reply
+                                                          ? t("REPLY")
+                                                          : t("REPLIED")}
                                                       </Dropdown.Item>
                                                       <Dropdown.Item
                                                         onClick={() => {
@@ -443,6 +452,12 @@ const Support = () => {
         SupportDeteteClosePopup={SupportDeteteClosePopup}
         SupportDataList={SupportDataList}
         supportType={supportType}
+      />
+      <ReplyMail
+        showReply={showReply}
+        setShowReply={setShowReply}
+        type={"support"}
+        onSubmitSuceess={onSubmitSuceess}
       />
     </>
   );

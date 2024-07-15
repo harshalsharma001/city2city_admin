@@ -382,6 +382,12 @@ const Jobs = () => {
                                 className="tableThBg"
                                 style={{ minWidth: "100px" }}
                               >
+                                {t("REQUEST_STATUS_TEXT")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "100px" }}
+                              >
                                 {t("PAYMENT_STATUS")}
                               </th>
                               <th
@@ -491,6 +497,32 @@ const Jobs = () => {
                                     <td
                                       className={`${Styles.tableStatus} textUpperLatter`}
                                     >
+                                      {item && item.request_status ? (
+                                        <>
+                                          {item.request_status == "pending" && (
+                                            <div className="PendingClass">
+                                              {item.request_status}
+                                            </div>
+                                          )}
+                                          {item.request_status == "accept" && (
+                                            <div className="activeClass">
+                                              {t("Accept")}
+                                            </div>
+                                          )}
+                                          {item.request_status ==
+                                            "reject_driver" && (
+                                            <div className="InactiveClass">
+                                              {t("REJECT_DRIVER")}
+                                            </div>
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className={`${Styles.tableStatus} textUpperLatter`}
+                                    >
                                       {item && item.job_status ? (
                                         <>
                                           {item &&
@@ -514,6 +546,20 @@ const Jobs = () => {
                                               "cancel_by_admin" && (
                                               <div className="InactiveClass">
                                                 {t("CANCEL_ADMIN")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_customer" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_CUSTOMER")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_driver" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_DRIVER")}
                                               </div>
                                             )}
                                         </>

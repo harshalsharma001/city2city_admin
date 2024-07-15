@@ -155,13 +155,13 @@
   }
 }
 .mainFieldContainer {
-  margin: 0px 90px;
+  margin: 0px 20px;
   background-color: #4770eb;
   color: white;
   border-radius: 6px;
 }
 .fieldContainer {
-  padding: 0px 80px;
+  padding: 0px 50px;
 }
 .addStopSection {
   display: flex;
@@ -172,7 +172,7 @@
   background-color: #fbfbfb;
   font-size: 20px;
   font-weight: 600;
-  padding: 6px 90px;
+  padding: 6px 20px;
 }
 .addStopSection span {
   cursor: pointer;
@@ -189,7 +189,7 @@
 
 @media screen and (max-width: 570px) {
   .mainFieldContainer {
-    margin: 0px 40px;
+    margin: 0px 20px;
   }
   .fieldContainer {
     padding: 20px 40px;
@@ -209,7 +209,6 @@
   display: flex;
   justify-content: flex-end;
   padding: 14px 0px;
-  gap: 24px;
   background-color: #fbfbfb;
 }
 
@@ -264,4 +263,57 @@
   color: #dc3545;
   font-weight: bold;
   font-size: 12px;
+}
+.categoryListSection {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  margin: 20px 0px 20px 0px;
+}
+.tabContainer {
+  /* border: 2px solid #828282; */
+  width: 100%;
+}
+.tabContainer p {
+  border: 2px solid #4770eb;
+  border-radius: 10px;
+  padding: 10px 32px;
+  width: 100%;
+  cursor: pointer;
+  font-weight: 600;
+  color: #4770eb;
+}
+.viaContainer {
+  margin-bottom: 12px;
+}
+
+.addViaBtn {
+  text-align: left;
+  margin-bottom: 12px;
+}
+.addViaBtn span {
+  background-color: white;
+  color: #4770eb;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 12px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 780px) {
+  .categoryListSection {
+    flex-direction: column;
+  }
+}
+@media screen and (max-width: 991px) {
+  .addViaBtn {
+    margin-top: 12px;
+  }
+}
+@media screen and (max-width: 450px) {
+  .fieldContainer {
+    padding: 0px 12px;
+  }
 }

@@ -296,3 +296,56 @@
 .rightQuantity {
   margin-right: 14px;
 }
+
+.addressRouteWrapper {
+  display: flex;
+  gap: 12px;
+}
+.leftRouteLine {
+  border-left: 1px dashed #a5a5a5;
+  width: 2px;
+  height: 100%;
+}
+.routeLinePath {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+.subLocationContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hrLineDraw {
+  background-color: #d9d9d9;
+  height: 1px;
+}
+.hrLineStops {
+  background-color: #d9d9d9;
+  height: 1px;
+  width: 50%;
+}
+.totalMileage {
+  display: flex;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.totalMileage span {
+  color: #0f7dff;
+}
+.jobTypeRadio {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.jobRadioBtn {
+  display: flex;
+  gap: 8px;
+}
+.jobRadioBtn label {
+  font-weight: 500;
+  cursor: pointer;
+}

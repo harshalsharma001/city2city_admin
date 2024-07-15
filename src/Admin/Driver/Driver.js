@@ -256,6 +256,12 @@ const Driver = () => {
                               </th>
                               <th
                                 className="tableThBg"
+                                style={{ minWidth: "220px" }}
+                              >
+                                {t("UNIQUE_ID")}
+                              </th>
+                              <th
+                                className="tableThBg"
                                 style={{ minWidth: "180px" }}
                               >
                                 {t("CONTACT_NUMBER")}
@@ -321,6 +327,11 @@ const Driver = () => {
                                     <td className="tableTdText">
                                       {item && item.email
                                         ? item && item.email
+                                        : "NA"}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item && item.unique_id
+                                        ? item && item.unique_id
                                         : "NA"}
                                     </td>
                                     <td className="tableTdText">

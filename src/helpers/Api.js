@@ -708,6 +708,58 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ----- Fetch FAQ Lists -----*/
+  static async fetchAdminFaqList(authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/faq-list`, {}, "get", header);
+    return res;
+  }
+
+  /* ----- Fetch FAQ Lists -----*/
+  static async deleteAdminFaq(authToken, id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/delete-faq?question_id=${id}`,
+      {},
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ----- Fetch FAQ Lists -----*/
+  static async addAdminFaq(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/add-faq`, data, "put", header);
+    return res;
+  }
+
+  /* ----- REPLY B2B ENQUIRY -----*/
+  static async replyB2bEnquiry(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/reply-enquiry`, data, "post", header);
+    return res;
+  }
+
+  /* ----- REPLY MAIL TO SUPPORT -----*/
+  static async replyToSupport(authToken, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/reply-support`, data, "post", header);
+    return res;
+  }
+
+  /* ----- UN ASSIGN JOB -----*/
+  static async unAssignJob(authToken, job_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/unassign-job/${job_id}`,
+      {},
+      "patch",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

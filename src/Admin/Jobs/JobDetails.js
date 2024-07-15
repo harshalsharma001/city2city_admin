@@ -45,6 +45,7 @@ import PaymentReleasePopup from "./PaymentReleasePopup";
 
 import PickupIconActiveImgNew from "../../Assests/Images/pickupnewiconActive.svg";
 import PickupIconInActiveImgNew from "../../Assests/Images/pickupnewiconInActive.svg";
+import Confirm from "../CreateJob/Modals/confirm";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -58,6 +59,8 @@ const JobDetails = () => {
   const [activeStepNumber, setActiveStepNumber] = useState(null);
   const [assignDriver, setAssignDriver] = useState("");
   const [driverid, setDriverId] = useState("");
+  const [pickupImages, setPickupImages] = useState([]);
+  const [deliveredImages, setDeliveredImages] = useState([]);
 
   // --coupon show popoup
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
@@ -76,6 +79,7 @@ const JobDetails = () => {
   const paymentReleaseShowPopup = () => setPaymentReleasePopup(true);
 
   const [jobAmount, setJobAmount] = useState();
+  const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
 
   const steps = ["Start", "Pickup", "On the way", "Reached", "Delivered"];
 
@@ -124,6 +128,19 @@ const JobDetails = () => {
   useEffect(() => {
     fetchJobDetail();
   }, []);
+
+  useEffect(() => {
+    if (jobData && jobData.jobTrackList) {
+      jobData.jobTrackList.map((type) => {
+        if (type.action == "pickup") {
+          setPickupImages(type.image);
+        }
+        if (type.action == "delivered") {
+          setDeliveredImages(type.image);
+        }
+      });
+    }
+  }, [jobData]);
 
   useEffect(() => {
     if (jobData) {
@@ -360,6 +377,58 @@ const JobDetails = () => {
     });
   };
 
+  const viewFullImage = (url) => {
+    window.open(url, "_blank", "noreferrer");
+  };
+
+  const handleConfirm = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.unAssignJob(userToken, jobData.id);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        setIsLoading(false);
+        Toster(t("UNASSIGN_JOB_SUCCESSFULLY"), "success");
+        setShowConfirm(() => ({
+          show: false,
+        }));
+        fetchJobDetail();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  const handleCancel = () => {
+    setShowConfirm((prevState) => ({
+      ...prevState,
+      show: false,
+    }));
+  };
+
+  const handleShowConfirm = () => {
+    setShowConfirm(() => ({
+      show: true,
+    }));
+  };
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -445,21 +514,53 @@ const JobDetails = () => {
                 <div className="jobDetailsInner">
                   {/* --Status-- */}
                   <div className={Styles.statusText}>
-                    <span>
-                      {t("STATUS")}&nbsp;:&nbsp;
-                      {jobData && jobData.job_status == "pending" && (
-                        <p className="PendingClass">{t("PENDING")}</p>
-                      )}
-                      {jobData && jobData.job_status == "inprogress" && (
-                        <p>{t("INPROGRESS")}</p>
-                      )}
-                      {jobData && jobData.job_status == "complete" && (
-                        <p className="activeClass">{t("COMPLETE")}</p>
-                      )}
-                      {jobData && jobData.job_status == "cancel_by_admin" && (
-                        <p className="InactiveClass">{t("CANCEL_ADMIN")}</p>
-                      )}
-                    </span>
+                    <div>
+                      <span>
+                        {t("PAYMENT_STATUS")}&nbsp;:&nbsp;
+                        {jobData && jobData.job_status == "pending" && (
+                          <p className="PendingClass">{t("PENDING")}</p>
+                        )}
+                        {jobData && jobData.job_status == "inprogress" && (
+                          <p>{t("INPROGRESS")}</p>
+                        )}
+                        {jobData && jobData.job_status == "complete" && (
+                          <p className="activeClass">{t("COMPLETE")}</p>
+                        )}
+                        {jobData && jobData.job_status == "cancel_by_admin" && (
+                          <p className="InactiveClass">{t("CANCEL_ADMIN")}</p>
+                        )}
+                        {jobData && jobData.job_status == "cancel_customer" && (
+                          <p className="InactiveClass">
+                            {t("CANCEL_CUSTOMER")}
+                          </p>
+                        )}
+                        {jobData && jobData.job_status == "cancel_driver" && (
+                          <p className="InactiveClass">{t("CANCEL_DRIVER")}</p>
+                        )}
+                      </span>
+                      <span>
+                        {t("REQUEST_STATUS_TEXT")}&nbsp;:&nbsp;
+                        {jobData && jobData.request_status ? (
+                          <>
+                            {jobData.request_status == "pending" && (
+                              <div className="PendingClass">
+                                {jobData.request_status}
+                              </div>
+                            )}
+                            {jobData.request_status == "accept" && (
+                              <div className="activeClass">{t("Accept")}</div>
+                            )}
+                            {jobData.request_status == "reject_driver" && (
+                              <div className="InactiveClass">
+                                {t("REJECT_DRIVER")}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          "NA"
+                        )}
+                      </span>
+                    </div>
 
                     {jobData && jobData.job_status === "pending" ? (
                       <button onClick={() => CancelJobList(jobData.id)}>
@@ -906,10 +1007,17 @@ const JobDetails = () => {
                               </div>
                             </Col>
 
-                            {jobData && jobData.request_status === "accept" && (
+                            {jobData && jobData.driver_email !== null && (
                               <Col>
                                 <div className={Styles.customerInfo}>
+                                  {jobData.job_status == "pending" && (
+                                    <AiFillCloseSquare
+                                      onClick={() => handleShowConfirm()}
+                                      className={Styles.closeIconDriverInfo}
+                                    />
+                                  )}
                                   <h1>{t("DRIVER_INFO")}</h1>
+
                                   <div className={Styles.customerInfoInner}>
                                     <span>
                                       <img
@@ -934,12 +1042,16 @@ const JobDetails = () => {
                         </div>
 
                         {jobData &&
-                          jobData.request_status === "reject_driver" && (
+                          (jobData.request_status === "reject_driver" ||
+                            jobData.driver_email == null) && (
                             <div className={Styles.driverInfoMain}>
                               <div className={Styles.driverInfoInner}>
                                 <div className={Styles.driverInfoMainInnerTop}>
                                   <p>{t("DRIVER_INFO")}</p>
-                                  <span>{t("REJECTED_BTN")}</span>
+                                  {jobData.request_status ==
+                                    "reject_driver" && (
+                                    <span>{t("REJECTED_BTN")}</span>
+                                  )}
                                 </div>
                                 <div className={Styles.driverInfoBootomMian}>
                                   <span>
@@ -1285,7 +1397,45 @@ const JobDetails = () => {
                           </div>
                         </div>
                       </div>
-
+                      {pickupImages.lenght != 0 && (
+                        <>
+                          <div className={Styles.pickUpTitle}>
+                            {t("PICKUP_IMAGE")}
+                          </div>
+                          <Row className={Styles.imageWrapper}>
+                            {pickupImages.map((el) => {
+                              return (
+                                <Col className="mb-2 mt-2">
+                                  <img
+                                    src={el}
+                                    className={Styles.pickUpImage}
+                                    onClick={() => viewFullImage(el)}
+                                  />
+                                </Col>
+                              );
+                            })}
+                          </Row>
+                        </>
+                      )}
+                      {deliveredImages.length != 0 && (
+                        <>
+                          <div className={Styles.pickUpTitle}>
+                            {t("DELIVERY_IMAGE")}
+                          </div>
+                          <Row className={Styles.imageWrapper}>
+                            {deliveredImages.map((val) => {
+                              return (
+                                <Col className="mb-2 mt-2">
+                                  <img
+                                    src={val}
+                                    className={Styles.pickUpImage}
+                                  />
+                                </Col>
+                              );
+                            })}
+                          </Row>
+                        </>
+                      )}
                       <div className={Styles.releasePaymentBtn}>
                         {jobData &&
                         jobData.payment_release === "request_payment" ? (
@@ -1421,7 +1571,7 @@ const JobDetails = () => {
                           jobData.stops &&
                           jobData.stops.length > 0 && (
                             <div className={Styles.stopsBootom}>
-                              <h1>{t("STOPS")}</h1>
+                              <h1>{t("VIA")}</h1>
                               {jobData &&
                                 jobData.stops &&
                                 jobData.stops.length > 0 &&
@@ -1504,6 +1654,12 @@ const JobDetails = () => {
         UserAssignDeleteShowPopup={UserAssignDeleteShowPopup}
         fetchJobDetail={fetchJobDetail}
         driverid={driverid}
+      />
+      <Confirm
+        show={showConfirm.show}
+        subTitle={t("SURE_UNASSIGN_DRIVER")}
+        handleConfirm={handleConfirm}
+        handleCancel={handleCancel}
       />
     </>
   );

@@ -1,3 +1,5 @@
+import { t } from "i18next";
+
 import UserTable1 from "./Assests/Images/UserTable1.png";
 import UserTable2 from "./Assests/Images/UserTable2.png";
 import UserTable3 from "./Assests/Images/UserTable3.png";
@@ -544,16 +546,16 @@ export const jobStatus = [
     text: "Complete",
     value: "complete",
   },
-  // {
-  //   id: "4",
-  //   text: "Cancel Driver",
-  //   value: "cancel_driver",
-  // },
-  // {
-  //   id: "5",
-  //   text: "Cancel Customer",
-  //   value: "cancel_customer",
-  // },
+  {
+    id: "4",
+    text: "Cancel By Driver",
+    value: "cancel_driver",
+  },
+  {
+    id: "5",
+    text: "Cancel By Customer",
+    value: "cancel_customer",
+  },
   {
     id: "4",
     text: "Cancel By Admin",
@@ -645,6 +647,61 @@ export const vehicleOptions = [
     id: 4,
     name: "SMALL VAN",
     title: "Lorem Ipsum is simply dummy text",
+    image: lutonVan,
+  },
+];
+
+export const vehicleDescription = [
+  {
+    id: 1,
+    title: `${t("VAN_TITLE")}`,
+    description: `${t("VAN_DESCRIPTION")}`,
+    dimention: {
+      length: `${t("INFO_LENGTH1")}`,
+      width: `${t("INFO_LENGTH2")}`,
+      height: `${t("INFO_LENGTH3")}`,
+      payload: `${t("INFO_LENGTH4")}`,
+      seats: `${t("INFO_LENGTH5")}`,
+    },
+    image: lutonVan,
+  },
+  {
+    id: 2,
+    title: `${t("LARGE_VAN_TITLE")}`,
+    description: `${t("LARGE_VAN_DESCRIPTION")}`,
+    dimention: {
+      length: `${t("LARGE_VAN_LENGTH1")}`,
+      width: `${t("LARGE_VAN_LENGTH2")}`,
+      height: `${t("LARGE_VAN_LENGTH3")}`,
+      payload: `${t("LARGE_VAN_LENGTH4")}`,
+      seats: `${t("LARGE_VAN_LENGTH5")}`,
+    },
+    image: lutonVan,
+  },
+  {
+    id: 3,
+    title: `${t("MEDIUM_VAN_TITLE")}`,
+    description: `${t("MEDIUM_VAN_DESCRIPTION")}`,
+    dimention: {
+      length: `${t("MEDIUM_LENGTH1")}`,
+      width: `${t("MEDIUM_LENGTH2")}`,
+      height: `${t("MEDIUM_LENGTH3")}`,
+      payload: `${t("MEDIUM_LENGTH4")}`,
+      seats: `${t("MEDIUM_LENGTH5")}`,
+    },
+    image: lutonVan,
+  },
+  {
+    id: 4,
+    title: `${t("SMALL_VAN_TITLE")}`,
+    description: `${t("SMALL_VAN_DESCRIPTION")}`,
+    dimention: {
+      length: `${t("SMALL_LENGTH1")}`,
+      width: `${t("SMALL_LENGTH2")}`,
+      height: `${t("SMALL_LENGTH3")}`,
+      payload: `${t("SMALL_LENGTH4")}`,
+      seats: `${t("SMALL_LENGTH5")}`,
+    },
     image: lutonVan,
   },
 ];

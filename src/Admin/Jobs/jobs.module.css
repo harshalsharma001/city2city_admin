@@ -194,6 +194,14 @@
   box-shadow: 0px 0px 2px 0px #00000026;
   border-radius: 5px;
   margin-bottom: 15px;
+  position: relative;
+}
+.customerInfo svg {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  fill: red;
+  font-size: 20px;
 }
 .customerInfo h1 {
   font-family: Inter;
@@ -221,6 +229,7 @@
   height: 33px;
   margin-bottom: 15px;
   border-radius: 50%;
+  object-fit: cover;
 }
 .customerText h1 {
   margin-bottom: 0px;
@@ -601,6 +610,7 @@
   margin-right: 15px;
   margin-bottom: 15px;
   border: 1px solid #d6d6d680;
+  object-fit: cover;
 }
 
 .driverInfoBootomMian span button {
@@ -1203,4 +1213,15 @@
   .formControlInput {
     padding: 9px 9px;
   }
+}
+.pickUpImage {
+  border-radius: 4px;
+  height: 80px;
+  width: 80px;
+  cursor: pointer;
+}
+.pickUpTitle {
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 8px;
 }

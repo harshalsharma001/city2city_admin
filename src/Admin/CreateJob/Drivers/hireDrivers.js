@@ -40,6 +40,12 @@ export default function HireDrivers() {
   const selectedCustomerId = useSelector(
     (state) => state.createJob.selectedCustomerId
   );
+  const storedJobType = useSelector((state) => state.createJob.jobType);
+  const storedCustomeTypes = useSelector(
+    (state) => state.createJob.customeType
+  );
+  console.log(storedJobType, "storedJobType");
+  console.log(storedCustomeTypes, "storedCustomeTypes");
 
   const { userToken } = useSelector((state) => state.user);
   const [driversList, setDriversList] = useState([]);
@@ -47,6 +53,7 @@ export default function HireDrivers() {
   const [propertTypesHide, setPropertTypesHide] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [searchKey, setSearchKey] = useState("");
+  const [selectedIds, setSelectedIds] = useState([]);
 
   useEffect(() => {
     const data = { userToken, key: "property_types" };
@@ -257,7 +264,7 @@ export default function HireDrivers() {
     });
   };
 
-  const handelAcceptJob = (id, amount) => {
+  const handelAcceptJob = (amount) => {
     var mergedAllItems;
 
     if (third.isSubmit && second.isSubmit) {
@@ -294,6 +301,8 @@ export default function HireDrivers() {
     requestData.append("source_location", first.sourceLocation);
     requestData.append("source_latitude", first.source_latitude.toFixed(6));
     requestData.append("source_longitude", first.source_longitude.toFixed(6));
+    requestData.append("source_city", first.source_city);
+    requestData.append("source_postal_code", first.source_postalcode);
     requestData.append("source_floor_id", first.sourceFloor.id);
     requestData.append("is_source_lift", first.hasSourceLift);
     requestData.append("destination_location", first.destinationLocation);
@@ -305,6 +314,8 @@ export default function HireDrivers() {
       "destination_longitude",
       first.destination_longitude.toFixed(6)
     );
+    requestData.append("destination_city", first.destination_city);
+    requestData.append("destination_postal_code", first.destination_postalcode);
     requestData.append("destination_floor_id", first.destinationFloor.id);
     requestData.append("is_destination_lift", first.hasDestinationLift);
     requestData.append("add_stop", JSON.stringify(transformedStops));
@@ -321,7 +332,6 @@ export default function HireDrivers() {
     );
     requestData.append("estimated_time", fifth.estimatedJobTimeMinutes);
     requestData.append("is_packing", fifth.isPacking);
-    requestData.append("driver_id", id);
     requestData.append("amount", amount);
     requestData.append("customer_id", selectedCustomerId);
     requestData.append("total_distance", fifth.totalDistance);
@@ -334,8 +344,57 @@ export default function HireDrivers() {
       "destination_property_type_id",
       first.propertyType.destinationProperty.id
     );
-
+    requestData.append(
+      "custom_job",
+      storedJobType == "systemJob" ? false : true
+    );
+    {
+      storedJobType == "customJob" &&
+        requestData.append("commission", storedCustomeTypes.commission);
+    }
+    {
+      storedJobType == "systemJob" &&
+        requestData.append("driver_id", selectedIds.join(","));
+    }
+    {
+      storedJobType == "customJob" &&
+        requestData.append("multiple_driver_id", selectedIds.join(","));
+    }
     createJobAdmin(requestData, userToken);
+  };
+
+  const handleDriverSelect = (id) => {
+    if (storedJobType == "systemJob") {
+      setSelectedIds((pre) => [id]);
+      return;
+    }
+    if (storedJobType == "customJob") {
+      const isIdExist = selectedIds.includes(id);
+      if (isIdExist) {
+        const removeExist = selectedIds.filter((val) => val !== id);
+        setSelectedIds(removeExist);
+      } else {
+        setSelectedIds((pre) => [...pre, id]);
+      }
+    }
+  };
+
+  const handleDoneClick = () => {
+    if (selectedIds.length == 0) {
+      Toster(t("Please select driver."), "error");
+      return;
+    }
+    if (storedJobType == "systemJob") {
+      const getDriversAmount = driversList.find(
+        (val) => val.id == selectedIds.join(",")
+      );
+      const selectDriverAmount = getDriversAmount.amount;
+      handelAcceptJob(selectDriverAmount);
+    }
+    if (storedJobType == "customJob") {
+      const customAmount = storedCustomeTypes.price;
+      handelAcceptJob(customAmount);
+    }
   };
 
   return (
@@ -373,11 +432,10 @@ export default function HireDrivers() {
                     <div className={styles.topContainer}>
                       <div className={styles.subContainer}>
                         <div className={styles.topSubHeadDesc}>
-                          {driversList.length !== 0 &&
-                            "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's sta."}
+                          {driversList.length !== 0 && t("SELECT_DRIVER_TEXT")}
                         </div>
                         <Row>
-                          <Col lg={6} md={6} sm={6}>
+                          <Col lg={6} md={6} sm={6} xs={8}>
                             <Form.Group className="mb-3">
                               <Form.Control
                                 type="search"
@@ -387,13 +445,35 @@ export default function HireDrivers() {
                               />
                             </Form.Group>
                           </Col>
+                          <Col lg={6} md={6} sm={6} xs={4}>
+                            <div className={styles.searchSection}>
+                              {!jobData.isLoading &&
+                                driversList.length !== 0 && (
+                                  <Button onClick={() => handleDoneClick()}>
+                                    Done
+                                  </Button>
+                                )}
+                            </div>
+                          </Col>
                         </Row>
                         <Row>
                           {driversList &&
                             driversList.map((driverInfo) => {
                               return (
                                 <Col lg={3} md={4} sm={6} className="mb-3">
-                                  <div className={styles.topDriverCard}>
+                                  <div
+                                    className={styles.topDriverCard}
+                                    onClick={() =>
+                                      handleDriverSelect(driverInfo.id)
+                                    }
+                                    style={{
+                                      border: selectedIds.includes(
+                                        driverInfo.id
+                                      )
+                                        ? "2px solid #0094F6"
+                                        : "",
+                                    }}
+                                  >
                                     <div className={styles.driverRating}>
                                       <div className={styles.driverBooked}>
                                         <div
@@ -452,6 +532,9 @@ export default function HireDrivers() {
                                         {driverInfo.first_name}{" "}
                                         {driverInfo.last_name}
                                       </div>
+                                      <div className={styles.vanType}>
+                                        {driverInfo.vehicle_name}
+                                      </div>
                                       {driverInfo.discount !== 0 && (
                                         <div
                                           className={styles.driverPriceCancel}
@@ -462,7 +545,11 @@ export default function HireDrivers() {
                                       )}
                                       <div className={styles.driverPrice}>
                                         {driverInfo.currency_symbol}{" "}
-                                        {driverInfo.total_amount.toFixed(2)}
+                                        {storedJobType == "systemJob"
+                                          ? driverInfo.total_amount.toFixed(2)
+                                          : Number(
+                                              storedCustomeTypes.price
+                                            ).toFixed(2)}
                                       </div>
                                       <div className={styles.driverExtraHours}>
                                         For the first{" "}
@@ -481,7 +568,7 @@ export default function HireDrivers() {
                                         per hour
                                       </div>
                                     </div>
-                                    <div className={styles.driverAccept}>
+                                    {/* <div className={styles.driverAccept}>
                                       <Button
                                         onClick={() =>
                                           handelAcceptJob(
@@ -492,7 +579,7 @@ export default function HireDrivers() {
                                       >
                                         {t("ACCEPT")}
                                       </Button>
-                                    </div>
+                                    </div> */}
                                   </div>
                                 </Col>
                               );

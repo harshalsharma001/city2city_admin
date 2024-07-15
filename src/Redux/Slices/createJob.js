@@ -12,6 +12,11 @@ const initialState = {
   vehicleInfoList: [],
   selectedCoupon: "",
   selectedCustomerId: "",
+  jobType: "",
+  customeType: {
+    price: "",
+    commission: "",
+  },
   createJobData: {
     first: {},
     second: {},
@@ -153,6 +158,12 @@ const createJobSlice = createSlice({
     updateSelectedCoupon: (state, action) => {
       state.selectedCoupon = action.payload;
     },
+    updateJobType: (state, action) => {
+      state.jobType = action.payload;
+    },
+    updateCustomeTypes: (state, action) => {
+      state.customeType = action.payload;
+    },
     updateSelectedCustomerId: (state, action) => {
       state.selectedCustomerId = action.payload;
     },
@@ -169,6 +180,11 @@ const createJobSlice = createSlice({
         },
         selectedCoupon: "",
         selectedCustomerId: "",
+        jobType: "",
+        customeType: {
+          price: "",
+          commission: "",
+        },
         isRedirect: false, // setting false when all job data reset
       };
     },
@@ -302,5 +318,7 @@ export const {
   resetAllJobData,
   updateIsRedirect,
   updateIsBackToFifth,
+  updateJobType,
+  updateCustomeTypes,
 } = createJobSlice.actions;
 export default createJobSlice.reducer;

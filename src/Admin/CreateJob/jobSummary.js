@@ -15,6 +15,8 @@ import {
   updateIsBackToFifth,
   updateIsRedirect,
   updateSelectedCoupon,
+  updateJobType,
+  updateCustomeTypes,
 } from "../../Redux/Slices/createJob";
 import dayjs from "dayjs";
 import { Icon } from "@iconify/react";
@@ -139,18 +141,32 @@ function JobSummary() {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const { first, second, third, fourth, fifth } = useSelector(
     (state) => state.createJob.createJobData
   );
   const { activeCategory, categoryList } = useSelector(
     (state) => state.createJob
   );
+
   const storedCoupon = useSelector((state) => state.createJob.selectedCoupon);
+  const storedJobType = useSelector((state) => state.createJob.jobType);
+  const storedCustomTypes = useSelector((state) => state.createJob.customeType);
   const { userToken } = useSelector((state) => state.user);
+  const [jobType, setJobType] = useState("");
+  const [price, setPrice] = useState();
+  const [commission, setCommission] = useState();
 
   useEffect(() => {
     if (storedCoupon) {
       setSelectedCoupon(storedCoupon);
+    }
+    if (storedJobType) {
+      setJobType(storedJobType);
+    }
+    if (storedJobType == "customJob") {
+      setPrice(storedCustomTypes.price);
+      setCommission(storedCustomTypes.commission);
     }
   }, []);
 
@@ -163,6 +179,23 @@ function JobSummary() {
   };
 
   const getCustomersList = () => {
+    if (!jobType) {
+      Toster("Please select job type.", "error");
+      return;
+    }
+    if (jobType == "customJob") {
+      if (!price || !commission) {
+        Toster("Please enter price & commission.", "error");
+        return;
+      }
+    }
+    dispatch(updateJobType(jobType));
+    dispatch(
+      updateCustomeTypes({
+        price,
+        commission,
+      })
+    );
     navigate("/customer-list");
   };
 
@@ -185,6 +218,22 @@ function JobSummary() {
       (val) => val?.id === activeCategory
     );
     return categoryName?.name;
+  };
+
+  const handleJobTypeChange = (event) => {
+    setJobType(event.target.value);
+  };
+
+  const handleChangeCustom = (event, type) => {
+    const value = event.target.value;
+    if (!isNaN(value)) {
+      if (type == "price") {
+        setPrice(value);
+      }
+      if (type == "commission") {
+        setCommission(value);
+      }
+    }
   };
 
   return (
@@ -219,80 +268,101 @@ function JobSummary() {
                             <MapView />
                           </div>
                           <div className={styles.titleName}>{t("ADDRESS")}</div>
-                          <div className={styles.subTitleName}>
-                            {t("SOURCE_LOCATION")}
-                          </div>
-                          <div className={styles.titleDescription}>
-                            {first.sourceLocation}
-                          </div>
-                          <div className={styles.floorSection}>
-                            <div>
-                              <span className={styles.floorSectionTitle}>
-                                {t("FLOOR")} :{" "}
-                              </span>
-                              <span className={styles.floorValue}>
-                                {first.sourceFloor?.val}
-                              </span>
+                          <div className={styles.addressRouteWrapper}>
+                            <div className={styles.routeLinePath}>
+                              <div>
+                                <Icon
+                                  icon="fluent:location-arrow-up-16-regular"
+                                  height="22"
+                                  color="#828282"
+                                />
+                              </div>
+                              <div className={styles.leftRouteLine}></div>
+                              <div>
+                                <Icon
+                                  icon="fluent:location-arrow-up-16-regular"
+                                  vFlip
+                                  height="22"
+                                  color="#828282"
+                                />
+                              </div>
                             </div>
-                            <div>
-                              <span className={styles.floorSectionTitle}>
-                                {t("LIFT_AVAILABLE")} :
-                              </span>
-                              <span className={styles.liftCheck}>
-                                {" "}
-                                {first.hasSourceLift ? "Yes" : "No"}
-                              </span>
-                            </div>
-                          </div>
-                          <div className={styles.subTitleName}>
-                            {t("DESTINATION_LOCATION")}
-                          </div>
-                          <div className={styles.titleDescription}>
-                            {first.destinationLocation}
-                          </div>
-                          <div className={styles.floorSection}>
-                            <div>
-                              <span className={styles.floorSectionTitle}>
-                                {t("FLOOR")} :{" "}
-                              </span>
-                              <span className={styles.floorValue}>
-                                {first.destinationFloor.val}
-                              </span>
-                            </div>
-                            <div>
-                              <span className={styles.floorSectionTitle}>
-                                {t("LIFT_AVAILABLE")} :
-                              </span>
-                              <span className={styles.liftCheck}>
-                                {" "}
-                                {first.hasDestinationLift ? "Yes" : "No"}
-                              </span>
-                            </div>
-                          </div>
-                          <div>
-                            <hr />
-                          </div>
-                          <div className={styles.subTitleName}>
-                            {t("STOPS")}
-                          </div>
-                          {first.stops.length !== 0 ? (
-                            first.stops.map((stop, ind) => {
-                              return (
+                            <div className={styles.subLocationContainer}>
+                              <div className={styles.subTitleName}>
+                                {t("COLLECT_ADDRESS")}
+                              </div>
+                              <div className={styles.titleDescription}>
+                                {first.sourceLocation}
+                              </div>
+                              <div className={styles.floorSection}>
                                 <div>
-                                  {first.stops.length > 1 && (
-                                    <div className={styles.stopTitle}>
-                                      {t("STOP")} {ind + 1}
-                                    </div>
-                                  )}
-                                  <div className={styles.titleDescription}>
-                                    {stop.location}
-                                  </div>
+                                  <span className={styles.floorSectionTitle}>
+                                    {t("FLOOR")} :{" "}
+                                  </span>
+                                  <span className={styles.floorValue}>
+                                    {first.sourceFloor?.val}
+                                  </span>
                                 </div>
-                              );
-                            })
-                          ) : (
-                            <div>{t("NOT_AVAILABLE")}</div>
-                          )}
+                                <div>
+                                  <span className={styles.floorSectionTitle}>
+                                    {t("LIFT_AVAILABLE")} :
+                                  </span>
+                                  <span className={styles.liftCheck}>
+                                    {" "}
+                                    {first.hasSourceLift ? "Yes" : "No"}
+                                  </span>
+                                </div>
+                              </div>
+                              <div className={styles.hrLineDraw}></div>
+                              {first.stops.length !== 0 &&
+                                first.stops.map((stop, ind) => {
+                                  return (
+                                    <>
+                                      <div className={styles.stopTitle}>
+                                        {t("VIA")}
+                                        {first.stops.length > 1 ? ind + 1 : ""}
+                                      </div>
+                                      <div className={styles.titleDescription}>
+                                        {stop.location}
+                                      </div>
+                                      <div className={styles.hrLineStops}></div>
+                                    </>
+                                  );
+                                })}
+                              <div className={styles.subTitleName}>
+                                {t("DELIVER_ADDRESS")}
+                              </div>
+                              <div className={styles.titleDescription}>
+                                {first.destinationLocation}
+                              </div>
+                              <div className={styles.floorSection}>
+                                <div>
+                                  <span className={styles.floorSectionTitle}>
+                                    {t("FLOOR")} :{" "}
+                                  </span>
+                                  <span className={styles.floorValue}>
+                                    {first.destinationFloor.val}
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className={styles.floorSectionTitle}>
+                                    {t("LIFT_AVAILABLE")} :
+                                  </span>
+                                  <span className={styles.liftCheck}>
+                                    {" "}
+                                    {first.hasDestinationLift ? "Yes" : "No"}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className={styles.hrLineDraw}></div>
+                          <div className={styles.totalMileage}>
+                            {t("TOTAL_MILEAGE")} :&nbsp;
+                            <span>{`${fifth.totalDistance.toFixed(
+                              2
+                            )} KM`}</span>
+                          </div>
                         </div>
                       </Col>
                       <Col lg={7}>
@@ -630,6 +700,80 @@ function JobSummary() {
                             </span>
                           </div>
                         </div>
+                        <div className={styles.titleHeading}>
+                          {t("JOB_TYPE")}
+                        </div>
+                        <div className={styles.jobTypeRadio}>
+                          <div className={styles.jobRadioBtn}>
+                            <input
+                              type="radio"
+                              id="systemJob"
+                              name="jobType"
+                              value="systemJob"
+                              checked={jobType === "systemJob"}
+                              onChange={handleJobTypeChange}
+                            />
+                            <label htmlFor="systemJob">System Job</label>
+                          </div>
+                          <div className={styles.jobRadioBtn}>
+                            <input
+                              type="radio"
+                              id="customJob"
+                              name="jobType"
+                              value="customJob"
+                              checked={jobType === "customJob"}
+                              onChange={handleJobTypeChange}
+                            />
+                            <label htmlFor="customJob">Custom Job</label>
+                          </div>
+                        </div>
+                        {jobType == "customJob" && (
+                          <Row>
+                            <Col lg={12}>
+                              <Form.Group className="popupInput">
+                                <Form.Label>{t("Price")}</Form.Label>
+                                <Form.Control
+                                  type="text"
+                                  name="email"
+                                  value={price}
+                                  onChange={(e) =>
+                                    handleChangeCustom(e, "price")
+                                  }
+                                  placeholder={t("Enter price")}
+                                  autoComplete="off"
+                                />
+                              </Form.Group>
+                            </Col>
+                            <Col lg={12}>
+                              <Form.Group className="popupInput">
+                                <Form.Label>{t("Commission (%)")}</Form.Label>
+                                <Form.Control
+                                  type="text"
+                                  placeholder={`${t("Enter commission")}`}
+                                  value={commission}
+                                  onChange={(e) =>
+                                    handleChangeCustom(e, "commission")
+                                  }
+                                  autoComplete="off"
+                                  // {...register("description", {
+                                  //   required: {
+                                  //     value: true,
+                                  //     message: `${t("PLS_ENTER_DESC")}`,
+                                  //   },
+                                  //   maxLength: {
+                                  //     value: 500,
+                                  //     message: `${t("MAX_500_CHAR_ALLOWED")}`,
+                                  //   },
+                                  // })}
+                                  // isInvalid={!!formState.errors.description}
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                  {/* {t(formState.errors?.description?.message)} */}
+                                </Form.Control.Feedback>
+                              </Form.Group>
+                            </Col>
+                          </Row>
+                        )}
                         {/* <Row className={styles.couponSection}>
                           <Col>
                             <div className={styles.titleHeading}>

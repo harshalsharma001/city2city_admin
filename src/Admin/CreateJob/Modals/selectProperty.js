@@ -72,7 +72,7 @@ export default function SelectProperty({
                 >
                   {checkbox.value_name}
                 </label>
-                <Button
+                {/* <Button
                   variant={
                     currentValue?.val === checkbox.value_name
                       ? "primary"
@@ -90,7 +90,7 @@ export default function SelectProperty({
                   {currentValue?.val === checkbox.value_name
                     ? t("SELECTED")
                     : t("SELECT")}
-                </Button>
+                </Button> */}
               </div>
             ))}
           </Modal.Body>

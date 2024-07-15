@@ -28,19 +28,10 @@ function Confirm({ show, subTitle, handleConfirm, handleCancel }) {
               <LuAlertTriangle />
             </div>
             <div className="confirmIconMsg">
-              <h4>{t("ALERT")}</h4>
+              <h4>{t("WARNING")}</h4>
               <p>{subTitle}</p>
             </div>
             <div className="alertButton">
-              <button
-                type="submit"
-                onClick={() => {
-                  handleConfirm();
-                }}
-                className="confirmLeftButton"
-              >
-                {t("YES")}
-              </button>
               <button
                 type="button"
                 variant="light"
@@ -61,6 +52,15 @@ function Confirm({ show, subTitle, handleConfirm, handleCancel }) {
                 >
                   {t("NO")}
                 </span>
+              </button>
+              <button
+                type="submit"
+                onClick={() => {
+                  handleConfirm();
+                }}
+                className="confirmLeftButton"
+              >
+                {t("YES")}
               </button>
             </div>
           </Container>

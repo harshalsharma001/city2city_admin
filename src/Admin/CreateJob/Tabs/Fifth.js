@@ -388,12 +388,15 @@ export default function Fifth() {
               backgroundImage: `url(${backgroundImage})`,
               backgroundSize: "cover",
               width: "100%",
-              padding: "20px 0px",
+              padding: "20px 10px",
               backgroundPositionX: "center",
             }}
           >
             <div className={tabStyles.formBlock}>
               <Form>
+                <div className={tabStyles.selectPeopleTitle}>
+                  {t("SELECT_PEOPLE_HELP")}
+                </div>
                 <Row>
                   <Col>
                     <Form.Group className="formOrderSection fifthTab">
@@ -421,8 +424,8 @@ export default function Fifth() {
                     </Form.Group>
                   </Col>
                 </Row>
-                <div className={tabStyles.availabiltyTitle}>
-                  {t("AVAILABILITY")}
+                <div className={tabStyles.selectPeopleTitle}>
+                  {t("SELECT_DATE_TIME_JOB")}
                 </div>
                 <Row>
                   <Col>
@@ -472,6 +475,9 @@ export default function Fifth() {
                           />
                         </DemoContainer>
                       </LocalizationProvider>
+                      <div className={tabStyles.formateText}>
+                        {t("CLOCK_24_FORMATE")}
+                      </div>
                       {!selectTime && showErrorMsg && (
                         <span className="validateError">
                           {t("Select time")}
