@@ -689,6 +689,7 @@
   color: #333333;
   background-image: url(../Images/drop_Down_Arrow_icon.png);
   border: 0.8px solid #d0d0d0;
+  margin-bottom: 15px;
 }
 
 .vanDrop :focus {

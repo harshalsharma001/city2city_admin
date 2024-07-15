@@ -61,6 +61,7 @@ const JobDetails = () => {
   const [driverid, setDriverId] = useState("");
   const [pickupImages, setPickupImages] = useState([]);
   const [deliveredImages, setDeliveredImages] = useState([]);
+  const [stopsImages, setStopsImages] = useState([]);
 
   // --coupon show popoup
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
@@ -79,6 +80,8 @@ const JobDetails = () => {
   const paymentReleaseShowPopup = () => setPaymentReleasePopup(true);
 
   const [jobAmount, setJobAmount] = useState();
+  const [jobCommission, setJobCommission] = useState();
+  const [showCommission, setShowCommission] = useState();
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
 
   const steps = ["Start", "Pickup", "On the way", "Reached", "Delivered"];
@@ -131,13 +134,41 @@ const JobDetails = () => {
 
   useEffect(() => {
     if (jobData && jobData.jobTrackList) {
-      jobData.jobTrackList.map((type) => {
-        if (type.action == "pickup") {
-          setPickupImages(type.image);
+      jobData.jobTrackList.map((val) => {
+        if (val.action == "pickup") {
+          setPickupImages(val.image);
         }
-        if (type.action == "delivered") {
-          setDeliveredImages(type.image);
+        if (val.action == "delivered") {
+          setDeliveredImages(val.image);
         }
+
+        // Process the jobTrackList to extract stop images
+        const processedStopsImages = [];
+        jobData.jobTrackList.forEach((item) => {
+          if (
+            item.action === "stop" &&
+            item.image &&
+            item.stop_number !== null
+          ) {
+            // Find the index of the stop in processedStopsImages array
+            const index = processedStopsImages.findIndex(
+              (stop) => stop.stop === item.stop_number
+            );
+            if (index === -1) {
+              // If stop number not found, add a new object
+              processedStopsImages.push({
+                stop: item.stop_number,
+                images: [item.image[0]],
+              });
+            } else {
+              // If stop number found, push the image to existing array
+              processedStopsImages[index].images.push(item.image[0]);
+            }
+          }
+        });
+
+        // Set the state with processed data
+        setStopsImages(processedStopsImages);
       });
     }
   }, [jobData]);
@@ -148,6 +179,15 @@ const JobDetails = () => {
         setJobAmount(jobData?.payment_summary[0]?.admin_amount);
       } else {
         setJobAmount(jobData?.payment_summary[0]?.amount);
+      }
+    }
+    if (jobData) {
+      if (jobData?.payment_summary[0]?.new_admin_commission) {
+        setJobCommission(jobData?.payment_summary[0]?.new_admin_commission);
+        setShowCommission(jobData?.payment_summary[0]?.new_admin_commission);
+      } else {
+        setJobCommission(jobData?.payment_summary[0]?.admin_commission);
+        setShowCommission(jobData?.payment_summary[0]?.admin_commission);
       }
     }
   }, [jobData]);
@@ -291,6 +331,7 @@ const JobDetails = () => {
     var PostData = new FormData();
     PostData.append("job_id", jobData.id ? jobData.id : "");
     PostData.append("amount", jobAmount);
+    PostData.append("commission", jobCommission);
     setIsLoading(true);
     let res = SwiftVanApi.updateJobAmount(jobData.id, PostData, userToken);
     res.then((data) => {
@@ -331,16 +372,24 @@ const JobDetails = () => {
     "hh:mm A"
   );
 
-  const handleJobAmountChange = (e) => {
+  const handleJobAmountChange = (e, type) => {
     const value = e.target.value;
     const onlyNumsAndPoint = value.replace(/[^0-9.]/g, "");
     const decimalCount = (onlyNumsAndPoint.match(/\./g) || []).length;
     if (decimalCount <= 1) {
       const parts = onlyNumsAndPoint.split(".");
-      if (parts.length === 2 && parts[1].length > 2) {
-        setJobAmount(`${parts[0]}.${parts[1].substring(0, 2)}`);
+      if (type == "price") {
+        if (parts.length === 2 && parts[1].length > 2) {
+          setJobAmount(`${parts[0]}.${parts[1].substring(0, 2)}`);
+        } else {
+          setJobAmount(onlyNumsAndPoint);
+        }
       } else {
-        setJobAmount(onlyNumsAndPoint);
+        if (parts.length === 2 && parts[1].length > 2) {
+          setJobCommission(`${parts[0]}.${parts[1].substring(0, 2)}`);
+        } else {
+          setJobCommission(onlyNumsAndPoint);
+        }
       }
     }
   };
@@ -1292,7 +1341,60 @@ const JobDetails = () => {
                                         type="text"
                                         name="JobAmount"
                                         value={jobAmount}
-                                        onChange={handleJobAmountChange}
+                                        onChange={(e) =>
+                                          handleJobAmountChange(e, "price")
+                                        }
+                                        className={Styles.formControlInput}
+                                        placeholder={t("Enter Amount")}
+                                      />
+                                    </InputGroup>
+
+                                    {jobData.job_status === "pending" ? (
+                                      <p
+                                        onClick={() => {
+                                          JobAmountUpdate();
+                                        }}
+                                      >
+                                        <button>{t("UPDATE")}</button>
+                                      </p>
+                                    ) : (
+                                      ""
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </Col>
+                            <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("ADMIN_COMMISSION")}&nbsp;</h1>
+                                  <div className={Styles.totalAmoutRight}>
+                                    <InputGroup
+                                      className={Styles.inputGroupAmount}
+                                    >
+                                      <InputGroup.Text
+                                        className={
+                                          Styles.formControlInputGroupText
+                                        }
+                                        id="basic-addon1"
+                                      >
+                                        <span className={Styles.currancySymbol}>
+                                          %
+                                        </span>
+                                      </InputGroup.Text>
+                                      <Form.Control
+                                        disabled={
+                                          jobData &&
+                                          jobData.job_status === "pending"
+                                            ? false
+                                            : true
+                                        }
+                                        type="text"
+                                        name="JobAmount"
+                                        value={jobCommission}
+                                        onChange={(e) =>
+                                          handleJobAmountChange(e, "commission")
+                                        }
                                         className={Styles.formControlInput}
                                         placeholder={t("Enter Amount")}
                                       />
@@ -1318,9 +1420,7 @@ const JobDetails = () => {
                                 <div className={Styles.helpertabs}>
                                   <h1>
                                     {t("ADMIN_COMMISSION")}&nbsp;(
-                                    {jobData &&
-                                      jobData.payment_summary[0]
-                                        .admin_commission}
+                                    {showCommission}
                                     %){" "}
                                   </h1>
                                   {jobData &&
@@ -1412,6 +1512,31 @@ const JobDetails = () => {
                                     onClick={() => viewFullImage(el)}
                                   />
                                 </Col>
+                              );
+                            })}
+                          </Row>
+                        </>
+                      )}
+                      {stopsImages.length != 0 && (
+                        <>
+                          <Row className={Styles.imageWrapper}>
+                            {stopsImages.map((via, index) => {
+                              return (
+                                <>
+                                  <div className={Styles.pickUpTitle}>
+                                    {`${t("VIA")}-${index + 1}`}
+                                  </div>
+                                  {via.images.map((val) => {
+                                    return (
+                                      <Col className="mb-3">
+                                        <img
+                                          src={val}
+                                          className={Styles.pickUpImage}
+                                        />
+                                      </Col>
+                                    );
+                                  })}
+                                </>
                               );
                             })}
                           </Row>
