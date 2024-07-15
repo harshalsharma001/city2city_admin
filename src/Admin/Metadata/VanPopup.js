@@ -29,6 +29,10 @@ function MetadataPopup({
   const [timeInput, setTimeInput] = useState("");
   const authToken = useSelector((state) => state.user.userToken);
   const [isLoading, setIsLoading] = useState(false);
+  const [vanType, setVanType] = useState({
+    id: "",
+    label: "",
+  });
 
   const {
     register,
@@ -41,6 +45,38 @@ function MetadataPopup({
   } = useForm({
     mode: "onChange",
   });
+
+  //===== van type option list=====
+  const vanOptions = [
+    {
+      id: 1,
+      label: "Small",
+    },
+    {
+      id: 2,
+      label: "Medium",
+    },
+    {
+      id: 3,
+      label: "Large",
+    },
+    {
+      id: 4,
+      label: "Extra Large",
+    },
+    {
+      id: 5,
+      label: "Super Large",
+    },
+  ];
+
+  // function for select van type
+  const vanSelect = (value) => {
+    const selectedOption = vanOptions.find((option) => option.label === value);
+    if (selectedOption) {
+      setVanType(selectedOption);
+    }
+  };
 
   useEffect(() => {
     if (isUpdate === false) {
@@ -56,6 +92,8 @@ function MetadataPopup({
     if (Object.keys(vanUpdateId).length > 0) {
       setPreviewImage(vanUpdateId.vehicle_image);
       setValue("vehicleName", vanUpdateId.vehicle_name);
+      const vanSize = vanOptions.find((val) => val.label == vanUpdateId.size);
+      setVanType(vanSize);
       setValue("vehicleDescription", vanUpdateId.vehicle_description);
       setValue("minimumTime", vanUpdateId.time);
       setTimeInput(vanUpdateId.time);
@@ -122,6 +160,7 @@ function MetadataPopup({
     var PostData = new FormData();
     PostData.append("vehicle_id", vanUpdateId.id ? vanUpdateId.id : "");
     PostData.append("vehicle_name", trimmedVehicleName);
+    PostData.append("size", vanType.id);
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
@@ -168,6 +207,7 @@ function MetadataPopup({
     var PostData = new FormData();
     PostData.append("vehicle_id", vanUpdateId.id ? vanUpdateId.id : "");
     PostData.append("vehicle_name", trimmedVehicleName);
+    PostData.append("size", vanType.id);
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
@@ -364,6 +404,23 @@ function MetadataPopup({
                       </div>
                     </div>
                   </Form.Group>
+                </Col>
+                <Col lg={12}>
+                  <Form.Label>{t("VAN_SIZE")}</Form.Label>
+                  <Form.Select
+                    aria-label="Default select example"
+                    className="vanDrop"
+                    value={vanType.label}
+                    onChange={(e) => vanSelect(e.target.value)}
+                  >
+                    {vanOptions.map((item, index) => {
+                      return (
+                        <option key={index + 1} value={item.user_role}>
+                          {item.label}
+                        </option>
+                      );
+                    })}
+                  </Form.Select>
                 </Col>
                 <Col lg={12}>
                   <Form.Group className="popupInput">
