@@ -760,6 +760,30 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ----- REFUND JOB AMOUNT TO CUSTOMER -----*/
+  static async refundAmount(authToken, job_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/refund-job-amount/${job_id}`,
+      {},
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* ----- RE-SCHEDULE JOB  -----*/
+  static async reScheduleJob(authToken, job_id, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/reschedule-job/${job_id}`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

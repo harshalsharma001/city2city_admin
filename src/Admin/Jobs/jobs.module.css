@@ -187,6 +187,11 @@
 .helperRight span p {
   margin-bottom: 4px;
 }
+.helperRight div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
 
 .customerInfo {
   padding: 15px 15px 0px 15px;
@@ -290,9 +295,14 @@
   font-weight: 600;
   color: #202020;
   margin-bottom: 5px;
+  /* margin-top: 20px; */
+}
+.statusTextMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-top: 20px;
 }
-
 .statusTextMain .statusText span p {
   display: flex;
   justify-content: flex-start;
@@ -1224,4 +1234,10 @@
   font-size: 16px;
   font-weight: 500;
   margin-top: 8px;
+}
+.cancelSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
 }

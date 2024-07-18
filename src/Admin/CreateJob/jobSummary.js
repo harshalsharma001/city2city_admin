@@ -153,7 +153,7 @@ function JobSummary() {
   const storedJobType = useSelector((state) => state.createJob.jobType);
   const storedCustomTypes = useSelector((state) => state.createJob.customeType);
   const { userToken } = useSelector((state) => state.user);
-  const [jobType, setJobType] = useState("");
+  const [jobType, setJobType] = useState("systemJob");
   const [price, setPrice] = useState();
   const [commission, setCommission] = useState();
 
@@ -231,7 +231,13 @@ function JobSummary() {
         setPrice(value);
       }
       if (type == "commission") {
-        setCommission(value);
+        const numericValue = Number(value);
+        if (value.startsWith(0)) {
+          return;
+        }
+        if ((numericValue >= 1 && numericValue <= 100) || numericValue == "") {
+          setCommission(value);
+        }
       }
     }
   };
@@ -359,9 +365,9 @@ function JobSummary() {
                           <div className={styles.hrLineDraw}></div>
                           <div className={styles.totalMileage}>
                             {t("TOTAL_MILEAGE")} :&nbsp;
-                            <span>{`${fifth.totalDistance.toFixed(
+                            <span>{`${Number(fifth.totalDistance).toFixed(
                               2
-                            )} KM`}</span>
+                            )} miles`}</span>
                           </div>
                         </div>
                       </Col>

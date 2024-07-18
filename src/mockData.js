@@ -1,5 +1,4 @@
 import { t } from "i18next";
-
 import UserTable1 from "./Assests/Images/UserTable1.png";
 import UserTable2 from "./Assests/Images/UserTable2.png";
 import UserTable3 from "./Assests/Images/UserTable3.png";

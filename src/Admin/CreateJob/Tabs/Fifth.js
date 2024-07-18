@@ -267,7 +267,13 @@ export default function Fifth() {
     const vehicleTime = fourth.selectedVehicle.time;
     setRoutetime(duration / 60);
     setMinEstimatedJobTime(duration / 60 + vehicleTime);
-    setTotalDistance(distance / 1000);
+
+    function convertMetersToMiles(meters) {
+      const milesPerMeter = 0.000621371;
+      return (meters * milesPerMeter).toFixed(2);
+    }
+    const miles = convertMetersToMiles(distance);
+    setTotalDistance(miles);
   }
 
   useEffect(() => {

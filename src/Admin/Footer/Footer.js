@@ -2,9 +2,9 @@ import React from "react";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
-import FooterLogo from "../../Assests/Images/footer_logo.png";
+import FooterLogo from "../../Assests/Images/footer_logo1.png";
 import { useTranslation } from "react-i18next";
-import styles from "../Footer/Footer.module.css"
+import styles from "../Footer/Footer.module.css";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -25,8 +25,7 @@ const Footer = () => {
       <div className={styles.copyrightSection}>
         <Container>
           <p>
-            {t("ALL_RIGHTS_RESERVED_SWIFTVAN")}{" "}
-            <span>{currentYear}</span>
+            {t("ALL_RIGHTS_RESERVED_SWIFTVAN")} <span>{currentYear}</span>
           </p>
         </Container>
       </div>

@@ -25,7 +25,6 @@ import { Autocomplete } from "@react-google-maps/api";
 import SelectProperty from "../Modals/selectProperty";
 import { STATUS_CODES } from "../../../Utils/StatusCode";
 import { STATUS_MSG } from "../../../Utils/StatusMsg";
-import SelectOption from "../Modals/selectOption";
 import SwiftVanApi from "../../../helpers/Api";
 import Toster from "../../../Utils/Toster";
 import Loader from "../../../Validation/LoadingSpinner";
@@ -120,17 +119,6 @@ function First() {
 
       if (location.state.selectedB2bOption == "enquiry") {
         dispatch(setActiveTab("b2bEnquiry"));
-        return;
-      }
-
-      if (location.state.selectedB2bOption == "job-creation") {
-        setShowB2bOptions({
-          show: false,
-          value: {
-            id: "1",
-            val: "Job Creation",
-          },
-        });
         return;
       }
     }
@@ -241,11 +229,6 @@ function First() {
     id: "",
     val: "",
     time: "",
-  });
-
-  const [showB2bOptions, setShowB2bOptions] = useState({
-    show: false,
-    value: { id: "", val: "" },
   });
 
   const handleShowProperty = (value) => {
@@ -452,9 +435,6 @@ function First() {
   };
 
   const handleCategory = (id) => {
-    if (id == "nel5aK") {
-      setShowB2bOptions((pre) => ({ ...pre, show: true }));
-    }
     setSelectedCategory(id);
     // dispatch(resetAllJobData(false));
   };
@@ -518,26 +498,6 @@ function First() {
         address: value,
       }));
     }
-  };
-
-  const handleShowFields = () => {
-    if (
-      selectedCategory == "nel5aK" &&
-      (showB2bOptions.value.val == "" ||
-        showB2bOptions.value.val == "Enquiry") &&
-      !createJobData.createJobData.first.isSubmit
-    ) {
-      return false;
-    } else {
-      return true;
-    }
-  };
-
-  const getCategoryName = () => {
-    const categoryName = createJobData?.categoryList?.find(
-      (val) => val?.id === selectedCategory
-    );
-    return categoryName?.name;
   };
 
   return (
@@ -635,414 +595,412 @@ function First() {
                       );
                     })}
                 </div>
-                {handleShowFields() && (
-                  <div className={styles.mainFieldContainer}>
-                    <div className={styles.fieldContainer}>
-                      <Row>
-                        <Col lg={6}>
-                          <Form.Group className="formOrderSection firstTabForm">
-                            <Form.Label>{t("COLLECTION_ADDRESS")}</Form.Label>
-                            {googleMapsLoaded && (
-                              <Autocomplete
-                                placeApiKey={placeApiKey}
-                                onLoad={(auto) => {
-                                  autocomplete.current = auto;
-                                }}
-                                onPlaceChanged={(place) =>
-                                  handlePlaceSelected(place, "sourceLocation")
+
+                <div className={styles.mainFieldContainer}>
+                  <div className={styles.fieldContainer}>
+                    <Row>
+                      <Col lg={6}>
+                        <Form.Group className="formOrderSection firstTabForm collectAddress">
+                          {/* <Form.Label>{t("COLLECTION_ADDRESS")}</Form.Label> */}
+                          {googleMapsLoaded && (
+                            <Autocomplete
+                              placeApiKey={placeApiKey}
+                              onLoad={(auto) => {
+                                autocomplete.current = auto;
+                              }}
+                              onPlaceChanged={(place) =>
+                                handlePlaceSelected(place, "sourceLocation")
+                              }
+                            >
+                              <input
+                                type="text"
+                                placeholder={t("COLLECTION_ADDRESS")}
+                                value={sourceGeometry.address}
+                                onChange={(e) =>
+                                  handleLocationChange(
+                                    e.target.value,
+                                    "sourceLocation"
+                                  )
                                 }
-                              >
-                                <input
-                                  type="text"
-                                  placeholder={t("COLLECTION_ADDRESS")}
-                                  value={sourceGeometry.address}
-                                  onChange={(e) =>
-                                    handleLocationChange(
-                                      e.target.value,
-                                      "sourceLocation"
-                                    )
-                                  }
-                                  className="form-control"
-                                  style={{
-                                    border:
-                                      showErrorMsg && !sourceGeometry.lat
-                                        ? "1px solid #dc3545"
-                                        : "",
-                                  }}
-                                />
-                              </Autocomplete>
-                            )}
+                                className="form-control"
+                                style={{
+                                  border:
+                                    showErrorMsg && !sourceGeometry.lat
+                                      ? "1px solid #dc3545"
+                                      : "",
+                                }}
+                              />
+                            </Autocomplete>
+                          )}
+                        </Form.Group>
+                      </Col>
+                      {selectedCategory == "mbk5ez" ? (
+                        <Col lg={6}>
+                          <Form.Group className="formOrderSection propertySection">
+                            <div className="orderSectionLable">{t("")}</div>
+                            <p
+                              style={{
+                                border:
+                                  showErrorMsg && !sourceProperty.val
+                                    ? "1px solid #dc3545"
+                                    : "",
+                              }}
+                              onClick={() => {
+                                handleShowProperty("source");
+                              }}
+                            >
+                              {sourceProperty.val === "" ? (
+                                <>{t("SELECT_PROPERTY")}</>
+                              ) : (
+                                sourceProperty.val
+                              )}
+                            </p>
+                            <Icon
+                              icon="bxs:up-arrow"
+                              color="rgba(130, 130, 130, 0.8509803921568627)"
+                              width="22"
+                              height="22"
+                              vFlip={true}
+                              onClick={() => {
+                                handleShowProperty("source");
+                              }}
+                            />
                           </Form.Group>
                         </Col>
-                        {selectedCategory == "mbk5ez" ? (
-                          <Col lg={6}>
-                            <Form.Group className="formOrderSection propertySection">
-                              <div className="orderSectionLable">{t("")}</div>
-                              <p
-                                style={{
-                                  border:
-                                    showErrorMsg && !sourceProperty.val
-                                      ? "1px solid #dc3545"
-                                      : "",
-                                }}
-                                onClick={() => {
-                                  handleShowProperty("source");
-                                }}
-                              >
-                                {sourceProperty.val === "" ? (
-                                  <>{t("SELECT_PROPERTY")}</>
-                                ) : (
-                                  sourceProperty.val
-                                )}
-                              </p>
-                              <Icon
-                                icon="bxs:up-arrow"
-                                color="rgba(130, 130, 130, 0.8509803921568627)"
-                                width="22"
-                                height="22"
-                                vFlip={true}
-                                onClick={() => {
-                                  handleShowProperty("source");
-                                }}
-                              />
-                            </Form.Group>
-                          </Col>
-                        ) : (
-                          <Col lg={6}>
-                            <Form.Group className="formOrderSection orderSection">
-                              <div className="orderSectionLable">
-                                {t("SELECT_FLOOR")}
-                              </div>
-                              <p
-                                style={{
-                                  border:
-                                    showErrorMsg && !sourceFloor.val
-                                      ? "1px solid #dc3545"
-                                      : "",
-                                }}
-                                onClick={() => {
-                                  handleSelectFloor("source");
-                                }}
-                              >
-                                {sourceFloor.val === "" ? (
-                                  <>{t("SELECT_FLOOR")}</>
-                                ) : (
-                                  sourceFloor.val
-                                )}
-                              </p>
-                              <Icon
-                                icon="bxs:up-arrow"
-                                color="rgba(130, 130, 130, 0.8509803921568627)"
-                                width="22"
-                                height="22"
-                                vFlip={true}
-                                onClick={() => {
-                                  handleSelectFloor("source");
-                                }}
-                              />
-                              {/* {!sourceFloor.val && showErrorMsg && (
+                      ) : (
+                        <Col lg={6}>
+                          <Form.Group className="formOrderSection orderSection">
+                            <div className="orderSectionLable">
+                              {t("SELECT_FLOOR")}
+                            </div>
+                            <p
+                              style={{
+                                border:
+                                  showErrorMsg && !sourceFloor.val
+                                    ? "1px solid #dc3545"
+                                    : "",
+                              }}
+                              onClick={() => {
+                                handleSelectFloor("source");
+                              }}
+                            >
+                              {sourceFloor.val === "" ? (
+                                <>{t("SELECT_FLOOR")}</>
+                              ) : (
+                                sourceFloor.val
+                              )}
+                            </p>
+                            <Icon
+                              icon="bxs:up-arrow"
+                              color="rgba(130, 130, 130, 0.8509803921568627)"
+                              width="22"
+                              height="22"
+                              vFlip={true}
+                              onClick={() => {
+                                handleSelectFloor("source");
+                              }}
+                            />
+                            {/* {!sourceFloor.val && showErrorMsg && (
                                 <div className={styles.errorMessage}>
                                   {t("SELECT_FLOOR")}
                                 </div>
                               )} */}
-                            </Form.Group>
-                            <Form.Group className="liftSelection">
-                              <Form.Check
-                                label={t("LIFT_AVAILABLE")}
-                                id={`source-lift`}
-                                {...register("hasSourceLift", {
-                                  defaultValue: false,
-                                })}
-                              />
-                            </Form.Group>
-                          </Col>
-                        )}
-                      </Row>
-                      {selectedCategory == "mbk5ez" && !isHideSource && (
-                        <Row style={{ marginBottom: "12px" }}>
-                          <Col lg={6}>
-                            <Form.Group className="formOrderSection orderSection">
-                              <div className="orderSectionLable">
-                                {t("SELECT_FLOOR")}
-                              </div>
-                              <p
-                                style={{
-                                  border:
-                                    showErrorMsg && !sourceFloor.val
-                                      ? "1px solid #dc3545"
-                                      : "",
-                                }}
-                                onClick={() => {
-                                  handleSelectFloor("source");
-                                }}
-                              >
-                                {sourceFloor.val === "" ? (
-                                  <>{t("SELECT_FLOOR")}</>
-                                ) : (
-                                  sourceFloor.val
-                                )}
-                              </p>
-                              <Icon
-                                icon="bxs:up-arrow"
-                                color="rgba(130, 130, 130, 0.8509803921568627)"
-                                width="22"
-                                height="22"
-                                vFlip={true}
-                                onClick={() => {
-                                  handleSelectFloor("source");
-                                }}
-                              />
-                            </Form.Group>
-                            <Form.Group className="liftSelection">
-                              <Form.Check
-                                label={t("LIFT_AVAILABLE")}
-                                id={`source-lift`}
-                                {...register("hasSourceLift", {
-                                  defaultValue: false,
-                                })}
-                              />
-                            </Form.Group>
-                          </Col>
-                        </Row>
+                          </Form.Group>
+                          <Form.Group className="liftSelection">
+                            <Form.Check
+                              label={t("LIFT_AVAILABLE")}
+                              id={`source-lift`}
+                              {...register("hasSourceLift", {
+                                defaultValue: false,
+                              })}
+                            />
+                          </Form.Group>
+                        </Col>
                       )}
-                      {stops.length > 0 && (
-                        <div className={styles.viaContainer}>
-                          <div>
-                            <Row>
-                              {stops.map((field, ind) => {
-                                if (!autocompleteRefs.current[ind]) {
-                                  autocompleteRefs.current[ind] =
-                                    React.createRef();
-                                }
-                                return (
-                                  <Col lg={6}>
-                                    <Form.Group className="formOrderSection stopsField">
-                                      <Form.Label>
-                                        {t("VIA")}{" "}
-                                        {stops.length > 1 ? ind + 1 : ""}
-                                      </Form.Label>
-                                      <Autocomplete
-                                        // onLoad={(auto) => {
-                                        //   autocomplete3.current = auto;
-                                        // }}
-                                        onLoad={(auto) => {
-                                          autocompleteRefs.current[
-                                            ind
-                                          ].current = auto;
-                                        }}
-                                        onPlaceChanged={(place) =>
-                                          handleAddressSelect(
-                                            place,
-                                            field.id,
-                                            ind
-                                          )
+                    </Row>
+                    {selectedCategory == "mbk5ez" && !isHideSource && (
+                      <Row style={{ marginBottom: "12px" }}>
+                        <Col lg={6}>
+                          <Form.Group className="formOrderSection orderSection">
+                            <div className="orderSectionLable">
+                              {t("SELECT_FLOOR")}
+                            </div>
+                            <p
+                              style={{
+                                border:
+                                  showErrorMsg && !sourceFloor.val
+                                    ? "1px solid #dc3545"
+                                    : "",
+                              }}
+                              onClick={() => {
+                                handleSelectFloor("source");
+                              }}
+                            >
+                              {sourceFloor.val === "" ? (
+                                <>{t("SELECT_FLOOR")}</>
+                              ) : (
+                                sourceFloor.val
+                              )}
+                            </p>
+                            <Icon
+                              icon="bxs:up-arrow"
+                              color="rgba(130, 130, 130, 0.8509803921568627)"
+                              width="22"
+                              height="22"
+                              vFlip={true}
+                              onClick={() => {
+                                handleSelectFloor("source");
+                              }}
+                            />
+                          </Form.Group>
+                          <Form.Group className="liftSelection">
+                            <Form.Check
+                              label={t("LIFT_AVAILABLE")}
+                              id={`source-lift`}
+                              {...register("hasSourceLift", {
+                                defaultValue: false,
+                              })}
+                            />
+                          </Form.Group>
+                        </Col>
+                      </Row>
+                    )}
+                    {stops.length > 0 && (
+                      <div className={styles.viaContainer}>
+                        <div>
+                          <Row>
+                            {stops.map((field, ind) => {
+                              if (!autocompleteRefs.current[ind]) {
+                                autocompleteRefs.current[ind] =
+                                  React.createRef();
+                              }
+                              return (
+                                <Col lg={6}>
+                                  <Form.Group className="formOrderSection stopsField">
+                                    <Form.Label>
+                                      {t("VIA")}{" "}
+                                      {stops.length > 1 ? ind + 1 : ""}
+                                    </Form.Label>
+                                    <Autocomplete
+                                      // onLoad={(auto) => {
+                                      //   autocomplete3.current = auto;
+                                      // }}
+                                      onLoad={(auto) => {
+                                        autocompleteRefs.current[ind].current =
+                                          auto;
+                                      }}
+                                      onPlaceChanged={(place) =>
+                                        handleAddressSelect(
+                                          place,
+                                          field.id,
+                                          ind
+                                        )
+                                      }
+                                    >
+                                      <input
+                                        type="text"
+                                        placeholder={t("ENTER_VIA")}
+                                        value={field.location}
+                                        onChange={(e) =>
+                                          handleAddressChange(e, field.id)
                                         }
-                                      >
-                                        <input
-                                          type="text"
-                                          placeholder={t("ENTER_VIA")}
-                                          value={field.location}
-                                          onChange={(e) =>
-                                            handleAddressChange(e, field.id)
-                                          }
-                                          className="form-control"
-                                          style={{
-                                            border:
-                                              !field.lat && showErrorMsg
-                                                ? "1px solid #dc3545"
-                                                : "",
-                                          }}
-                                        />
-                                      </Autocomplete>
-                                      <Icon
-                                        icon="ic:round-cancel"
-                                        width="22"
-                                        height="22"
-                                        onClick={() => {
-                                          handleDeleteStop(field.id);
+                                        className="form-control"
+                                        style={{
+                                          border:
+                                            !field.lat && showErrorMsg
+                                              ? "1px solid #dc3545"
+                                              : "",
                                         }}
                                       />
-                                    </Form.Group>
-                                  </Col>
-                                );
-                              })}
-                            </Row>
-                          </div>
+                                    </Autocomplete>
+                                    <Icon
+                                      icon="ic:round-cancel"
+                                      width="22"
+                                      height="22"
+                                      onClick={() => {
+                                        handleDeleteStop(field.id);
+                                      }}
+                                    />
+                                  </Form.Group>
+                                </Col>
+                              );
+                            })}
+                          </Row>
                         </div>
-                      )}
-                      <div className={styles.addViaBtn}>
-                        <span onClick={() => handleAddStops()}>
-                          {stops.length == 0 ? t("ADD_VIA") : t("ADD_MORE_VIA")}
-                        </span>
                       </div>
+                    )}
+                    <div className={styles.addViaBtn}>
+                      <span onClick={() => handleAddStops()}>
+                        {stops.length == 0 ? t("ADD_VIA") : t("ADD_MORE_VIA")}
+                      </span>
+                    </div>
 
-                      <Row>
-                        <Col lg={6}>
-                          <Form.Group className="formOrderSection firstTabForm">
-                            <Form.Label>{t("DELIVERY_ADDRESS")}</Form.Label>
-                            {googleMapsLoaded && (
-                              <Autocomplete
-                                onLoad={(auto) => {
-                                  autocomplete2.current = auto;
-                                }}
-                                onPlaceChanged={(place) =>
-                                  handlePlaceSelected(
-                                    place,
+                    <Row>
+                      <Col lg={6}>
+                        <Form.Group className="formOrderSection firstTabForm collectAddress">
+                          {/* <Form.Label>{t("DELIVERY_ADDRESS")}</Form.Label> */}
+                          {googleMapsLoaded && (
+                            <Autocomplete
+                              onLoad={(auto) => {
+                                autocomplete2.current = auto;
+                              }}
+                              onPlaceChanged={(place) =>
+                                handlePlaceSelected(
+                                  place,
+                                  "destinationLocation"
+                                )
+                              }
+                            >
+                              <input
+                                type="text"
+                                placeholder={t("DELIVERY_ADDRESS")}
+                                value={destinationGeometry.address}
+                                onChange={(e) =>
+                                  handleLocationChange(
+                                    e.target.value,
                                     "destinationLocation"
                                   )
                                 }
-                              >
-                                <input
-                                  type="text"
-                                  placeholder={t("DELIVERY_ADDRESS")}
-                                  value={destinationGeometry.address}
-                                  onChange={(e) =>
-                                    handleLocationChange(
-                                      e.target.value,
-                                      "destinationLocation"
-                                    )
-                                  }
-                                  className="form-control"
-                                  style={{
-                                    border:
-                                      showErrorMsg && !destinationGeometry.lat
-                                        ? "1px solid #dc3545"
-                                        : "",
-                                  }}
-                                />
-                              </Autocomplete>
-                            )}
+                                className="form-control"
+                                style={{
+                                  border:
+                                    showErrorMsg && !destinationGeometry.lat
+                                      ? "1px solid #dc3545"
+                                      : "",
+                                }}
+                              />
+                            </Autocomplete>
+                          )}
+                        </Form.Group>
+                      </Col>
+                      {selectedCategory == "mbk5ez" ? (
+                        <Col lg={6}>
+                          <Form.Group className="formOrderSection propertySection">
+                            <div className="orderSectionLable">{t("")}</div>
+                            <p
+                              style={{
+                                border:
+                                  showErrorMsg && !destinationProperty.val
+                                    ? "1px solid #dc3545"
+                                    : "",
+                              }}
+                              onClick={() => {
+                                handleShowProperty("destination");
+                              }}
+                            >
+                              {destinationProperty.val === "" ? (
+                                <>{t("SELECT_PROPERTY")}</>
+                              ) : (
+                                destinationProperty.val
+                              )}
+                            </p>
+                            <Icon
+                              icon="bxs:up-arrow"
+                              color="rgba(130, 130, 130, 0.8509803921568627)"
+                              width="22"
+                              height="22"
+                              vFlip={true}
+                              onClick={() => {
+                                handleSelectFloor("destination");
+                              }}
+                            />
                           </Form.Group>
                         </Col>
-                        {selectedCategory == "mbk5ez" ? (
-                          <Col lg={6}>
-                            <Form.Group className="formOrderSection propertySection">
-                              <div className="orderSectionLable">{t("")}</div>
-                              <p
-                                style={{
-                                  border:
-                                    showErrorMsg && !destinationProperty.val
-                                      ? "1px solid #dc3545"
-                                      : "",
-                                }}
-                                onClick={() => {
-                                  handleShowProperty("destination");
-                                }}
-                              >
-                                {destinationProperty.val === "" ? (
-                                  <>{t("SELECT_PROPERTY")}</>
-                                ) : (
-                                  destinationProperty.val
-                                )}
-                              </p>
-                              <Icon
-                                icon="bxs:up-arrow"
-                                color="rgba(130, 130, 130, 0.8509803921568627)"
-                                width="22"
-                                height="22"
-                                vFlip={true}
-                                onClick={() => {
-                                  handleSelectFloor("destination");
-                                }}
-                              />
-                            </Form.Group>
-                          </Col>
-                        ) : (
-                          <Col lg={6}>
-                            <Form.Group className="formOrderSection orderSection">
-                              <div className="orderSectionLable">
-                                {t("SELECT_FLOOR")}
-                              </div>
-                              <p
-                                style={{
-                                  border:
-                                    showErrorMsg && !destinationFloor.val
-                                      ? "1px solid #dc3545"
-                                      : "",
-                                }}
-                                onClick={() => {
-                                  handleSelectFloor("destination");
-                                }}
-                              >
-                                {destinationFloor.val === "" ? (
-                                  <>{t("SELECT_FLOOR")}</>
-                                ) : (
-                                  destinationFloor.val
-                                )}
-                              </p>
-                              <Icon
-                                icon="bxs:up-arrow"
-                                color="rgba(130, 130, 130, 0.8509803921568627)"
-                                width="22"
-                                height="22"
-                                vFlip={true}
-                                onClick={() => {
-                                  handleSelectFloor("destination");
-                                }}
-                              />
-                            </Form.Group>
-                            <Form.Group className="liftSelection">
-                              <Form.Check
-                                label={t("LIFT_AVAILABLE")}
-                                id={`destination-lift`}
-                                {...register("hasDestinationLift", {
-                                  defaultValue: false,
-                                })}
-                              />
-                            </Form.Group>
-                          </Col>
-                        )}
-                      </Row>
-                      {selectedCategory == "mbk5ez" && !isHideDestination && (
-                        <Row style={{ marginBottom: "12px" }}>
-                          <Col lg={6}>
-                            <Form.Group className="formOrderSection orderSection">
-                              <div className="orderSectionLable">
-                                {t("SELECT_FLOOR")}
-                              </div>
-                              <p
-                                style={{
-                                  border:
-                                    showErrorMsg && !destinationFloor.val
-                                      ? "1px solid #dc3545"
-                                      : "",
-                                }}
-                                onClick={() => {
-                                  handleSelectFloor("destination");
-                                }}
-                              >
-                                {destinationFloor.val === "" ? (
-                                  <>{t("SELECT_FLOOR")}</>
-                                ) : (
-                                  destinationFloor.val
-                                )}
-                              </p>
-                              <Icon
-                                icon="bxs:up-arrow"
-                                color="rgba(130, 130, 130, 0.8509803921568627)"
-                                width="22"
-                                height="22"
-                                vFlip={true}
-                                onClick={() => {
-                                  handleSelectFloor("destination");
-                                }}
-                              />
-                            </Form.Group>
-                            <Form.Group className="liftSelection">
-                              <Form.Check
-                                label={t("LIFT_AVAILABLE")}
-                                id={`destination-lift`}
-                                {...register("hasDestinationLift", {
-                                  defaultValue: false,
-                                })}
-                              />
-                            </Form.Group>
-                          </Col>
-                        </Row>
+                      ) : (
+                        <Col lg={6}>
+                          <Form.Group className="formOrderSection orderSection">
+                            <div className="orderSectionLable">
+                              {t("SELECT_FLOOR")}
+                            </div>
+                            <p
+                              style={{
+                                border:
+                                  showErrorMsg && !destinationFloor.val
+                                    ? "1px solid #dc3545"
+                                    : "",
+                              }}
+                              onClick={() => {
+                                handleSelectFloor("destination");
+                              }}
+                            >
+                              {destinationFloor.val === "" ? (
+                                <>{t("SELECT_FLOOR")}</>
+                              ) : (
+                                destinationFloor.val
+                              )}
+                            </p>
+                            <Icon
+                              icon="bxs:up-arrow"
+                              color="rgba(130, 130, 130, 0.8509803921568627)"
+                              width="22"
+                              height="22"
+                              vFlip={true}
+                              onClick={() => {
+                                handleSelectFloor("destination");
+                              }}
+                            />
+                          </Form.Group>
+                          <Form.Group className="liftSelection">
+                            <Form.Check
+                              label={t("LIFT_AVAILABLE")}
+                              id={`destination-lift`}
+                              {...register("hasDestinationLift", {
+                                defaultValue: false,
+                              })}
+                            />
+                          </Form.Group>
+                        </Col>
                       )}
-                    </div>
+                    </Row>
+                    {selectedCategory == "mbk5ez" && !isHideDestination && (
+                      <Row style={{ marginBottom: "12px" }}>
+                        <Col lg={6}>
+                          <Form.Group className="formOrderSection orderSection">
+                            <div className="orderSectionLable">
+                              {t("SELECT_FLOOR")}
+                            </div>
+                            <p
+                              style={{
+                                border:
+                                  showErrorMsg && !destinationFloor.val
+                                    ? "1px solid #dc3545"
+                                    : "",
+                              }}
+                              onClick={() => {
+                                handleSelectFloor("destination");
+                              }}
+                            >
+                              {destinationFloor.val === "" ? (
+                                <>{t("SELECT_FLOOR")}</>
+                              ) : (
+                                destinationFloor.val
+                              )}
+                            </p>
+                            <Icon
+                              icon="bxs:up-arrow"
+                              color="rgba(130, 130, 130, 0.8509803921568627)"
+                              width="22"
+                              height="22"
+                              vFlip={true}
+                              onClick={() => {
+                                handleSelectFloor("destination");
+                              }}
+                            />
+                          </Form.Group>
+                          <Form.Group className="liftSelection">
+                            <Form.Check
+                              label={t("LIFT_AVAILABLE")}
+                              id={`destination-lift`}
+                              {...register("hasDestinationLift", {
+                                defaultValue: false,
+                              })}
+                            />
+                          </Form.Group>
+                        </Col>
+                      </Row>
+                    )}
                   </div>
-                )}
+                </div>
               </div>
 
               <div className={styles.nextBtnFooter}>
@@ -1067,10 +1025,6 @@ function First() {
             propertyTypes={propertyTypes}
             setSourceProperty={setSourceProperty}
             setDestinationProperty={setDestinationProperty}
-          />
-          <SelectOption
-            showB2bOptions={showB2bOptions}
-            setShowB2bOptions={setShowB2bOptions}
           />
         </div>
       </div>

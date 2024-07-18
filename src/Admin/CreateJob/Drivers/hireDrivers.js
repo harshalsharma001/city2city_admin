@@ -44,8 +44,6 @@ export default function HireDrivers() {
   const storedCustomeTypes = useSelector(
     (state) => state.createJob.customeType
   );
-  console.log(storedJobType, "storedJobType");
-  console.log(storedCustomeTypes, "storedCustomeTypes");
 
   const { userToken } = useSelector((state) => state.user);
   const [driversList, setDriversList] = useState([]);
@@ -379,6 +377,21 @@ export default function HireDrivers() {
     }
   };
 
+  const handleAllClick = () => {
+    // const allDriversId = driversList.map((val) => val.id);
+    // setSelectedIds(allDriversId);
+
+    // Check if all ids are currently selected
+    if (selectedIds.length === driversList.length) {
+      // If all are selected, clear the selection
+      setSelectedIds([]);
+    } else {
+      // If not all are selected, select all ids
+      const allDriversId = driversList.map((val) => val.id);
+      setSelectedIds(allDriversId);
+    }
+  };
+
   const handleDoneClick = () => {
     if (selectedIds.length == 0) {
       Toster(t("Please select driver."), "error");
@@ -447,6 +460,13 @@ export default function HireDrivers() {
                           </Col>
                           <Col lg={6} md={6} sm={6} xs={4}>
                             <div className={styles.searchSection}>
+                              {!jobData.isLoading &&
+                                driversList.length !== 0 &&
+                                storedJobType == "customJob" && (
+                                  <Button onClick={() => handleAllClick()}>
+                                    Select All
+                                  </Button>
+                                )}
                               {!jobData.isLoading &&
                                 driversList.length !== 0 && (
                                   <Button onClick={() => handleDoneClick()}>

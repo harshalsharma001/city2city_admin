@@ -400,6 +400,7 @@
 .searchSection {
   display: flex;
   justify-content: flex-end;
+  gap: 12px;
 }
 .searchSection button {
   border-radius: 16px;
