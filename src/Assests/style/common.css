@@ -1578,17 +1578,17 @@
   z-index: 10;
 }
 
-.progressBar .MuiStepConnector-alternativeLabel {
+/* .progressBar .MuiStepConnector-alternativeLabel {
   top: 30px;
   position: absolute;
   left: calc(-46% + 20px);
   right: calc(54% + 20px);
-}
+} */
 
-.progressBar .MuiSvgIcon-fontSizeMedium {
+/* .progressBar .MuiSvgIcon-fontSizeMedium {
   width: 30px;
   height: 30px;
-}
+} */
 
 /* ----------- */
 
@@ -2004,6 +2004,30 @@ button#justify-tab-example-tab-Driver_Support {
 @media (max-width: 991.98px) {
   .table-responsive-lg {
     overflow-x: unset !important;
+  }
+}
+
+.trackJobStepper .MuiStepConnector-horizontal {
+  top: 25px !important;
+}
+
+@media only screen and (max-width: 400px) {
+  .trackJobStepper .MuiStepLabel-iconContainer svg {
+    width: 18px;
+  }
+  .trackJobStepper .MuiStepLabel-iconContainer img {
+    width: 18px;
+  }
+  .trackJobStepper .MuiStepLabel-iconContainer div {
+    height: 35px;
+    width: 35px;
+  }
+  .trackJobStepper .MuiStepConnector-line {
+    margin-top: -6px;
+  }
+  .trackJobStepper .MuiStepConnector-root {
+    left: calc(-48% + 16px);
+    right: calc(52% + 16px);
   }
 }
 

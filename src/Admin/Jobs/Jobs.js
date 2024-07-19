@@ -659,11 +659,17 @@ const Jobs = () => {
                                               item.payment_summary[0]
                                                 .currency_symbol}
                                           </span>
-
-                                          {parseFloat(
-                                            item &&
-                                              item.payment_summary[0].amount
-                                          ).toFixed(2)}
+                                          {item &&
+                                          item.payment_summary[0].admin_amount
+                                            ? parseFloat(
+                                                item &&
+                                                  item.payment_summary[0]
+                                                    .admin_amount
+                                              ).toFixed(2)
+                                            : parseFloat(
+                                                item &&
+                                                  item.payment_summary[0].amount
+                                              ).toFixed(2)}
                                         </span>
                                       ) : (
                                         "NA"

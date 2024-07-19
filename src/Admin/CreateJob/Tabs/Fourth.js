@@ -210,15 +210,15 @@ function Fourth() {
                                 <Col className="mb-3">
                                   <div className={tabStyles.vehicleTextView}>
                                     <div className={tabStyles.vehicleViewTitle}>
-                                      {vehicle.title}
+                                      {t(vehicle.title)}
                                     </div>
                                     <div className={tabStyles.vehicleViewDesc}>
-                                      {vehicle.description}
+                                      {t(vehicle.description)}
                                     </div>
                                     <div className={tabStyles.vehicleViewInfo}>
                                       {Object.entries(vehicle.dimention).map(
                                         ([key, value]) => (
-                                          <div key={key}>{value}</div>
+                                          <div key={key}>{t(value)}</div>
                                         )
                                       )}
                                     </div>
@@ -251,15 +251,15 @@ function Fourth() {
                                     style={{ textAlign: "right" }}
                                   >
                                     <div className={tabStyles.vehicleViewTitle}>
-                                      {vehicle.title}
+                                      {t(vehicle.title)}
                                     </div>
                                     <div className={tabStyles.vehicleViewDesc}>
-                                      {vehicle.description}
+                                      {t(vehicle.description)}
                                     </div>
                                     <div className={tabStyles.vehicleViewInfo}>
                                       {Object.entries(vehicle.dimention).map(
                                         ([key, value]) => (
-                                          <div key={key}>{value}</div>
+                                          <div key={key}>{t(value)}</div>
                                         )
                                       )}
                                     </div>

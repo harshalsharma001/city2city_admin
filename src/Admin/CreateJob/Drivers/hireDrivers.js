@@ -44,6 +44,8 @@ export default function HireDrivers() {
   const storedCustomeTypes = useSelector(
     (state) => state.createJob.customeType
   );
+  console.log(storedJobType, "storedJobType");
+  console.log(storedCustomeTypes, "storedCustomeTypes");
 
   const { userToken } = useSelector((state) => state.user);
   const [driversList, setDriversList] = useState([]);
@@ -191,6 +193,11 @@ export default function HireDrivers() {
     requestData.append("is_packing", fifth.isPacking);
     requestData.append("estimated_time", fifth.estimatedJobTimeMinutes);
     requestData.append("total_distance", fifth.totalDistance);
+    if (storedJobType == "customJob") {
+      requestData.append("custom_job", true);
+      requestData.append("amount", storedCustomeTypes.price);
+      requestData.append("commission", storedCustomeTypes.commission);
+    }
     storedCoupon && requestData.append("coupon_code", storedCoupon.coupon_code);
     requestData.append(
       "source_property_type_id",
@@ -565,11 +572,12 @@ export default function HireDrivers() {
                                       )}
                                       <div className={styles.driverPrice}>
                                         {driverInfo.currency_symbol}{" "}
-                                        {storedJobType == "systemJob"
+                                        {/* {storedJobType == "systemJob"
                                           ? driverInfo.total_amount.toFixed(2)
                                           : Number(
                                               storedCustomeTypes.price
-                                            ).toFixed(2)}
+                                            ).toFixed(2)} */}
+                                        {driverInfo.total_amount.toFixed(2)}
                                       </div>
                                       <div className={styles.driverExtraHours}>
                                         For the first{" "}

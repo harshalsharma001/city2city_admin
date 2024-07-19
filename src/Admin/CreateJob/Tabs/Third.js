@@ -31,7 +31,7 @@ function Third() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [products, setProducts] = useState([
     {
-      id: uniqueId,
+      id: generateUniqueId(),
       name: "",
       quantity: "",
       width: "",
@@ -134,7 +134,7 @@ function Third() {
     setProducts((prevProducts) => [
       ...prevProducts,
       {
-        id: uniqueId,
+        id: generateUniqueId(),
         name: "",
         quantity: "",
         width: "",
@@ -171,6 +171,12 @@ function Third() {
       );
     }
   };
+
+  function generateUniqueId() {
+    const uuid = uuidv4().substring(0, 8);
+    const timestamp = Math.floor(Date.now() / 1000).toString(16); // convert current time to hexadecimal
+    return `${uuid}-${timestamp}`;
+  }
 
   return (
     <>

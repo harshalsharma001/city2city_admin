@@ -737,7 +737,7 @@ function JobSummary() {
                           <Row>
                             <Col lg={12}>
                               <Form.Group className="popupInput">
-                                <Form.Label>{t("Price")}</Form.Label>
+                                <Form.Label>{t("Price (£)")}</Form.Label>
                                 <Form.Control
                                   type="text"
                                   name="email"

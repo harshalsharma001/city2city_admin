@@ -237,22 +237,24 @@ const JobDetails = () => {
   // ------------------progress-bar-----------------
   const ColorlibStepIconRoot = styled("div")(({ theme, ownerState }) => ({
     backgroundColor:
-      theme.palette.mode === "dark" ? theme.palette.grey[0] : "#eeeeee",
-    color: "#BBBBBB",
-    width: 60,
-    height: 60,
+      theme.palette.mode === "dark" ? theme.palette.grey[700] : "#ccc",
+    zIndex: 1,
+    color: "#fff",
+    width: 50,
+    height: 50,
     display: "flex",
     borderRadius: "50%",
     justifyContent: "center",
     alignItems: "center",
     ...(ownerState.active && {
-      backgroundColor: "#0F7DFF21",
-      color: "#0F7DFF",
+      backgroundColor: "#0F7DFF",
+      color: "white",
+
       boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
     }),
     ...(ownerState.completed && {
-      backgroundColor: "#0F7DFF21",
-      color: "#0F7DFF",
+      backgroundColor: "#0F7DFF",
+      color: "white",
     }),
   }));
 
@@ -1633,12 +1635,14 @@ const JobDetails = () => {
                                     </InputGroup>
 
                                     {jobData.job_status === "pending" ? (
-                                      <p
-                                        onClick={() => {
-                                          JobAmountUpdate();
-                                        }}
-                                      >
-                                        <button>{t("UPDATE")}</button>
+                                      <p>
+                                        <button
+                                          onClick={() => {
+                                            JobAmountUpdate();
+                                          }}
+                                        >
+                                          {t("UPDATE")}
+                                        </button>
                                       </p>
                                     ) : (
                                       ""
@@ -1917,12 +1921,9 @@ const JobDetails = () => {
                                       </p>
                                     </>
                                   )}
-                                  {t("LIFT")}
-                                  {t("AVAILABLE")}&nbsp;:&nbsp;
+                                  {t("LIFT")} {t("AVAILABLE")}&nbsp;:&nbsp;
                                   <p className={Styles.liftAvailableLine}>
-                                    {jobData &&
-                                    jobData.is_source_lift &&
-                                    jobData.is_source_lift == 0 ? (
+                                    {jobData && jobData.is_source_lift == 0 ? (
                                       <span className="InactiveClass">
                                         {t("NO")}
                                       </span>
@@ -1968,12 +1969,10 @@ const JobDetails = () => {
                                         </p>
                                       </>
                                     )}
-                                  {t("LIFT")}
-                                  {t("AVAILABLE")}&nbsp;:&nbsp;
+                                  {t("LIFT")} {t("AVAILABLE")}&nbsp;:&nbsp;
                                   <p className={Styles.liftAvailableLine}>
                                     {" "}
                                     {jobData &&
-                                    jobData.is_destination_lift &&
                                     jobData.is_destination_lift == 0 ? (
                                       <span className="InactiveClass">
                                         {t("NO")}

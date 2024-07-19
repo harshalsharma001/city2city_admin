@@ -218,7 +218,8 @@ const AssignDriverPopup = ({
 
                                   <div className={Styles.driverPrice}>
                                     {item.currency_symbol}
-                                    {item && item.total_amount}
+                                    {item &&
+                                      Number(item.total_amount).toFixed(2)}
                                   </div>
                                   <div className={Styles.driverExtraHours}>
                                     {t("FOR_THE_FIRST")}{" "}

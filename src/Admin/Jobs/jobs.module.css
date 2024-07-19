@@ -1040,11 +1040,12 @@
   font-weight: 600;
   line-height: 14.52px;
   text-align: right;
-  text-decoration: underline;
-  color: #0f7dff !important;
   cursor: pointer;
   border: none;
-  background: none;
+  background: #0094f6;
+  border-radius: 4px;
+  padding: 8px 16px;
+  color: white;
 }
 
 .driverInfoListMain .customerInfo {
