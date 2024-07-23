@@ -92,11 +92,15 @@ function First() {
         address: createJobData.createJobData.first.sourceLocation,
         lat: createJobData.createJobData.first.source_latitude,
         lng: createJobData.createJobData.first.source_longitude,
+        postalCode: createJobData.createJobData.first.source_postalcode,
+        city: createJobData.createJobData.first.source_city,
       });
       setDestinationGeometry({
         address: createJobData.createJobData.first.destinationLocation,
         lat: createJobData.createJobData.first.destination_latitude,
         lng: createJobData.createJobData.first.destination_longitude,
+        postalCode: createJobData.createJobData.first.destination_postalcode,
+        city: createJobData.createJobData.first.destination_city,
       });
       setSourceProperty(
         createJobData.createJobData.first.propertyType?.sourceProperty

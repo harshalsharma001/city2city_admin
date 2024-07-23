@@ -657,6 +657,7 @@ const JobDetails = () => {
     const ResponseCode =
       STATUS_MSG[details && details.data && details.data.code];
     if (details && details.code === STATUS_CODES.SUCCESS) {
+      Toster(t("REFUND_PAYMENT_SUCCESS"), "success");
       setIsLoading(false);
       fetchJobDetail();
     } else if (
@@ -1341,6 +1342,7 @@ const JobDetails = () => {
 
                         {jobData &&
                           (jobData.request_status === "reject_driver" ||
+                            jobData.job_status === "cancel_driver" ||
                             jobData.driver_email == null) && (
                             <div className={Styles.driverInfoMain}>
                               <div className={Styles.driverInfoInner}>
@@ -1783,8 +1785,9 @@ const JobDetails = () => {
                                 )}
                               </span>
                             </div>
-                            {/* {jobData &&
-                              jobData.job_status == "cancel_customer" && (
+                            {jobData &&
+                              jobData.job_status == "cancel_customer" &&
+                              jobData.payment_status !== "refunded" && (
                                 <div>
                                   <span>
                                     <Button
@@ -1795,29 +1798,33 @@ const JobDetails = () => {
                                     </Button>
                                   </span>
                                 </div>
-                              )} */}
+                              )}
                           </div>
                         </div>
                       </div>
-                      {pickupImages.lenght != 0 && (
-                        <>
-                          <div className={Styles.pickUpTitle}>
-                            {t("PICKUP_IMAGE")}
-                          </div>
-                          <Row className={Styles.imageWrapper}>
-                            {pickupImages.map((el) => {
-                              return (
-                                <Col className="mb-2 mt-2">
-                                  <img
-                                    src={el}
-                                    className={Styles.pickUpImage}
-                                    onClick={() => viewFullImage(el)}
-                                  />
-                                </Col>
-                              );
-                            })}
-                          </Row>
-                        </>
+                      {pickupImages.length > 0 ? (
+                        <div className={Styles.pickUpTitle}>
+                          {t("PICKUP_IMAGE")}
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                      {pickupImages?.lenght !== 0 ? (
+                        <Row className={Styles.imageWrapper}>
+                          {pickupImages.map((el) => {
+                            return (
+                              <Col className="mb-2 mt-2">
+                                <img
+                                  src={el}
+                                  className={Styles.pickUpImage}
+                                  onClick={() => viewFullImage(el)}
+                                />
+                              </Col>
+                            );
+                          })}
+                        </Row>
+                      ) : (
+                        ""
                       )}
                       {stopsImages.length != 0 && (
                         <>
