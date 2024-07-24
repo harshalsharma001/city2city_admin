@@ -21,6 +21,7 @@ import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import ReplyMail from "./ReplyMail";
+import moment from "moment";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -130,6 +131,12 @@ const Benquiry = () => {
                               >
                                 {t("DESCRIPTION")}
                               </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "150px" }}
+                              >
+                                {t("DATE")}
+                              </th>
                               <th className="tableThBg tablethRight text-center rightsidepadding">
                                 {t("ACTION")}
                               </th>
@@ -173,6 +180,19 @@ const Benquiry = () => {
                                             {capitalizeFirstLetter(
                                               item && item.description
                                             )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.created_at ? (
+                                          <>
+                                            {moment(
+                                              item && item.created_at
+                                            ).format("DD/MM/YYYY")}
                                           </>
                                         ) : (
                                           "NA"

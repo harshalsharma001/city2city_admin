@@ -140,6 +140,7 @@
 .oddVehicleRow {
   justify-content: space-between;
   align-items: center;
+  min-height: 196px;
 }
 .oddFirst {
   /* order: 2; */
@@ -147,6 +148,7 @@
 .evenVehicleRow {
   justify-content: space-between;
   align-items: center;
+  min-height: 196px;
 }
 
 .vehicleTextView {

@@ -523,6 +523,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 /* --------userDetails----- */
@@ -2781,7 +2782,7 @@ button#justify-tab-example-tab-Driver_Support {
   background: #ffffff !important;
 }
 .form-control:focus {
-  border: 0.5px solid #cdcdcd !important;
+  /* border: 0.5px solid #cdcdcd !important; */
   /* background-color: #f1f1f1 !important; */
 }
 
@@ -2831,4 +2832,30 @@ button#justify-tab-example-tab-Driver_Support {
 
 .collectAddress {
   margin-top: 44px;
+}
+
+.popover {
+  position: absolute;
+  /* inset: 0px auto auto 0px; */
+  transform: none;
+}
+
+.popover-arrow {
+  left: -7px;
+}
+
+.popover-body {
+  position: absolute;
+  background-color: white;
+  left: -293px;
+  top: 0;
+  width: 330px;
+  height: 270px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  overflow: auto;
+  scrollbar-width: thin;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
 }

@@ -523,10 +523,10 @@ class SwiftVanApi {
   }
 
   /* ---------get support------------*/
-  static async supportList(authToken, list_type) {
+  static async supportList(authToken, list_type, page_no) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
-      `/support-list?list_type=${list_type}`,
+      `/support-list?list_type=${list_type}&page_no=${page_no}`,
       "",
       "get",
       header
@@ -780,6 +780,42 @@ class SwiftVanApi {
       `/reschedule-job/${job_id}`,
       data,
       "patch",
+      header
+    );
+    return res;
+  }
+
+  /* ------Get Admin Notification API -----*/
+  static async getAdminNotification(authToken, pageNumber) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/notification-list?page_no=${pageNumber}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Read Notification Api-----*/
+  static async adminReadNotification(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/read-notification?notification_id=${id}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Clear Notification Api -----*/
+  static async clearNotificationAdmin(authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/clear-all-notification`,
+      "",
+      "delete",
       header
     );
     return res;

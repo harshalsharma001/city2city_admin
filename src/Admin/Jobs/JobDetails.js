@@ -141,7 +141,7 @@ const JobDetails = () => {
 
   useEffect(() => {
     fetchJobDetail();
-  }, []);
+  }, [id]);
 
   useEffect(() => {
     if (jobData) {

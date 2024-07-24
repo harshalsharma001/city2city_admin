@@ -1,7 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import SwiftVanApi from "../../helpers/Api";
-import {STATUS_CODES} from "../../Utils/StatusCode"
-
+import { STATUS_CODES } from "../../Utils/StatusCode";
 
 const initialState = {
   currentUser: {},
@@ -14,7 +13,7 @@ const initialState = {
 };
 
 // Thunk for user login
-export const userLogin = createAsyncThunk(  
+export const userLogin = createAsyncThunk(
   "user/userLogin",
   async (data, { rejectWithValue }) => {
     try {
@@ -26,6 +25,21 @@ export const userLogin = createAsyncThunk(
   }
 );
 
+// Thunk for get admin notification list
+export const getAdminNotificationList = createAsyncThunk(
+  "user/getAdminNotificationList",
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await SwiftVanApi.getAdminNotification(
+        data.userToken,
+        data.page_no
+      );
+      return response;
+    } catch (error) {
+      return rejectWithValue(error);
+    }
+  }
+);
 
 const userSlice = createSlice({
   name: "user",
@@ -47,7 +61,7 @@ const userSlice = createSlice({
     builder.addCase(userLogin.fulfilled, (state, action) => {
       const response = action.payload;
       const responseErrorCode = response && response.data && response.data.code;
-     
+
       state.isLoading = false;
 
       if (response && response.code === STATUS_CODES.SUCCESS) {
@@ -57,16 +71,12 @@ const userSlice = createSlice({
       } else {
         state.userToken = null;
         state.success = false;
-
       }
     });
 
     builder.addCase(userLogin.rejected, (state, action) => {
       state.isLoading = false;
     });
-
-
-   
   },
 });
 

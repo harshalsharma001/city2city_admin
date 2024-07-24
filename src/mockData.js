@@ -14,7 +14,11 @@ import liveChatImg3 from "./Assests/Images/liveChatImg3.png";
 import liveChatImg4 from "./Assests/Images/liveChatImg4.png";
 import liveChatImg5 from "./Assests/Images/liveChatImg5.png";
 import StatusImg from "./Assests/Images/Livechatpin.png";
-import lutonVan from "./Assests/Images/lutonVan.png";
+import lutonVan from "./Assests/Images/Luton_Van.jpg";
+import extraLongWheel from "./Assests/Images/Extra_Long_Wheel_Base.jpg";
+import longWheel from "./Assests/Images/Large_Long_Wheel_Base_Van.jpg";
+import mediumVan from "./Assests/Images/Medium_Removals_Van.jpg";
+import smallVan from "./Assests/Images/Small_Moving_Van.jpg";
 
 export const ReviewTap = [
   {
@@ -664,6 +668,19 @@ export const vehicleDescription = [
     image: lutonVan,
   },
   {
+    id: 5,
+    title: `${"XTRA_LARGE_VAN_TITLE"}`,
+    description: `${"XTRA_LARGE_VAN_DESCRIPTION"}`,
+    dimention: {
+      length: `${"XTRA_LARGE_VAN_LENGTH1"}`,
+      width: `${"XTRA_LARGE_VAN_LENGTH2"}`,
+      height: `${"XTRA_LARGE_VAN_LENGTH3"}`,
+      payload: `${"XTRA_LARGE_VAN_LENGTH4"}`,
+      seats: `${"XTRA_LARGE_VAN_LENGTH5"}`,
+    },
+    image: extraLongWheel,
+  },
+  {
     id: 2,
     title: `${"LARGE_VAN_TITLE"}`,
     description: `${"LARGE_VAN_DESCRIPTION"}`,
@@ -674,7 +691,7 @@ export const vehicleDescription = [
       payload: `${"LARGE_VAN_LENGTH4"}`,
       seats: `${"LARGE_VAN_LENGTH5"}`,
     },
-    image: lutonVan,
+    image: longWheel,
   },
   {
     id: 3,
@@ -687,7 +704,7 @@ export const vehicleDescription = [
       payload: `${"MEDIUM_LENGTH4"}`,
       seats: `${"MEDIUM_LENGTH5"}`,
     },
-    image: lutonVan,
+    image: mediumVan,
   },
   {
     id: 4,
@@ -700,6 +717,6 @@ export const vehicleDescription = [
       payload: `${"SMALL_LENGTH4"}`,
       seats: `${"SMALL_LENGTH5"}`,
     },
-    image: lutonVan,
+    image: smallVan,
   },
 ];

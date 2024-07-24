@@ -5,6 +5,7 @@ import Navbar from "react-bootstrap/Navbar";
 import BellIconMessage from "./BellIconMessage";
 import Styles from "../Header/header.module.css";
 import LogoutPopup from "../../authComponent/LogoutPopup";
+import NotificationPage from "../Notification/NotificationPage";
 
 const Header = () => {
   const [show, setShow] = useState(false);
@@ -52,6 +53,9 @@ const Header = () => {
                 </svg>
               </span>
             </Nav.Link> */}
+            <Nav.Link>
+              <NotificationPage />
+            </Nav.Link>
 
             <Nav.Link onClick={() => LogoutPopupHandleShow()}>
               <span className={Styles.headerMessageicon}>
