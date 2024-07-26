@@ -156,6 +156,7 @@ function JobSummary() {
   const [jobType, setJobType] = useState("systemJob");
   const [price, setPrice] = useState();
   const [commission, setCommission] = useState();
+  const [driverEarning, setDriverEarning] = useState(0);
 
   useEffect(() => {
     if (storedCoupon) {
@@ -169,6 +170,17 @@ function JobSummary() {
       setCommission(storedCustomTypes.commission);
     }
   }, []);
+
+  useEffect(() => {
+    if (price != null && commission != null) {
+      if (price == "" || commission == "") {
+        setDriverEarning(0);
+        return;
+      }
+      const calculatedEarning = price - price * (commission / 100);
+      setDriverEarning(calculatedEarning);
+    }
+  }, [price, commission]);
 
   const [showCoupon, setShowCoupon] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState();
@@ -235,7 +247,7 @@ function JobSummary() {
         if (value.startsWith(0)) {
           return;
         }
-        if ((numericValue >= 1 && numericValue <= 100) || numericValue == "") {
+        if ((numericValue >= 1 && numericValue <= 99) || numericValue == "") {
           setCommission(value);
         }
       }
@@ -737,10 +749,10 @@ function JobSummary() {
                           <Row>
                             <Col lg={12}>
                               <Form.Group className="popupInput">
-                                <Form.Label>{t("Price (£)")}</Form.Label>
-                                {/* <Form.Label>
+                                {/* <Form.Label>{t("Price (£)")}</Form.Label> */}
+                                <Form.Label>
                                   {t("Customer price (£)")}
-                                </Form.Label> */}
+                                </Form.Label>
                                 <Form.Control
                                   type="text"
                                   name="email"
@@ -780,6 +792,12 @@ function JobSummary() {
                                   {/* {t(formState.errors?.description?.message)} */}
                                 </Form.Control.Feedback>
                               </Form.Group>
+                            </Col>
+                            <Col>
+                              <div className={styles.driverEarning}>
+                                {t("Driver Earning")} :&nbsp;
+                                <span>£ {driverEarning.toFixed(2)}</span>
+                              </div>
                             </Col>
                           </Row>
                         )}

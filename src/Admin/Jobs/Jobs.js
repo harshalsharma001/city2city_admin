@@ -637,12 +637,17 @@ const Jobs = () => {
                                                           .currency_symbol}
                                                     </span>
 
-                                                    {parseFloat(
+                                                    {/* {parseFloat(
                                                       calculateTotalAmountWithDiscount(
                                                         item,
                                                         "commission"
                                                       )
-                                                    ).toFixed(2)}
+                                                    ).toFixed(2)} */}
+                                                    {item &&
+                                                      Number(
+                                                        item.payment_summary[0]
+                                                          .admin_commission_amount
+                                                      )?.toFixed(2)}
                                                   </span>
                                                 ) : (
                                                   "NA "

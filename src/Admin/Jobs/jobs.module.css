@@ -1242,3 +1242,9 @@
   align-items: flex-end;
   gap: 6px;
 }
+
+.vanType {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 4px 0px;
+}

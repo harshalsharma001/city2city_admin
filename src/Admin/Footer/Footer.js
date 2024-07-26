@@ -16,10 +16,10 @@ const Footer = () => {
           <Navbar.Brand to="/dashborad">
             <img src={FooterLogo} alt="" />
           </Navbar.Brand>
-          <Nav>
+          {/* <Nav>
             <Nav.Link href="#features">{t("PRIVACY_POLICY")}</Nav.Link>
             <Nav.Link href="#features">{t("TERMS_CONDITIONS")}</Nav.Link>
-          </Nav>
+          </Nav> */}
         </Container>
       </Navbar>
       <div className={styles.copyrightSection}>

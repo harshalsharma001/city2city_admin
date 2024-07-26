@@ -180,8 +180,9 @@
 
 .vehicleImage {
   height: 100px;
-  width: 150px;
+  width: 100%;
   object-fit: contain;
+  border-radius: 5px;
 }
 
 @media screen and (max-width: 350px) {
@@ -202,10 +203,13 @@
 .vehicleTitle {
   font-size: 10px;
   font-weight: 400;
-  margin: -8px 0px 0px 0px;
+  line-height: 12px;
+  /* margin: -8px 0px 0px 0px; */
+  line-height: 20px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .formBlock {
   border-radius: 10px;

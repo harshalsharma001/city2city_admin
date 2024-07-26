@@ -349,3 +349,14 @@
   font-weight: 500;
   cursor: pointer;
 }
+
+.driverEarning {
+  display: flex;
+  font-weight: 500;
+  font-size: 15px;
+  margin-top: -12px;
+  margin-bottom: 12px;
+}
+.driverEarning span {
+  color: #0f7dff;
+}

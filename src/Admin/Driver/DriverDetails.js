@@ -73,6 +73,24 @@ const DriverDetails = () => {
   const [reviewList, setReviewList] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
   const [isAllChecked, setIsAllChecked] = useState(false);
+  const [settings, setSettings] = useState({ packing: false, helper: false });
+
+  useEffect(() => {
+    if (driverData) {
+      if (driverData.driverServiceStatus.length == 0) {
+        return;
+      } else {
+        driverData.driverServiceStatus.map((val) => {
+          if (val.service_type == "packing" && val.service_enable == 1) {
+            setSettings((pre) => ({ ...pre, packing: true }));
+          }
+          if (val.service_type == "helper" && val.service_enable == 1) {
+            setSettings((pre) => ({ ...pre, helper: true }));
+          }
+        });
+      }
+    }
+  }, [driverData]);
 
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
@@ -612,6 +630,63 @@ const DriverDetails = () => {
                       </div>
                     </div>
                   </div>
+                </div>
+
+                {/* ---Driver Packing & Helper Settings--- */}
+                <div lassName="driverDetaildCategory">
+                  <Row>
+                    <Col lg={12}>
+                      <Nav variant="pills">
+                        <div className="driverDetaildTabBtn">
+                          <h1>{t("Packing & Helper Settings")}</h1>
+                          <div className="driverDetaildTabBtn_Right">
+                            <Nav.Item>
+                              <div className={Styles.categegoryTabsInner}>
+                                <p>{"Packing"}</p>
+                                <div className={Styles.categegoryAppRejBtn}>
+                                  <div className={Styles.vehicleTableAppBtn}>
+                                    {settings.packing ? (
+                                      <div
+                                        className={Styles.categegoryApprovedBtn}
+                                      >
+                                        {t("YES")}
+                                      </div>
+                                    ) : (
+                                      <div
+                                        className={Styles.categegoryRejectBtn}
+                                      >
+                                        {t("NO")}
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                              <div className={Styles.categegoryTabsInner}>
+                                <p>{"Helper"}</p>
+                                <div className={Styles.categegoryAppRejBtn}>
+                                  <div className={Styles.vehicleTableAppBtn}>
+                                    {settings.helper ? (
+                                      <div
+                                        className={Styles.categegoryApprovedBtn}
+                                      >
+                                        {t("YES")}
+                                      </div>
+                                    ) : (
+                                      <div
+                                        className={Styles.categegoryRejectBtn}
+                                      >
+                                        {t("NO")}
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </Nav.Item>
+                          </div>
+                        </div>
+                      </Nav>
+                    </Col>
+                  </Row>
                 </div>
 
                 {/* ---driverDetaildCategory--- */}
