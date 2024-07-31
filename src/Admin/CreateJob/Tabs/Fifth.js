@@ -350,10 +350,22 @@ export default function Fifth() {
 
   const handleEstimatedtime = (value, type) => {
     if (!isNaN(value)) {
+      if (value.includes(".")) {
+        return;
+      }
       if (type == "hour") {
+        if (value >= 1000 || value.startsWith(0)) {
+          return;
+        }
         setEstimatedJobTime((pre) => ({ ...pre, hour: value }));
       } else {
-        setEstimatedJobTime((pre) => ({ ...pre, min: value }));
+        if (value >= 60 || value.startsWith(0)) {
+          return;
+        }
+        setEstimatedJobTime((pre) => ({
+          ...pre,
+          min: value,
+        }));
       }
     } else {
     }
@@ -375,8 +387,8 @@ export default function Fifth() {
             </div>
             <div className="backarrow">
               <span className={styles.tabCount}>
-                <strong>{getActiveTab(activeTab)}</strong>
-                <span>/5</span>
+                <strong>{getActiveTab(activeTab) - 1}</strong>
+                <span>/4</span>
               </span>
             </div>
           </div>
@@ -385,8 +397,8 @@ export default function Fifth() {
               <FiArrowLeft onClick={() => onBack()} />
             </div>
             <div className={styles.tabCounting}>
-              <strong>{getActiveTab(jobData.activeTab)}</strong>
-              <span>/5</span>
+              <strong>{getActiveTab(jobData.activeTab) - 1}</strong>
+              <span>/4</span>
             </div>
           </div>
           <div

@@ -123,7 +123,7 @@ const UserDetails = () => {
 
   useEffect(() => {
     getUserDetails();
-  }, []);
+  }, [id]);
 
   // function for get category list
   useEffect(() => {
@@ -183,7 +183,7 @@ const UserDetails = () => {
 
   useEffect(() => {
     getJobLists();
-  }, [pageNumber, search]);
+  }, [pageNumber, search, id]);
 
   function resetJobList() {
     setFilterByTrackJob("");
@@ -302,7 +302,11 @@ const UserDetails = () => {
                       userData.dial_code &&
                       !userData.dial_code.includes("+")
                         ? `+${userData && userData.dial_code}`
-                        : `${userData && userData.dial_code}`}{" "}
+                        : `${
+                            userData && userData.dial_code
+                              ? userData.dial_code
+                              : ""
+                          }`}{" "}
                       {formatPhoneNumber(userData && userData.phone_number)}
                     </h5>
                   </div>
@@ -599,6 +603,20 @@ const UserDetails = () => {
                                                 {t("CANCEL_ADMIN")}
                                               </div>
                                             )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_customer" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_CUSTOMER")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_driver" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_DRIVER")}
+                                              </div>
+                                            )}
                                         </>
                                       ) : (
                                         "NA"
@@ -622,6 +640,12 @@ const UserDetails = () => {
                                           {item &&
                                             item.track_status == "pickup" && (
                                               <div>{t("PICKUP")}</div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "stop" && (
+                                              <div className="PendingClass">
+                                                {t("ON_THE_STOP")}
+                                              </div>
                                             )}
                                           {item &&
                                             item.track_status ==

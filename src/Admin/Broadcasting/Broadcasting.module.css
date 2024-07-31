@@ -55,6 +55,7 @@
   font-weight: 600;
   color: #202020;
   margin-bottom: 3px;
+  word-break: break-all;
 }
 .broadLeftInner p {
   font-family: Inter;
@@ -62,6 +63,7 @@
   font-weight: 400;
   color: #626262;
   margin-bottom: 0px;
+  word-break: break-all;
 }
 .broadLeftInner img {
   width: 35px;
@@ -171,4 +173,20 @@
   cursor: pointer;
   font-weight: 600;
   font-size: 16px;
+}
+.broadcastHeading {
+  display: flex;
+  justify-content: space-evenly;
+  border: 1px solid #cfcfcf !important;
+  border-radius: 5px !important;
+  height: 40px;
+  background-color: #f7f7f7;
+  align-items: center;
+  margin: 0px 0px 32px 0px;
+  font-weight: 600;
+  color: #555555;
+}
+
+.headTitle {
+  cursor: pointer;
 }

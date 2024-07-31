@@ -160,7 +160,7 @@ function Second() {
             <div className="backarrow">
               <span className={styles.tabCount}>
                 <strong>{getActiveTab(jobData.activeTab)}</strong>
-                <span>/5</span>
+                <span>/4</span>
               </span>
             </div>
           </div>
@@ -176,7 +176,7 @@ function Second() {
                 </div>
                 <div className={styles.tabCounting}>
                   <strong>{getActiveTab(jobData.activeTab)}</strong>
-                  <span>/5</span>
+                  <span>/4</span>
                 </div>
               </div>
               <div className={styles.topSubHeadDesc}></div>
@@ -276,9 +276,9 @@ function Second() {
                                 }
                               >
                                 <div className={tabStyles.subTypeSection}>
-                                  {/* <div className={tabStyles.categoryIcon}>
+                                  <div className={tabStyles.categoryIcon}>
                                     <img src={subItem.icon} />
-                                  </div> */}
+                                  </div>
                                   <div className={tabStyles.furnitureName}>
                                     {subItem.name}
                                   </div>

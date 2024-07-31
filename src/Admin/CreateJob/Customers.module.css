@@ -71,3 +71,18 @@
   color: #333;
   text-align: center;
 }
+
+.customerName {
+  font-size: 15px;
+  font-weight: 500;
+  margin-top: 10px;
+  word-break: break-all;
+}
+
+.customerEmail {
+  font-size: 12px;
+  font-weight: 400;
+  color: #626262;
+  word-break: break-word;
+  text-align: center;
+}

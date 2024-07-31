@@ -18,6 +18,7 @@ import DOMPurify from "dompurify";
 import { useNavigate } from "react-router-dom";
 import { Button } from "react-bootstrap";
 import Loader from "../../Validation/LoadingSpinner";
+import Confirm from "../CreateJob/Modals/confirm";
 
 function NotificationPage() {
   const { userToken, currentUser } = useSelector((state) => state.user);
@@ -32,6 +33,7 @@ function NotificationPage() {
   const [show, setShow] = useState(false);
   const [target, setTarget] = useState(null);
   const [showBadge, setShowBadge] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
   //========== function for call notification =========
   useEffect(() => {
@@ -113,6 +115,12 @@ function NotificationPage() {
       case "new_b2b_enquiry":
         navigate("/benquiry");
         break;
+      case "job_cancelled":
+        navigate(`/jobs/job-details/${type_id}`);
+        break;
+      case "job_declined":
+        navigate(`/jobs/job-details/${type_id}`);
+        break;
       case "customer_cancelled_job":
         navigate(`/jobs/job-details/${type_id}`);
         break;
@@ -120,6 +128,12 @@ function NotificationPage() {
         navigate(`/driver/driver-details/${type_id}`);
         break;
       case "driver_vehicle_updated":
+        navigate(`/driver/driver-details/${type_id}`);
+        break;
+      case "new_job_rating":
+        navigate(`/jobs/job-details/${type_id}`);
+        break;
+      case "document_updated":
         navigate(`/driver/driver-details/${type_id}`);
         break;
       default:
@@ -161,6 +175,7 @@ function NotificationPage() {
       if (responsejson.code === STATUS_CODES.SUCCESS) {
         Toster(t("CLEAR_NOTIFICATION_SUCCUSS"), "success");
         callNotificationList();
+        setShowConfirm(false);
         setShow(false);
         setIsloading(false);
       } else if (responsejson.code === STATUS_CODES.VALIDATION_ERROR) {
@@ -171,6 +186,18 @@ function NotificationPage() {
         setIsloading(false);
       }
     });
+  };
+
+  const handleConfirm = () => {
+    notificationDelete();
+  };
+
+  const handleCancel = () => {
+    setShowConfirm(false);
+  };
+
+  const handleShowConfirm = (id) => {
+    setShowConfirm(true);
   };
 
   return (
@@ -251,6 +278,7 @@ function NotificationPage() {
                                 notification.description
                               ),
                             }}
+                            style={{ wordBreak: "break-word" }}
                           ></div>
                           <p>{hours}</p>
                         </div>
@@ -267,7 +295,8 @@ function NotificationPage() {
                 <div className={Styles.clearBtn}>
                   <Button
                     className={Styles.bottomBtnEdit}
-                    onClick={() => notificationDelete()}
+                    // onClick={() => notificationDelete()}
+                    onClick={() => handleShowConfirm()}
                   >
                     {t("CLEAR_ALL")}
                   </Button>
@@ -277,6 +306,12 @@ function NotificationPage() {
           </Popover>
         </Overlay>
       </div>
+      <Confirm
+        show={showConfirm}
+        subTitle={t("SURE_CLEAR_NOTIFICATION")}
+        handleConfirm={handleConfirm}
+        handleCancel={handleCancel}
+      />
     </div>
   );
 }

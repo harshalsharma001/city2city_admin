@@ -413,11 +413,12 @@
 /* ----businessLocation--- */
 .businessLocation {
   margin-top: 10px;
-  width: 250px;
+  /* width: 250px; */
   margin-bottom: 10px;
 }
 .businessLocation p {
   color: #3f3e3e;
+  word-break: break-all;
 }
 .businessLocation h5 {
   margin-bottom: 0px;

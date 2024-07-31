@@ -511,7 +511,7 @@
   font-size: 13px;
   font-weight: 500;
   color: #202020;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .tableImgMain span {
@@ -620,6 +620,7 @@
   width: 150px;
   height: 150px;
   border-radius: 100%;
+  object-fit: cover;
 }
 
 .userDetailsProfileInner h1 {
@@ -638,6 +639,7 @@
   font-weight: 400;
   color: #626262;
   margin-bottom: 10px;
+  word-break: break-all;
 }
 .userDetailsProfileInner h5 {
   font-family: Inter;
@@ -1215,8 +1217,9 @@
   margin-right: 10px;
   width: 40px;
   height: 40px;
-  box-shadow: 0px 0px 4px 0px #00000026;
-  border-radius: 50%;
+  /* box-shadow: 0px 0px 4px 0px #00000026; */
+  /* border-radius: 50%; */
+  padding: 6px;
 }
 
 .categoryMinSection .metadataTapLeft .nav-pills .nav-link.active span svg {
@@ -1687,6 +1690,7 @@ button#justify-tab-example-tab-Driver_Support {
 .UserTableInner {
   max-height: 65vh !important;
   overflow-y: auto !important;
+  min-height: 190px;
 }
 
 .page-link:focus {
@@ -2562,6 +2566,15 @@ button#justify-tab-example-tab-Driver_Support {
   color: rgb(218 105 59);
   cursor: pointer;
 }
+.stopsField input {
+  color: black !important;
+  font-weight: 500;
+}
+
+.stopsField .form-control::placeholder {
+  color: #584d4d !important;
+  font-weight: 400;
+}
 
 .selectModal .floorCheckboxes {
   display: flex;
@@ -2609,7 +2622,7 @@ button#justify-tab-example-tab-Driver_Support {
 }
 .propertySection {
   position: relative;
-  margin-top: 42px;
+  /* margin-top: 42px; */
 }
 
 .propertySection svg {
@@ -2674,7 +2687,7 @@ button#justify-tab-example-tab-Driver_Support {
 }
 
 .confirmIconMsg h4 {
-  color: #202020;
+  color: red;
   font-size: 26px;
   font-weight: 600;
   line-height: 42.36px;
@@ -2685,6 +2698,7 @@ button#justify-tab-example-tab-Driver_Support {
   font-size: 20px;
   font-weight: 400;
   line-height: 25.41px;
+  text-transform: capitalize;
 }
 
 .alertButton {
@@ -2832,6 +2846,23 @@ button#justify-tab-example-tab-Driver_Support {
 
 .collectAddress {
   margin-top: 44px;
+  position: relative;
+}
+
+.collectAddress svg {
+  position: absolute;
+  top: 12px;
+  left: -38px;
+}
+
+.collectAddress input {
+  color: black !important;
+  font-weight: 500;
+}
+
+.collectAddress .form-control::placeholder {
+  color: #584d4d !important;
+  font-weight: 400;
 }
 
 .popover {
@@ -2858,4 +2889,13 @@ button#justify-tab-example-tab-Driver_Support {
   display: flex;
   justify-content: space-between;
   flex-direction: column;
+}
+
+.pac-container {
+  z-index: 9999 !important;
+}
+
+.valueBoldText {
+  color: black;
+  font-weight: 500;
 }

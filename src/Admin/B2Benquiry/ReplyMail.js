@@ -116,6 +116,11 @@ const ReplyMail = ({ showReply, setShowReply, type, onSubmitSuceess }) => {
     setShowReply((pre) => ({ ...pre, show: false }));
   };
 
+  // disable space on key press input
+  const onInputChange = (e, t) => {
+    if (e.target.value == " ") setValue(e.target.name, e.target.value.trim());
+  };
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -152,6 +157,7 @@ const ReplyMail = ({ showReply, setShowReply, type, onSubmitSuceess }) => {
                         placeholder={`${t("ENTER_DESCRIPTION")}`}
                         autoComplete="off"
                         {...register("description", {
+                          onChange: (e) => onInputChange(e),
                           required: {
                             value: true,
                             message: `${t("PLS_ENTER_DESC")}`,

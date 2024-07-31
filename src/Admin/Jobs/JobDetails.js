@@ -52,6 +52,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import manWithBoxes from "../../Assests/Images/manWithBoxes.svg";
 import Reschedule from "./Reschedule";
+import ChangeDriver from "./ChangeDriver";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -94,6 +95,7 @@ const JobDetails = () => {
   const [dynamicSteps, setDynamicSteps] = useState([]);
   const [stopsCount, setStopsCount] = useState("");
   const [isReschedule, setIsReschedule] = useState(false);
+  const [isChangeDriver, setIsChangeDriver] = useState(false);
 
   const steps = ["Start", "Pickup", "On the way", "Reached", "Delivered"];
 
@@ -185,7 +187,8 @@ const JobDetails = () => {
               // If stop number not found, add a new object
               processedStopsImages.push({
                 stop: item.stop_number,
-                images: [item.image[0]],
+                // images: [item.image[0]],
+                images: item.image,
               });
             } else {
               // If stop number found, push the image to existing array
@@ -364,6 +367,10 @@ const JobDetails = () => {
 
   // ----------------assign-driver-list---------------
   const JobAmountUpdate = () => {
+    if (!jobAmount) {
+      Toster(t("PLZ_ENTER_AMOUNT"), "error");
+      return;
+    }
     var PostData = new FormData();
     PostData.append("job_id", jobData.id ? jobData.id : "");
     PostData.append("amount", jobAmount);
@@ -412,6 +419,13 @@ const JobDetails = () => {
     const value = e.target.value;
     const onlyNumsAndPoint = value.replace(/[^0-9.]/g, "");
     const decimalCount = (onlyNumsAndPoint.match(/\./g) || []).length;
+    if (
+      value.startsWith(0) ||
+      value.startsWith(".") ||
+      Number(value) >= 100000000
+    ) {
+      return;
+    }
     if (decimalCount <= 1) {
       const parts = onlyNumsAndPoint.split(".");
       if (type == "price") {
@@ -687,6 +701,25 @@ const JobDetails = () => {
     setIsReschedule(true);
   };
 
+  function convertMinutesToHoursAndMinutes(totalMinutes) {
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+
+    let formattedTime = "";
+    if (hours > 0) {
+      formattedTime += `${hours} hour${hours > 1 ? "s" : ""} `;
+    }
+    if (minutes > 0) {
+      formattedTime += `${minutes} minute${minutes > 1 ? "s" : ""}`;
+    }
+
+    return formattedTime.trim(); // Remove trailing space if no minutes
+  }
+
+  const handleReplaceDriver = () => {
+    setIsChangeDriver(true);
+  };
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -917,18 +950,6 @@ const JobDetails = () => {
                                           <th className="jobDettable">
                                             {t("ITEM_NAME")}
                                           </th>
-                                          <th className="jobDettable">
-                                            {t("WIDTH")}
-                                          </th>
-                                          <th className="jobDettable">
-                                            {t("HEIGHT")}
-                                          </th>
-                                          <th className="jobDettable">
-                                            {t("DEPTH")}
-                                          </th>
-                                          <th className="jobDettable">
-                                            {t("WEIGHT")}
-                                          </th>
                                           <th className="jobDettable tablethRight ">
                                             {t("QUANTITY")}
                                           </th>
@@ -980,61 +1001,6 @@ const JobDetails = () => {
                                                   </td>
                                                   <td
                                                     className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item && item.width ? (
-                                                      <>
-                                                        {item && item.width}
-                                                        {item && item.unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item && item.height ? (
-                                                      <>
-                                                        {item && item.height}
-                                                        {item && item.unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item && item.depth ? (
-                                                      <>
-                                                        {item && item.depth}
-                                                        {item && item.unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item &&
-                                                    item.estimated_weight ? (
-                                                      <>
-                                                        {item &&
-                                                          item.estimated_weight}
-                                                        {item &&
-                                                          item.weight_unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText text-center"
                                                     style={{ minWidth: "50px" }}
                                                   >
                                                     {item && item.quantity ? (
@@ -1093,9 +1059,6 @@ const JobDetails = () => {
                                       <thead>
                                         <tr className="align-middle">
                                           <th className="jobDettable subCategoryPadding">
-                                            {t("SUB_CATEGORY")}
-                                          </th>
-                                          <th className="jobDettable">
                                             {t("ITEM_NAME")}
                                           </th>
                                           <th className="jobDettable">
@@ -1126,25 +1089,7 @@ const JobDetails = () => {
                                                   className="align-middle"
                                                 >
                                                   <td
-                                                    className="jobDettabletableTdText  subCategoryPadding"
-                                                    style={{
-                                                      minWidth: "150px",
-                                                    }}
-                                                  >
-                                                    {item &&
-                                                    item.category_name ? (
-                                                      <>
-                                                        {capitalizeFirstLetter(
-                                                          item &&
-                                                            item.category_name
-                                                        )}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
+                                                    className="jobDettabletableTdText subCategoryPadding"
                                                     style={{
                                                       minWidth: "150px",
                                                     }}
@@ -1166,6 +1111,7 @@ const JobDetails = () => {
                                                     {item && item.width ? (
                                                       <>
                                                         {item && item.width}
+                                                        &nbsp;
                                                         {item && item.unit}
                                                       </>
                                                     ) : (
@@ -1179,6 +1125,7 @@ const JobDetails = () => {
                                                     {item && item.height ? (
                                                       <>
                                                         {item && item.height}
+                                                        &nbsp;
                                                         {item && item.unit}
                                                       </>
                                                     ) : (
@@ -1192,6 +1139,7 @@ const JobDetails = () => {
                                                     {item && item.depth ? (
                                                       <>
                                                         {item && item.depth}
+                                                        &nbsp;
                                                         {item && item.unit}
                                                       </>
                                                     ) : (
@@ -1207,6 +1155,7 @@ const JobDetails = () => {
                                                       <>
                                                         {item &&
                                                           item.estimated_weight}
+                                                        &nbsp;
                                                         {item &&
                                                           item.weight_unit}
                                                       </>
@@ -1215,7 +1164,7 @@ const JobDetails = () => {
                                                     )}
                                                   </td>
                                                   <td
-                                                    className="jobDettabletableTdText text-center"
+                                                    className="jobDettabletableTdText"
                                                     style={{ minWidth: "50px" }}
                                                   >
                                                     {item && item.quantity ? (
@@ -1315,6 +1264,16 @@ const JobDetails = () => {
                                       className={Styles.closeIconDriverInfo}
                                     />
                                   )}
+                                  {jobData.job_status == "inprogress" && (
+                                    <Icon
+                                      icon="ic:baseline-change-circle"
+                                      onClick={() => handleReplaceDriver()}
+                                      className={Styles.closeIconDriverInfo}
+                                      height={25}
+                                      width={25}
+                                      color="red"
+                                    />
+                                  )}
                                   <h1>{t("DRIVER_INFO")}</h1>
 
                                   <div className={Styles.customerInfoInner}>
@@ -1343,7 +1302,8 @@ const JobDetails = () => {
                         {jobData &&
                           (jobData.request_status === "reject_driver" ||
                             jobData.job_status === "cancel_driver" ||
-                            jobData.driver_email == null) && (
+                            jobData.driver_email == null) &&
+                          jobData.job_status !== "cancel_by_admin" && (
                             <div className={Styles.driverInfoMain}>
                               <div className={Styles.driverInfoInner}>
                                 <div className={Styles.driverInfoMainInnerTop}>
@@ -1810,19 +1770,19 @@ const JobDetails = () => {
                         ""
                       )}
                       {pickupImages?.lenght !== 0 ? (
-                        <Row className={Styles.imageWrapper}>
+                        <div className={Styles.imageWrapper}>
                           {pickupImages.map((el) => {
                             return (
-                              <Col className="mb-2 mt-2">
+                              <div className="mb-2 mt-2">
                                 <img
                                   src={el}
                                   className={Styles.pickUpImage}
                                   onClick={() => viewFullImage(el)}
                                 />
-                              </Col>
+                              </div>
                             );
                           })}
-                        </Row>
+                        </div>
                       ) : (
                         ""
                       )}
@@ -1835,16 +1795,18 @@ const JobDetails = () => {
                                   <div className={Styles.pickUpTitle}>
                                     {`${t("VIA")}-${index + 1}`}
                                   </div>
-                                  {via.images.map((val) => {
-                                    return (
-                                      <Col className="mb-3">
-                                        <img
-                                          src={val}
-                                          className={Styles.pickUpImage}
-                                        />
-                                      </Col>
-                                    );
-                                  })}
+                                  <div className={Styles.imageWrapper}>
+                                    {via.images.map((val) => {
+                                      return (
+                                        <div className="mb-3">
+                                          <img
+                                            src={val}
+                                            className={Styles.pickUpImage}
+                                          />
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
                                 </>
                               );
                             })}
@@ -1856,18 +1818,18 @@ const JobDetails = () => {
                           <div className={Styles.pickUpTitle}>
                             {t("DELIVERY_IMAGE")}
                           </div>
-                          <Row className={Styles.imageWrapper}>
+                          <div className={Styles.imageWrapper}>
                             {deliveredImages.map((val) => {
                               return (
-                                <Col className="mb-2 mt-2">
+                                <div className="mb-2 mt-2">
                                   <img
                                     src={val}
                                     className={Styles.pickUpImage}
                                   />
-                                </Col>
+                                </div>
                               );
                             })}
-                          </Row>
+                          </div>
                         </>
                       )}
                       <div className={Styles.releasePaymentBtn}>
@@ -1928,18 +1890,23 @@ const JobDetails = () => {
                                       </p>
                                     </>
                                   )}
-                                  {t("LIFT")} {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>
-                                    {jobData && jobData.is_source_lift == 0 ? (
-                                      <span className="InactiveClass">
-                                        {t("NO")}
-                                      </span>
-                                    ) : (
-                                      <span className="activeClass">
-                                        {t("YES")}
-                                      </span>
-                                    )}
-                                  </p>
+                                  {jobData && jobData.source_floor_name && (
+                                    <>
+                                      {t("LIFT")} {t("AVAILABLE")}&nbsp;:&nbsp;
+                                      <p className={Styles.liftAvailableLines}>
+                                        {jobData &&
+                                        jobData.is_source_lift == 0 ? (
+                                          <span className="InactiveClass">
+                                            {t("NO")}
+                                          </span>
+                                        ) : (
+                                          <span className="activeClass">
+                                            {t("YES")}
+                                          </span>
+                                        )}
+                                      </p>
+                                    </>
+                                  )}
                                 </span>
                               </div>
                             </div>
@@ -1976,20 +1943,26 @@ const JobDetails = () => {
                                         </p>
                                       </>
                                     )}
-                                  {t("LIFT")} {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>
-                                    {" "}
-                                    {jobData &&
-                                    jobData.is_destination_lift == 0 ? (
-                                      <span className="InactiveClass">
-                                        {t("NO")}
-                                      </span>
-                                    ) : (
-                                      <span className="activeClass">
-                                        {t("YES")}
-                                      </span>
+                                  {jobData &&
+                                    jobData.destination_floor_name && (
+                                      <>
+                                        {t("LIFT")} {t("AVAILABLE")}
+                                        &nbsp;:&nbsp;
+                                        <p className={Styles.liftAvailableLine}>
+                                          {" "}
+                                          {jobData &&
+                                          jobData.is_destination_lift == 0 ? (
+                                            <span className="InactiveClass">
+                                              {t("NO")}
+                                            </span>
+                                          ) : (
+                                            <span className="activeClass">
+                                              {t("YES")}
+                                            </span>
+                                          )}
+                                        </p>
+                                      </>
                                     )}
-                                  </p>
                                 </span>
                               </div>
                             </div>
@@ -2025,7 +1998,43 @@ const JobDetails = () => {
                             </div>
                           )}
                       </div>
-
+                      {jobData.new_location && (
+                        <div className={Styles.mileageAndTime}>
+                          <div>
+                            <span className={Styles.timeTitle}>
+                              {t("NEW_LOCATION")}
+                            </span>{" "}
+                            :{" "}
+                            <span className={Styles.timeValue}>
+                              {jobData.new_location}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className={Styles.mileageAndTime}>
+                        <div>
+                          <span className={Styles.timeTitle}>
+                            {t("TOTAL_MILEAGE")}
+                          </span>{" "}
+                          :{" "}
+                          <span className={Styles.timeValue}>
+                            {jobData &&
+                              Number(jobData.total_distance)?.toFixed(2)}{" "}
+                            miles
+                          </span>
+                        </div>
+                        <div>
+                          <span className={Styles.timeTitle}>
+                            {t("ESTIMATED_TIME_JOB")}
+                          </span>{" "}
+                          :{" "}
+                          <span className={Styles.timeValue}>
+                            {convertMinutesToHoursAndMinutes(
+                              jobData.estimated_time
+                            )}
+                          </span>
+                        </div>
+                      </div>
                       <div className={Styles.SelectVan}>
                         <div className={Styles.SelectVanInner}>
                           <h1>{jobData && jobData.vehicle_name}</h1>
@@ -2095,6 +2104,12 @@ const JobDetails = () => {
         jobData={jobData}
         isReschedule={isReschedule}
         setIsReschedule={setIsReschedule}
+        fetchJobDetail={fetchJobDetail}
+      />
+      <ChangeDriver
+        jobData={jobData}
+        isChangeDriver={isChangeDriver}
+        setIsChangeDriver={setIsChangeDriver}
         fetchJobDetail={fetchJobDetail}
       />
     </>

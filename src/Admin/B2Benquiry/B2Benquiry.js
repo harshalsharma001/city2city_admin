@@ -125,6 +125,25 @@ const Benquiry = () => {
                               >
                                 {t("CONTACT_NUMBER")}
                               </th>
+
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "150px" }}
+                              >
+                                {t("COMPONY_NAME")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "150px" }}
+                              >
+                                {t("ESTIMATED_STOPS_PER_WEEK")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "180px" }}
+                              >
+                                {t("CATEGORY")}
+                              </th>
                               <th
                                 className="tableThBg"
                                 style={{ minWidth: "210px" }}
@@ -175,6 +194,52 @@ const Benquiry = () => {
 
                                     <td className="tableTdText">
                                       <div className="tableTextThreeLine">
+                                        {item && item.company_name ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.company_name
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.estimated_stops ? (
+                                          <>{item.estimated_stops}</>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.category ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.category
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div
+                                        className="tableTextThreeLine"
+                                        title={
+                                          item.description.length > 50 &&
+                                          item.description
+                                        }
+                                        style={{
+                                          cursor:
+                                            item.description.length > 50 &&
+                                            "pointer",
+                                        }}
+                                      >
                                         {item && item.description ? (
                                           <>
                                             {capitalizeFirstLetter(

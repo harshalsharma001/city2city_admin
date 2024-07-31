@@ -156,7 +156,16 @@ const Category = () => {
                                           }}
                                         >
                                           <Nav.Link eventKey={item.id}>
-                                            <img src={item.icon} />
+                                            <div
+                                              style={{
+                                                width: "40px",
+                                                borderRadius: "50%",
+                                                background: "#0094f6",
+                                                marginRight: "12px",
+                                              }}
+                                            >
+                                              <img src={item.icon} />
+                                            </div>
                                             <p>{item.name}</p>
                                           </Nav.Link>
                                         </Nav.Item>

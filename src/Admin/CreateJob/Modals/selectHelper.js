@@ -48,7 +48,7 @@ function SelectHelper({ helper, setHelper }) {
       >
         <div className="selectModal">
           <Modal.Header>
-            <Modal.Title>{t("SELECT")}</Modal.Title>
+            <Modal.Title>{t("SELECT_HELPER")}</Modal.Title>
             <IoMdCloseCircle
               onClick={() => {
                 onClose();

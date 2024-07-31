@@ -229,7 +229,7 @@ const Support = () => {
                                                 className="tableTdText"
                                                 style={{ minWidth: "200px" }}
                                               >
-                                                <div className="tableTextThreeLine">
+                                                <div className="">
                                                   {item && item.description ? (
                                                     <>
                                                       {capitalizeFirstLetter(
@@ -433,7 +433,7 @@ const Support = () => {
                                                 className="tableTdText"
                                                 style={{ minWidth: "200px" }}
                                               >
-                                                <div className="tableTextThreeLine">
+                                                <div className="">
                                                   {item && item.description ? (
                                                     <>
                                                       {capitalizeFirstLetter(
