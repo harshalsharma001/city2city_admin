@@ -303,8 +303,10 @@ export default function Fifth() {
 
   const getEstimatedTime = () => {
     const sourceToDestinationTime = 120;
-    const sourceFloorTime = first?.sourceFloor?.time;
-    const destinationFloorTime = first.destinationFloor.time;
+    const sourceFloorTime = first.hasSourceLift ? 0 : first?.sourceFloor?.time;
+    const destinationFloorTime = first.hasDestinationLift
+      ? 0
+      : first.destinationFloor.time;
     const vehicleTime = fourth.selectedVehicle.time;
 
     var mergedAllItems;

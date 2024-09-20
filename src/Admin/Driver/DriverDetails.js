@@ -545,18 +545,6 @@ const DriverDetails = () => {
                       </span>
                       <h1>{t("DRIVER_DETAILS")}</h1>
                     </div>
-                    <div className="TableDropdown">
-                      <Dropdown>
-                        <Dropdown.Toggle type="" id="dropdown-basic">
-                          <div className="optionTopMain">
-                            <SlOptions />
-                          </div>
-                        </Dropdown.Toggle>
-                        <Dropdown.Menu className="dropDownOnlyOneList">
-                          <Dropdown.Item>{t("VIEW_DROPDOWN")}</Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </div>
                   </div>
                 </div>
 

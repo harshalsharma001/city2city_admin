@@ -147,6 +147,7 @@ const Jobs = () => {
   }, [pageNumber, search]);
 
   function resetJobList() {
+    setSearch("");
     setFilterByEndDate("");
     setFilterByStartDate("");
     setFilterByTrackJob("");
