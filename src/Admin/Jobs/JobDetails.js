@@ -96,6 +96,7 @@ const JobDetails = () => {
   const [stopsCount, setStopsCount] = useState("");
   const [isReschedule, setIsReschedule] = useState(false);
   const [isChangeDriver, setIsChangeDriver] = useState(false);
+  const [showCancel, setShowCancel] = useState({ show: false, id: "" });
 
   const steps = ["Start", "Pickup", "On the way", "Reached", "Delivered"];
 
@@ -453,6 +454,7 @@ const JobDetails = () => {
       if (data && data.code === STATUS_CODES.SUCCESS) {
         setIsLoading(false);
         Toster(t("CANCEL_JOB_SUCCESSFULLY"), "success");
+        handleCancelJob();
         fetchJobDetail();
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -461,8 +463,10 @@ const JobDetails = () => {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
+        handleCancelJob();
       } else {
         setIsLoading(false);
+        handleCancelJob();
         if (
           data &&
           data.data &&
@@ -720,6 +724,18 @@ const JobDetails = () => {
     setIsChangeDriver(true);
   };
 
+  const handleCancelJobClick = (id) => {
+    setShowCancel(() => ({ id, show: true }));
+  };
+
+  const handleCancelJobConfirm = () => {
+    CancelJobList(showCancel.id);
+  };
+
+  const handleCancelJob = () => {
+    setShowCancel((pre) => ({ ...pre, show: false }));
+  };
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -860,7 +876,9 @@ const JobDetails = () => {
                       </div>
                       <div>
                         {jobData && jobData.job_status === "pending" ? (
-                          <button onClick={() => CancelJobList(jobData.id)}>
+                          <button
+                            onClick={() => handleCancelJobClick(jobData.id)}
+                          >
                             {t("CANCEL_JOB_BTN")}
                           </button>
                         ) : (
@@ -2098,6 +2116,12 @@ const JobDetails = () => {
         subTitle={t("SURE_UNASSIGN_DRIVER")}
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
+      />
+      <Confirm
+        show={showCancel.show}
+        subTitle={t("CANCEL_JOB_SURE")}
+        handleConfirm={handleCancelJobConfirm}
+        handleCancel={handleCancelJob}
       />
       <Reschedule
         id={id}

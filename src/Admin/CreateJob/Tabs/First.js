@@ -543,7 +543,7 @@ function First() {
                   </div>
                   <div>
                     <div className={styles.topSubHeadTitle}>
-                      {t("Book you move in 60 sec")}
+                      {t("Book your move in 60 sec")}
                     </div>
                     {/* <div className={styles.topSuggestText}>
                       {t("HOME_TAB_TEXT")}

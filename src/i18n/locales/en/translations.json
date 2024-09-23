@@ -238,7 +238,7 @@
 
   "ENTER_VEHICLE_DESCRIPTION": "Please enter description.",
   "VEHICLE_DESCRIPTION_MUST_2_CH": "Please enter description must be at least 2 character.",
-  "VEHICLE_DESCRIPTION_MUST_300_CH": "Please enter description must be less than 300 characters.",
+  "VEHICLE_DESCRIPTION_MUST_10000_CH": "Please enter description must be less than 10000 characters.",
 
   "ENTER_MINIMUM_TIME": "Please enter minimum time.",
   "MINIMUM_TIME_MUST_600_CH": "Minimum time must be less than 600",
@@ -733,7 +733,7 @@
   "QUESTION_ALREADY_EXISTS": "Question already exists.",
   "SURE_DELETE_FAQ": "Are you sure to delete this FAQ?",
   "SURE_DELETE_BROADCAST": "Are you sure to delete this broadcast?",
-  "SURE_UNASSIGN_DRIVER": "Are you sure to un-assigned the job.",
+  "SURE_UNASSIGN_DRIVER": "Are you sure to un-assigned the job?",
   "UNIQUE_ID": "Unique Id",
   "BANK_NAME": "Bank Name",
   "ACCOUNT_NUMBER": "Account Number",
@@ -788,5 +788,6 @@
   "NEW_DRIVER_ASSIGNED_SECCESS": "New driver assigned successfully.",
   "PLZ_ENTER_AMOUNT": "Please enter amount.",
   "ESTIMATED_STOPS_PER_WEEK": "Estimated stops per week",
-  "DELETED_ACCOUNT": "Deleted account"
+  "DELETED_ACCOUNT": "Deleted account",
+  "CANCEL_JOB_SURE": "Are you sure you want to cancel this job?"
 }

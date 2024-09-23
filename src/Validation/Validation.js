@@ -100,8 +100,8 @@ export const Validation = {
       message: "VEHICLE_DESCRIPTION_MUST_2_CH",
     },
     maxLength: {
-      value: 300,
-      message: "VEHICLE_DESCRIPTION_MUST_300_CH",
+      value: 10000,
+      message: "VEHICLE_DESCRIPTION_MUST_10000_CH",
     },
     ...sanitizeHtmlTags(),
   },
