@@ -260,13 +260,15 @@ export default function Fifth() {
       (total, leg) => total + leg.distance.value,
       0
     );
+
+    // here we are getting time in seconds
     const duration = results.routes[0].legs.reduce(
       (total, leg) => total + leg.duration.value,
       0
     );
     const vehicleTime = fourth.selectedVehicle.time;
     setRoutetime(duration / 60);
-    setMinEstimatedJobTime(duration / 60 + vehicleTime);
+    setMinEstimatedJobTime(duration / 60 + vehicleTime + getPropertyTypeTime());
 
     function convertMetersToMiles(meters) {
       const milesPerMeter = 0.000621371;
