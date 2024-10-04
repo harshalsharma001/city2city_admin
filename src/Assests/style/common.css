@@ -33,7 +33,7 @@
 
 .footerSection nav {
   padding: 6px 12px;
-  border-bottom: 1px solid #dbdbdb;
+  /* border-bottom: 1px solid #dbdbdb; */
   background: #202020 !important;
   color: white !important;
 }
@@ -1270,7 +1270,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 12px;
   padding: 15px 18px;
   border-bottom: 1px solid #d9d9d9ed;
 }

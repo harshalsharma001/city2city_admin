@@ -20,15 +20,18 @@ const Footer = () => {
             <Nav.Link href="#features">{t("PRIVACY_POLICY")}</Nav.Link>
             <Nav.Link href="#features">{t("TERMS_CONDITIONS")}</Nav.Link>
           </Nav> */}
+          <p>
+            {t("ALL_RIGHTS_RESERVED_SWIFTVAN")} <span>{currentYear}</span>
+          </p>
         </Container>
       </Navbar>
-      <div className={styles.copyrightSection}>
+      {/* <div className={styles.copyrightSection}>
         <Container>
           <p>
             {t("ALL_RIGHTS_RESERVED_SWIFTVAN")} <span>{currentYear}</span>
           </p>
         </Container>
-      </div>
+      </div> */}
     </div>
   );
 };
