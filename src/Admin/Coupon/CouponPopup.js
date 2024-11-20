@@ -75,6 +75,7 @@ const CouponPopup = ({
       setValue("CouponTitle", couponEdit ? couponEdit.coupon_desc : "");
       setValue("CouponCode", couponEdit ? couponEdit.coupon_code : "");
       setValue("CouponValidDate", couponEdit ? couponEdit.expire_date : "");
+      setValue("isVisible", couponEdit?.is_visible ? true : false);
       setDiscountInput(couponEdit ? couponEdit.value : "");
 
       if (couponEdit && couponEdit.expire_date) {
@@ -87,6 +88,7 @@ const CouponPopup = ({
       reset();
       setValue("CouponValidDate", "");
       setDiscountInput("");
+      setValue("isVisible", true);
     }
   }, [couponEdit, couponPopupShow]);
 
@@ -99,6 +101,7 @@ const CouponPopup = ({
     PostData.append("coupon_code", data ? data && data.CouponCode : "");
     PostData.append("action", COUPON.ADD_COUPON);
     PostData.append("value", Number(discountInput));
+    PostData.append("is_visible", data.isVisible ? 1 : 0);
 
     setIsLoading(true);
     let res = SwiftVanApi.postCoupon(authToken, PostData);
@@ -155,6 +158,7 @@ const CouponPopup = ({
     PostData.append("coupon_code", data ? data && data.CouponCode : "");
     PostData.append("action", COUPON.EDIT_COUPON);
     PostData.append("value", Number(discountInput));
+    PostData.append("is_visible", data.isVisible ? 1 : 0);
 
     setIsLoading(true);
     let res = SwiftVanApi.postCoupon(authToken, PostData);
@@ -243,7 +247,11 @@ const CouponPopup = ({
                         name="CouponCode"
                         {...register("CouponCode", Validation.CouponCode)}
                         onChange={(e) => {
-                          setValue("CouponCode", e.target.value, {
+                          const upperCasedValue = e.target.value
+                            .toUpperCase()
+                            .trimStart()
+                            .trimEnd();
+                          setValue("CouponCode", upperCasedValue, {
                             shouldValidate: true,
                           });
                         }}
@@ -308,7 +316,7 @@ const CouponPopup = ({
                       </div>
                     </Form.Group>
                   </Col>
-                  <Col style={{ marginBottom: "12px" }} lg={12}>
+                  <Col lg={12}>
                     <Form.Group className="popupInput">
                       <Form.Label>{t("VALID_DATE_TITLE")}</Form.Label>
                       <div className="dateMinDiv">
@@ -342,6 +350,17 @@ const CouponPopup = ({
                         <MdOutlineDateRange className={Styles.date} />
                       </div>
                     </Form.Group>
+                  </Col>
+                  <Col className={Styles.visibleContainer}>
+                    <div>{t("Show in list")}</div>
+                    <div>
+                      <Form.Check
+                        type="switch"
+                        className="packing_switch"
+                        id="packing-switch"
+                        {...register("isVisible")}
+                      />
+                    </div>
                   </Col>
                 </Row>
 

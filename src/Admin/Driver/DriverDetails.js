@@ -615,7 +615,7 @@ const DriverDetails = () => {
                                     formatNumberOneDigit(
                                       driverData &&
                                         driverData.rating &&
-                                        driverData.rating.average_rating
+                                        Number(driverData.rating.average_rating)
                                     )}
                                   )
                                 </span>
