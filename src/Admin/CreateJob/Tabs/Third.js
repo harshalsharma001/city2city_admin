@@ -31,7 +31,7 @@ function Third() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [products, setProducts] = useState([
     {
-      id: uniqueId,
+      id: generateUniqueId(),
       name: "",
       quantity: "",
       width: "",
@@ -134,7 +134,7 @@ function Third() {
     setProducts((prevProducts) => [
       ...prevProducts,
       {
-        id: uniqueId,
+        id: generateUniqueId(),
         name: "",
         quantity: "",
         width: "",
@@ -156,21 +156,61 @@ function Third() {
   };
 
   const handleChangeProduct = (key, value, productId) => {
-    // Check if the entered value is a valid number
-    if (!isNaN(value)) {
+    // Handle name validation separately
+    if (key === "name") {
+      // Name length should not exceed 50 characters
+      if (value.length > 50) {
+        return;
+      }
       setProducts((prevProducts) =>
         prevProducts.map((product) =>
           product.id === productId ? { ...product, [key]: value } : product
         )
       );
-    } else if (key == "name") {
-      setProducts((prevProducts) =>
-        prevProducts.map((product) =>
-          product.id === productId ? { ...product, [key]: value } : product
-        )
-      );
+      return;
     }
+
+    // Handle numerical values
+    const numericValue = value;
+    // Validate if the numeric value is a valid number
+    if (isNaN(numericValue)) {
+      // If value is not a number, simply return
+      return;
+    }
+
+    // Check if the value exceeds the maximum allowed value
+    if (numericValue > 1000000) {
+      return;
+    }
+
+    // Ensure that the value does not start with '0' unless it is '0'
+    if (value.startsWith("0")) {
+      return;
+    }
+
+    // Check if the number has more than two decimal places
+    if (value.includes(".")) {
+      const decimalPlaces = value.split(".")[1].length;
+      if (decimalPlaces > 2) {
+        return;
+      }
+    }
+
+    // Update the product state with validated numeric value
+    setProducts((prevProducts) =>
+      prevProducts.map((product) =>
+        product.id === productId
+          ? { ...product, [key]: numericValue ? numericValue : "" }
+          : product
+      )
+    );
   };
+
+  function generateUniqueId() {
+    const uuid = uuidv4().substring(0, 8);
+    const timestamp = Math.floor(Date.now() / 1000).toString(16); // convert current time to hexadecimal
+    return `${uuid}-${timestamp}`;
+  }
 
   return (
     <>
@@ -182,8 +222,8 @@ function Third() {
             </div>
             <div className="backarrow">
               <span className={styles.tabCount}>
-                <strong>{getActiveTab(activeTab)}</strong>
-                <span>/5</span>
+                <strong>{getActiveTab(activeTab) - 1}</strong>
+                <span>/4</span>
               </span>
             </div>
           </div>
@@ -197,8 +237,8 @@ function Third() {
                   {t("SELECT_PACKAGES_INFO")}
                 </div>
                 <div className={styles.tabCounting}>
-                  <strong>{getActiveTab(activeTab)}</strong>
-                  <span>/5</span>
+                  <strong>{getActiveTab(activeTab) - 1}</strong>
+                  <span>/4</span>
                 </div>
               </div>
               {/* <div className={styles.topSubHeadDesc}>
@@ -416,13 +456,9 @@ function Third() {
             >
               {t("ADD_MORE")}
             </span>
-          </div>
-          <div className={tabStyles.furnitureSection}>
-            <div className={styles.nextBtnFooter}>
-              <button className={styles.nextBtn} onClick={() => goToNext()}>
-                <span>{t("SUBMIT")}</span>
-              </button>
-            </div>
+            <button className={styles.nextBtn} onClick={() => goToNext()}>
+              <span>{t("SUBMIT")}</span>
+            </button>
           </div>
         </div>
         <SelectUnits

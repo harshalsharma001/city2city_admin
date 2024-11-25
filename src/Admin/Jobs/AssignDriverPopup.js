@@ -189,7 +189,9 @@ const AssignDriverPopup = ({
                                       {item.jobs_booked}
                                     </div>
                                     <div className={Styles.driverReviewCount}>
-                                      {t("JOBS_BOOKED")}
+                                      {item.jobs_booked > 1
+                                        ? t("JOBS_BOOKED")
+                                        : t("JOB_BOOKED")}
                                     </div>
                                   </div>
                                   <div className={Styles.driverReviewContainer}>
@@ -200,7 +202,10 @@ const AssignDriverPopup = ({
                                       <IoStar />
                                     </div>
                                     <div className={Styles.driverReviewCount}>
-                                      {item.rating.rating_count} {t("REVIEWS")}
+                                      {item.rating.rating_count}{" "}
+                                      {item.rating.rating_count > 1
+                                        ? t("REVIEWS")
+                                        : t("REVIEW")}
                                     </div>
                                   </div>
                                 </div>
@@ -215,10 +220,13 @@ const AssignDriverPopup = ({
                                   <div className={Styles.driverName}>
                                     {item.first_name} {item.last_name}
                                   </div>
-
+                                  <div className={Styles.vanType}>
+                                    {item.vehicle_name}
+                                  </div>
                                   <div className={Styles.driverPrice}>
                                     {item.currency_symbol}
-                                    {item && item.total_amount}
+                                    {item &&
+                                      Number(item.total_amount).toFixed(2)}
                                   </div>
                                   <div className={Styles.driverExtraHours}>
                                     {t("FOR_THE_FIRST")}{" "}

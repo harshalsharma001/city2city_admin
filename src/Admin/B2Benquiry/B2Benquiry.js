@@ -21,6 +21,7 @@ import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import ReplyMail from "./ReplyMail";
+import moment from "moment";
 
 const Benquiry = () => {
   const { t } = useTranslation();
@@ -124,11 +125,36 @@ const Benquiry = () => {
                               >
                                 {t("CONTACT_NUMBER")}
                               </th>
+
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "150px" }}
+                              >
+                                {t("COMPONY_NAME")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "150px" }}
+                              >
+                                {t("ESTIMATED_STOPS_PER_WEEK")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "180px" }}
+                              >
+                                {t("CATEGORY")}
+                              </th>
                               <th
                                 className="tableThBg"
                                 style={{ minWidth: "210px" }}
                               >
                                 {t("DESCRIPTION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "150px" }}
+                              >
+                                {t("DATE")}
                               </th>
                               <th className="tableThBg tablethRight text-center rightsidepadding">
                                 {t("ACTION")}
@@ -168,11 +194,70 @@ const Benquiry = () => {
 
                                     <td className="tableTdText">
                                       <div className="tableTextThreeLine">
+                                        {item && item.company_name ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.company_name
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.estimated_stops ? (
+                                          <>{item.estimated_stops}</>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.category ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.category
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div
+                                        className="tableTextThreeLine"
+                                        title={
+                                          item.description.length > 50 &&
+                                          item.description
+                                        }
+                                        style={{
+                                          cursor:
+                                            item.description.length > 50 &&
+                                            "pointer",
+                                        }}
+                                      >
                                         {item && item.description ? (
                                           <>
                                             {capitalizeFirstLetter(
                                               item && item.description
                                             )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="tableTdText">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.created_at ? (
+                                          <>
+                                            {moment(
+                                              item && item.created_at
+                                            ).format("DD/MM/YYYY")}
                                           </>
                                         ) : (
                                           "NA"

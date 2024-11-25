@@ -22,8 +22,12 @@ export const calculateTotalAmountWithDiscount = (job, type) => {
     discount = amount * (couponCodeValue / 100);
 
     // Calculate the discounted total amount
-    const adminComPer = parseFloat(job.payment_summary[0].admin_commission);
-
+    var adminComPer;
+    if (job?.payment_summary[0]?.new_admin_commission) {
+      adminComPer = parseFloat(job.payment_summary[0].new_admin_commission);
+    } else {
+      adminComPer = parseFloat(job.payment_summary[0].admin_commission);
+    }
     afterDiscount = amount - discount;
 
     adminCommissionRs = amount * (adminComPer / 100);

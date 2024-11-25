@@ -1,5 +1,3 @@
-import { t } from "i18next";
-
 import UserTable1 from "./Assests/Images/UserTable1.png";
 import UserTable2 from "./Assests/Images/UserTable2.png";
 import UserTable3 from "./Assests/Images/UserTable3.png";
@@ -16,7 +14,11 @@ import liveChatImg3 from "./Assests/Images/liveChatImg3.png";
 import liveChatImg4 from "./Assests/Images/liveChatImg4.png";
 import liveChatImg5 from "./Assests/Images/liveChatImg5.png";
 import StatusImg from "./Assests/Images/Livechatpin.png";
-import lutonVan from "./Assests/Images/lutonVan.png";
+import lutonVan from "./Assests/Images/Luton_Van.jpg";
+import extraLongWheel from "./Assests/Images/Extra_Long_Wheel_Base.jpg";
+import longWheel from "./Assests/Images/Large_Long_Wheel_Base_Van.jpg";
+import mediumVan from "./Assests/Images/Medium_Removals_Van.jpg";
+import smallVan from "./Assests/Images/Small_Moving_Van.jpg";
 
 export const ReviewTap = [
   {
@@ -654,54 +656,67 @@ export const vehicleOptions = [
 export const vehicleDescription = [
   {
     id: 1,
-    title: `${t("VAN_TITLE")}`,
-    description: `${t("VAN_DESCRIPTION")}`,
+    title: `${"VAN_TITLE"}`,
+    description: `${"VAN_DESCRIPTION"}`,
     dimention: {
-      length: `${t("INFO_LENGTH1")}`,
-      width: `${t("INFO_LENGTH2")}`,
-      height: `${t("INFO_LENGTH3")}`,
-      payload: `${t("INFO_LENGTH4")}`,
-      seats: `${t("INFO_LENGTH5")}`,
+      length: `${"INFO_LENGTH1"}`,
+      width: `${"INFO_LENGTH2"}`,
+      height: `${"INFO_LENGTH3"}`,
+      payload: `${"INFO_LENGTH4"}`,
+      seats: `${"INFO_LENGTH5"}`,
     },
     image: lutonVan,
+  },
+  {
+    id: 5,
+    title: `${"XTRA_LARGE_VAN_TITLE"}`,
+    description: `${"XTRA_LARGE_VAN_DESCRIPTION"}`,
+    dimention: {
+      length: `${"XTRA_LARGE_VAN_LENGTH1"}`,
+      width: `${"XTRA_LARGE_VAN_LENGTH2"}`,
+      height: `${"XTRA_LARGE_VAN_LENGTH3"}`,
+      payload: `${"XTRA_LARGE_VAN_LENGTH4"}`,
+      seats: `${"XTRA_LARGE_VAN_LENGTH5"}`,
+    },
+    image: extraLongWheel,
   },
   {
     id: 2,
-    title: `${t("LARGE_VAN_TITLE")}`,
-    description: `${t("LARGE_VAN_DESCRIPTION")}`,
+    title: `${"LARGE_VAN_TITLE"}`,
+    description: `${"LARGE_VAN_DESCRIPTION"}`,
     dimention: {
-      length: `${t("LARGE_VAN_LENGTH1")}`,
-      width: `${t("LARGE_VAN_LENGTH2")}`,
-      height: `${t("LARGE_VAN_LENGTH3")}`,
-      payload: `${t("LARGE_VAN_LENGTH4")}`,
-      seats: `${t("LARGE_VAN_LENGTH5")}`,
+      length: `${"LARGE_VAN_LENGTH1"}`,
+      width: `${"LARGE_VAN_LENGTH2"}`,
+      height: `${"LARGE_VAN_LENGTH3"}`,
+      payload: `${"LARGE_VAN_LENGTH4"}`,
+      seats: `${"LARGE_VAN_LENGTH5"}`,
     },
-    image: lutonVan,
+    image: longWheel,
   },
   {
     id: 3,
-    title: `${t("MEDIUM_VAN_TITLE")}`,
-    description: `${t("MEDIUM_VAN_DESCRIPTION")}`,
+    title: `${"MEDIUM_VAN_TITLE"}`,
+    description: `${"MEDIUM_VAN_DESCRIPTION"}`,
     dimention: {
-      length: `${t("MEDIUM_LENGTH1")}`,
-      width: `${t("MEDIUM_LENGTH2")}`,
-      height: `${t("MEDIUM_LENGTH3")}`,
-      payload: `${t("MEDIUM_LENGTH4")}`,
-      seats: `${t("MEDIUM_LENGTH5")}`,
+      length: `${"MEDIUM_LENGTH1"}`,
+      width: `${"MEDIUM_LENGTH2"}`,
+      height: `${"MEDIUM_LENGTH3"}`,
+      payload: `${"MEDIUM_LENGTH4"}`,
+      seats: `${"MEDIUM_LENGTH5"}`,
     },
-    image: lutonVan,
+    image: mediumVan,
   },
   {
     id: 4,
-    title: `${t("SMALL_VAN_TITLE")}`,
-    description: `${t("SMALL_VAN_DESCRIPTION")}`,
+    title: `${"SMALL_VAN_TITLE"}`,
+    description: `${"SMALL_VAN_DESCRIPTION"}`,
     dimention: {
-      length: `${t("SMALL_LENGTH1")}`,
-      width: `${t("SMALL_LENGTH2")}`,
-      height: `${t("SMALL_LENGTH3")}`,
-      payload: `${t("SMALL_LENGTH4")}`,
-      seats: `${t("SMALL_LENGTH5")}`,
+      length: `${"SMALL_LENGTH1"}`,
+      width: `${"SMALL_LENGTH2"}`,
+      height: `${"SMALL_LENGTH3"}`,
+      payload: `${"SMALL_LENGTH4"}`,
+      seats: `${"SMALL_LENGTH5"}`,
     },
-    image: lutonVan,
+    image: smallVan,
   },
 ];

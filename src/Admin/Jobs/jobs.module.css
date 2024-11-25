@@ -187,6 +187,11 @@
 .helperRight span p {
   margin-bottom: 4px;
 }
+.helperRight div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
 
 .customerInfo {
   padding: 15px 15px 0px 15px;
@@ -290,9 +295,14 @@
   font-weight: 600;
   color: #202020;
   margin-bottom: 5px;
+  /* margin-top: 20px; */
+}
+.statusTextMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-top: 20px;
 }
-
 .statusTextMain .statusText span p {
   display: flex;
   justify-content: flex-start;
@@ -461,6 +471,7 @@
   border-radius: 8px;
   margin-bottom: 15px;
   padding: 20px 10px 20px 10px;
+  overflow: auto;
 }
 
 .pickupOrderStatus .statusInnerPickup h1 {
@@ -510,6 +521,10 @@
   padding: 12px 15px;
   box-shadow: 0px 0px 2px 0px #00000026;
   border-radius: 5px;
+}
+.ratingSectionMain p {
+  word-wrap: break-word;
+  font-size: 14px;
 }
 
 .ratingSection {
@@ -975,8 +990,7 @@
 
 .formControlInput {
   display: block;
-  width: 120px !important;
-  padding: 9px 21px;
+  width: 130px !important;
   border: 0.5px solid #cdcdcd;
   background-color: #f1f1f1;
   margin-bottom: 12px;
@@ -1030,11 +1044,12 @@
   font-weight: 600;
   line-height: 14.52px;
   text-align: right;
-  text-decoration: underline;
-  color: #0f7dff !important;
   cursor: pointer;
   border: none;
-  background: none;
+  background: #0094f6;
+  border-radius: 4px;
+  padding: 8px 16px;
+  color: white;
 }
 
 .driverInfoListMain .customerInfo {
@@ -1219,9 +1234,64 @@
   height: 80px;
   width: 80px;
   cursor: pointer;
+  object-fit: contain;
 }
 .pickUpTitle {
   font-size: 16px;
   font-weight: 500;
   margin-top: 8px;
+}
+.cancelSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.vanType {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 4px 0px;
+}
+
+.imageWrapper {
+  display: flex;
+  gap: 12px;
+}
+
+@media screen and (max-width: 770px) {
+  .pickUpImage {
+    height: 50px;
+    width: 50px;
+  }
+  .imageWrapper {
+    overflow: scroll;
+  }
+}
+.mileageAndTime {
+  background-color: white;
+  display: flex;
+  border: 0.3px solid #e9e9e9;
+  box-shadow: 0px 0px 2px 0px #00000026;
+  border-radius: 5px;
+  padding: 12px 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.timeTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+.timeValue {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f7dff;
+}
+.driverTopSection {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.newDriverText {
+  font-weight: 500;
 }

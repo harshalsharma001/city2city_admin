@@ -156,7 +156,7 @@ const Commission = () => {
                                 })}
                                 value={commissionInput}
                                 onChange={handleInputChange}
-                                placeholder={`${t("COMMISSION_5%")}`}
+                                placeholder={`${t("ENTER_COMMISSION")}`}
                                 min={1}
                                 max={99}
                               />

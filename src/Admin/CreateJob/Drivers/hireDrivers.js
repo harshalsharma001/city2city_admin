@@ -44,8 +44,6 @@ export default function HireDrivers() {
   const storedCustomeTypes = useSelector(
     (state) => state.createJob.customeType
   );
-  console.log(storedJobType, "storedJobType");
-  console.log(storedCustomeTypes, "storedCustomeTypes");
 
   const { userToken } = useSelector((state) => state.user);
   const [driversList, setDriversList] = useState([]);
@@ -56,32 +54,7 @@ export default function HireDrivers() {
   const [selectedIds, setSelectedIds] = useState([]);
 
   useEffect(() => {
-    const data = { userToken, key: "property_types" };
-    dispatch(fetchMasterDataList(data)).then((responseJson) => {
-      const response = responseJson.payload;
-      const responseMsg = response && response.data && response.data.message;
-      const responseCode =
-        STATUS_MSG[response && response.data && response.data.code];
-      if (response && response.code === STATUS_CODES.SUCCESS) {
-        const responseData = response.data.property_types;
-        const staticTypes = responseData?.filter(
-          (val) => val?.value_code == "static"
-        );
-        const staticNames = staticTypes?.map((item) => item?.value_name);
-        setPropertTypesHide(staticNames);
-        getDriversList();
-      } else {
-        if (
-          response &&
-          response.data &&
-          response.data.code === STATUS_CODES.SERVER_VALIDATION
-        ) {
-          Toster(responseMsg, "error");
-        } else {
-          Toster(t(responseCode), "error");
-        }
-      }
-    });
+    getDriversList();
   }, []);
 
   const handleSearchChange = (e) => {
@@ -102,7 +75,9 @@ export default function HireDrivers() {
   const isSendFloorType = (type) => {
     if (jobData.activeCategory == "mbk5ez") {
       if (type == "source") {
-        if (propertTypesHide.includes(first.propertyType.sourceProperty.val)) {
+        if (
+          first.propertTypesHide.includes(first.propertyType.sourceProperty.val)
+        ) {
           return false;
         } else {
           return true;
@@ -110,7 +85,9 @@ export default function HireDrivers() {
       }
       if (type == "destination") {
         if (
-          propertTypesHide.includes(first.propertyType.destinationProperty.val)
+          first.propertTypesHide.includes(
+            first.propertyType.destinationProperty.val
+          )
         ) {
           return false;
         } else {
@@ -150,7 +127,7 @@ export default function HireDrivers() {
     const transformedStops = first.stops.map((obj) => ({
       location: obj.location,
       latitude: obj.lat,
-      longitide: obj.lng,
+      longitude: obj.lng,
     }));
 
     let requestData = new FormData();
@@ -160,8 +137,9 @@ export default function HireDrivers() {
     requestData.append("source_latitude", first.source_latitude.toFixed(6));
     requestData.append("source_longitude", first.source_longitude.toFixed(6));
     {
-      isSendFloorType("source") &&
-        requestData.append("source_floor_id", first.sourceFloor.id);
+      isSendFloorType("source")
+        ? requestData.append("source_floor_id", first.sourceFloor.id)
+        : requestData.append("source_floor_id", "");
     }
     requestData.append("is_source_lift", first.hasSourceLift);
     requestData.append("destination_location", first.destinationLocation);
@@ -174,8 +152,9 @@ export default function HireDrivers() {
       first.destination_longitude.toFixed(6)
     );
     {
-      isSendFloorType("destination") &&
-        requestData.append("destination_floor_id", first.destinationFloor.id);
+      isSendFloorType("destination")
+        ? requestData.append("destination_floor_id", first.destinationFloor.id)
+        : requestData.append("destination_floor_id", "");
     }
     requestData.append("is_destination_lift", first.hasDestinationLift);
     requestData.append("category_json", JSON.stringify(transformedData));
@@ -193,6 +172,11 @@ export default function HireDrivers() {
     requestData.append("is_packing", fifth.isPacking);
     requestData.append("estimated_time", fifth.estimatedJobTimeMinutes);
     requestData.append("total_distance", fifth.totalDistance);
+    if (storedJobType == "customJob") {
+      requestData.append("custom_job", true);
+      requestData.append("amount", storedCustomeTypes.price);
+      requestData.append("commission", storedCustomeTypes.commission);
+    }
     storedCoupon && requestData.append("coupon_code", storedCoupon.coupon_code);
     requestData.append(
       "source_property_type_id",
@@ -292,7 +276,7 @@ export default function HireDrivers() {
     const transformedStops = first.stops.map((obj) => ({
       location: obj.location,
       latitude: obj.lat,
-      longitide: obj.lng,
+      longitude: obj.lng,
     }));
 
     let requestData = new FormData();
@@ -303,7 +287,11 @@ export default function HireDrivers() {
     requestData.append("source_longitude", first.source_longitude.toFixed(6));
     requestData.append("source_city", first.source_city);
     requestData.append("source_postal_code", first.source_postalcode);
-    requestData.append("source_floor_id", first.sourceFloor.id);
+    {
+      isSendFloorType("source")
+        ? requestData.append("source_floor_id", first.sourceFloor.id)
+        : requestData.append("source_floor_id", "");
+    }
     requestData.append("is_source_lift", first.hasSourceLift);
     requestData.append("destination_location", first.destinationLocation);
     requestData.append(
@@ -316,7 +304,11 @@ export default function HireDrivers() {
     );
     requestData.append("destination_city", first.destination_city);
     requestData.append("destination_postal_code", first.destination_postalcode);
-    requestData.append("destination_floor_id", first.destinationFloor.id);
+    {
+      isSendFloorType("destination")
+        ? requestData.append("destination_floor_id", first.destinationFloor.id)
+        : requestData.append("destination_floor_id", "");
+    }
     requestData.append("is_destination_lift", first.hasDestinationLift);
     requestData.append("add_stop", JSON.stringify(transformedStops));
     requestData.append("category_json", JSON.stringify(transformedData));
@@ -376,6 +368,21 @@ export default function HireDrivers() {
       } else {
         setSelectedIds((pre) => [...pre, id]);
       }
+    }
+  };
+
+  const handleAllClick = () => {
+    // const allDriversId = driversList.map((val) => val.id);
+    // setSelectedIds(allDriversId);
+
+    // Check if all ids are currently selected
+    if (selectedIds.length === driversList.length) {
+      // If all are selected, clear the selection
+      setSelectedIds([]);
+    } else {
+      // If not all are selected, select all ids
+      const allDriversId = driversList.map((val) => val.id);
+      setSelectedIds(allDriversId);
     }
   };
 
@@ -448,6 +455,13 @@ export default function HireDrivers() {
                           <Col lg={6} md={6} sm={6} xs={4}>
                             <div className={styles.searchSection}>
                               {!jobData.isLoading &&
+                                driversList.length !== 0 &&
+                                storedJobType == "customJob" && (
+                                  <Button onClick={() => handleAllClick()}>
+                                    Select All
+                                  </Button>
+                                )}
+                              {!jobData.isLoading &&
                                 driversList.length !== 0 && (
                                   <Button onClick={() => handleDoneClick()}>
                                     Done
@@ -484,7 +498,9 @@ export default function HireDrivers() {
                                         <div
                                           className={styles.driverReviewCount}
                                         >
-                                          {t("JOBS_BOOKED")}
+                                          {driverInfo.jobs_booked > 1
+                                            ? t("JOBS_BOOKED")
+                                            : t("JOB_BOOKED")}
                                         </div>
                                       </div>
                                       <div
@@ -511,7 +527,9 @@ export default function HireDrivers() {
                                           className={styles.driverReviewCount}
                                         >
                                           {driverInfo.rating.rating_count}{" "}
-                                          {t("REVIEWS")}
+                                          {driverInfo.rating.rating_count > 1
+                                            ? t("REVIEWS")
+                                            : t("REVIEW")}
                                         </div>
                                       </div>
                                     </div>
@@ -545,11 +563,12 @@ export default function HireDrivers() {
                                       )}
                                       <div className={styles.driverPrice}>
                                         {driverInfo.currency_symbol}{" "}
-                                        {storedJobType == "systemJob"
+                                        {/* {storedJobType == "systemJob"
                                           ? driverInfo.total_amount.toFixed(2)
                                           : Number(
                                               storedCustomeTypes.price
-                                            ).toFixed(2)}
+                                            ).toFixed(2)} */}
+                                        {driverInfo.total_amount.toFixed(2)}
                                       </div>
                                       <div className={styles.driverExtraHours}>
                                         For the first{" "}

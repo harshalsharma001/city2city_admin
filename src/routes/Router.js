@@ -38,6 +38,7 @@ import Customers from "../Admin/CreateJob/Customers";
 import HireDrivers from "../Admin/CreateJob/Drivers/hireDrivers";
 import { resetAllJobData, setActiveTab } from "../Redux/Slices/createJob";
 import Faq from "../Admin/FAQ/Faq";
+import DeletedAccount from "../Admin/DeletedAccount/DeletedAccount";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -125,6 +126,10 @@ const Router = () => {
           <Route
             path="/driver"
             element={<PrivateRoute>{<Driver />}</PrivateRoute>}
+          />
+          <Route
+            path="/deleted-account"
+            element={<PrivateRoute>{<DeletedAccount />}</PrivateRoute>}
           />
           <Route
             path="/jobs"

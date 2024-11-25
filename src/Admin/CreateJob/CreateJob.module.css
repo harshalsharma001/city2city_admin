@@ -52,6 +52,7 @@
 .topSubHeadTitle {
   font-size: 30px;
   font-weight: 700;
+  text-transform: capitalize;
 }
 .topSubHeadDesc {
   margin: 12px 60px 0px 60px;
@@ -213,7 +214,7 @@
 }
 
 .nextBtn {
-  padding: 8px 32px;
+  padding: 8px 48px;
   border: none;
   outline: none;
   position: relative;

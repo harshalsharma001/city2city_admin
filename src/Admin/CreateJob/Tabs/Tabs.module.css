@@ -40,7 +40,9 @@
 }
 
 .categoryIcon img {
-  width: 22px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 
 .thirdTabFieldsMain {
@@ -140,6 +142,7 @@
 .oddVehicleRow {
   justify-content: space-between;
   align-items: center;
+  min-height: 196px;
 }
 .oddFirst {
   /* order: 2; */
@@ -147,6 +150,7 @@
 .evenVehicleRow {
   justify-content: space-between;
   align-items: center;
+  min-height: 196px;
 }
 
 .vehicleTextView {
@@ -178,8 +182,9 @@
 
 .vehicleImage {
   height: 100px;
-  width: 150px;
+  width: 100%;
   object-fit: contain;
+  border-radius: 5px;
 }
 
 @media screen and (max-width: 350px) {
@@ -200,10 +205,14 @@
 .vehicleTitle {
   font-size: 10px;
   font-weight: 400;
-  margin: -8px 0px 0px 0px;
+  line-height: 12px;
+  /* margin: -8px 0px 0px 0px; */
+  line-height: 20px;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-height: 60px;
 }
 .formBlock {
   border-radius: 10px;
@@ -318,6 +327,7 @@
   font-size: 20px;
   font-weight: 600;
   text-align: center;
+  text-transform: capitalize;
 }
 @media screen and (max-width: 500px) {
   .selectPeopleTitle {

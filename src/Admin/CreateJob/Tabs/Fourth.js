@@ -90,8 +90,8 @@ function Fourth() {
             )}
             <div className="backarrow">
               <span className={styles.tabCount}>
-                <strong>{getActiveTab(jobData.activeTab)}</strong>
-                <span>/5</span>
+                <strong>{getActiveTab(jobData.activeTab) - 1}</strong>
+                <span>/4</span>
               </span>
             </div>
           </div>
@@ -104,13 +104,13 @@ function Fourth() {
                   </div>
                   <div
                     className={styles.topSubHeadTitle}
-                    style={{ textTransform: "uppercase" }}
+                    style={{ textTransform: "capitalize" }}
                   >
                     {t("SELECT_VEHICLE_TYPE")}
                   </div>
                   <div className={styles.tabCounting}>
-                    <strong>{getActiveTab(jobData.activeTab)}</strong>
-                    <span>/5</span>
+                    <strong>{getActiveTab(jobData.activeTab) - 1}</strong>
+                    <span>/4</span>
                   </div>
                 </div>
                 {/* <div className={styles.topSubHeadDesc}>
@@ -169,6 +169,14 @@ function Fourth() {
                         );
                       })}
                     </Row>
+                    <div className={styles.nextBtnFooter}>
+                      <button
+                        className={styles.nextBtn}
+                        onClick={() => goToNext()}
+                      >
+                        <span>{t("NEXT")}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -188,8 +196,8 @@ function Fourth() {
                     {t("VAN_GUIDE")}
                   </div>
                   <div className={styles.tabCounting}>
-                    <strong>{getActiveTab(jobData.activeTab)}</strong>
-                    <span>/5</span>
+                    <strong>{getActiveTab(jobData.activeTab) - 1}</strong>
+                    <span>/4</span>
                   </div>
                 </div>
                 <div className={styles.topSubHeadDesc}>
@@ -210,15 +218,15 @@ function Fourth() {
                                 <Col className="mb-3">
                                   <div className={tabStyles.vehicleTextView}>
                                     <div className={tabStyles.vehicleViewTitle}>
-                                      {vehicle.title}
+                                      {t(vehicle.title)}
                                     </div>
                                     <div className={tabStyles.vehicleViewDesc}>
-                                      {vehicle.description}
+                                      {t(vehicle.description)}
                                     </div>
                                     <div className={tabStyles.vehicleViewInfo}>
                                       {Object.entries(vehicle.dimention).map(
                                         ([key, value]) => (
-                                          <div key={key}>{value}</div>
+                                          <div key={key}>{t(value)}</div>
                                         )
                                       )}
                                     </div>
@@ -251,15 +259,15 @@ function Fourth() {
                                     style={{ textAlign: "right" }}
                                   >
                                     <div className={tabStyles.vehicleViewTitle}>
-                                      {vehicle.title}
+                                      {t(vehicle.title)}
                                     </div>
                                     <div className={tabStyles.vehicleViewDesc}>
-                                      {vehicle.description}
+                                      {t(vehicle.description)}
                                     </div>
                                     <div className={tabStyles.vehicleViewInfo}>
                                       {Object.entries(vehicle.dimention).map(
                                         ([key, value]) => (
-                                          <div key={key}>{value}</div>
+                                          <div key={key}>{t(value)}</div>
                                         )
                                       )}
                                     </div>
@@ -278,15 +286,6 @@ function Fourth() {
               </div>
             </div>
           )}
-          <div className={tabStyles.furnitureSection}>
-            <div className={styles.nextBtnFooter}>
-              {!openViewGuide && (
-                <button className={styles.nextBtn} onClick={() => goToNext()}>
-                  <span>{t("NEXT")}</span>
-                </button>
-              )}
-            </div>
-          </div>
         </div>
       </div>
       <Confirm

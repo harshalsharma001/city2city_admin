@@ -175,6 +175,7 @@ const Coupon = () => {
                             <th className="tableThBg">{t("STATUS_ITEM")}</th>
                             <th className="tableThBg">{t("Discount")}</th>
                             <th className="tableThBg">{t("Valid Date")}</th>
+                            <th className="tableThBg">{t("Show in list")}</th>
 
                             <th className="tableThBg tablethRight text-center ">
                               {t("ACTION")}
@@ -213,7 +214,7 @@ const Coupon = () => {
                                   </td>
                                   <td
                                     className="tableTdText "
-                                    style={{ minWidth: "150px" }}
+                                    style={{ minWidth: "120px" }}
                                   >
                                     {item.is_active === 1 ? (
                                       <div className="activeClass">
@@ -228,7 +229,7 @@ const Coupon = () => {
 
                                   <td
                                     className="tableTdText"
-                                    style={{ minWidth: "150px" }}
+                                    style={{ minWidth: "120px" }}
                                   >
                                     {item && item.value ? (
                                       <span>
@@ -240,61 +241,86 @@ const Coupon = () => {
                                     )}
                                   </td>
 
+                                  {!item?.coupon_category ? (
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "150px" }}
+                                    >
+                                      {item && item.expire_date ? (
+                                        <>
+                                          {moment(
+                                            item && item.expire_date,
+                                            "DD-MM-YYYY"
+                                          ).format("DD/MM/YYYY")}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                  ) : (
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "150px" }}
+                                    ></td>
+                                  )}
                                   <td
-                                    className="tableTdText"
-                                    style={{ minWidth: "150px" }}
+                                    className="tableTdText "
+                                    style={{ minWidth: "120px" }}
                                   >
-                                    {item && item.expire_date ? (
-                                      <>
-                                        {moment(
-                                          item && item.expire_date,
-                                          "DD-MM-YYYY"
-                                        ).format("DD/MM/YYYY")}
-                                      </>
+                                    {item.is_visible === 1 ? (
+                                      <div className="activeClass">
+                                        {t("YES")}
+                                      </div>
                                     ) : (
-                                      "NA"
+                                      <div className="InactiveClass">
+                                        {t("NO")}
+                                      </div>
                                     )}
                                   </td>
 
-                                  <td className="text-center">
-                                    <div className="TableDropdown">
-                                      <Dropdown>
-                                        <Dropdown.Toggle id="dropdown-basic">
-                                          <div className="optionList">
-                                            <SlOptions />
-                                          </div>
-                                        </Dropdown.Toggle>
+                                  {!item?.coupon_category ? (
+                                    <td className="text-center">
+                                      <div className="TableDropdown">
+                                        <Dropdown>
+                                          <Dropdown.Toggle id="dropdown-basic">
+                                            <div className="optionList">
+                                              <SlOptions />
+                                            </div>
+                                          </Dropdown.Toggle>
 
-                                        <Dropdown.Menu className="dropDownOnlyOneList">
-                                          <Dropdown.Item
-                                            onClick={() => {
-                                              EditCouponHandleShow(item);
-                                              setIsUpdate(true);
-                                            }}
-                                          >
-                                            {t("EDIT_DROPDOWN")}
-                                          </Dropdown.Item>
-                                          <Dropdown.Item
-                                            onClick={() => {
-                                              CouponDeleteHandleShow();
-                                              setId(item.id);
-                                            }}
-                                          >
-                                            {t("DELETE_DROPDOWN")}
-                                          </Dropdown.Item>
-                                          <Dropdown.Item
-                                            onClick={() =>
-                                              changeStatus(item && item.id)
-                                            }
-                                          >
-                                            {item.is_active === 1
-                                              ? `${t("INACTIVE")}`
-                                              : `${t("ACTIVE")}`}
-                                          </Dropdown.Item>
-                                        </Dropdown.Menu>
-                                      </Dropdown>
-                                    </div>
-                                  </td>
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                EditCouponHandleShow(item);
+                                                setIsUpdate(true);
+                                              }}
+                                            >
+                                              {t("EDIT_DROPDOWN")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                CouponDeleteHandleShow();
+                                                setId(item.id);
+                                              }}
+                                            >
+                                              {t("DELETE_DROPDOWN")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                changeStatus(item && item.id)
+                                              }
+                                            >
+                                              {item.is_active === 1
+                                                ? `${t("INACTIVE")}`
+                                                : `${t("ACTIVE")}`}
+                                            </Dropdown.Item>
+                                          </Dropdown.Menu>
+                                        </Dropdown>
+                                      </div>
+                                    </td>
+                                  ) : (
+                                    <td style={{ height: "50px" }}></td>
+                                  )}
                                 </tr>
                               );
                             })

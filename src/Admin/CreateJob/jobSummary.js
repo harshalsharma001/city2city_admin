@@ -153,9 +153,10 @@ function JobSummary() {
   const storedJobType = useSelector((state) => state.createJob.jobType);
   const storedCustomTypes = useSelector((state) => state.createJob.customeType);
   const { userToken } = useSelector((state) => state.user);
-  const [jobType, setJobType] = useState("");
+  const [jobType, setJobType] = useState("systemJob");
   const [price, setPrice] = useState();
   const [commission, setCommission] = useState();
+  const [driverEarning, setDriverEarning] = useState(0);
 
   useEffect(() => {
     if (storedCoupon) {
@@ -169,6 +170,17 @@ function JobSummary() {
       setCommission(storedCustomTypes.commission);
     }
   }, []);
+
+  useEffect(() => {
+    if (price != null && commission != null) {
+      if (price == "" || commission == "") {
+        setDriverEarning(0);
+        return;
+      }
+      const calculatedEarning = price - price * (commission / 100);
+      setDriverEarning(calculatedEarning);
+    }
+  }, [price, commission]);
 
   const [showCoupon, setShowCoupon] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState();
@@ -226,15 +238,80 @@ function JobSummary() {
 
   const handleChangeCustom = (event, type) => {
     const value = event.target.value;
+    if (
+      type == "price" &&
+      (value.startsWith(0) || value.startsWith(" ") || isNaN(value))
+    ) {
+      setPrice("");
+      return;
+    }
+    if (
+      type == "commission" &&
+      (value.startsWith(0) || value.startsWith(" ") || isNaN(value))
+    ) {
+      setCommission("");
+      return;
+    }
+
     if (!isNaN(value)) {
       if (type == "price") {
-        setPrice(value);
+        const numericValue = Number(value);
+        if (value.includes(".")) {
+          const decimalPlaces = value.split(".")[1].length;
+          if (decimalPlaces > 2) {
+            return;
+          }
+        }
+        if (
+          (numericValue >= 1 && numericValue <= 10000000) ||
+          numericValue == ""
+        ) {
+          setPrice(value);
+        }
       }
       if (type == "commission") {
-        setCommission(value);
+        const numericValue = Number(value);
+        if (value.includes(".")) {
+          const decimalPlaces = value.split(".")[1].length;
+          if (decimalPlaces > 2) {
+            return;
+          }
+        }
+        if ((numericValue >= 1 && numericValue <= 99) || numericValue == "") {
+          setCommission(value);
+        }
       }
     }
   };
+
+  function formatJobTime(hours, minutes) {
+    // Ensure hours and minutes are integers
+    hours = parseInt(hours, 10);
+    minutes = parseInt(minutes == "" ? 0 : minutes, 10);
+
+    // Calculate total minutes
+    const totalMinutes = hours * 60 + minutes;
+
+    // Calculate new hours and minutes
+    const newHours = Math.floor(totalMinutes / 60);
+    const newMinutes = totalMinutes % 60;
+
+    // Build the result string
+    let result = "";
+    if (newHours > 0) {
+      result += newHours + (newHours > 1 ? " hours " : " hour ");
+    }
+    if (newMinutes > 0 || newHours === 0) {
+      result += newMinutes + " min";
+    }
+
+    // Handle edge case for zero minutes
+    if (newHours === 0 && newMinutes === 0) {
+      result = "0 min";
+    }
+
+    return result;
+  }
 
   return (
     <>
@@ -295,23 +372,61 @@ function JobSummary() {
                                 {first.sourceLocation}
                               </div>
                               <div className={styles.floorSection}>
-                                <div>
-                                  <span className={styles.floorSectionTitle}>
-                                    {t("FLOOR")} :{" "}
-                                  </span>
-                                  <span className={styles.floorValue}>
-                                    {first.sourceFloor?.val}
-                                  </span>
-                                </div>
-                                <div>
-                                  <span className={styles.floorSectionTitle}>
-                                    {t("LIFT_AVAILABLE")} :
-                                  </span>
-                                  <span className={styles.liftCheck}>
-                                    {" "}
-                                    {first.hasSourceLift ? "Yes" : "No"}
-                                  </span>
-                                </div>
+                                {activeCategory == "mbk5ez" && (
+                                  <div>
+                                    <span className={styles.floorSectionTitle}>
+                                      {t("Property")} :{" "}
+                                    </span>
+                                    <span className={styles.floorValue}>
+                                      {first.propertyType.sourceProperty.val}
+                                    </span>{" "}
+                                  </div>
+                                )}
+                                {activeCategory !== "mbk5ez" && (
+                                  <div>
+                                    <span className={styles.floorSectionTitle}>
+                                      {t("FLOOR")} :{" "}
+                                    </span>
+                                    <span className={styles.floorValue}>
+                                      {first.sourceFloor?.val}
+                                    </span>
+                                  </div>
+                                )}
+                                {activeCategory == "mbk5ez" &&
+                                  !first.propertTypesHide.includes(
+                                    first.propertyType.sourceProperty.val
+                                  ) && (
+                                    <div>
+                                      <span
+                                        className={styles.floorSectionTitle}
+                                      >
+                                        {t("FLOOR")} :{" "}
+                                      </span>
+                                      <span className={styles.floorValue}>
+                                        {first.sourceFloor?.val}
+                                      </span>
+                                    </div>
+                                  )}
+                                {!first.propertTypesHide.includes(
+                                  first.propertyType.sourceProperty.val
+                                ) && (
+                                  <div>
+                                    <span className={styles.floorSectionTitle}>
+                                      {t("LIFT_AVAILABLE")} :
+                                    </span>
+                                    {first.hasSourceLift ? (
+                                      <span className={styles.liftCheckYes}>
+                                        {" "}
+                                        {t("YES")}
+                                      </span>
+                                    ) : (
+                                      <span className={styles.liftCheckNo}>
+                                        {" "}
+                                        {t("NO")}
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
                               </div>
                               <div className={styles.hrLineDraw}></div>
                               {first.stops.length !== 0 &&
@@ -335,7 +450,7 @@ function JobSummary() {
                               <div className={styles.titleDescription}>
                                 {first.destinationLocation}
                               </div>
-                              <div className={styles.floorSection}>
+                              {/* <div className={styles.floorSection}>
                                 <div>
                                   <span className={styles.floorSectionTitle}>
                                     {t("FLOOR")} :{" "}
@@ -353,15 +468,75 @@ function JobSummary() {
                                     {first.hasDestinationLift ? "Yes" : "No"}
                                   </span>
                                 </div>
+                              </div> */}
+                              <div className={styles.floorSection}>
+                                {activeCategory == "mbk5ez" && (
+                                  <div>
+                                    <span className={styles.floorSectionTitle}>
+                                      {t("Property")} :{" "}
+                                    </span>
+                                    <span className={styles.floorValue}>
+                                      {
+                                        first.propertyType.destinationProperty
+                                          .val
+                                      }
+                                    </span>{" "}
+                                  </div>
+                                )}
+                                {activeCategory !== "mbk5ez" && (
+                                  <div>
+                                    <span className={styles.floorSectionTitle}>
+                                      {t("FLOOR")} :{" "}
+                                    </span>
+                                    <span className={styles.floorValue}>
+                                      {first.destinationFloor?.val}
+                                    </span>
+                                  </div>
+                                )}
+                                {activeCategory == "mbk5ez" &&
+                                  !first.propertTypesHide.includes(
+                                    first.propertyType.destinationProperty.val
+                                  ) && (
+                                    <div>
+                                      <span
+                                        className={styles.floorSectionTitle}
+                                      >
+                                        {t("FLOOR")} :{" "}
+                                      </span>
+                                      <span className={styles.floorValue}>
+                                        {first.destinationFloor?.val}
+                                      </span>
+                                    </div>
+                                  )}
+                                {!first.propertTypesHide.includes(
+                                  first.propertyType.destinationProperty.val
+                                ) && (
+                                  <div>
+                                    <span className={styles.floorSectionTitle}>
+                                      {t("LIFT_AVAILABLE")} :
+                                    </span>
+                                    {first.hasDestinationLift ? (
+                                      <span className={styles.liftCheckYes}>
+                                        {" "}
+                                        {t("YES")}
+                                      </span>
+                                    ) : (
+                                      <span className={styles.liftCheckNo}>
+                                        {" "}
+                                        {t("NO")}
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </div>
                           <div className={styles.hrLineDraw}></div>
                           <div className={styles.totalMileage}>
                             {t("TOTAL_MILEAGE")} :&nbsp;
-                            <span>{`${fifth.totalDistance.toFixed(
+                            <span>{`${Number(fifth.totalDistance).toFixed(
                               2
-                            )} KM`}</span>
+                            )} miles`}</span>
                           </div>
                         </div>
                       </Col>
@@ -480,7 +655,7 @@ function JobSummary() {
                                   <div className={styles.titleNameDimension}>
                                     {t("ESTIMATED_DIMENSIONS")}
                                   </div>
-                                  <div className={styles.itemsSection}>
+                                  {/* <div className={styles.itemsSection}>
                                     <div className={styles.itemsSection}>
                                       <div>
                                         <span className={styles.dimensionType}>
@@ -529,6 +704,56 @@ function JobSummary() {
                                       className={styles.verticalDivider}
                                     ></div>
                                     <div className={styles.itemsSubSection}>
+                                      <div>
+                                        <span className={styles.dimensionType}>
+                                          Weight :{" "}
+                                        </span>
+                                        <span className={styles.dimensionValue}>
+                                          {items.weight
+                                            ? items.weight +
+                                              " " +
+                                              items.weightUnit.val
+                                            : "NA"}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </div> */}
+                                  <div className={styles.topDimensionWrapper}>
+                                    <div className={styles.innerSection}>
+                                      <div>
+                                        <span className={styles.dimensionType}>
+                                          Width :{" "}
+                                        </span>
+                                        <span className={styles.dimensionValue}>
+                                          {items.width
+                                            ? items.width + " " + items.unit.val
+                                            : "NA"}
+                                        </span>
+                                      </div>
+                                      <div>
+                                        <span className={styles.dimensionType}>
+                                          Depth :{" "}
+                                        </span>
+                                        <span className={styles.dimensionValue}>
+                                          {items.depth
+                                            ? items.depth + " " + items.unit.val
+                                            : "NA"}
+                                        </span>
+                                      </div>
+                                    </div>
+                                    <div className={styles.innerSection}>
+                                      <div>
+                                        <span className={styles.dimensionType}>
+                                          Height :{" "}
+                                        </span>
+                                        <span className={styles.dimensionValue}>
+                                          {items.height
+                                            ? items.height +
+                                              " " +
+                                              items.unit.val
+                                            : "NA"}
+                                        </span>
+                                      </div>
                                       <div>
                                         <span className={styles.dimensionType}>
                                           Weight :{" "}
@@ -576,7 +801,7 @@ function JobSummary() {
                                     <div className={styles.titleName}>
                                       {t("ESTIMATED_DIMENSIONS")}
                                     </div>
-                                    <div className={styles.itemsSection}>
+                                    {/* <div className={styles.itemsSection}>
                                       <div>
                                         <span className={styles.dimensionType}>
                                           Width :{" "}
@@ -620,6 +845,76 @@ function JobSummary() {
                                               items.weightUnit.val
                                             : "NA"}
                                         </span>
+                                      </div>
+                                    </div> */}
+                                    <div className={styles.topDimensionWrapper}>
+                                      <div className={styles.innerSection}>
+                                        <div>
+                                          <span
+                                            className={styles.dimensionType}
+                                          >
+                                            Width :{" "}
+                                          </span>
+                                          <span
+                                            className={styles.dimensionValue}
+                                          >
+                                            {items.width
+                                              ? items.width +
+                                                " " +
+                                                items.unit.val
+                                              : "NA"}
+                                          </span>
+                                        </div>
+                                        <div>
+                                          <span
+                                            className={styles.dimensionType}
+                                          >
+                                            Depth :{" "}
+                                          </span>
+                                          <span
+                                            className={styles.dimensionValue}
+                                          >
+                                            {items.depth
+                                              ? items.depth +
+                                                " " +
+                                                items.unit.val
+                                              : "NA"}
+                                          </span>
+                                        </div>
+                                      </div>
+                                      <div className={styles.innerSection}>
+                                        <div>
+                                          <span
+                                            className={styles.dimensionType}
+                                          >
+                                            Height :{" "}
+                                          </span>
+                                          <span
+                                            className={styles.dimensionValue}
+                                          >
+                                            {items.height
+                                              ? items.height +
+                                                " " +
+                                                items.unit.val
+                                              : "NA"}
+                                          </span>
+                                        </div>
+                                        <div>
+                                          <span
+                                            className={styles.dimensionType}
+                                          >
+                                            Weight :{" "}
+                                          </span>
+                                          <span
+                                            className={styles.dimensionValue}
+                                          >
+                                            {items.weight
+                                              ? items.weight +
+                                                " " +
+                                                items.weightUnit.val
+                                              : "NA"}
+                                          </span>
+                                        </div>
                                       </div>
                                     </div>
                                   </div>
@@ -689,14 +984,10 @@ function JobSummary() {
                           <div style={{ paddingTop: "0px" }}>
                             {t("ESTIMATED_TIME_JOB")} -{" "}
                             <span>
-                              {Number(fifth.estimatedJobTime.hour)
-                                ? fifth.estimatedJobTime.hour +
-                                  (fifth.estimatedJobTime.hour > 1
-                                    ? " hours"
-                                    : " hour")
-                                : ""}{" "}
-                              {Number(fifth.estimatedJobTime.min) !== 0 &&
-                                fifth.estimatedJobTime.min + " min"}
+                              {formatJobTime(
+                                fifth.estimatedJobTime.hour,
+                                fifth.estimatedJobTime.min
+                              )}
                             </span>
                           </div>
                         </div>
@@ -731,7 +1022,9 @@ function JobSummary() {
                           <Row>
                             <Col lg={12}>
                               <Form.Group className="popupInput">
-                                <Form.Label>{t("Price")}</Form.Label>
+                                <Form.Label>
+                                  {t("Customer price (£)")}
+                                </Form.Label>
                                 <Form.Control
                                   type="text"
                                   name="email"
@@ -755,22 +1048,14 @@ function JobSummary() {
                                     handleChangeCustom(e, "commission")
                                   }
                                   autoComplete="off"
-                                  // {...register("description", {
-                                  //   required: {
-                                  //     value: true,
-                                  //     message: `${t("PLS_ENTER_DESC")}`,
-                                  //   },
-                                  //   maxLength: {
-                                  //     value: 500,
-                                  //     message: `${t("MAX_500_CHAR_ALLOWED")}`,
-                                  //   },
-                                  // })}
-                                  // isInvalid={!!formState.errors.description}
                                 />
-                                <Form.Control.Feedback type="invalid">
-                                  {/* {t(formState.errors?.description?.message)} */}
-                                </Form.Control.Feedback>
                               </Form.Group>
+                            </Col>
+                            <Col>
+                              <div className={styles.driverEarning}>
+                                {t("Driver Earning")} :&nbsp;
+                                <span>£ {driverEarning.toFixed(2)}</span>
+                              </div>
                             </Col>
                           </Row>
                         )}

@@ -112,6 +112,12 @@
   z-index: 1;
 }
 
+.visibleContainer {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
 @media (max-width: 991) {
   .couponHeading h1 {
     font-size: 21px;

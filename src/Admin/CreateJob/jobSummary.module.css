@@ -64,7 +64,7 @@
 }
 .floorSection {
   display: flex;
-  gap: 20px;
+  gap: 6px;
 }
 .floorSectionTitle {
   font-size: 12px;
@@ -74,8 +74,18 @@
   color: #0f7dff;
   font-size: 12px;
 }
-.liftCheck {
+/* .liftCheck {
   color: #ff735c;
+  font-size: 12px;
+} */
+
+.liftCheckYes {
+  color: #0f7dff;
+  font-size: 12px;
+}
+
+.liftCheckNo {
+  color: red;
   font-size: 12px;
 }
 .itemsSection {
@@ -245,14 +255,14 @@
 
 .PrevSlickArrowCustom {
   position: absolute;
-  bottom: 80px;
+  bottom: 104px;
   left: 3px;
   z-index: 99;
 }
 
 .NextSlickArrowCustom {
   position: absolute;
-  bottom: 80px;
+  bottom: 104px;
   right: 3px;
   z-index: 99;
 }
@@ -348,4 +358,30 @@
 .jobRadioBtn label {
   font-weight: 500;
   cursor: pointer;
+}
+
+.driverEarning {
+  display: flex;
+  font-weight: 500;
+  font-size: 15px;
+  margin-top: -12px;
+  margin-bottom: 12px;
+}
+.driverEarning span {
+  color: #0f7dff;
+}
+
+.topDimensionWrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media screen and (max-width: 570px) {
+  .dimensionType {
+    font-size: 12px;
+  }
+  .dimensionValue {
+    font-size: 12px;
+  }
 }

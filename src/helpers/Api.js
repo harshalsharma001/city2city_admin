@@ -78,11 +78,12 @@ class SwiftVanApi {
     page_no,
     search,
     filter_by_doc,
-    rating_from
+    rating_from,
+    list_type
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}`,
+      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}&list_type=${list_type}`,
       "",
       "get",
       header
@@ -91,10 +92,10 @@ class SwiftVanApi {
   }
 
   /* -----GET USER LIST -----*/
-  static async getUserList(authToken, page_no, search) {
+  static async getUserList(authToken, page_no, search, list_type) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/customer-list?page_no=${page_no}&search=${search}`,
+      `/customer-list?page_no=${page_no}&search=${search}&list_type=${list_type}`,
       "",
       "get",
       header
@@ -523,10 +524,10 @@ class SwiftVanApi {
   }
 
   /* ---------get support------------*/
-  static async supportList(authToken, list_type) {
+  static async supportList(authToken, list_type, page_no) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
-      `/support-list?list_type=${list_type}`,
+      `/support-list?list_type=${list_type}&page_no=${page_no}`,
       "",
       "get",
       header
@@ -756,6 +757,114 @@ class SwiftVanApi {
       `/unassign-job/${job_id}`,
       {},
       "patch",
+      header
+    );
+    return res;
+  }
+
+  /* ----- REFUND JOB AMOUNT TO CUSTOMER -----*/
+  static async refundAmount(authToken, job_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/refund-job-amount/${job_id}`,
+      {},
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* ----- RE-SCHEDULE JOB  -----*/
+  static async reScheduleJob(authToken, job_id, data) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/reschedule-job/${job_id}`,
+      data,
+      "patch",
+      header
+    );
+    return res;
+  }
+
+  /* ------Get Admin Notification API -----*/
+  static async getAdminNotification(authToken, pageNumber) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/notification-list?page_no=${pageNumber}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Read Notification Api-----*/
+  static async adminReadNotification(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/read-notification?notification_id=${id}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Clear Notification Api -----*/
+  static async clearNotificationAdmin(authToken) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/clear-all-notification`,
+      "",
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Broadcast NotificationList Api -----*/
+  static async broadcastNotificationList(authToken, page_no) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/broadcast-notification-list?page_no=${page_no}`,
+      "",
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Delete Broadcast Notification Api -----*/
+  static async broadcastNotificationDelete(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/broadcast-notification/${id}`,
+      "",
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Driver Shuffling List Api -----*/
+  static async getDriverShufflingList(authToken, id, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/driver-shuffling-list/${id}`,
+      data,
+      "post",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Admin Driver Shuffling Process -----*/
+  static async driverShufflingProcess(authToken, id, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/driver-shuffling-process/${id}`,
+      data,
+      "post",
       header
     );
     return res;

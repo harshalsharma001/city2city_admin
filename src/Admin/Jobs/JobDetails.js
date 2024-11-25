@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import { useTranslation } from "react-i18next";
@@ -46,6 +46,13 @@ import PaymentReleasePopup from "./PaymentReleasePopup";
 import PickupIconActiveImgNew from "../../Assests/Images/pickupnewiconActive.svg";
 import PickupIconInActiveImgNew from "../../Assests/Images/pickupnewiconInActive.svg";
 import Confirm from "../CreateJob/Modals/confirm";
+import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
+import LocalShippingIcon from "@mui/icons-material/LocalShipping";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { Icon } from "@iconify/react/dist/iconify.js";
+import manWithBoxes from "../../Assests/Images/manWithBoxes.svg";
+import Reschedule from "./Reschedule";
+import ChangeDriver from "./ChangeDriver";
 
 //----function for job details page-----------
 const JobDetails = () => {
@@ -61,6 +68,7 @@ const JobDetails = () => {
   const [driverid, setDriverId] = useState("");
   const [pickupImages, setPickupImages] = useState([]);
   const [deliveredImages, setDeliveredImages] = useState([]);
+  const [stopsImages, setStopsImages] = useState([]);
 
   // --coupon show popoup
   const [assignDriverShow, SetAssignDriverShow] = useState(false);
@@ -79,7 +87,16 @@ const JobDetails = () => {
   const paymentReleaseShowPopup = () => setPaymentReleasePopup(true);
 
   const [jobAmount, setJobAmount] = useState();
+  const [jobCommission, setJobCommission] = useState();
+  const [showCommission, setShowCommission] = useState();
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+  const [driverEarning, setDriverEarning] = useState();
+  const [trackingInfo, setTrackingInfo] = useState([]);
+  const [dynamicSteps, setDynamicSteps] = useState([]);
+  const [stopsCount, setStopsCount] = useState("");
+  const [isReschedule, setIsReschedule] = useState(false);
+  const [isChangeDriver, setIsChangeDriver] = useState(false);
+  const [showCancel, setShowCancel] = useState({ show: false, id: "" });
 
   const steps = ["Start", "Pickup", "On the way", "Reached", "Delivered"];
 
@@ -127,17 +144,62 @@ const JobDetails = () => {
 
   useEffect(() => {
     fetchJobDetail();
-  }, []);
+  }, [id]);
+
+  useEffect(() => {
+    if (jobData) {
+      if (jobData.stops) {
+        const count = jobData.stops.length;
+        setStopsCount(count);
+      } else {
+        setStopsCount(0);
+      }
+      if (jobData) {
+        if (jobData.jobTrackList) {
+          setTrackingInfo(jobData.jobTrackList);
+        }
+      }
+    }
+  }, [jobData]);
 
   useEffect(() => {
     if (jobData && jobData.jobTrackList) {
-      jobData.jobTrackList.map((type) => {
-        if (type.action == "pickup") {
-          setPickupImages(type.image);
+      jobData.jobTrackList.map((val) => {
+        if (val.action == "pickup") {
+          setPickupImages(val.image);
         }
-        if (type.action == "delivered") {
-          setDeliveredImages(type.image);
+        if (val.action == "delivered") {
+          setDeliveredImages(val.image);
         }
+
+        // Process the jobTrackList to extract stop images
+        const processedStopsImages = [];
+        jobData.jobTrackList.forEach((item) => {
+          if (
+            item.action === "stop" &&
+            item.image &&
+            item.stop_number !== null
+          ) {
+            // Find the index of the stop in processedStopsImages array
+            const index = processedStopsImages.findIndex(
+              (stop) => stop.stop === item.stop_number
+            );
+            if (index === -1) {
+              // If stop number not found, add a new object
+              processedStopsImages.push({
+                stop: item.stop_number,
+                // images: [item.image[0]],
+                images: item.image,
+              });
+            } else {
+              // If stop number found, push the image to existing array
+              processedStopsImages[index].images.push(item.image[0]);
+            }
+          }
+        });
+
+        // Set the state with processed data
+        setStopsImages(processedStopsImages);
       });
     }
   }, [jobData]);
@@ -148,6 +210,22 @@ const JobDetails = () => {
         setJobAmount(jobData?.payment_summary[0]?.admin_amount);
       } else {
         setJobAmount(jobData?.payment_summary[0]?.amount);
+      }
+    }
+    if (jobData) {
+      if (jobData?.payment_summary[0]?.new_admin_commission) {
+        setJobCommission(jobData?.payment_summary[0]?.new_admin_commission);
+        setShowCommission(jobData?.payment_summary[0]?.new_admin_commission);
+      } else {
+        setJobCommission(jobData?.payment_summary[0]?.admin_commission);
+        setShowCommission(jobData?.payment_summary[0]?.admin_commission);
+      }
+    }
+    if (jobData) {
+      if (jobData?.payment_summary[0]?.admin_amount) {
+        setDriverEarning(jobData?.payment_summary[0]?.admin_amount);
+      } else {
+        setDriverEarning(jobData?.payment_summary[0]?.amount);
       }
     }
   }, [jobData]);
@@ -163,22 +241,24 @@ const JobDetails = () => {
   // ------------------progress-bar-----------------
   const ColorlibStepIconRoot = styled("div")(({ theme, ownerState }) => ({
     backgroundColor:
-      theme.palette.mode === "dark" ? theme.palette.grey[0] : "#eeeeee",
-    color: "#BBBBBB",
-    width: 60,
-    height: 60,
+      theme.palette.mode === "dark" ? theme.palette.grey[700] : "#ccc",
+    zIndex: 1,
+    color: "#fff",
+    width: 50,
+    height: 50,
     display: "flex",
     borderRadius: "50%",
     justifyContent: "center",
     alignItems: "center",
     ...(ownerState.active && {
-      backgroundColor: "#0F7DFF21",
-      color: "#0F7DFF",
+      backgroundColor: "#0F7DFF",
+      color: "white",
+
       boxShadow: "0 4px 10px 0 rgba(0,0,0,.25)",
     }),
     ...(ownerState.completed && {
-      backgroundColor: "#0F7DFF21",
-      color: "#0F7DFF",
+      backgroundColor: "#0F7DFF",
+      color: "white",
     }),
   }));
 
@@ -288,9 +368,14 @@ const JobDetails = () => {
 
   // ----------------assign-driver-list---------------
   const JobAmountUpdate = () => {
+    if (!jobAmount) {
+      Toster(t("PLZ_ENTER_AMOUNT"), "error");
+      return;
+    }
     var PostData = new FormData();
     PostData.append("job_id", jobData.id ? jobData.id : "");
     PostData.append("amount", jobAmount);
+    PostData.append("commission", jobCommission);
     setIsLoading(true);
     let res = SwiftVanApi.updateJobAmount(jobData.id, PostData, userToken);
     res.then((data) => {
@@ -331,16 +416,31 @@ const JobDetails = () => {
     "hh:mm A"
   );
 
-  const handleJobAmountChange = (e) => {
+  const handleJobAmountChange = (e, type) => {
     const value = e.target.value;
     const onlyNumsAndPoint = value.replace(/[^0-9.]/g, "");
     const decimalCount = (onlyNumsAndPoint.match(/\./g) || []).length;
+    if (
+      value.startsWith(0) ||
+      value.startsWith(".") ||
+      Number(value) >= 100000000
+    ) {
+      return;
+    }
     if (decimalCount <= 1) {
       const parts = onlyNumsAndPoint.split(".");
-      if (parts.length === 2 && parts[1].length > 2) {
-        setJobAmount(`${parts[0]}.${parts[1].substring(0, 2)}`);
+      if (type == "price") {
+        if (parts.length === 2 && parts[1].length > 2) {
+          setJobAmount(`${parts[0]}.${parts[1].substring(0, 2)}`);
+        } else {
+          setJobAmount(onlyNumsAndPoint);
+        }
       } else {
-        setJobAmount(onlyNumsAndPoint);
+        if (parts.length === 2 && parts[1].length > 2) {
+          setJobCommission(`${parts[0]}.${parts[1].substring(0, 2)}`);
+        } else {
+          setJobCommission(onlyNumsAndPoint);
+        }
       }
     }
   };
@@ -354,6 +454,7 @@ const JobDetails = () => {
       if (data && data.code === STATUS_CODES.SUCCESS) {
         setIsLoading(false);
         Toster(t("CANCEL_JOB_SUCCESSFULLY"), "success");
+        handleCancelJob();
         fetchJobDetail();
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -362,8 +463,10 @@ const JobDetails = () => {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
+        handleCancelJob();
       } else {
         setIsLoading(false);
+        handleCancelJob();
         if (
           data &&
           data.data &&
@@ -427,6 +530,210 @@ const JobDetails = () => {
     setShowConfirm(() => ({
       show: true,
     }));
+  };
+
+  useEffect(() => {
+    const steps = generateSteps(stopsCount);
+    setDynamicSteps(steps);
+  }, [stopsCount]);
+
+  const generateSteps = (stopsCount) => {
+    const steps = ["Start", "Pickup Order"];
+
+    if (stopsCount > 0) {
+      for (let i = 1; i <= stopsCount; i++) {
+        steps.push(`Via-${i} Reached`);
+        steps.push(`Via-${i} Resume`);
+      }
+    } else {
+      steps.push("On the way");
+    }
+
+    steps.push("Reached");
+    steps.push("Delivered");
+
+    return steps;
+  };
+
+  const getDynamicIcons = () => {
+    const hasStops = [
+      { label: "Start", icon: <LocationOnRoundedIcon /> },
+      {
+        label: "Pickup Order",
+        icon: <img src={manWithBoxes} alt="Man with Boxes" />,
+        // icon: <LocationOnRoundedIcon />,
+      },
+      // { label: "On the way", icon: <LocalShippingIcon /> },
+      {
+        label: "Reached",
+        icon: (
+          <Icon
+            icon="mdi:package-variant-closed-delivered"
+            height="25"
+            width="25"
+          />
+        ),
+      },
+      { label: "Delivered", icon: <CheckCircleIcon /> },
+    ];
+
+    const notValidStops = [
+      { label: "Start", icon: <LocationOnRoundedIcon /> },
+      {
+        label: "Pickup Order",
+        icon: <img src={manWithBoxes} alt="Man with Boxes" />,
+        // icon: <LocationOnRoundedIcon />,
+      },
+      { label: "On the way", icon: <LocalShippingIcon /> },
+      {
+        label: "Reached",
+        icon: (
+          <Icon
+            icon="mdi:package-variant-closed-delivered"
+            height="25"
+            width="25"
+          />
+        ),
+      },
+      { label: "Delivered", icon: <CheckCircleIcon /> },
+    ];
+
+    const dynamicStepsFilter = dynamicSteps
+      .filter((step) => step.includes("Via"))
+      .map(() => ({
+        label: "Stop",
+        icon: <Icon icon="ion:hand-left" height="25" width="25" />,
+      }));
+
+    const combinedStepsWithoutStop = [
+      notValidStops[0],
+      notValidStops[1],
+      notValidStops[2],
+      // ...dynamicStepsFilter,
+      notValidStops[3],
+      notValidStops[4],
+    ];
+
+    const combinedStepsWithStop = [
+      hasStops[0],
+      hasStops[1],
+      ...dynamicStepsFilter,
+      hasStops[2],
+      hasStops[3],
+    ];
+
+    const stepIcons = {};
+    if (stopsCount !== 0) {
+      combinedStepsWithStop.forEach((step, index) => {
+        stepIcons[index + 1] = step.icon;
+      });
+      return stepIcons;
+    } else {
+      combinedStepsWithoutStop.forEach((step, index) => {
+        stepIcons[index + 1] = step.icon;
+      });
+      return stepIcons;
+    }
+  };
+
+  function ColorlibStepIcon2(props) {
+    const { active, completed, className } = props;
+    const icons = getDynamicIcons();
+
+    return (
+      <ColorlibStepIconRoot
+        ownerState={{ completed, active }}
+        className={className}
+      >
+        {icons[String(props.icon)]}
+      </ColorlibStepIconRoot>
+    );
+  }
+
+  const getJobTime = (ind) => {
+    if (ind >= 0 && ind < trackingInfo.length) {
+      return formatDateTime(trackingInfo[ind].created_at);
+    }
+    return ""; // Return an empty string if the index is out of bounds
+  };
+
+  const getActiveStep = useCallback(() => {
+    if (jobData) {
+      const arrLenght = jobData.jobTrackList.length;
+      if (arrLenght !== 0) {
+        return arrLenght - 1;
+      } else {
+        return "";
+      }
+    }
+  }, [jobData]);
+
+  const handleRefundPayment = async () => {
+    setIsLoading(true);
+    const details = await SwiftVanApi.refundAmount(userToken, id);
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      Toster(t("REFUND_PAYMENT_SUCCESS"), "success");
+      setIsLoading(false);
+      fetchJobDetail();
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+      setIsLoading(false);
+    } else {
+      setIsLoading(false);
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  };
+
+  const handleRescheduleJob = () => {
+    setIsReschedule(true);
+  };
+
+  function convertMinutesToHoursAndMinutes(totalMinutes) {
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+
+    let formattedTime = "";
+    if (hours > 0) {
+      formattedTime += `${hours} hour${hours > 1 ? "s" : ""} `;
+    }
+    if (minutes > 0) {
+      formattedTime += `${minutes} minute${minutes > 1 ? "s" : ""}`;
+    }
+
+    return formattedTime.trim(); // Remove trailing space if no minutes
+  }
+
+  const handleReplaceDriver = () => {
+    setIsChangeDriver(true);
+  };
+
+  const handleCancelJobClick = (id) => {
+    setShowCancel(() => ({ id, show: true }));
+  };
+
+  const handleCancelJobConfirm = () => {
+    CancelJobList(showCancel.id);
+  };
+
+  const handleCancelJob = () => {
+    setShowCancel((pre) => ({ ...pre, show: false }));
   };
 
   return (
@@ -561,20 +868,30 @@ const JobDetails = () => {
                         )}
                       </span>
                     </div>
-
-                    {jobData && jobData.job_status === "pending" ? (
-                      <button onClick={() => CancelJobList(jobData.id)}>
-                        {t("CANCEL_JOB_BTN")}
-                      </button>
-                    ) : (
-                      ""
-                    )}
+                    <div className={Styles.cancelSection}>
+                      <div className="InactiveClass">
+                        {jobData && jobData.is_admin_created == 1
+                          ? t("Job created by Admin")
+                          : ""}
+                      </div>
+                      <div>
+                        {jobData && jobData.job_status === "pending" ? (
+                          <button
+                            onClick={() => handleCancelJobClick(jobData.id)}
+                          >
+                            {t("CANCEL_JOB_BTN")}
+                          </button>
+                        ) : (
+                          ""
+                        )}
+                      </div>
+                    </div>
                   </div>
 
                   {/* ---Pickup Order--- */}
-                  <div className={Styles.pickupOrderStatus}>
+                  {/* <div className={Styles.pickupOrderStatus}>
                     <div className="progressBar">
-                      <Stack sx={{ width: "100%" }}>
+                      <Stack sx={{ width: "100%" }}>  
                         <Stepper
                           alternativeLabel
                           activeStep={activeStepNumber}
@@ -593,6 +910,29 @@ const JobDetails = () => {
                                       )}
                                   </p>
                                 </div>
+                              </StepLabel>
+                            </Step>
+                          ))}
+                        </Stepper>
+                      </Stack>
+                    </div>
+                  </div> */}
+                  <div className={Styles.pickupOrderStatus}>
+                    <div className="progressBar">
+                      <Stack sx={{ width: "100%" }} spacing={3}>
+                        <Stepper
+                          alternativeLabel
+                          activeStep={getActiveStep()}
+                          connector={<ColorlibConnector />}
+                          className="trackJobStepper"
+                        >
+                          {dynamicSteps.map((step, index) => (
+                            <Step key={step}>
+                              <StepLabel StepIconComponent={ColorlibStepIcon2}>
+                                <div className={Styles.trackLabel}>{step}</div>
+                                <p className={Styles.trackingDateTime}>
+                                  {getJobTime(index)}
+                                </p>
                               </StepLabel>
                             </Step>
                           ))}
@@ -627,18 +967,6 @@ const JobDetails = () => {
                                           </th>
                                           <th className="jobDettable">
                                             {t("ITEM_NAME")}
-                                          </th>
-                                          <th className="jobDettable">
-                                            {t("WIDTH")}
-                                          </th>
-                                          <th className="jobDettable">
-                                            {t("HEIGHT")}
-                                          </th>
-                                          <th className="jobDettable">
-                                            {t("DEPTH")}
-                                          </th>
-                                          <th className="jobDettable">
-                                            {t("WEIGHT")}
                                           </th>
                                           <th className="jobDettable tablethRight ">
                                             {t("QUANTITY")}
@@ -691,61 +1019,6 @@ const JobDetails = () => {
                                                   </td>
                                                   <td
                                                     className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item && item.width ? (
-                                                      <>
-                                                        {item && item.width}
-                                                        {item && item.unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item && item.height ? (
-                                                      <>
-                                                        {item && item.height}
-                                                        {item && item.unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item && item.depth ? (
-                                                      <>
-                                                        {item && item.depth}
-                                                        {item && item.unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
-                                                    style={{ minWidth: "60px" }}
-                                                  >
-                                                    {item &&
-                                                    item.estimated_weight ? (
-                                                      <>
-                                                        {item &&
-                                                          item.estimated_weight}
-                                                        {item &&
-                                                          item.weight_unit}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText text-center"
                                                     style={{ minWidth: "50px" }}
                                                   >
                                                     {item && item.quantity ? (
@@ -804,9 +1077,6 @@ const JobDetails = () => {
                                       <thead>
                                         <tr className="align-middle">
                                           <th className="jobDettable subCategoryPadding">
-                                            {t("SUB_CATEGORY")}
-                                          </th>
-                                          <th className="jobDettable">
                                             {t("ITEM_NAME")}
                                           </th>
                                           <th className="jobDettable">
@@ -837,25 +1107,7 @@ const JobDetails = () => {
                                                   className="align-middle"
                                                 >
                                                   <td
-                                                    className="jobDettabletableTdText  subCategoryPadding"
-                                                    style={{
-                                                      minWidth: "150px",
-                                                    }}
-                                                  >
-                                                    {item &&
-                                                    item.category_name ? (
-                                                      <>
-                                                        {capitalizeFirstLetter(
-                                                          item &&
-                                                            item.category_name
-                                                        )}
-                                                      </>
-                                                    ) : (
-                                                      "NA"
-                                                    )}
-                                                  </td>
-                                                  <td
-                                                    className="jobDettabletableTdText"
+                                                    className="jobDettabletableTdText subCategoryPadding"
                                                     style={{
                                                       minWidth: "150px",
                                                     }}
@@ -877,6 +1129,7 @@ const JobDetails = () => {
                                                     {item && item.width ? (
                                                       <>
                                                         {item && item.width}
+                                                        &nbsp;
                                                         {item && item.unit}
                                                       </>
                                                     ) : (
@@ -890,6 +1143,7 @@ const JobDetails = () => {
                                                     {item && item.height ? (
                                                       <>
                                                         {item && item.height}
+                                                        &nbsp;
                                                         {item && item.unit}
                                                       </>
                                                     ) : (
@@ -903,6 +1157,7 @@ const JobDetails = () => {
                                                     {item && item.depth ? (
                                                       <>
                                                         {item && item.depth}
+                                                        &nbsp;
                                                         {item && item.unit}
                                                       </>
                                                     ) : (
@@ -918,6 +1173,7 @@ const JobDetails = () => {
                                                       <>
                                                         {item &&
                                                           item.estimated_weight}
+                                                        &nbsp;
                                                         {item &&
                                                           item.weight_unit}
                                                       </>
@@ -926,7 +1182,7 @@ const JobDetails = () => {
                                                     )}
                                                   </td>
                                                   <td
-                                                    className="jobDettabletableTdText text-center"
+                                                    className="jobDettabletableTdText"
                                                     style={{ minWidth: "50px" }}
                                                   >
                                                     {item && item.quantity ? (
@@ -979,9 +1235,19 @@ const JobDetails = () => {
                             <Col lg={6}>
                               <div className={Styles.helperRight}>
                                 <h1>{t("TIME_OF_JOB")}</h1>
-                                <span>
-                                  {formattedDate},&nbsp;{formattedTime}
-                                </span>
+                                <div>
+                                  <span>
+                                    {formattedDate},&nbsp;{formattedTime}
+                                  </span>
+                                  {jobData.job_status == "pending" && (
+                                    <Button
+                                      size="sm"
+                                      onClick={() => handleRescheduleJob()}
+                                    >
+                                      Re-schedule
+                                    </Button>
+                                  )}
+                                </div>
                               </div>
                             </Col>
                             <Col>
@@ -1016,6 +1282,16 @@ const JobDetails = () => {
                                       className={Styles.closeIconDriverInfo}
                                     />
                                   )}
+                                  {jobData.job_status == "inprogress" && (
+                                    <Icon
+                                      icon="ic:baseline-change-circle"
+                                      onClick={() => handleReplaceDriver()}
+                                      className={Styles.closeIconDriverInfo}
+                                      height={25}
+                                      width={25}
+                                      color="red"
+                                    />
+                                  )}
                                   <h1>{t("DRIVER_INFO")}</h1>
 
                                   <div className={Styles.customerInfoInner}>
@@ -1043,7 +1319,9 @@ const JobDetails = () => {
 
                         {jobData &&
                           (jobData.request_status === "reject_driver" ||
-                            jobData.driver_email == null) && (
+                            jobData.job_status === "cancel_driver" ||
+                            jobData.driver_email == null) &&
+                          jobData.job_status !== "cancel_by_admin" && (
                             <div className={Styles.driverInfoMain}>
                               <div className={Styles.driverInfoInner}>
                                 <div className={Styles.driverInfoMainInnerTop}>
@@ -1162,6 +1440,39 @@ const JobDetails = () => {
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>
+                                    {t("ADMIN_COMMISSION")}&nbsp;(
+                                    {showCommission}
+                                    %){" "}
+                                  </h1>
+                                  {jobData &&
+                                  jobData.payment_summary[0]
+                                    .admin_commission ? (
+                                    <p>
+                                      <span className={Styles.currancySymbol}>
+                                        {jobData &&
+                                          jobData.payment_summary[0]
+                                            .currency_symbol}
+                                      </span>
+                                      {/* {parseFloat(
+                                        calculateTotalAmountWithDiscount(
+                                          jobData,
+                                          "commission"
+                                        )
+                                      ).toFixed(2)} */}
+                                      {jobData &&
+                                        jobData.payment_summary[0]
+                                          .admin_commission_amount}
+                                    </p>
+                                  ) : (
+                                    "£0.00"
+                                  )}
+                                </div>
+                              </div>
+                            </Col>
+                            <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>
                                     {t("APPLIED_COUPON")}&nbsp;(
                                     {jobData &&
                                       jobData.payment_summary[0]
@@ -1178,10 +1489,12 @@ const JobDetails = () => {
                                           jobData.payment_summary[0]
                                             .currency_symbol}
                                       </span>
-                                      {calculateTotalAmountWithDiscount(
+                                      {/* {calculateTotalAmountWithDiscount(
                                         jobData,
                                         "discount"
-                                      )}
+                                      )} */}
+                                      {jobData &&
+                                        jobData.payment_summary[0].discount}
                                     </p>
                                   ) : (
                                     <span className={Styles.naClass}>
@@ -1196,10 +1509,10 @@ const JobDetails = () => {
                                 </div>
                               </div>
                             </Col>
-                            <Col lg={12}>
+                            {/* <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
-                                  <h1>{t("PROCESSING_FEE")}</h1>
+                                  <h1>{t("Admin Commission")}</h1>
                                   <p>
                                     <span className={Styles.currancySymbol}>
                                       {jobData &&
@@ -1211,7 +1524,8 @@ const JobDetails = () => {
                                   </p>
                                 </div>
                               </div>
-                            </Col>
+                            </Col> */}
+
                             <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
@@ -1292,7 +1606,62 @@ const JobDetails = () => {
                                         type="text"
                                         name="JobAmount"
                                         value={jobAmount}
-                                        onChange={handleJobAmountChange}
+                                        onChange={(e) =>
+                                          handleJobAmountChange(e, "price")
+                                        }
+                                        className={Styles.formControlInput}
+                                        placeholder={t("Enter Amount")}
+                                      />
+                                    </InputGroup>
+
+                                    {jobData.job_status === "pending" ? (
+                                      <p>
+                                        <button
+                                          onClick={() => {
+                                            JobAmountUpdate();
+                                          }}
+                                        >
+                                          {t("UPDATE")}
+                                        </button>
+                                      </p>
+                                    ) : (
+                                      ""
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </Col>
+                            {/* <Col lg={12}>
+                              <div className={Styles.paymentAmount}>
+                                <div className={Styles.helpertabs}>
+                                  <h1>{t("ADMIN_COMMISSION")}&nbsp;</h1>
+                                  <div className={Styles.totalAmoutRight}>
+                                    <InputGroup
+                                      className={Styles.inputGroupAmount}
+                                    >
+                                      <InputGroup.Text
+                                        className={
+                                          Styles.formControlInputGroupText
+                                        }
+                                        id="basic-addon1"
+                                      >
+                                        <span className={Styles.currancySymbol}>
+                                          %
+                                        </span>
+                                      </InputGroup.Text>
+                                      <Form.Control
+                                        disabled={
+                                          jobData &&
+                                          jobData.job_status === "pending"
+                                            ? false
+                                            : true
+                                        }
+                                        type="text"
+                                        name="JobAmount"
+                                        value={jobCommission}
+                                        onChange={(e) =>
+                                          handleJobAmountChange(e, "commission")
+                                        }
                                         className={Styles.formControlInput}
                                         placeholder={t("Enter Amount")}
                                       />
@@ -1312,15 +1681,13 @@ const JobDetails = () => {
                                   </div>
                                 </div>
                               </div>
-                            </Col>
-                            <Col lg={12}>
+                            </Col> */}
+                            {/* <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
                                   <h1>
                                     {t("ADMIN_COMMISSION")}&nbsp;(
-                                    {jobData &&
-                                      jobData.payment_summary[0]
-                                        .admin_commission}
+                                    {showCommission}
                                     %){" "}
                                   </h1>
                                   {jobData &&
@@ -1344,7 +1711,7 @@ const JobDetails = () => {
                                   )}
                                 </div>
                               </div>
-                            </Col>
+                            </Col> */}
                             <Col lg={12}>
                               <div className={Styles.paymentAmount}>
                                 <div className={Styles.helpertabs}>
@@ -1355,10 +1722,12 @@ const JobDetails = () => {
                                         jobData.payment_summary[0]
                                           .currency_symbol}
                                     </span>
-                                    {calculateTotalAmountWithDiscount(
+                                    {/* {calculateTotalAmountWithDiscount(
                                       jobData,
                                       "driver_earning"
-                                    )}
+                                    )} */}
+                                    {}
+                                    {driverEarning}
                                   </p>
                                 </div>
                               </div>
@@ -1394,24 +1763,69 @@ const JobDetails = () => {
                                 )}
                               </span>
                             </div>
+                            {jobData &&
+                              jobData.job_status == "cancel_customer" &&
+                              jobData.payment_status !== "refunded" && (
+                                <div>
+                                  <span>
+                                    <Button
+                                      variant="success"
+                                      onClick={() => handleRefundPayment()}
+                                    >
+                                      {t("REFUND")}
+                                    </Button>
+                                  </span>
+                                </div>
+                              )}
                           </div>
                         </div>
                       </div>
-                      {pickupImages.lenght != 0 && (
+                      {pickupImages.length > 0 ? (
+                        <div className={Styles.pickUpTitle}>
+                          {t("PICKUP_IMAGE")}
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                      {pickupImages?.lenght !== 0 ? (
+                        <div className={Styles.imageWrapper}>
+                          {pickupImages.map((el) => {
+                            return (
+                              <div className="mb-2 mt-2">
+                                <img
+                                  src={el}
+                                  className={Styles.pickUpImage}
+                                  onClick={() => viewFullImage(el)}
+                                />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                      {stopsImages.length != 0 && (
                         <>
-                          <div className={Styles.pickUpTitle}>
-                            {t("PICKUP_IMAGE")}
-                          </div>
                           <Row className={Styles.imageWrapper}>
-                            {pickupImages.map((el) => {
+                            {stopsImages.map((via, index) => {
                               return (
-                                <Col className="mb-2 mt-2">
-                                  <img
-                                    src={el}
-                                    className={Styles.pickUpImage}
-                                    onClick={() => viewFullImage(el)}
-                                  />
-                                </Col>
+                                <>
+                                  <div className={Styles.pickUpTitle}>
+                                    {`${t("VIA")}-${index + 1}`}
+                                  </div>
+                                  <div className={Styles.imageWrapper}>
+                                    {via.images.map((val) => {
+                                      return (
+                                        <div className="mb-3">
+                                          <img
+                                            src={val}
+                                            className={Styles.pickUpImage}
+                                          />
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </>
                               );
                             })}
                           </Row>
@@ -1422,18 +1836,18 @@ const JobDetails = () => {
                           <div className={Styles.pickUpTitle}>
                             {t("DELIVERY_IMAGE")}
                           </div>
-                          <Row className={Styles.imageWrapper}>
+                          <div className={Styles.imageWrapper}>
                             {deliveredImages.map((val) => {
                               return (
-                                <Col className="mb-2 mt-2">
+                                <div className="mb-2 mt-2">
                                   <img
                                     src={val}
                                     className={Styles.pickUpImage}
                                   />
-                                </Col>
+                                </div>
                               );
                             })}
-                          </Row>
+                          </div>
                         </>
                       )}
                       <div className={Styles.releasePaymentBtn}>
@@ -1494,21 +1908,23 @@ const JobDetails = () => {
                                       </p>
                                     </>
                                   )}
-                                  {t("LIFT")}
-                                  {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>
-                                    {jobData &&
-                                    jobData.is_source_lift &&
-                                    jobData.is_source_lift == 0 ? (
-                                      <span className="InactiveClass">
-                                        {t("NO")}
-                                      </span>
-                                    ) : (
-                                      <span className="activeClass">
-                                        {t("YES")}
-                                      </span>
-                                    )}
-                                  </p>
+                                  {jobData && jobData.source_floor_name && (
+                                    <>
+                                      {t("LIFT")} {t("AVAILABLE")}&nbsp;:&nbsp;
+                                      <p className={Styles.liftAvailableLines}>
+                                        {jobData &&
+                                        jobData.is_source_lift == 0 ? (
+                                          <span className="InactiveClass">
+                                            {t("NO")}
+                                          </span>
+                                        ) : (
+                                          <span className="activeClass">
+                                            {t("YES")}
+                                          </span>
+                                        )}
+                                      </p>
+                                    </>
+                                  )}
                                 </span>
                               </div>
                             </div>
@@ -1545,22 +1961,26 @@ const JobDetails = () => {
                                         </p>
                                       </>
                                     )}
-                                  {t("LIFT")}
-                                  {t("AVAILABLE")}&nbsp;:&nbsp;
-                                  <p className={Styles.liftAvailableLine}>
-                                    {" "}
-                                    {jobData &&
-                                    jobData.is_destination_lift &&
-                                    jobData.is_destination_lift == 0 ? (
-                                      <span className="InactiveClass">
-                                        {t("NO")}
-                                      </span>
-                                    ) : (
-                                      <span className="activeClass">
-                                        {t("YES")}
-                                      </span>
+                                  {jobData &&
+                                    jobData.destination_floor_name && (
+                                      <>
+                                        {t("LIFT")} {t("AVAILABLE")}
+                                        &nbsp;:&nbsp;
+                                        <p className={Styles.liftAvailableLine}>
+                                          {" "}
+                                          {jobData &&
+                                          jobData.is_destination_lift == 0 ? (
+                                            <span className="InactiveClass">
+                                              {t("NO")}
+                                            </span>
+                                          ) : (
+                                            <span className="activeClass">
+                                              {t("YES")}
+                                            </span>
+                                          )}
+                                        </p>
+                                      </>
                                     )}
-                                  </p>
                                 </span>
                               </div>
                             </div>
@@ -1596,11 +2016,47 @@ const JobDetails = () => {
                             </div>
                           )}
                       </div>
-
+                      {jobData.new_location && (
+                        <div className={Styles.mileageAndTime}>
+                          <div>
+                            <span className={Styles.timeTitle}>
+                              {t("NEW_LOCATION")}
+                            </span>{" "}
+                            :{" "}
+                            <span className={Styles.timeValue}>
+                              {jobData.new_location}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className={Styles.mileageAndTime}>
+                        <div>
+                          <span className={Styles.timeTitle}>
+                            {t("TOTAL_MILEAGE")}
+                          </span>{" "}
+                          :{" "}
+                          <span className={Styles.timeValue}>
+                            {jobData &&
+                              Number(jobData.total_distance)?.toFixed(2)}{" "}
+                            miles
+                          </span>
+                        </div>
+                        <div>
+                          <span className={Styles.timeTitle}>
+                            {t("ESTIMATED_TIME_JOB")}
+                          </span>{" "}
+                          :{" "}
+                          <span className={Styles.timeValue}>
+                            {convertMinutesToHoursAndMinutes(
+                              jobData.estimated_time
+                            )}
+                          </span>
+                        </div>
+                      </div>
                       <div className={Styles.SelectVan}>
                         <div className={Styles.SelectVanInner}>
                           <h1>{jobData && jobData.vehicle_name}</h1>
-                          <p>TF U 157</p>
+                          {/* <p>TF U 157</p> */}
                         </div>
                         <span>
                           <img src={jobData && jobData.vehicle_image} />
@@ -1660,6 +2116,25 @@ const JobDetails = () => {
         subTitle={t("SURE_UNASSIGN_DRIVER")}
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
+      />
+      <Confirm
+        show={showCancel.show}
+        subTitle={t("CANCEL_JOB_SURE")}
+        handleConfirm={handleCancelJobConfirm}
+        handleCancel={handleCancelJob}
+      />
+      <Reschedule
+        id={id}
+        jobData={jobData}
+        isReschedule={isReschedule}
+        setIsReschedule={setIsReschedule}
+        fetchJobDetail={fetchJobDetail}
+      />
+      <ChangeDriver
+        jobData={jobData}
+        isChangeDriver={isChangeDriver}
+        setIsChangeDriver={setIsChangeDriver}
+        fetchJobDetail={fetchJobDetail}
       />
     </>
   );

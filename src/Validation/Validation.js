@@ -100,8 +100,8 @@ export const Validation = {
       message: "VEHICLE_DESCRIPTION_MUST_2_CH",
     },
     maxLength: {
-      value: 300,
-      message: "VEHICLE_DESCRIPTION_MUST_300_CH",
+      value: 10000,
+      message: "VEHICLE_DESCRIPTION_MUST_10000_CH",
     },
     ...sanitizeHtmlTags(),
   },
@@ -168,15 +168,20 @@ export const Validation = {
   },
 
   CouponCode: {
-    required: "COUPON_CODE",
+    required: "ENTER_COUPON_CODE",
     minLength: {
       value: 3,
       message: "COUPON_CODE_MUST_3_CH",
     },
     maxLength: {
-      value: 100,
-      message: "COUPON_CODE_MUST_100_CH",
+      value: 25,
+      message: "COUPON_CODE_MUST_25_CH",
     },
+    pattern: {
+      value: /^[A-Za-z0-9~!@$%^*]*$/,
+      message: "COUPON_CODE_SPECIAL_CHAR",
+    },
+
     ...sanitizeHtmlTags(),
   },
 

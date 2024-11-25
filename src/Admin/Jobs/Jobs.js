@@ -28,6 +28,7 @@ import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob
 import { Space } from "antd";
 import { RangePicker, rangePresets } from "../../Utils/DateRange";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
+import Confirm from "../CreateJob/Modals/confirm";
 
 const Jobs = () => {
   const { t } = useTranslation();
@@ -46,6 +47,7 @@ const Jobs = () => {
   const [categegory, setCategegory] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
   const [isLoading, setIsLoading] = useState(false);
+  const [showConfirm, setShowConfirm] = useState({ show: false, id: "" });
 
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
@@ -147,6 +149,7 @@ const Jobs = () => {
   }, [pageNumber, search]);
 
   function resetJobList() {
+    setSearch("");
     setFilterByEndDate("");
     setFilterByStartDate("");
     setFilterByTrackJob("");
@@ -170,6 +173,7 @@ const Jobs = () => {
       if (data && data.code === STATUS_CODES.SUCCESS) {
         setIsLoading(false);
         Toster(t("CANCEL_JOB_SUCCESSFULLY"), "success");
+        setShowConfirm(() => ({ id: "", show: false }));
         getJobLists();
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
@@ -178,6 +182,7 @@ const Jobs = () => {
         dispatch(userLogoutClear());
         Toster(t("SESSION_EXPIRED"), "error");
         setIsLoading(false);
+        setShowConfirm(() => ({ id: "", show: false }));
       } else {
         setIsLoading(false);
         if (
@@ -186,11 +191,25 @@ const Jobs = () => {
           data.data.code === STATUS_CODES.SERVER_VALIDATION
         ) {
           Toster(msg, "error");
+          setShowConfirm(() => ({ id: "", show: false }));
         } else {
           Toster(t(ResponseCode), "error");
+          setShowConfirm(() => ({ id: "", show: false }));
         }
       }
     });
+  };
+
+  const handleCancelJob = (id) => {
+    setShowConfirm(() => ({ id, show: true }));
+  };
+
+  const handleConfirm = () => {
+    CancelJobList(showConfirm.id);
+  };
+
+  const handleCancel = () => {
+    setShowConfirm((pre) => ({ ...pre, show: false }));
   };
 
   return (
@@ -605,6 +624,12 @@ const Jobs = () => {
                                                 {t("REACHED")}
                                               </div>
                                             )}
+                                          {item &&
+                                            item.track_status == "stop" && (
+                                              <div className="PendingClass">
+                                                {t("ON_THE_STOP")}
+                                              </div>
+                                            )}
                                         </>
                                       ) : (
                                         "NA"
@@ -631,12 +656,17 @@ const Jobs = () => {
                                                           .currency_symbol}
                                                     </span>
 
-                                                    {parseFloat(
+                                                    {/* {parseFloat(
                                                       calculateTotalAmountWithDiscount(
                                                         item,
                                                         "commission"
                                                       )
-                                                    ).toFixed(2)}
+                                                    ).toFixed(2)} */}
+                                                    {item &&
+                                                      Number(
+                                                        item.payment_summary[0]
+                                                          .admin_commission_amount
+                                                      )?.toFixed(2)}
                                                   </span>
                                                 ) : (
                                                   "NA "
@@ -659,11 +689,17 @@ const Jobs = () => {
                                               item.payment_summary[0]
                                                 .currency_symbol}
                                           </span>
-
-                                          {parseFloat(
-                                            item &&
-                                              item.payment_summary[0].amount
-                                          ).toFixed(2)}
+                                          {item &&
+                                          item.payment_summary[0].admin_amount
+                                            ? parseFloat(
+                                                item &&
+                                                  item.payment_summary[0]
+                                                    .admin_amount
+                                              ).toFixed(2)
+                                            : parseFloat(
+                                                item &&
+                                                  item.payment_summary[0].amount
+                                              ).toFixed(2)}
                                         </span>
                                       ) : (
                                         "NA"
@@ -691,8 +727,11 @@ const Jobs = () => {
                                             {item &&
                                             item.job_status === "pending" ? (
                                               <Dropdown.Item
+                                                // onClick={() =>
+                                                //   CancelJobList(item.id)
+                                                // }
                                                 onClick={() =>
-                                                  CancelJobList(item.id)
+                                                  handleCancelJob(item.id)
                                                 }
                                               >
                                                 {t("CANCEL_JOB_BTN")}
@@ -749,6 +788,12 @@ const Jobs = () => {
             </div>
           </div>
         </div>
+        <Confirm
+          show={showConfirm.show}
+          subTitle={t("CANCEL_JOB_SURE")}
+          handleConfirm={handleConfirm}
+          handleCancel={handleCancel}
+        />
         <Footer />
       </div>
     </>

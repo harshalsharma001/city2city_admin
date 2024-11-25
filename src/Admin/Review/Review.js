@@ -33,7 +33,6 @@ const Review = () => {
   const [reviewUpdateData, setReviewUpdate] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-
   const ReviewDataList = () => {
     setIsLoading(true);
     let res = SwiftVanApi.getReviewData(authToken);
@@ -69,10 +68,9 @@ const Review = () => {
     ReviewDataList();
   }, []);
 
-
   return (
     <>
-     {isLoading ? <Loader /> : ""}
+      {isLoading ? <Loader /> : ""}
       <div className="adminPageWrapper">
         <div className="adminPageInner">
           <div className="adminPageInner_sidebar">
@@ -131,11 +129,11 @@ const Review = () => {
                                     className="tableTdText "
                                     style={{ minWidth: "400px" }}
                                   >
-                                     <div className="tableTextThreeLine">
-                                    {item && item.review_desc
-                                      ? item.review_desc
-                                      : "NA"}
-                                      </div>
+                                    <div className="tableTextThreeLine">
+                                      {item && item.review_desc
+                                        ? item.review_desc
+                                        : "NA"}
+                                    </div>
                                   </td>
 
                                   <td
@@ -162,14 +160,13 @@ const Review = () => {
 
                                         <Dropdown.Menu className="dropDownOnlyOneList">
                                           <Dropdown.Item
-                                          onClick={() => {
-                                            ReviewPopupHandleShow("");
-                                            setReviewUpdate(item)
-                                     
-                                          }}
-                                        >
-                                          {t("EDIT_DROPDOWN")}
-                                        </Dropdown.Item>
+                                            onClick={() => {
+                                              ReviewPopupHandleShow("");
+                                              setReviewUpdate(item);
+                                            }}
+                                          >
+                                            {t("EDIT_DROPDOWN")}
+                                          </Dropdown.Item>
                                         </Dropdown.Menu>
                                       </Dropdown>
                                     </div>

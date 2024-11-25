@@ -213,8 +213,11 @@ export default function Customers() {
                                 alt="driver-image"
                               />
                             </div>
-                            <div className={styles.driverName}>
+                            <div className={styles.customerName}>
                               {customerInfo.first_name} {customerInfo.last_name}
+                            </div>
+                            <div className={styles.customerEmail}>
+                              {customerInfo.email}
                             </div>
                           </div>
                           <div className={styles.driverAccept}>

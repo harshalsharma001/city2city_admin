@@ -7,7 +7,7 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { Dropdown } from "react-bootstrap";
 import Footer from "../Footer/Footer";
-import { SUPPORT_TYPE } from "../../Utils/Constant";
+import { PAGE, SUPPORT_TYPE } from "../../Utils/Constant";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import SwiftVanApi from "../../helpers/Api";
 import { STATUS_CODES } from "../../Utils/StatusCode";
@@ -19,45 +19,60 @@ import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import DeleteSupportPopup from "./DeleteSupportPopup";
 import { SlOptions } from "react-icons/sl";
 import ReplyMail from "../B2Benquiry/ReplyMail";
+import ReactPaginate from "react-paginate";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import moment from "moment";
 
 const Support = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userToken } = useSelector((state) => state.user);
-
+  const itemsPerPage = PAGE.PAGE_COUNT;
   const [isLoading, setIsLoading] = useState(false);
   const [supportData, setSupportData] = useState("");
   const [supportType, setSupportType] = useState(SUPPORT_TYPE.DRIVER);
   const [supportId, setSupportId] = useState("");
-
+  const [pageNumber, setPageNumber] = useState(1);
+  const [totalRecords, setTotalRecords] = useState();
   const [supportDelete, setSupportDetete] = useState(false);
   const [showReply, setShowReply] = useState({ show: false, id: "" });
   const SupportDeteteClosePopup = () => setSupportDetete(false);
   const SupportDeleteShowPopup = () => setSupportDetete(true);
+
+  // function for handle pagination
+  const handlePageChange = (selectedPage) => {
+    const newPageNumber = selectedPage.selected + 1;
+    setPageNumber(newPageNumber);
+  };
 
   const handleTabChange = (selectedTab) => {
     const supportType =
       selectedTab === "Driver_Support"
         ? SUPPORT_TYPE.DRIVER
         : SUPPORT_TYPE.CUSTOMER;
-
+    setPageNumber(1);
     setSupportType(supportType);
     SupportDataList(supportType);
   };
 
   useEffect(() => {
     SupportDataList(supportType);
-  }, []);
+  }, [pageNumber, supportType]);
 
   // function for get user details api calling
   async function SupportDataList(supportType) {
     setIsLoading(true);
-    const details = await SwiftVanApi.supportList(userToken, supportType);
+    const details = await SwiftVanApi.supportList(
+      userToken,
+      supportType,
+      pageNumber
+    );
     const msg = details && details.data && details.data.message;
     const ResponseCode =
       STATUS_MSG[details && details.data && details.data.code];
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setSupportData(details && details.data && details.data.supportList);
+      setTotalRecords(details && details.data && details.data.supportListCount);
       setIsLoading(false);
     } else if (
       details &&
@@ -147,15 +162,14 @@ const Support = () => {
                                           {t("CATEGORY")}
                                         </th>
                                         <th className="tableThBg">
-                                          {t("BOOKING_TYPE")}
+                                          {t("TITLE")}
                                         </th>
                                         <th className="tableThBg">
-                                          {t("STATUS_TYPE")}
+                                          {t("DESCRIPTIONS")}
                                         </th>
                                         <th className="tableThBg">
-                                          {t("ISSUE_TYPE")}
+                                          {t("DATE")}
                                         </th>
-
                                         <th className="tableThBg tablethRight text-center">
                                           {t("ACTION")}
                                         </th>
@@ -213,21 +227,36 @@ const Support = () => {
                                               </td>
                                               <td
                                                 className="tableTdText"
-                                                style={{ minWidth: "145px" }}
+                                                style={{ minWidth: "200px" }}
                                               >
-                                                {item && item.Status_type
-                                                  ? item.Status_type
-                                                  : "NA"}
+                                                <div className="">
+                                                  {item && item.description ? (
+                                                    <>
+                                                      {capitalizeFirstLetter(
+                                                        item && item.description
+                                                      )}
+                                                    </>
+                                                  ) : (
+                                                    "NA"
+                                                  )}
+                                                </div>
                                               </td>
                                               <td
                                                 className="tableTdText"
-                                                style={{ minWidth: "200px" }}
+                                                style={{ minWidth: "120px" }}
                                               >
-                                                {item && item.Issue_type
-                                                  ? item.Issue_type
-                                                  : "NA"}
+                                                <div className="tableTextThreeLine">
+                                                  {item && item.date ? (
+                                                    <>
+                                                      {moment(
+                                                        item && item.date
+                                                      ).format("DD/MM/YYYY")}
+                                                    </>
+                                                  ) : (
+                                                    "NA"
+                                                  )}
+                                                </div>
                                               </td>
-
                                               <td className="text-center">
                                                 <div className="TableDropdown">
                                                   <Dropdown>
@@ -282,6 +311,33 @@ const Support = () => {
                                   </Table>
                                 </div>
                               </div>
+                              {/* pagination */}
+                              <div className="tablePaginationDash">
+                                {totalRecords > itemsPerPage && (
+                                  <ReactPaginate
+                                    previousLabel={<MdKeyboardArrowLeft />}
+                                    nextLabel={<MdKeyboardArrowRight />}
+                                    pageClassName="page-item"
+                                    pageLinkClassName="page-link"
+                                    previousLinkClassName="page-link"
+                                    nextLinkClassName="page-link"
+                                    breakLinkClassName="page-link"
+                                    containerClassName="pagination"
+                                    activeClassName="active"
+                                    pageCount={Math.ceil(
+                                      totalRecords / itemsPerPage
+                                    )}
+                                    breakLabel={
+                                      <span className="page-link">...</span>
+                                    }
+                                    marginPagesDisplayed={0}
+                                    pageRangeDisplayed={
+                                      window.innerWidth > 768 ? 10 : 2
+                                    }
+                                    onPageChange={handlePageChange}
+                                  />
+                                )}
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -307,10 +363,16 @@ const Support = () => {
                                           {t("EMAIL")}
                                         </th>
                                         <th className="tableThBg">
+                                          {t("CATEGORY")}
+                                        </th>
+                                        <th className="tableThBg">
                                           {t("TITLE")}
                                         </th>
                                         <th className="tableThBg">
                                           {t("DESCRIPTIONS")}
+                                        </th>
+                                        <th className="tableThBg">
+                                          {t("DATE")}
                                         </th>
                                         <th className="tableThBg tablethRight text-center">
                                           {t("ACTION")}
@@ -359,18 +421,40 @@ const Support = () => {
                                                 className="tableTdText"
                                                 style={{ minWidth: "120px" }}
                                               >
+                                                {item && item.category}
+                                              </td>
+                                              <td
+                                                className="tableTdText"
+                                                style={{ minWidth: "165px" }}
+                                              >
                                                 {item.title}
                                               </td>
                                               <td
                                                 className="tableTdText"
                                                 style={{ minWidth: "200px" }}
                                               >
-                                                <div className="tableTextThreeLine">
+                                                <div className="">
                                                   {item && item.description ? (
                                                     <>
                                                       {capitalizeFirstLetter(
                                                         item && item.description
                                                       )}
+                                                    </>
+                                                  ) : (
+                                                    "NA"
+                                                  )}
+                                                </div>
+                                              </td>
+                                              <td
+                                                className="tableTdText"
+                                                style={{ minWidth: "120px" }}
+                                              >
+                                                <div className="tableTextThreeLine">
+                                                  {item && item.date ? (
+                                                    <>
+                                                      {moment(
+                                                        item && item.date
+                                                      ).format("DD/MM/YYYY")}
                                                     </>
                                                   ) : (
                                                     "NA"
@@ -431,6 +515,33 @@ const Support = () => {
                                     </tbody>
                                   </Table>
                                 </div>
+                              </div>
+                              {/* pagination */}
+                              <div className="tablePaginationDash">
+                                {totalRecords > itemsPerPage && (
+                                  <ReactPaginate
+                                    previousLabel={<MdKeyboardArrowLeft />}
+                                    nextLabel={<MdKeyboardArrowRight />}
+                                    pageClassName="page-item"
+                                    pageLinkClassName="page-link"
+                                    previousLinkClassName="page-link"
+                                    nextLinkClassName="page-link"
+                                    breakLinkClassName="page-link"
+                                    containerClassName="pagination"
+                                    activeClassName="active"
+                                    pageCount={Math.ceil(
+                                      totalRecords / itemsPerPage
+                                    )}
+                                    breakLabel={
+                                      <span className="page-link">...</span>
+                                    }
+                                    marginPagesDisplayed={0}
+                                    pageRangeDisplayed={
+                                      window.innerWidth > 768 ? 10 : 2
+                                    }
+                                    onPageChange={handlePageChange}
+                                  />
+                                )}
                               </div>
                             </div>
                           </div>

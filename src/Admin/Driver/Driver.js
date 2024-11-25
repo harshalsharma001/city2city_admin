@@ -366,7 +366,9 @@ const Driver = () => {
                                             {formatNumberOneDigit(
                                               item &&
                                                 item.rating &&
-                                                item.rating.average_rating
+                                                Number(
+                                                  item.rating.average_rating
+                                                )
                                             )}
                                           </>
                                         )}

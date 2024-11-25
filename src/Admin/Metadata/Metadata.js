@@ -644,7 +644,7 @@ const Metadata = () => {
                                                       style={{
                                                         width: "77px",
                                                         height: "50px",
-                                                        objectFit: "cover",
+                                                        objectFit: "contain",
                                                       }}
                                                       src={
                                                         vehicleListData.vehicle_image

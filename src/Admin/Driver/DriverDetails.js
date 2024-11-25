@@ -74,6 +74,58 @@ const DriverDetails = () => {
   const [selectedIds, setSelectedIds] = useState([]);
   const [isAllChecked, setIsAllChecked] = useState(false);
 
+  const [settings, setSettings] = useState([
+    {
+      id: "2",
+      label: "No Help Required",
+      type: "no_help_required",
+      isChecked: false,
+    },
+    {
+      id: "3",
+      label: "With Driver Help",
+      type: "driver_assistance",
+      isChecked: false,
+    },
+    {
+      id: "4",
+      label: "Driver + 1 Porter",
+      type: "driver_helper",
+      isChecked: false,
+    },
+    {
+      id: "5",
+      label: "Driver + 2 Porters",
+      type: "driver_2_helper",
+      isChecked: false,
+    },
+    { id: "1", label: "Packing", type: "packing", isChecked: false },
+  ]);
+
+  useEffect(() => {
+    if (driverData) {
+      if (driverData.driverServiceStatus.length == 0) {
+        return;
+      } else {
+        const serviceList = driverData.driverServiceStatus;
+
+        // Create a map of service type to enable status for easy access
+        const serviceMap = serviceList.reduce((map, item) => {
+          map[item.service_type] = item.service_enable === 1;
+          return map;
+        }, {});
+
+        // Update the setting state based on the serviceMap
+        setSettings((prevState) =>
+          prevState.map((item) => ({
+            ...item,
+            isChecked: serviceMap[item.type] || false,
+          }))
+        );
+      }
+    }
+  }, [driverData]);
+
   // vehicle state
   const [vehicleId, setVehicleId] = useState("");
   const [vehicleStatus, setVehicleStatus] = useState("");
@@ -184,7 +236,7 @@ const DriverDetails = () => {
 
   useEffect(() => {
     getDriverDetails();
-  }, []);
+  }, [id]);
 
   // function for get category list
   useEffect(() => {
@@ -493,18 +545,6 @@ const DriverDetails = () => {
                       </span>
                       <h1>{t("DRIVER_DETAILS")}</h1>
                     </div>
-                    <div className="TableDropdown">
-                      <Dropdown>
-                        <Dropdown.Toggle type="" id="dropdown-basic">
-                          <div className="optionTopMain">
-                            <SlOptions />
-                          </div>
-                        </Dropdown.Toggle>
-                        <Dropdown.Menu className="dropDownOnlyOneList">
-                          <Dropdown.Item>{t("VIEW_DROPDOWN")}</Dropdown.Item>
-                        </Dropdown.Menu>
-                      </Dropdown>
-                    </div>
                   </div>
                 </div>
 
@@ -562,7 +602,7 @@ const DriverDetails = () => {
                                   driverData.rating &&
                                   driverData.rating.average_rating
                                 }
-                                precision={0.5}
+                                precision={0.1}
                                 readOnly
                               />
                               <h5>
@@ -575,7 +615,7 @@ const DriverDetails = () => {
                                     formatNumberOneDigit(
                                       driverData &&
                                         driverData.rating &&
-                                        driverData.rating.average_rating
+                                        Number(driverData.rating.average_rating)
                                     )}
                                   )
                                 </span>
@@ -612,6 +652,53 @@ const DriverDetails = () => {
                       </div>
                     </div>
                   </div>
+                </div>
+
+                {/* ---Driver Packing & Helper Settings--- */}
+                <div lassName="driverDetaildCategory">
+                  <Row>
+                    <Col lg={12}>
+                      <Nav variant="pills">
+                        <div className="driverDetaildTabBtn">
+                          <h1>{t("Packing & Helper Settings")}</h1>
+                          <div className="driverDetaildTabBtn_Right">
+                            <Nav.Item>
+                              {settings.map((val) => {
+                                return (
+                                  <div className={Styles.categegoryTabsInner}>
+                                    <p>{val.label}</p>
+                                    <div className={Styles.categegoryAppRejBtn}>
+                                      <div
+                                        className={Styles.vehicleTableAppBtn}
+                                      >
+                                        {val.isChecked ? (
+                                          <div
+                                            className={
+                                              Styles.categegoryApprovedBtn
+                                            }
+                                          >
+                                            {t("YES")}
+                                          </div>
+                                        ) : (
+                                          <div
+                                            className={
+                                              Styles.categegoryRejectBtn
+                                            }
+                                          >
+                                            {t("NO")}
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </Nav.Item>
+                          </div>
+                        </div>
+                      </Nav>
+                    </Col>
+                  </Row>
                 </div>
 
                 {/* ---driverDetaildCategory--- */}
@@ -936,7 +1023,7 @@ const DriverDetails = () => {
                                                 minWidth: "150px",
                                               }}
                                             >
-                                              {t("DRIVER")}
+                                              {t("CUSTOMER")}
                                             </th>
 
                                             <th
@@ -1177,6 +1264,13 @@ const DriverDetails = () => {
                                                             "pickup" && (
                                                             <div>
                                                               {t("PICKUP")}
+                                                            </div>
+                                                          )}
+                                                        {item &&
+                                                          item.track_status ==
+                                                            "stop" && (
+                                                            <div className="PendingClass">
+                                                              {t("ON_THE_STOP")}
                                                             </div>
                                                           )}
                                                         {item &&
@@ -1469,7 +1563,7 @@ const DriverDetails = () => {
                                                   )}
                                                 </td>
                                                 <td className="tableTdText textDescription">
-                                                  <div className="tableTextThreeLine">
+                                                  <div className="">
                                                     {vehicle &&
                                                     vehicle.vehicle_description ? (
                                                       <>

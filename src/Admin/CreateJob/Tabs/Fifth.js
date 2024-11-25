@@ -260,14 +260,22 @@ export default function Fifth() {
       (total, leg) => total + leg.distance.value,
       0
     );
+
+    // here we are getting time in seconds
     const duration = results.routes[0].legs.reduce(
       (total, leg) => total + leg.duration.value,
       0
     );
     const vehicleTime = fourth.selectedVehicle.time;
     setRoutetime(duration / 60);
-    setMinEstimatedJobTime(duration / 60 + vehicleTime);
-    setTotalDistance(distance / 1000);
+    setMinEstimatedJobTime(duration / 60 + vehicleTime + getPropertyTypeTime());
+
+    function convertMetersToMiles(meters) {
+      const milesPerMeter = 0.000621371;
+      return (meters * milesPerMeter).toFixed(2);
+    }
+    const miles = convertMetersToMiles(distance);
+    setTotalDistance(miles);
   }
 
   useEffect(() => {
@@ -297,8 +305,10 @@ export default function Fifth() {
 
   const getEstimatedTime = () => {
     const sourceToDestinationTime = 120;
-    const sourceFloorTime = first?.sourceFloor?.time;
-    const destinationFloorTime = first.destinationFloor.time;
+    const sourceFloorTime = first.hasSourceLift ? 0 : first?.sourceFloor?.time;
+    const destinationFloorTime = first.hasDestinationLift
+      ? 0
+      : first.destinationFloor.time;
     const vehicleTime = fourth.selectedVehicle.time;
 
     var mergedAllItems;
@@ -344,10 +354,22 @@ export default function Fifth() {
 
   const handleEstimatedtime = (value, type) => {
     if (!isNaN(value)) {
+      if (value.includes(".")) {
+        return;
+      }
       if (type == "hour") {
+        if (value >= 1000 || value.startsWith(0)) {
+          return;
+        }
         setEstimatedJobTime((pre) => ({ ...pre, hour: value }));
       } else {
-        setEstimatedJobTime((pre) => ({ ...pre, min: value }));
+        if (value >= 60 || value.startsWith(0)) {
+          return;
+        }
+        setEstimatedJobTime((pre) => ({
+          ...pre,
+          min: value,
+        }));
       }
     } else {
     }
@@ -369,8 +391,8 @@ export default function Fifth() {
             </div>
             <div className="backarrow">
               <span className={styles.tabCount}>
-                <strong>{getActiveTab(activeTab)}</strong>
-                <span>/5</span>
+                <strong>{getActiveTab(activeTab) - 1}</strong>
+                <span>/4</span>
               </span>
             </div>
           </div>
@@ -379,8 +401,8 @@ export default function Fifth() {
               <FiArrowLeft onClick={() => onBack()} />
             </div>
             <div className={styles.tabCounting}>
-              <strong>{getActiveTab(jobData.activeTab)}</strong>
-              <span>/5</span>
+              <strong>{getActiveTab(jobData.activeTab) - 1}</strong>
+              <span>/4</span>
             </div>
           </div>
           <div

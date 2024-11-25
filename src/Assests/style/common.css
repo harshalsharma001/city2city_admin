@@ -33,7 +33,7 @@
 
 .footerSection nav {
   padding: 6px 12px;
-  border-bottom: 1px solid #dbdbdb;
+  /* border-bottom: 1px solid #dbdbdb; */
   background: #202020 !important;
   color: white !important;
 }
@@ -511,7 +511,7 @@
   font-size: 13px;
   font-weight: 500;
   color: #202020;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .tableImgMain span {
@@ -523,6 +523,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 /* --------userDetails----- */
@@ -619,6 +620,7 @@
   width: 150px;
   height: 150px;
   border-radius: 100%;
+  object-fit: cover;
 }
 
 .userDetailsProfileInner h1 {
@@ -637,6 +639,7 @@
   font-weight: 400;
   color: #626262;
   margin-bottom: 10px;
+  word-break: break-all;
 }
 .userDetailsProfileInner h5 {
   font-family: Inter;
@@ -689,6 +692,7 @@
   color: #333333;
   background-image: url(../Images/drop_Down_Arrow_icon.png);
   border: 0.8px solid #d0d0d0;
+  margin-bottom: 15px;
 }
 
 .vanDrop :focus {
@@ -1213,8 +1217,9 @@
   margin-right: 10px;
   width: 40px;
   height: 40px;
-  box-shadow: 0px 0px 4px 0px #00000026;
-  border-radius: 50%;
+  /* box-shadow: 0px 0px 4px 0px #00000026; */
+  /* border-radius: 50%; */
+  padding: 6px;
 }
 
 .categoryMinSection .metadataTapLeft .nav-pills .nav-link.active span svg {
@@ -1265,7 +1270,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 12px;
   padding: 15px 18px;
   border-bottom: 1px solid #d9d9d9ed;
 }
@@ -1577,17 +1582,17 @@
   z-index: 10;
 }
 
-.progressBar .MuiStepConnector-alternativeLabel {
+/* .progressBar .MuiStepConnector-alternativeLabel {
   top: 30px;
   position: absolute;
   left: calc(-46% + 20px);
   right: calc(54% + 20px);
-}
+} */
 
-.progressBar .MuiSvgIcon-fontSizeMedium {
+/* .progressBar .MuiSvgIcon-fontSizeMedium {
   width: 30px;
   height: 30px;
-}
+} */
 
 /* ----------- */
 
@@ -1685,6 +1690,7 @@ button#justify-tab-example-tab-Driver_Support {
 .UserTableInner {
   max-height: 65vh !important;
   overflow-y: auto !important;
+  min-height: 190px;
 }
 
 .page-link:focus {
@@ -2003,6 +2009,30 @@ button#justify-tab-example-tab-Driver_Support {
 @media (max-width: 991.98px) {
   .table-responsive-lg {
     overflow-x: unset !important;
+  }
+}
+
+.trackJobStepper .MuiStepConnector-horizontal {
+  top: 25px !important;
+}
+
+@media only screen and (max-width: 400px) {
+  .trackJobStepper .MuiStepLabel-iconContainer svg {
+    width: 18px;
+  }
+  .trackJobStepper .MuiStepLabel-iconContainer img {
+    width: 18px;
+  }
+  .trackJobStepper .MuiStepLabel-iconContainer div {
+    height: 35px;
+    width: 35px;
+  }
+  .trackJobStepper .MuiStepConnector-line {
+    margin-top: -6px;
+  }
+  .trackJobStepper .MuiStepConnector-root {
+    left: calc(-48% + 16px);
+    right: calc(52% + 16px);
   }
 }
 
@@ -2536,6 +2566,15 @@ button#justify-tab-example-tab-Driver_Support {
   color: rgb(218 105 59);
   cursor: pointer;
 }
+.stopsField input {
+  color: black !important;
+  font-weight: 500;
+}
+
+.stopsField .form-control::placeholder {
+  color: #584d4d !important;
+  font-weight: 400;
+}
 
 .selectModal .floorCheckboxes {
   display: flex;
@@ -2583,7 +2622,7 @@ button#justify-tab-example-tab-Driver_Support {
 }
 .propertySection {
   position: relative;
-  margin-top: 42px;
+  /* margin-top: 42px; */
 }
 
 .propertySection svg {
@@ -2648,7 +2687,7 @@ button#justify-tab-example-tab-Driver_Support {
 }
 
 .confirmIconMsg h4 {
-  color: #202020;
+  color: red;
   font-size: 26px;
   font-weight: 600;
   line-height: 42.36px;
@@ -2659,6 +2698,7 @@ button#justify-tab-example-tab-Driver_Support {
   font-size: 20px;
   font-weight: 400;
   line-height: 25.41px;
+  text-transform: capitalize;
 }
 
 .alertButton {
@@ -2756,7 +2796,7 @@ button#justify-tab-example-tab-Driver_Support {
   background: #ffffff !important;
 }
 .form-control:focus {
-  border: 0.5px solid #cdcdcd !important;
+  /* border: 0.5px solid #cdcdcd !important; */
   /* background-color: #f1f1f1 !important; */
 }
 
@@ -2802,4 +2842,60 @@ button#justify-tab-example-tab-Driver_Support {
   .customTimePicker .MuiInputBase-input {
     width: unset;
   }
+}
+
+.collectAddress {
+  margin-top: 44px;
+  position: relative;
+}
+
+.collectAddress svg {
+  position: absolute;
+  top: 12px;
+  left: -38px;
+}
+
+.collectAddress input {
+  color: black !important;
+  font-weight: 500;
+}
+
+.collectAddress .form-control::placeholder {
+  color: #584d4d !important;
+  font-weight: 400;
+}
+
+.popover {
+  position: absolute;
+  /* inset: 0px auto auto 0px; */
+  transform: none;
+}
+
+.popover-arrow {
+  left: -7px;
+}
+
+.popover-body {
+  position: absolute;
+  background-color: white;
+  left: -293px;
+  top: 0;
+  width: 330px;
+  height: 270px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  overflow: auto;
+  scrollbar-width: thin;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.pac-container {
+  z-index: 9999 !important;
+}
+
+.valueBoldText {
+  color: black;
+  font-weight: 500;
 }
