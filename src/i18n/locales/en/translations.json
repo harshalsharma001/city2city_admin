@@ -790,5 +790,7 @@
   "PLZ_ENTER_AMOUNT": "Please enter amount.",
   "ESTIMATED_STOPS_PER_WEEK": "Estimated stops per week",
   "DELETED_ACCOUNT": "Deleted account",
-  "CANCEL_JOB_SURE": "Are you sure you want to cancel this job?"
+  "CANCEL_JOB_SURE": "Are you sure you want to cancel this job?",
+  "SURE_DELETE_ACCOUNT": "Are you sure you want to delete this account?",
+  "DELETE_ACCOUNT_SUCCESSFULLY": "Account deleted successfully."
 }

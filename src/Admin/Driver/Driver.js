@@ -25,6 +25,7 @@ import Loader from "../../Validation/LoadingSpinner";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import Confirm from "../CreateJob/Modals/confirm";
 
 //---function for driver list------
 const Driver = () => {
@@ -40,6 +41,7 @@ const Driver = () => {
   const [status, setStatus] = useState("");
   const [rating, setRating] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
 
   // function for change document status
   const statusChange = (e) => {
@@ -131,6 +133,60 @@ const Driver = () => {
       }
     }
   }
+
+  // function for delete user account api calling
+  async function handleDeleteAccount(id) {
+    setIsLoading(true);
+    const response = await SwiftVanApi.deleteAccount(userToken, id);
+    setIsLoading(false);
+    const msg = response && response.data && response.data.message;
+    const ResponseCode =
+      STATUS_MSG[response && response.data && response.data.code];
+    if (response && response.code === STATUS_CODES.SUCCESS) {
+      setShowConfirm(() => ({
+        id: "",
+        show: false,
+      }));
+      Toster(t("DELETE_ACCOUNT_SUCCESSFULLY"), "success");
+      getDriverList(true);
+    } else if (
+      response &&
+      response.data &&
+      response.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        response &&
+        response.data &&
+        response.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  const handleShowConfirm = (id) => {
+    setShowConfirm(() => ({
+      id,
+      show: true,
+    }));
+  };
+
+  const handleConfirm = () => {
+    handleDeleteAccount(showConfirm.id);
+  };
+
+  const handleCancel = () => {
+    setShowConfirm((prevState) => ({
+      ...prevState,
+      show: false,
+    }));
+  };
 
   return (
     <>
@@ -435,6 +491,15 @@ const Driver = () => {
                                                 ? `${t("INACTIVE")}`
                                                 : `${t("ACTIVE")}`}
                                             </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                handleShowConfirm(
+                                                  item && item.id
+                                                )
+                                              }
+                                            >
+                                              {t("DELETE_DROPDOWN")}
+                                            </Dropdown.Item>
                                           </Dropdown.Menu>
                                         </Dropdown>
                                       </div>
@@ -486,6 +551,13 @@ const Driver = () => {
         </div>
         <Footer />
       </div>
+
+      <Confirm
+        show={showConfirm.show}
+        subTitle={t("SURE_DELETE_ACCOUNT")}
+        handleConfirm={handleConfirm}
+        handleCancel={handleCancel}
+      />
     </>
   );
 };
