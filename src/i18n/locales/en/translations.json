@@ -792,5 +792,7 @@
   "DELETED_ACCOUNT": "Deleted account",
   "CANCEL_JOB_SURE": "Are you sure you want to cancel this job?",
   "SURE_DELETE_ACCOUNT": "Are you sure you want to delete this account?",
-  "DELETE_ACCOUNT_SUCCESSFULLY": "Account deleted successfully."
+  "DELETE_ACCOUNT_SUCCESSFULLY": "Account deleted successfully.",
+  "CANT_PROCESS_DRIVER": "You cant proceed with this driver.",
+  "ANOTHER_DRIVER_ASSIGNED": "Another driver already assigned."
 }

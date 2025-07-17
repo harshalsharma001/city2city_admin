@@ -14,12 +14,14 @@ import Toster from "../../Utils/Toster";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import Loader from "../../Validation/LoadingSpinner";
+import AmountModal from "./AmountModal";
 
 export default function ChangeDriver({
   jobData,
   isChangeDriver,
   setIsChangeDriver,
   fetchJobDetail,
+  jobCommission,
 }) {
   const { t } = useTranslation();
   const { userToken } = useSelector((state) => state.user);
@@ -37,6 +39,7 @@ export default function ChangeDriver({
   const [isNoRecords, setIsNoRecords] = useState(false);
   const [showErrorMsg, setShowErrorMsg] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [amountModal, setAmountModal] = useState({ show: false, price: "" });
 
   const handleLocationChange = (value, type) => {
     if (type == "sourceLocation") {
@@ -115,9 +118,12 @@ export default function ChangeDriver({
     });
   };
 
-  const AssignJobToDriver = (driver_id) => {
+  const AssignJobToDriver = (driver_id, price) => {
     var PostData = new FormData();
     PostData.append("driver_id", driver_id);
+    PostData.append("amount", price);
+    PostData.append("commission", jobCommission);
+
     setIsLoading(true);
     let res = SwiftVanApi.driverShufflingProcess(
       userToken,
@@ -130,6 +136,7 @@ export default function ChangeDriver({
       if (data && data.code === STATUS_CODES.SUCCESS) {
         Toster(t("NEW_DRIVER_ASSIGNED_SECCESS"), "success");
         setIsLoading(false);
+        onCloseModal();
         onclose();
         fetchJobDetail();
       } else if (
@@ -160,6 +167,16 @@ export default function ChangeDriver({
     setShowErrorMsg(false);
     setIsChangeDriver(false);
     setIsNoRecords(false);
+  };
+
+  const onCloseModal = () => {
+    setAmountModal({ show: false, price: "" });
+  };
+
+  const onHandleSubmit = (data) => {
+    AssignJobToDriver(amountModal.id, data.price);
+    console.log(data, "data");
+    console.log(jobCommission, "jobCommission");
   };
 
   return (
@@ -253,9 +270,10 @@ export default function ChangeDriver({
                                         className={Styles.driverReviewRating}
                                       >
                                         <div>
-                                          {item.rating.average_rating.toFixed(
-                                            1
-                                          )}
+                                          {item?.rating?.average_rating &&
+                                            Number(
+                                              item?.rating?.average_rating
+                                            )?.toFixed(1)}
                                         </div>
                                         <IoStar />
                                       </div>
@@ -306,7 +324,12 @@ export default function ChangeDriver({
                                     {item.assigned_driver === 0 ? (
                                       <button
                                         onClick={() =>
-                                          AssignJobToDriver(item.id)
+                                          // AssignJobToDriver(item.id)
+                                          setAmountModal({
+                                            show: true,
+                                            price: item.total_amount,
+                                            id: item.id,
+                                          })
                                         }
                                       >
                                         {t("Assign")}
@@ -337,6 +360,13 @@ export default function ChangeDriver({
           </Modal.Body>
         </div>
       </Modal>
+
+      <AmountModal
+        amountModal={amountModal}
+        onCloseModal={onCloseModal}
+        onHandleSubmit={onHandleSubmit}
+        isLoading={isLoading}
+      />
     </>
   );
 }
