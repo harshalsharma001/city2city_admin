@@ -23,6 +23,7 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Confirm from "../CreateJob/Modals/confirm";
+import EditUser from "./EditUser";
 
 const User = () => {
   const { t } = useTranslation();
@@ -38,6 +39,7 @@ const User = () => {
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+  const [editModal, setEditModal] = useState({ id: "", show: false });
 
   // function for handle pagination
   const handlePageChange = (selectedPage) => {
@@ -149,6 +151,13 @@ const User = () => {
   const handleShowConfirm = (id) => {
     setShowConfirm(() => ({
       id,
+      show: true,
+    }));
+  };
+
+  const handleShowEdit = (item) => {
+    setEditModal(() => ({
+      item,
       show: true,
     }));
   };
@@ -320,6 +329,13 @@ const User = () => {
                                           <Dropdown.Menu className="dropDownOnlyOneList">
                                             <Dropdown.Item
                                               onClick={() =>
+                                                handleShowEdit(item && item)
+                                              }
+                                            >
+                                              {t("Edit")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() =>
                                                 changeUserStatus(
                                                   item && item.id
                                                 )
@@ -395,6 +411,11 @@ const User = () => {
         subTitle={t("SURE_DELETE_ACCOUNT")}
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
+      />
+      <EditUser
+        editModal={editModal}
+        setEditModal={setEditModal}
+        getUserList={getUserList}
       />
     </>
   );

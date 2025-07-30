@@ -876,6 +876,18 @@ class SwiftVanApi {
     let res = await this.request(`/delete-account/${id}`, {}, "delete", header);
     return res;
   }
+
+  /* ------ Delete user account -----*/
+  static async updateCustomerUser(authToken, data, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/customer-profile/${id}`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;
