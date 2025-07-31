@@ -510,9 +510,10 @@ export default function HireDrivers() {
                                           className={styles.driverReviewRating}
                                         >
                                           <div>
-                                            {driverInfo.rating.average_rating?.toFixed(
-                                              1
-                                            )}
+                                            {driverInfo.rating.average_rating &&
+                                              Number(
+                                                driverInfo.rating.average_rating
+                                              )?.toFixed(1)}
                                           </div>
                                           <div>
                                             <Icon

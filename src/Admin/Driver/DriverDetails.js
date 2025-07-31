@@ -73,6 +73,7 @@ const DriverDetails = () => {
   const [reviewList, setReviewList] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
   const [isAllChecked, setIsAllChecked] = useState(false);
+  const [jobTypeTab, setJobTypeTab] = useState("allJobs");
 
   const [settings, setSettings] = useState([
     {
@@ -277,8 +278,18 @@ const DriverDetails = () => {
       formattedStartDate,
       formattedEndDate,
       reset == true ? "" : filterByCategory,
-      reset == true ? "" : filterByJobStatus,
-      reset == true ? "" : filterByTrackJob
+      // reset == true ? "" : filterByJobStatus,
+      reset == true
+        ? ""
+        : jobTypeTab === "allJobs"
+        ? filterByJobStatus
+        : "complete",
+      reset == true ? "" : filterByTrackJob,
+      jobTypeTab === "allJobs"
+        ? ""
+        : jobTypeTab === "upPaidJobs"
+        ? "pending"
+        : "release_payment"
     );
     if (data && data.code === STATUS_CODES.SUCCESS) {
       setJobList(data && data.data && data.data.jobList);
@@ -296,7 +307,7 @@ const DriverDetails = () => {
 
   useEffect(() => {
     getJobLists();
-  }, [pageNumber, search]);
+  }, [pageNumber, search, jobTypeTab]);
 
   function resetJobList() {
     setFilterByTrackJob("");
@@ -354,6 +365,7 @@ const DriverDetails = () => {
   // ------------**------table check box function---------**------------
 
   const [selectedRows, setSelectedRows] = useState([]);
+  console.log(selectedRows, "selectedRows");
 
   const handleCheckboxChange = (selectedItem, type) => {
     const getRows = jobList.filter(
@@ -372,9 +384,11 @@ const DriverDetails = () => {
     }
 
     if (type == "multiple") {
-      setSelectedRows(getRows);
+      // setSelectedRows(getRows);
+      setSelectedRows(jobList);
     }
   };
+
   const handleAllSelect = (value) => {
     if (value) {
       handleCheckboxChange([], "multiple");
@@ -386,21 +400,32 @@ const DriverDetails = () => {
   };
 
   useEffect(() => {
-    const ids = [];
-    selectedRows.map((val) => {
-      ids.push(val.id);
-    });
-    setSelectedIds(ids);
-
-    const getRows = jobList?.filter(
-      (val) => val.payment_release == "request_payment"
-    );
-    if (getRows?.length !== selectedRows.length) {
+    if (selectedRows.length == 0) {
       setIsAllChecked(false);
-    } else {
-      setIsAllChecked(true);
     }
-  }, [selectedRows, jobList]);
+    if (selectedRows.length === jobList?.length) {
+      setIsAllChecked(true);
+    } else {
+      setIsAllChecked(false);
+    }
+  }, [selectedRows]);
+
+  // useEffect(() => {
+  //   const ids = [];
+  //   selectedRows.map((val) => {
+  //     ids.push(val.id);
+  //   });
+  //   setSelectedIds(ids);
+
+  //   const getRows = jobList?.filter(
+  //     (val) => val.payment_release == "request_payment"
+  //   );
+  //   if (getRows?.length !== selectedRows.length) {
+  //     setIsAllChecked(false);
+  //   } else {
+  //     setIsAllChecked(true);
+  //   }
+  // }, [selectedRows, jobList]);
 
   const getCalculatedAmount = (jobList) => {
     let newValue = 0;
@@ -460,6 +485,11 @@ const DriverDetails = () => {
         }
       }
     });
+  };
+
+  const handleTabChange = (key) => {
+    setJobTypeTab(key); // Optional: if you want to control the active tab
+    resetJobList();
   };
 
   return (
@@ -799,7 +829,7 @@ const DriverDetails = () => {
                               <div className="topSearchSection">
                                 <div className="topSearchSectionInner">
                                   <h1 className={Styles.jobListName}>
-                                    {t("JOB_LIST")}
+                                    {/* {t("JOB_LIST")} */}
                                   </h1>
                                   <div className="topSearchMain">
                                     <img src={InputSearch} alt="" />
@@ -812,6 +842,34 @@ const DriverDetails = () => {
                                   </div>
                                 </div>
                               </div>
+
+                              <Col sm={12}>
+                                <div className="userDetailsTabsMain">
+                                  <Tabs
+                                    defaultActiveKey="allJobs"
+                                    activeKey={jobTypeTab}
+                                    onSelect={handleTabChange}
+                                    id="justify-jobTab-example"
+                                    className="mb-3 jobTabSection"
+                                    justify
+                                  >
+                                    <Tab
+                                      eventKey="allJobs"
+                                      title={t("All Jobs")}
+                                    ></Tab>
+
+                                    <Tab
+                                      eventKey="upPaidJobs"
+                                      title={t("Unpaid Jobs")}
+                                    ></Tab>
+
+                                    <Tab
+                                      eventKey="paidJobs"
+                                      title={t("Paid Jobs")}
+                                    ></Tab>
+                                  </Tabs>
+                                </div>
+                              </Col>
 
                               {/* ---userDetail---dropdown-dateall */}
                               <div className="UserDetailDropMenu">
@@ -841,58 +899,66 @@ const DriverDetails = () => {
                                     </Form.Group>
                                   </Col>
 
-                                  <Col className="mb-3">
-                                    <Form.Label>{t("JOB_TRACK")}</Form.Label>
-                                    <Form.Select
-                                      className="inputDrop"
-                                      aria-label="Default select example"
-                                      type="date"
-                                      value={filterByTrackJob}
-                                      onChange={(value) =>
-                                        trackingStatus(value)
-                                      }
-                                    >
-                                      <option key={0} value="">
-                                        {t("SELECT_STATUS")}{" "}
-                                      </option>
-                                      {jobTrackingStatus.map((item, index) => {
-                                        return (
-                                          <option
-                                            key={index + 1}
-                                            value={item.value}
-                                          >
-                                            {item.text}
+                                  {jobTypeTab == "allJobs" && (
+                                    <>
+                                      <Col className="mb-3">
+                                        <Form.Label>
+                                          {t("JOB_TRACK")}
+                                        </Form.Label>
+                                        <Form.Select
+                                          className="inputDrop"
+                                          aria-label="Default select example"
+                                          type="date"
+                                          value={filterByTrackJob}
+                                          onChange={(value) =>
+                                            trackingStatus(value)
+                                          }
+                                        >
+                                          <option key={0} value="">
+                                            {t("SELECT_STATUS")}{" "}
                                           </option>
-                                        );
-                                      })}
-                                    </Form.Select>
-                                  </Col>
+                                          {jobTrackingStatus.map(
+                                            (item, index) => {
+                                              return (
+                                                <option
+                                                  key={index + 1}
+                                                  value={item.value}
+                                                >
+                                                  {item.text}
+                                                </option>
+                                              );
+                                            }
+                                          )}
+                                        </Form.Select>
+                                      </Col>
 
-                                  <Col className="mb-3">
-                                    <Form.Label>
-                                      {t("PAYMENT_STATUS")}
-                                    </Form.Label>
-                                    <Form.Select
-                                      aria-label="Default select example"
-                                      className="inputDrop"
-                                      value={filterByJobStatus}
-                                      onChange={(value) => JobStatus(value)}
-                                    >
-                                      <option key={0} value="">
-                                        {t("SELECT_PAYMENT_STATUS")}
-                                      </option>
-                                      {jobStatus.map((item, index) => {
-                                        return (
-                                          <option
-                                            key={index + 1}
-                                            value={item.value}
-                                          >
-                                            {item.text}
+                                      <Col className="mb-3">
+                                        <Form.Label>
+                                          {t("PAYMENT_STATUS")}
+                                        </Form.Label>
+                                        <Form.Select
+                                          aria-label="Default select example"
+                                          className="inputDrop"
+                                          value={filterByJobStatus}
+                                          onChange={(value) => JobStatus(value)}
+                                        >
+                                          <option key={0} value="">
+                                            {t("SELECT_PAYMENT_STATUS")}
                                           </option>
-                                        );
-                                      })}
-                                    </Form.Select>
-                                  </Col>
+                                          {jobStatus.map((item, index) => {
+                                            return (
+                                              <option
+                                                key={index + 1}
+                                                value={item.value}
+                                              >
+                                                {item.text}
+                                              </option>
+                                            );
+                                          })}
+                                        </Form.Select>
+                                      </Col>
+                                    </>
+                                  )}
 
                                   <Col className="mb-3">
                                     <Form.Label>{t("CATEGORY")}</Form.Label>
@@ -932,7 +998,7 @@ const DriverDetails = () => {
                                   >
                                     <div
                                       className="userDetailsBtn"
-                                      style={{ marginTop: "5px" }}
+                                      style={{ marginTop: "0px" }}
                                     >
                                       <button
                                         className="filterBtn"
@@ -963,11 +1029,13 @@ const DriverDetails = () => {
                                         <thead>
                                           <tr className="align-middle">
                                             {jobList &&
-                                            jobList.some(
-                                              (item) =>
-                                                item.payment_release ===
-                                                "request_payment"
-                                            ) ? (
+                                            //  jobList.some(
+                                            //   (item) =>
+                                            //     item.payment_release ===
+                                            //     "request_payment"
+                                            // )
+                                            jobTypeTab == "upPaidJobs" &&
+                                            jobList.length > 0 ? (
                                               <th
                                                 className="tableThBg tablethleft leftsidepadding"
                                                 style={{ minWidth: "40px" }}
@@ -1087,43 +1155,48 @@ const DriverDetails = () => {
                                                   className="tableDashtd align-middle"
                                                   key={index}
                                                 >
-                                                  {item.payment_release ===
-                                                  "request_payment" ? (
-                                                    <td className="leftsidepadding">
-                                                      <div
-                                                        className={
-                                                          Styles.tableCheckTd
-                                                        }
-                                                      >
-                                                        <input
-                                                          type="checkbox"
-                                                          className={
-                                                            Styles.tableCheckTdInput
-                                                          }
-                                                          checked={selectedRows.some(
-                                                            (row) =>
-                                                              row.id === item.id
-                                                          )}
-                                                          onChange={() =>
-                                                            handleCheckboxChange(
-                                                              item,
-                                                              "single"
-                                                            )
-                                                          }
-                                                        />
-                                                      </div>
-                                                    </td>
-                                                  ) : (
-                                                    <>
-                                                      <td className="">
+                                                  {
+                                                    // item.payment_release ===
+                                                    // "request_payment"
+                                                    jobTypeTab ==
+                                                    "upPaidJobs" ? (
+                                                      <td className="leftsidepadding">
                                                         <div
                                                           className={
                                                             Styles.tableCheckTd
                                                           }
-                                                        ></div>
+                                                        >
+                                                          <input
+                                                            type="checkbox"
+                                                            className={
+                                                              Styles.tableCheckTdInput
+                                                            }
+                                                            checked={selectedRows.some(
+                                                              (row) =>
+                                                                row.id ===
+                                                                item.id
+                                                            )}
+                                                            onChange={() =>
+                                                              handleCheckboxChange(
+                                                                item,
+                                                                "single"
+                                                              )
+                                                            }
+                                                          />
+                                                        </div>
                                                       </td>
-                                                    </>
-                                                  )}
+                                                    ) : (
+                                                      <>
+                                                        <td className="">
+                                                          <div
+                                                            className={
+                                                              Styles.tableCheckTd
+                                                            }
+                                                          ></div>
+                                                        </td>
+                                                      </>
+                                                    )
+                                                  }
                                                   <td className="dashboardTdSource ">
                                                     <div className="tableTextThreeLine">
                                                       {item &&

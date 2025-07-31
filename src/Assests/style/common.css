@@ -671,7 +671,7 @@
 }
 
 .inputDrop {
-  height: 45px;
+  height: 42px;
   font-family: "Inter";
   font-size: 13px;
   font-weight: 400;
@@ -712,7 +712,7 @@
   font-weight: 600;
   text-align: left;
   color: #ffffff;
-  padding: 9px 3px;
+  padding: 10px 3px;
   border-radius: 3px;
   border: 0.8px solid #0094f6;
   width: 51%;
@@ -721,9 +721,9 @@
 .resetBtn {
   color: #0094f6;
   font-family: Inter;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  padding: 9px 9px;
+  padding: 10px 9px;
   border-radius: 3px;
   border: 0.8px solid #0094f6;
   width: 46%;
@@ -869,6 +869,12 @@
   border-left: 1px solid white;
 }
 .userDetailsTabsMain button#justify-tab-example-tab-Review {
+  border-right: none;
+}
+.jobTabSection > li > button {
+  font-size: 16px !important;
+}
+.userDetailsTabsMain button#justify-jobTab-example-tab-paidJobs {
   border-right: none;
 }
 .driverDetailsMainSection {
