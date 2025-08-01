@@ -90,6 +90,7 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
   const onClose = () => {
     setEditModal({ show: false, item: {} });
     reset();
+    setProfileImage();
   };
 
   //----- function for select profile image-----
@@ -98,7 +99,7 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
       const file = e.target.files[0];
       const fileSizeInMB = (file.size / (1024 * 1024)).toFixed(2);
       if (fileSizeInMB > 5) {
-        Toster(t("FILE_SIZE_LARGE"), "error");
+        Toster(t("File size should be less than 5 MB."), "error");
         return;
       }
       setProfilePreview(URL.createObjectURL(file));

@@ -332,7 +332,7 @@ const User = () => {
                                                 handleShowEdit(item && item)
                                               }
                                             >
-                                              {t("Edit")}
+                                              {t("Edit User")}
                                             </Dropdown.Item>
                                             <Dropdown.Item
                                               onClick={() =>

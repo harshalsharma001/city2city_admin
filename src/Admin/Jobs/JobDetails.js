@@ -1852,7 +1852,9 @@ const JobDetails = () => {
                       )}
                       <div className={Styles.releasePaymentBtn}>
                         {jobData &&
-                        jobData.payment_release === "request_payment" ? (
+                        jobData.payment_status === "pending" &&
+                        jobData.job_status == "complete" ? (
+                          // jobData.payment_release === "request_payment" ? (
                           <button
                             onClick={() => {
                               paymentReleaseShowPopup();

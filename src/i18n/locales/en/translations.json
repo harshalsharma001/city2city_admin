@@ -395,7 +395,7 @@
   "SUCCESS": "Success",
   "JOB_TRACK": "Job Tracking",
   "SEARCH_FOR_JOBS": "Search by location, customer name and driver name",
-  "SEARCH_FOR_DRIVER": "Search by location, driver name...",
+  "SEARCH_FOR_DRIVER": "Search by location...",
   "SEARCH_FOR_USER": "Search by location and driver name",
   "INVALID_JOBID": "Invalid job id",
   "REQUEST_STATUS_TEXT": "Request status",

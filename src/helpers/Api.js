@@ -889,6 +889,18 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ------ Driver Payment Release -----*/
+  static async driverPaymentRelease(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/driver-payment`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

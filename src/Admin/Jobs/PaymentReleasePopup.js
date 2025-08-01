@@ -53,6 +53,42 @@ function PaymentReleasePopup(props) {
     });
   };
 
+  const handleDriverPaymentRelease = () => {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("job_ids", props.jobData.id);
+
+    let res = SwiftVanApi.driverPaymentRelease(userToken, requestData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(msg, "success");
+        setIsLoading(false);
+        props.paymentReleaseClosePopup();
+        props.fetchJobDetail();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode) || msg, "error");
+        }
+      }
+    });
+  };
+
   return (
     <>
       {isLoading ? <Loader /> : ""}
@@ -83,7 +119,8 @@ function PaymentReleasePopup(props) {
               </button>
               <button
                 className={styles.buttonYes}
-                onClick={() => paymentReleaseStatus(props.jobData.id)}
+                // onClick={() => paymentReleaseStatus(props.jobData.id)}
+                onClick={() => handleDriverPaymentRelease()}
               >
                 {t("YES")}
               </button>

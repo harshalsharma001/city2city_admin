@@ -1696,7 +1696,7 @@ button#justify-tab-example-tab-Driver_Support {
 .UserTableInner {
   max-height: 65vh !important;
   overflow-y: auto !important;
-  min-height: 190px;
+  min-height: 195px;
 }
 
 .page-link:focus {

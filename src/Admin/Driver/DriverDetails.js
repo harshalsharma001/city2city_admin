@@ -365,7 +365,6 @@ const DriverDetails = () => {
   // ------------**------table check box function---------**------------
 
   const [selectedRows, setSelectedRows] = useState([]);
-  console.log(selectedRows, "selectedRows");
 
   const handleCheckboxChange = (selectedItem, type) => {
     const getRows = jobList.filter(
@@ -482,6 +481,46 @@ const DriverDetails = () => {
           Toster(msg, "error");
         } else {
           Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  const handleDriverPaymentRelease = () => {
+    setIsLoading(true);
+    let requestData = new FormData();
+    const selectedJobIds = selectedRows.map((row) => row.id).join(",");
+    console.log(selectedJobIds, "selectedJobIds");
+    requestData.append("job_ids", selectedJobIds);
+
+    let res = SwiftVanApi.driverPaymentRelease(userToken, requestData);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      // console.log(data, "data");
+      // console.log(msg, "msg");
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(msg, "success");
+        getJobLists();
+        setIsLoading(false);
+        setSelectedRows([]);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode) || msg, "error");
         }
       }
     });
@@ -1407,9 +1446,11 @@ const DriverDetails = () => {
                                                       Styles.tableAmount
                                                     }
                                                   >
-                                                    {item &&
+                                                    {(item &&
+                                                      item.payment_summary[0]
+                                                        ?.amount) ||
                                                     item.payment_summary[0]
-                                                      .amount ? (
+                                                      ?.admin_amount ? (
                                                       <span>
                                                         <span
                                                           className={
@@ -1422,7 +1463,10 @@ const DriverDetails = () => {
                                                               .currency_symbol}
                                                         </span>
                                                         {parseFloat(
-                                                          item &&
+                                                          (item &&
+                                                            item
+                                                              .payment_summary[0]
+                                                              .admin_amount) ||
                                                             item
                                                               .payment_summary[0]
                                                               .amount
@@ -1494,7 +1538,8 @@ const DriverDetails = () => {
                                           </span>
                                           <button
                                             onClick={() => {
-                                              paymentReleaseStatus();
+                                              // paymentReleaseStatus();
+                                              handleDriverPaymentRelease();
                                             }}
                                           >
                                             {t("RELEASE_PAYMENT")}

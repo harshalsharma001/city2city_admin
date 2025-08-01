@@ -37,7 +37,8 @@ export const calculateTotalAmountWithDiscount = (job, type) => {
     } else if (type == "discount") {
       return discount.toFixed(2);
     } else if (type == "driver_earning") {
-      driverEarning = amount - adminCommissionRs;
+      // driverEarning = amount - adminCommissionRs;
+      driverEarning = amount ;
       return driverEarning.toFixed(2);
     } else {
       return 0;
