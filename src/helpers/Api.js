@@ -901,6 +901,18 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ------ fetch driver location -----*/
+  static async fetchDriverLocation(authToken, driver_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/driver-last-location?driver_id=${driver_id}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;
