@@ -893,12 +893,7 @@ class SwiftVanApi {
   /* ------ Driver Payment Release -----*/
   static async driverPaymentRelease(authToken, data) {
     let header = { "access-token": ` ${authToken}` };
-    let res = await this.request(
-      `/driver-payment`,
-      data,
-      "put",
-      header
-    );
+    let res = await this.request(`/driver-payment`, data, "put", header);
     return res;
   }
 
@@ -909,6 +904,18 @@ class SwiftVanApi {
       `/driver-last-location?driver_id=${driver_id}`,
       {},
       "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------ set driver commission -----*/
+  static async setDriverCommission(authToken, driver_id, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/driver-commission/${driver_id}`,
+      data,
+      "put",
       header
     );
     return res;

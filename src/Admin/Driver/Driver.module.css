@@ -412,6 +412,11 @@
 
 /* ----businessLocation--- */
 .businessLocation {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
   margin-top: 10px;
   /* width: 250px; */
   margin-bottom: 10px;
@@ -419,9 +424,9 @@
 .businessLocation p {
   color: #3f3e3e;
   word-break: break-all;
+  margin: 0px;
 }
 .businessLocation h5 {
-  margin-bottom: 0px;
   color: #626262;
 }
 

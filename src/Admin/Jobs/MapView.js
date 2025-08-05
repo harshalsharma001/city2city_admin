@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import "leaflet/dist/leaflet.css";
 import { GoogleMap, DirectionsRenderer, Marker } from "@react-google-maps/api";
 import { STATUS_CODES } from "../../Utils/StatusCode";
 import SwiftVanApi from "../../helpers/Api";
@@ -14,42 +13,38 @@ function MapView({ jobData }) {
 
   const locations = [];
 
-  // useEffect(() => {
-  //   if (jobData) {
-  //     simulateDriverLocation(); // Start simulation
-  //   }
+  useEffect(() => {
+    if (
+      jobData &&
+      userToken &&
+      jobData?.job_status != "complete" &&
+      jobData?.job_status != "cancel_by_admin" &&
+      jobData?.job_status != "pending" &&
+      jobData?.job_status != "cancel_customer" &&
+      jobData?.job_status != "cancel_driver"
+    ) {
+      simulateDriverLocation(); // Start simulation
+    }
 
-  //   return () => {
-  //     clearInterval(intervalRef.current); // Cleanup interval on unmount
-  //   };
-  // }, [jobData]);
+    return () => {
+      clearInterval(intervalRef.current); // Cleanup interval on unmount
+    };
+  }, [jobData]);
 
   const simulateDriverLocation = () => {
-    let lat = jobData.source_latitude;
-    let lng = jobData.source_longitude;
-
-    setDriverLocation({ lat, lng });
+    getDriverLocation(); // <-- Call immediately on first load
 
     intervalRef.current = setInterval(() => {
-      // Simulate driver moving northeast slightly
-      lat += 0.0002;
-      lng += 0.0002;
-      setDriverLocation({ lat, lng });
       getDriverLocation(); // Call to get driver location
-
-      // For real implementation, call API here to get driver location
-      // fetch("/api/driver-location").then(...)
-    }, 500);
+    }, 10000); // Update every 10 seconds
   };
 
   const getDriverLocation = () => {
     let res = SwiftVanApi.fetchDriverLocation(userToken, jobData.driver_id);
     res.then((data) => {
-      // const msg = data && data.data && data.data.message;
-      // const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
-        const { latitude, longitude } = res.data;
-        // setDriverLocation({ lat: latitude, lng: longitude });
+        const { latitude, longitude } = data.data;
+        setDriverLocation({ lat: latitude, lng: longitude });
       }
     });
   };
@@ -127,7 +122,7 @@ function MapView({ jobData }) {
       <GoogleMap
         // center={center}
         zoom={15}
-        mapContainerStyle={{ height: "250px", width: "100%" }}
+        mapContainerStyle={{ height: "300px", width: "100%" }}
       >
         <DirectionsRenderer
           directions={directionsResponse && directionsResponse}

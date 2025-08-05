@@ -26,6 +26,7 @@ import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import Confirm from "../CreateJob/Modals/confirm";
+import CommissionModal from "./CommissionModal";
 
 //---function for driver list------
 const Driver = () => {
@@ -42,6 +43,10 @@ const Driver = () => {
   const [rating, setRating] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+  const [commissionModal, setCommissionModal] = useState({
+    id: "",
+    show: false,
+  });
 
   // function for change document status
   const statusChange = (e) => {
@@ -185,6 +190,13 @@ const Driver = () => {
     setShowConfirm((prevState) => ({
       ...prevState,
       show: false,
+    }));
+  };
+
+  const handleShowCommission = (item) => {
+    setCommissionModal(() => ({
+      item,
+      show: true,
     }));
   };
 
@@ -344,6 +356,12 @@ const Driver = () => {
                                 className="tableThBg"
                                 style={{ minWidth: "80px" }}
                               >
+                                {t("COMMISSION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "80px" }}
+                              >
                                 {t("STATUS_ITEM")}
                               </th>
                               <th
@@ -430,6 +448,12 @@ const Driver = () => {
                                         )}
                                     </td>
                                     <td className="tableTdText">
+                                      {/* Nullish coalescing assignment (??=) */}
+                                      {item
+                                        ? `${(item.commission ??= 0)} %`
+                                        : "NA"}
+                                    </td>
+                                    <td className="tableTdText">
                                       {item && item.is_active === 1 ? (
                                         <div className="activeClass">
                                           {t("ACTIVE")}
@@ -479,6 +503,13 @@ const Driver = () => {
                                               }}
                                             >
                                               {t("VIEW_DROPDOWN")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                handleShowCommission(item);
+                                              }}
+                                            >
+                                              {t("COMMISSION")}
                                             </Dropdown.Item>
                                             <Dropdown.Item
                                               onClick={() =>
@@ -557,6 +588,12 @@ const Driver = () => {
         subTitle={t("SURE_DELETE_ACCOUNT")}
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
+      />
+
+      <CommissionModal
+        commissionModal={commissionModal}
+        setCommissionModal={setCommissionModal}
+        getDriverList={getDriverList}
       />
     </>
   );

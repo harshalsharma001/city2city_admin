@@ -24,6 +24,12 @@ import Toster from "../../Utils/Toster";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import Footer from "../Footer/Footer";
+import { COMMISSION_TYPE } from "../../Utils/Constant";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import SwiftVanApi from "../../helpers/Api";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import Loader from "../../Validation/LoadingSpinner";
 // import AddCoupon from "./Modals/addCoupon";
 
 function PrevArrow(props) {
@@ -157,6 +163,7 @@ function JobSummary() {
   const [price, setPrice] = useState();
   const [commission, setCommission] = useState();
   const [driverEarning, setDriverEarning] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (storedCoupon) {
@@ -168,6 +175,8 @@ function JobSummary() {
     if (storedJobType == "customJob") {
       setPrice(storedCustomTypes.price);
       setCommission(storedCustomTypes.commission);
+    } else {
+      fetchSettingOptionData();
     }
   }, []);
 
@@ -184,6 +193,40 @@ function JobSummary() {
 
   const [showCoupon, setShowCoupon] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState();
+
+  const fetchSettingOptionData = () => {
+    setIsLoading(true);
+    let res = SwiftVanApi.settingOptionList(
+      userToken,
+      COMMISSION_TYPE.COMMISSION
+    );
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        setCommission(data.data[0].option_value);
+        setIsLoading(false);
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
 
   const onBack = () => {
     dispatch(updateIsBackToFifth(true));
@@ -316,6 +359,7 @@ function JobSummary() {
   return (
     <>
       <div className="adminPageWrapper">
+        {isLoading ? <Loader /> : ""}
         <div className="adminPageInner">
           <div className="adminPageInner_sidebar">
             <Sidebar />

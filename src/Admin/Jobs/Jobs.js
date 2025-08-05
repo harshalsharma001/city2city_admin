@@ -141,6 +141,8 @@ const Jobs = () => {
       Toster(t("SESSION_EXPIRED"), "error");
       navigate("/");
       setIsLoading(false);
+    } else {
+      setIsLoading(false);
     }
   }
 

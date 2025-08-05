@@ -52,7 +52,7 @@ const DriverDetails = () => {
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
   const [documentData, setDocumentData] = useState("");
-  const [pageNumber, setPageNumber] = useState();
+  const [pageNumber, setPageNumber] = useState(1);
   const [totalRecords, setTotalRecords] = useState();
   const [totalRecordsReview, setTotalRecordsReview] = useState();
   const [jobList, setJobList] = useState();
@@ -287,7 +287,7 @@ const DriverDetails = () => {
       reset == true ? "" : filterByTrackJob,
       jobTypeTab === "allJobs"
         ? ""
-        : jobTypeTab === "upPaidJobs"
+        : jobTypeTab === "unPaidJobs"
         ? "pending"
         : "release_payment"
     );
@@ -528,7 +528,11 @@ const DriverDetails = () => {
 
   const handleTabChange = (key) => {
     setJobTypeTab(key); // Optional: if you want to control the active tab
-    resetJobList();
+    setFilterByTrackJob("");
+    setFilterByJobStatus("");
+    setFilterByCategory("");
+    setFilterByStartDate("");
+    setFilterByEndDate("");
   };
 
   return (
@@ -715,7 +719,12 @@ const DriverDetails = () => {
                           <h5>
                             {t("UNIQUE_ID")} - {driverData.unique_id}
                           </h5>
-                          <p>{driverData.company_name}</p>
+                          <h5>
+                            {t("COMMISSION")} - {driverData.commission}%
+                          </h5>
+                          {driverData.company_name && (
+                            <p>{driverData.company_name}</p>
+                          )}
                           <h5>{driverData.location}</h5>
                         </div>
                       </div>
@@ -898,7 +907,7 @@ const DriverDetails = () => {
                                     ></Tab>
 
                                     <Tab
-                                      eventKey="upPaidJobs"
+                                      eventKey="unPaidJobs"
                                       title={t("Unpaid Jobs")}
                                     ></Tab>
 
@@ -1073,7 +1082,7 @@ const DriverDetails = () => {
                                             //     item.payment_release ===
                                             //     "request_payment"
                                             // )
-                                            jobTypeTab == "upPaidJobs" &&
+                                            jobTypeTab == "unPaidJobs" &&
                                             jobList.length > 0 ? (
                                               <th
                                                 className="tableThBg tablethleft leftsidepadding"
@@ -1198,7 +1207,7 @@ const DriverDetails = () => {
                                                     // item.payment_release ===
                                                     // "request_payment"
                                                     jobTypeTab ==
-                                                    "upPaidJobs" ? (
+                                                    "unPaidJobs" ? (
                                                       <td className="leftsidepadding">
                                                         <div
                                                           className={
@@ -1523,29 +1532,30 @@ const DriverDetails = () => {
                                         {totalDriverEarning.toFixed(2)}
                                       </span>
 
-                                      {selectedRows.length !== 0 && (
-                                        <div
-                                          className={
-                                            Styles.releasePaymentBtnCheckBox
-                                          }
-                                        >
-                                          <span>
-                                            <p>
-                                              {t("AMOUNT_TO_BE_PAID")}
-                                              &nbsp;:
-                                            </p>
-                                            £{totalReleaseAmount.toFixed(2)}
-                                          </span>
-                                          <button
-                                            onClick={() => {
-                                              // paymentReleaseStatus();
-                                              handleDriverPaymentRelease();
-                                            }}
+                                      {selectedRows.length !== 0 &&
+                                        jobTypeTab == "unPaidJobs" && (
+                                          <div
+                                            className={
+                                              Styles.releasePaymentBtnCheckBox
+                                            }
                                           >
-                                            {t("RELEASE_PAYMENT")}
-                                          </button>
-                                        </div>
-                                      )}
+                                            <span>
+                                              <p>
+                                                {t("AMOUNT_TO_BE_PAID")}
+                                                &nbsp;:
+                                              </p>
+                                              £{totalReleaseAmount.toFixed(2)}
+                                            </span>
+                                            <button
+                                              onClick={() => {
+                                                // paymentReleaseStatus();
+                                                handleDriverPaymentRelease();
+                                              }}
+                                            >
+                                              {t("RELEASE_PAYMENT")}
+                                            </button>
+                                          </div>
+                                        )}
                                     </div>
                                   </div>
                                   {/* pagination */}
@@ -2227,21 +2237,24 @@ const DriverDetails = () => {
                               <div className={Styles.accountInfoSection}>
                                 <div>
                                   {t("BANK_NAME")} :{" "}
-                                  {driverData &&
+                                  {(driverData &&
                                     driverData.bankInfo &&
-                                    driverData.bankInfo[0].bank_name}
+                                    driverData.bankInfo[0]?.bank_name) ||
+                                    "N/A"}
                                 </div>
                                 <div>
                                   {t("ACCOUNT_NUMBER")} :{" "}
-                                  {driverData &&
+                                  {(driverData &&
                                     driverData.bankInfo &&
-                                    driverData.bankInfo[0].bank_account_no}
+                                    driverData.bankInfo[0]?.bank_account_no) ||
+                                    "N/A"}
                                 </div>
                                 <div>
                                   {t("SORT_CODE")} :{" "}
-                                  {driverData &&
+                                  {(driverData &&
                                     driverData.bankInfo &&
-                                    driverData.bankInfo[0].sort_code}
+                                    driverData.bankInfo[0]?.sort_code) ||
+                                    "N/A"}
                                 </div>
                               </div>
                             </Tab>
