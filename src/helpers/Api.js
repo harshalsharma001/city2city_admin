@@ -920,6 +920,30 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* -----DRIVER UPDATE DOCUMENT -----*/
+  static async updateDriverDocument(driver_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/document/${driver_id}`,
+      data,
+      "post",
+      header
+    );
+    return res;
+  }
+  
+  /* -----DRIVER UPDATE PROFILE -----*/
+  static async updateDriverProfile(driver_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/profile/${driver_id}`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

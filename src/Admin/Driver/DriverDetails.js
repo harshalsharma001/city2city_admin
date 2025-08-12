@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Header from "../Header/Header";
 import Sidebar from "../Sidebar/Sidebar";
 import { useTranslation } from "react-i18next";
@@ -32,7 +32,10 @@ import DriverStatusModal from "./DriverStatusModal";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
-import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import {
+  MdKeyboardArrowLeft,
+  MdKeyboardArrowRight,
+} from "react-icons/md";
 import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
@@ -41,6 +44,14 @@ import dayjs from "dayjs";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
 import { RangePicker, rangePresets } from "../../Utils/DateRange";
+import { Controller, useForm } from "react-hook-form";
+import { sanitizeHtmlTags } from "../../Validation/Validation";
+import { Autocomplete } from "@react-google-maps/api";
+import PhoneInput from "react-phone-input-2";
+import { AiFillCamera } from "react-icons/ai";
+import { RiUploadCloud2Fill } from "react-icons/ri";
+
+import DocumentEditModal from "./DriverDocument";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -49,6 +60,17 @@ const DriverDetails = () => {
   const dispatch = useDispatch();
   const { userToken } = useSelector((state) => state.user);
   const { id } = useParams();
+  const placeApiKey = process.env.REACT_APP_GOOGLE_PLACE_API_KEY;
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    control,
+    clearErrors,
+    formState: { errors },
+  } = useForm();
+
   const [driverData, setDriverData] = useState("");
   const [vehicleData, setVehicleData] = useState("");
   const [documentData, setDocumentData] = useState("");
@@ -102,6 +124,119 @@ const DriverDetails = () => {
     },
     { id: "1", label: "Packing", type: "packing", isChecked: false },
   ]);
+
+  const autocomplete = useRef(null);
+  const [phoneNo, setPhoneNo] = useState("");
+  const [dialCode, setDialCode] = useState("");
+  const [countryCode, setCountryCode] = useState("");
+  const [profilePreview, setProfilePreview] = useState();
+  const [profileImage, setProfileImage] = useState("");
+  const [showErrorMsg, setShowErrorMsg] = useState(false);
+  const [businessLocation, setBusinessLocation] = useState({
+    address: "",
+    lat: "",
+    lng: "",
+  });
+
+  const [googleMapsLoaded, setGoogleMapsLoaded] = useState(false);
+
+  const [documentModal, setDocumentModal] = useState(false);
+  const [documentList, setDocumentList] = useState("");
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${placeApiKey}&libraries=places`;
+    script.async = true;
+    script.onload = () => {
+      setGoogleMapsLoaded(true);
+    };
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  // disable space on key press input
+  const handleKeyPress = (e, t) => {
+    if (e.target.value == " ") setValue(e.target.name, e.target.value.trim());
+  };
+
+  // disable space on key press input email field
+  const onInputChange = (e) => {
+    setValue(e.target.name, e.target.value.replace(/\s/g, "")); // this remove from all string
+  };
+
+  // function for apply validation in phoneNumber field
+  const validateNumber = () => {
+    if (!phoneNo) {
+      return `${t("CONTACT_REQUIRED")}`;
+    } else {
+      const minPhoneNumberLength = 5;
+      const maxPhoneNumberLength = 15;
+      if (phoneNo.length < minPhoneNumberLength) {
+        return `${t("PHONE_MINLENGTH")}`;
+      }
+      if (phoneNo.length > maxPhoneNumberLength) {
+        return `${t("PHONE_MAXLENGTH")}`;
+      }
+
+      return true;
+    }
+  };
+
+  //----- function for select profile image-----
+  function onImageChange(e) {
+    if (e.target.files.length !== 0) {
+      const file = e.target.files[0];
+      const fileSizeInMB = (file.size / (1024 * 1024)).toFixed(2);
+      if (fileSizeInMB > 5) {
+        Toster(t("FILE_SIZE_LARGE"), "error");
+        return;
+      }
+      setProfilePreview(URL.createObjectURL(e.target.files[0]));
+      setProfileImage(e.target.files[0]);
+    }
+  }
+
+  const handlePlaceSelected = (place) => {
+    setShowErrorMsg(false);
+    setBusinessLocation({
+      address: autocomplete.current.getPlace().formatted_address,
+      lat: autocomplete.current.getPlace().geometry.location.lat(),
+      lng: autocomplete.current.getPlace().geometry.location.lng(),
+    });
+  };
+
+  const handleLocationChange = (value) => {
+    setBusinessLocation((prev) => ({
+      ...prev,
+      lat: "",
+      lng: "",
+      address: value,
+    }));
+  };
+
+
+  // prefill profile data of driver
+  useEffect(() => {
+    if (driverData) {
+      setValue("firstName", driverData.first_name || "");
+      setValue("lastName", driverData.last_name || "");
+      setValue("email", driverData.email || "");
+      setValue("driverCompany", driverData.company_name || "");
+      setValue("profileImage", driverData.profile_image || "");
+      setProfilePreview(driverData.profile_image || "");
+      setBusinessLocation({
+        address: driverData.location || "",
+        lat: driverData.latitude || "",
+        lng: driverData.longitude || "",
+      });
+      setPhoneNo(driverData.phone_number || "");
+      setDialCode(driverData.dial_code || "");
+      setCountryCode(driverData.country_code || "");
+    }
+  }, [driverData]);
 
   useEffect(() => {
     if (driverData) {
@@ -533,6 +668,104 @@ const DriverDetails = () => {
     setFilterByCategory("");
     setFilterByStartDate("");
     setFilterByEndDate("");
+  };
+
+  const onSubmit = async (formdata) => {
+    if (!businessLocation.lat) {
+      setShowErrorMsg(true);
+      return;
+    }
+
+    let requestData = new FormData();
+    requestData.append(
+      "first_name",
+      formdata ? formdata.firstName && formdata.firstName.trim() : ""
+    );
+    requestData.append(
+      "last_name",
+      formdata ? formdata.lastName && formdata.lastName.trim() : ""
+    );
+    requestData.append("email", formdata.email ? formdata.email.trim() : "");
+    requestData.append(
+      "company_name",
+      formdata.driverCompany ? formdata.driverCompany.trim() : ""
+    );
+    requestData.append(
+      "location",
+      businessLocation ? businessLocation.address : ""
+    );
+    requestData.append(
+      "latitude",
+      businessLocation ? Number(businessLocation.lat)?.toFixed(6) : ""
+    );
+    requestData.append(
+      "longitude",
+      businessLocation ? Number(businessLocation.lng)?.toFixed(6) : ""
+    );
+    if (dialCode && !dialCode.includes("+")) {
+      requestData.append("dial_code", `${dialCode}`);
+    } else {
+      requestData.append("dial_code", dialCode);
+    }
+    requestData.append("country_code", countryCode ? countryCode : "");
+    requestData.append("phone_number", phoneNo ? phoneNo : "");
+    requestData.append("profile_image", profileImage ? profileImage : "");
+
+    setIsLoading(true);
+    let res = SwiftVanApi.updateDriverProfile(id, requestData, userToken);
+    res.then((data) => {
+      const msg = data && data.data && data.data.message;
+      const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
+      if (data && data.code === STATUS_CODES.SUCCESS) {
+        Toster(t("Profile updated successfully."), "success");
+        setIsLoading(false);
+        getDriverDetails();
+      } else if (
+        (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
+        (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        setIsLoading(false);
+      } else {
+        setIsLoading(false);
+        if (
+          data &&
+          data.data &&
+          data.data.code === STATUS_CODES.SERVER_VALIDATION
+        ) {
+          Toster(msg, "error");
+        } else {
+          Toster(t(ResponseCode), "error");
+        }
+      }
+    });
+  };
+
+  //----- function for open document modal popup-----
+  const handlePopup = (item) => {
+    setDocumentList(item);
+    setDocumentModal(true);
+    {
+      item &&
+        item.document_type == "driving_lincence" &&
+        setTitle(`${t("DRIVING_LICENSE")}`);
+    }
+    {
+      item &&
+        item.document_type == "goods_in_transit_insurance" &&
+        setTitle(`${t("GT_TITLE")}`);
+    }
+    {
+      item &&
+        item.document_type == "hire_reward_insurance" &&
+        setTitle(`${t("HR_TITLE")}`);
+    }
+    {
+      item &&
+        item.document_type == "public_liability_insurance" &&
+        setTitle(`${t("PL_TITLE")}`);
+    }
   };
 
   return (
@@ -1782,6 +2015,251 @@ const DriverDetails = () => {
                               </div>
                             </Tab>
 
+                            {/* ---Edit Driver Profile--- */}
+                            <Tab eventKey="Profile" title={t("Edit Profile")}>
+                              <Container
+                                className={Styles.profileSettingsSection}
+                              >
+                                <Form
+                                  onSubmit={handleSubmit(onSubmit)}
+                                  className="formSection"
+                                  onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                      e.preventDefault();
+                                    }
+                                  }}
+                                >
+                                  <Form.Group className="mb-3">
+                                    <Form.Label>{t("FIRST_NAME")}</Form.Label>
+                                    <Form.Control
+                                      placeholder={`${t("FIRSTNAME_TEXT")}`}
+                                      type="text"
+                                      {...register("firstName", {
+                                        onChange: (e) => handleKeyPress(e),
+                                        pattern: {
+                                          value:
+                                            /^(?=.*[a-zA-Z0-9])[a-zA-Z0-9' -]+$/,
+                                          message: `${t(
+                                            "FIRSTNAME_SPECIALCHAR_NOT_ALLOWED"
+                                          )}`,
+                                        },
+                                        required: {
+                                          value: true,
+                                          message: `${t("FIRSTNAME_REQUIRED")}`,
+                                        },
+                                        minLength: {
+                                          value: 2,
+                                          message: `${t(
+                                            "FIRSTNAME_MINLENGTH"
+                                          )}`,
+                                        },
+                                        maxLength: {
+                                          value: 50,
+                                          message: `${t(
+                                            "FIRSTNAME_MAXLENGTH"
+                                          )}`,
+                                        },
+                                        ...sanitizeHtmlTags(),
+                                      })}
+                                    />
+                                    {errors.firstName && (
+                                      <span className="validateError">
+                                        {errors.firstName.message}
+                                      </span>
+                                    )}
+                                  </Form.Group>
+                                  <Form.Group className="mb-3">
+                                    <Form.Label>{t("LAST_NAME")}</Form.Label>
+                                    <Form.Control
+                                      placeholder={`${t("LASTNAME_TEXT")}`}
+                                      type="text"
+                                      {...register("lastName", {
+                                        onChange: (e) => handleKeyPress(e),
+                                        pattern: {
+                                          value:
+                                            /^(?=.*[a-zA-Z0-9])[a-zA-Z0-9' -]+$/,
+                                          message: `${t(
+                                            "LASTNAME_SPECIALCHAR_NOT_ALLOWED"
+                                          )}`,
+                                        },
+                                        required: {
+                                          value: true,
+                                          message: `${t("LASTNAME_REQUIRED")}`,
+                                        },
+                                        minLength: {
+                                          value: 2,
+                                          message: `${t("LASTNAME_MINLENGTH")}`,
+                                        },
+                                        maxLength: {
+                                          value: 50,
+                                          message: `${t("LASTNAME_MAXLENGTH")}`,
+                                        },
+                                        ...sanitizeHtmlTags(),
+                                      })}
+                                    />
+                                    {errors.lastName && (
+                                      <span className="validateError">
+                                        {errors.lastName.message}
+                                      </span>
+                                    )}
+                                  </Form.Group>
+                                  <Form.Group className="mb-3">
+                                    <Form.Label>{t("EMAIL")}</Form.Label>
+                                    <Form.Control
+                                      placeholder={`${t("EMAIL_TEXT")}`}
+                                      type="text"
+                                      {...register("email", {
+                                        onChange: (e) => onInputChange(e),
+                                        pattern: {
+                                          value:
+                                            /^[a-zA-Z0-9.]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                                          message: `${t("EMAIL_INVALID")}`,
+                                        },
+                                        minLength: {
+                                          value: 5,
+                                          message: `${t("EMAIL_MINLENGTH")}`,
+                                        },
+                                        maxLength: {
+                                          value: 50,
+                                          message: `${t("EMAIL_MAXLENGTH")}`,
+                                        },
+                                        ...sanitizeHtmlTags(),
+                                        required: {
+                                          value: true,
+                                          message: `${t("EMAIL_REQUIRED")}`,
+                                        },
+                                      })}
+                                    />
+                                    {errors.email && (
+                                      <span className="validateError">
+                                        {errors.email.message}
+                                      </span>
+                                    )}
+                                  </Form.Group>
+                                  <Form.Group className="mb-3">
+                                    <Form.Label>{t("Company name")}</Form.Label>
+                                    <Form.Control
+                                      placeholder={`${t(
+                                        "Enter company name (optional)"
+                                      )}`}
+                                      type="text"
+                                      {...register("driverCompany", {
+                                        onChange: (e) => handleKeyPress(e),
+                                      })}
+                                    />
+                                  </Form.Group>
+                                  {googleMapsLoaded && (
+                                    <Form.Group className="mb-3">
+                                      <Form.Label>
+                                        {t("BUSINESS_LOCATION")}
+                                      </Form.Label>
+                                      <Autocomplete
+                                        placeApiKey={placeApiKey}
+                                        onLoad={(auto) => {
+                                          autocomplete.current = auto;
+                                        }}
+                                        onPlaceChanged={(place) =>
+                                          handlePlaceSelected(place)
+                                        }
+                                        options={{
+                                          componentRestrictions: {
+                                            country: "gb",
+                                          },
+                                        }}
+                                      >
+                                        <input
+                                          type="text"
+                                          placeholder={t(
+                                            "Enter business location"
+                                          )}
+                                          value={businessLocation.address}
+                                          onChange={(e) =>
+                                            handleLocationChange(e.target.value)
+                                          }
+                                          className="form-control"
+                                        />
+                                      </Autocomplete>
+                                      {showErrorMsg && (
+                                        <span className="validateError">
+                                          {t("PLS_ENTER_BUSINESS_LOCATION")}
+                                        </span>
+                                      )}
+                                    </Form.Group>
+                                  )}
+                                  <Form.Group className="mb-3 phoneInputSet">
+                                    <Form.Label>{t("CONTACT")}</Form.Label>
+                                    <Controller
+                                      control={control}
+                                      name="phoneNumber"
+                                      render={({ field }) => (
+                                        <PhoneInput
+                                          placeholder={`${t("CONTACT_TEXT")}`}
+                                          country={"gb"}
+                                          countryCodeEditable={false}
+                                          enableLongNumbers={false}
+                                          value={
+                                            (dialCode && dialCode.toString()) +
+                                            (phoneNo && phoneNo.toString())
+                                          }
+                                          onChange={(value, country) => {
+                                            let dialCode = country.dialCode;
+                                            let phone = value.slice(
+                                              dialCode.length,
+                                              value.length
+                                            );
+                                            setCountryCode(country.countryCode);
+                                            setDialCode(dialCode);
+                                            setPhoneNo(phone);
+                                            field.onChange(value);
+                                            clearErrors("phoneNumber");
+                                          }}
+                                        />
+                                      )}
+                                      rules={{ validate: validateNumber }}
+                                    />
+                                    {errors.phoneNumber && (
+                                      <span className="validateError">
+                                        {errors.phoneNumber.message}
+                                      </span>
+                                    )}
+                                  </Form.Group>
+
+                                  <div className={Styles.uploadSection}>
+                                    <div className={Styles.uploadProfile}>
+                                      <div className={Styles.profileImg}>
+                                        <img
+                                          src={profilePreview}
+                                          alt="profile"
+                                        />
+                                      </div>
+                                      <div className={Styles.profileInput}>
+                                        <input
+                                          accept="image/*"
+                                          className="inputfile hideDiv"
+                                          id="file-1"
+                                          name="profileImage"
+                                          type="file"
+                                          style={{ display: "none" }}
+                                          onChange={(e) => {
+                                            onImageChange(e);
+                                          }}
+                                        />
+                                        <label
+                                          htmlFor="file-1"
+                                          className={Styles.uploadPic}
+                                        >
+                                          <AiFillCamera size={22} />
+                                        </label>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div className={Styles.updateBtn}>
+                                    <button type="submit">{t("UPDATE")}</button>
+                                  </div>
+                                </Form>
+                              </Container>
+                            </Tab>
+                            
                             {/* ---Document--- */}
                             <Tab eventKey="Document" title={t("DOCUMENT")}>
                               <Container>
@@ -1960,6 +2438,19 @@ const DriverDetails = () => {
                                                       }
                                                     />
                                                   </span>
+                                                  <div
+                                                    className={
+                                                      Styles.uploadIconDoc
+                                                    }
+                                                  >
+                                                    <RiUploadCloud2Fill
+                                                      onClick={() => {
+                                                        handlePopup(document);
+                                                      }}
+                                                      size={24}
+                                                      color="white"
+                                                    />
+                                                  </div>
                                                 </div>
                                               </div>
 
@@ -2397,6 +2888,14 @@ const DriverDetails = () => {
         vehicleId={vehicleId}
         vehicleStatus={vehicleStatus}
         SetVehicleShow={SetVehicleShow}
+        getDriverDetails={getDriverDetails}
+      />
+
+      <DocumentEditModal
+        documentModal={documentModal}
+        setDocumentModal={setDocumentModal}
+        documentList={documentList}
+        title={title}
         getDriverDetails={getDriverDetails}
       />
     </>
