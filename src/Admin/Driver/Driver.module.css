@@ -642,7 +642,6 @@
   margin: 20px 0px;
 }
 
-
 .uploadSectionDoc h4 {
   color: #0094f6;
   font-size: 18px;
@@ -759,4 +758,20 @@
 .centerError {
   text-align: center;
   margin-top: 7px;
+}
+
+.addVehicleBtn {
+  display: flex;
+  justify-content: end;
+  margin-bottom: 12px;
+}
+
+.addVehicleBtn button {
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #0094f6;
+  color: white;
+  border-radius: 4px;
+  border: none;
+  padding: 8px 32px;
 }

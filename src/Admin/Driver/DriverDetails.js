@@ -32,10 +32,7 @@ import DriverStatusModal from "./DriverStatusModal";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
-import {
-  MdKeyboardArrowLeft,
-  MdKeyboardArrowRight,
-} from "react-icons/md";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
@@ -50,8 +47,9 @@ import { Autocomplete } from "@react-google-maps/api";
 import PhoneInput from "react-phone-input-2";
 import { AiFillCamera } from "react-icons/ai";
 import { RiUploadCloud2Fill } from "react-icons/ri";
-
 import DocumentEditModal from "./DriverDocument";
+import AddVanPopup from "./VehicleSection/AddVanPopup/AddVanPopup";
+import Confirm from "../CreateJob/Modals/confirm";
 
 //-----function for driver details-------
 const DriverDetails = () => {
@@ -143,6 +141,11 @@ const DriverDetails = () => {
   const [documentModal, setDocumentModal] = useState(false);
   const [documentList, setDocumentList] = useState("");
 
+  const [showVanModal, setShowVanModal] = useState(false);
+  const [isUpdate, setIsUpdate] = useState(false);
+  const [vanList, setVanList] = useState("");
+  const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+
   useEffect(() => {
     const script = document.createElement("script");
     script.src = `https://maps.googleapis.com/maps/api/js?key=${placeApiKey}&libraries=places`;
@@ -216,7 +219,6 @@ const DriverDetails = () => {
       address: value,
     }));
   };
-
 
   // prefill profile data of driver
   useEffect(() => {
@@ -766,6 +768,69 @@ const DriverDetails = () => {
         item.document_type == "public_liability_insurance" &&
         setTitle(`${t("PL_TITLE")}`);
     }
+  };
+
+  //----- function for open van modal popup-----
+  const handleVanPopup = (item) => {
+    setVanList(item);
+    setShowVanModal(true);
+  };
+
+  const handleShowConfirm = (id) => {
+    setShowConfirm(() => ({
+      id,
+      show: true,
+    }));
+  };
+
+  // function for delete vehicle data
+  async function handleDeleteVehicle(driver_vehicle_id) {
+    setIsLoading(true);
+    const response = await SwiftVanApi.deleteDriverVehicle(
+      driver_vehicle_id,
+      userToken
+    );
+    setIsLoading(false);
+    const msg = response && response.data && response.data.message;
+    const ResponseCode =
+      STATUS_MSG[response && response.data && response.data.code];
+    if (response && response.code === STATUS_CODES.SUCCESS) {
+      setShowConfirm(() => ({
+        id: "",
+        show: false,
+      }));
+      Toster(t("DELETE_VEHICLE_SUCCESSFULLY"), "success");
+      getDriverDetails();
+    } else if (
+      response &&
+      response.data &&
+      response.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        response &&
+        response.data &&
+        response.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  const handleConfirm = () => {
+    handleDeleteVehicle(showConfirm.id);
+  };
+
+  const handleCancel = () => {
+    setShowConfirm((prevState) => ({
+      ...prevState,
+      show: false,
+    }));
   };
 
   return (
@@ -1825,6 +1890,17 @@ const DriverDetails = () => {
                             {/* ---Vehicle Info--- */}
                             <Tab eventKey="vehicle" title={t("VEHICLE_INFO")}>
                               {/* table */}
+                              <div className={Styles.addVehicleBtn}>
+                                <button
+                                  onClick={() => {
+                                    handleVanPopup("");
+                                    setIsUpdate(false);
+                                  }}
+                                >
+                                  {t("ADD_VAN")}
+                                </button>
+                              </div>
+
                               <div className="tableMainSection">
                                 <div className="tableMainInner">
                                   <div className="DriverTableInner">
@@ -1856,7 +1932,7 @@ const DriverDetails = () => {
 
                                           <th
                                             className="tableThBg"
-                                            style={{ minWidth: "360px" }}
+                                            style={{ minWidth: "260px" }}
                                           >
                                             {t("DESCRIPTION")}
                                           </th>
@@ -1865,6 +1941,12 @@ const DriverDetails = () => {
                                             style={{ minWidth: "100px" }}
                                           >
                                             {t("STATUS")}
+                                          </th>
+                                          <th
+                                            className="tableThBg"
+                                            style={{ minWidth: "50px" }}
+                                          >
+                                            {t("ACTION")}
                                           </th>
                                         </tr>
                                       </thead>
@@ -1992,6 +2074,40 @@ const DriverDetails = () => {
                                                         </div>
                                                       </div>
                                                     )}
+                                                </td>
+                                                <td className="text-center">
+                                                  <div className="TableDropdown">
+                                                    <Dropdown>
+                                                      <Dropdown.Toggle id="dropdown-basic">
+                                                        <div className="optionListNew">
+                                                          <SlOptions />
+                                                        </div>
+                                                      </Dropdown.Toggle>
+
+                                                      <Dropdown.Menu className="dropDownOnlyOneList">
+                                                        <Dropdown.Item
+                                                          onClick={() => {
+                                                            handleVanPopup(
+                                                              vehicle
+                                                            );
+                                                            setIsUpdate(true);
+                                                          }}
+                                                        >
+                                                          {t("Edit")}
+                                                        </Dropdown.Item>
+                                                        <Dropdown.Item
+                                                          onClick={() =>
+                                                            handleShowConfirm(
+                                                              vehicle &&
+                                                                vehicle.id
+                                                            )
+                                                          }
+                                                        >
+                                                          {t("Delete")}
+                                                        </Dropdown.Item>
+                                                      </Dropdown.Menu>
+                                                    </Dropdown>
+                                                  </div>
                                                 </td>
                                               </tr>
                                             );
@@ -2259,7 +2375,7 @@ const DriverDetails = () => {
                                 </Form>
                               </Container>
                             </Tab>
-                            
+
                             {/* ---Document--- */}
                             <Tab eventKey="Document" title={t("DOCUMENT")}>
                               <Container>
@@ -2897,6 +3013,22 @@ const DriverDetails = () => {
         documentList={documentList}
         title={title}
         getDriverDetails={getDriverDetails}
+      />
+
+      {/* Modal for add and edit van */}
+      <AddVanPopup
+        showVanModal={showVanModal}
+        setShowVanModal={setShowVanModal}
+        isUpdate={isUpdate}
+        vanList={vanList}
+        getDriverDetails={getDriverDetails}
+      />
+
+      <Confirm
+        show={showConfirm.show}
+        subTitle={t("SURE_DELETE_VEHICLE")}
+        handleConfirm={handleConfirm}
+        handleCancel={handleCancel}
       />
     </>
   );

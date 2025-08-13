@@ -932,14 +932,28 @@ class SwiftVanApi {
     );
     return res;
   }
-  
+
   /* -----DRIVER UPDATE PROFILE -----*/
   static async updateDriverProfile(driver_id, data, authToken) {
     let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/profile/${driver_id}`, data, "put", header);
+    return res;
+  }
+
+  /* -----ADD/EDIT VEHICLE-----*/
+  static async addDriverVehicle(driver_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/vehicle/${driver_id}`, data, "post", header);
+    return res;
+  }
+
+  /* -----DELETE VEHICLE-----*/
+  static async deleteDriverVehicle(driver_vehicle_id, authToken) {
+    let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/profile/${driver_id}`,
-      data,
-      "put",
+      `/vehicle/${driver_vehicle_id}`,
+      {},
+      "delete",
       header
     );
     return res;
