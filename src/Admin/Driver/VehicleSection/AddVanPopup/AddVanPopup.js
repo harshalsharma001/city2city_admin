@@ -3,7 +3,7 @@ import { MdCancel } from "react-icons/md";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { Form } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
 import { useForm, Controller } from "react-hook-form";
 import { TiArrowSortedDown } from "react-icons/ti";
 import { CiCamera } from "react-icons/ci";
@@ -46,6 +46,7 @@ function AddVanPopup({
   const { userToken } = useSelector((state) => state.user);
   const [selectedYear, setSelectedYear] = useState(null);
   const [formatedDate, setFormatedDate] = useState("");
+  const [vehicleData, setVehicleData] = useState(null);
 
   const currentDate = new Date();
   const maxDate = new Date(currentDate); // Create a new date object based on the current date
@@ -79,6 +80,7 @@ function AddVanPopup({
     reset,
     control,
     clearErrors,
+    watch,
     formState: { errors },
   } = useForm();
 
@@ -125,6 +127,7 @@ function AddVanPopup({
       setSelectVehicleColor("");
       setSelectedYear("");
       setFormatedDate("");
+      setVehicleData("");
     }
   }, [showVanModal]);
 
@@ -154,6 +157,7 @@ function AddVanPopup({
         vehicle_name: (vanList && vanList.colour_name) || "",
       });
       setFormatedDate((vanList.vehicle_year && vanList.vehicle_year) || "");
+      setVehicleData(vanList && JSON.parse(vanList?.vehicle_infos_json));
     } else {
       setVehiclePreview("");
       setVehicleImage("");
@@ -163,11 +167,17 @@ function AddVanPopup({
       setSelectVehicleColor("");
       setSelectedYear("");
       setFormatedDate("");
+      setVehicleData("");
     }
   }, [vanList, showVanModal]);
 
   // --------function for submit add van/edit van api calling--------
   const onSubmit = (formdata) => {
+    if (!vehicleData) {
+      Toster(t("Please find vehicle info first."), "error");
+      return;
+    }
+
     {
       isUpdate === true ? updateApi(formdata) : createApi(formdata);
     }
@@ -201,6 +211,11 @@ function AddVanPopup({
     requestData.append("vehicle_year", formatedDate ? formatedDate : "");
 
     requestData.append("vehicle_image", vehicleImage ? vehicleImage : "");
+
+    requestData.append(
+      "vehicle_infos_json",
+      vehicleData ? JSON.stringify(vehicleData) : ""
+    );
     await SublyApi.addDriverVehicle(id, requestData, userToken).then(
       (response) => {
         const msg = response && response.data && response.data.message;
@@ -261,6 +276,10 @@ function AddVanPopup({
     );
     requestData.append("vehicle_year", formatedDate ? formatedDate : "");
     requestData.append("vehicle_image", vehicleImage ? vehicleImage : "");
+    requestData.append(
+      "vehicle_infos_json",
+      vehicleData ? JSON.stringify(vehicleData) : ""
+    );
     await SublyApi.addDriverVehicle(id, requestData, userToken).then(
       (response) => {
         const msg = response && response.data && response.data.message;
@@ -270,6 +289,7 @@ function AddVanPopup({
           setLoader(false);
           setShowVanModal(false);
           Toster(t("ADD_VAN_SUCCESS"), "success");
+          setVehicleData(null); // clear previous result
           getDriverDetails();
         } else if (
           response &&
@@ -295,6 +315,34 @@ function AddVanPopup({
     );
   };
 
+  const fetchVehicleInfo = () => {
+    // Check vehicle existence
+    const registration_number = watch("LicencePlateNumber");
+    if (
+      !registration_number ||
+      registration_number.length < 2 ||
+      !/^(?=.*[a-zA-Z])(?=.*\d).+$/.test(registration_number)
+    ) {
+      return;
+    }
+
+    setLoader(true);
+    const emailResponse = SublyApi.fetchVehicleInformation(registration_number);
+    emailResponse.then((response) => {
+      const ResponseCode = STATUS_MSG[response?.data?.code];
+      if (response?.code == STATUS_CODES.SUCCESS) {
+        setVehicleData(response?.data);
+        setLoader(false);
+      } else if (response.data.code == STATUS_CODES.SERVER_VALIDATION) {
+        Toster(response.data.message, "error");
+        setLoader(false);
+      } else {
+        Toster(t(ResponseCode), "error");
+        setLoader(false);
+      }
+    });
+  };
+
   return (
     <>
       <div
@@ -305,6 +353,7 @@ function AddVanPopup({
           show={showVanModal}
           onHide={() => {
             setShowVanModal(false);
+            setVehicleData(null); // clear previous result
           }}
           className="colorModal"
           backdrop="static"
@@ -319,6 +368,7 @@ function AddVanPopup({
               <MdCancel
                 onClick={() => {
                   setShowVanModal(false);
+                  setVehicleData(null); // clear previous result
                 }}
               />
             </div>
@@ -336,13 +386,16 @@ function AddVanPopup({
                   }
                 }}
               >
-                <Form.Group className="mb-3">
+                <Form.Group className="mb-3 setIconPassword">
                   <Form.Label>{t("LICENSE_PLATE_NUMBER")}</Form.Label>
                   <Form.Control
                     placeholder={`${t("ENTER_LICENSE")}`}
                     type="text"
                     {...register("LicencePlateNumber", {
-                      onChange: (e) => handleKeyPress(e),
+                      onChange: (e) => {
+                        handleKeyPress(e);
+                        setVehicleData(null); // clear previous result
+                      },
                       required: {
                         value: true,
                         message: `${t("LICENSE_REQUIRED")}`,
@@ -367,7 +420,56 @@ function AddVanPopup({
                       {errors.LicencePlateNumber.message}
                     </span>
                   )}
+                  <div className={styles.rightBtnVehicle}>
+                    <Button onClick={() => fetchVehicleInfo()}>
+                      Find Vehicle
+                    </Button>
+                  </div>
                 </Form.Group>
+
+                <div>
+                  {vehicleData && (
+                    <div className={styles.vehicleSection}>
+                      <div>
+                        Registration Number :{" "}
+                        <span className={styles.vehicleValue}>
+                          {vehicleData.registrationNumber}
+                        </span>
+                      </div>
+                      <div>
+                        Manufacturer :{" "}
+                        <span className={styles.vehicleValue}>
+                          {vehicleData.make}
+                        </span>
+                      </div>
+                      <div>
+                        Colour :{" "}
+                        <span className={styles.vehicleValue}>
+                          {vehicleData.colour}
+                        </span>
+                      </div>
+                      <div>
+                        Year :{" "}
+                        <span className={styles.vehicleValue}>
+                          {vehicleData.yearOfManufacture}
+                        </span>
+                      </div>
+                      <div>
+                        Fuel type :{" "}
+                        <span className={styles.vehicleValue}>
+                          {vehicleData.fuelType}
+                        </span>
+                      </div>
+                      <div>
+                        Engine size :{" "}
+                        <span className={styles.vehicleValue}>
+                          {vehicleData.engineCapacity}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 <Form.Group className="mb-3 setIconPassword">
                   <Form.Label>{t("VEHICLE_CATEGORY")}</Form.Label>
                   <Form.Control
@@ -394,7 +496,7 @@ function AddVanPopup({
                     />
                   </div>
                 </Form.Group>
-                <Form.Group className="mb-3 setIconPassword">
+                {/* <Form.Group className="mb-3 setIconPassword">
                   <Form.Label>{t("COLOR_VEHICLE")}</Form.Label>
                   <Form.Control
                     placeholder={`${t("SELECT_COLOR")}`}
@@ -448,7 +550,7 @@ function AddVanPopup({
                       {errors.vehicleYear.message}
                     </span>
                   )}
-                </Form.Group>
+                </Form.Group> */}
 
                 <Form.Group className="mb-3">
                   <div className={styles.uploadSection}>

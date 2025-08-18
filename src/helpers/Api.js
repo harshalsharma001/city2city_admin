@@ -958,6 +958,17 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ------ fetch vehicle info -----*/
+  static async fetchVehicleInformation(registration_number) {
+    let res = await this.request(
+      `/vehicle-detail/${registration_number}`,
+      {},
+      "get",
+      {}
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

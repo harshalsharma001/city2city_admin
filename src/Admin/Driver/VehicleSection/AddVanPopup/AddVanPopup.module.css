@@ -196,3 +196,38 @@
   text-align: center;
   margin-top: 7px;
 }
+
+.vehicleSection {
+  color: white;
+  background: linear-gradient(303.02deg, #2fc2fe 29.51%, #0094f6 81.02%);
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.vehicleValue {
+  font-weight: 600;
+}
+
+.rightBtnVehicle {
+  right: 4px;
+  top: 30px;
+  font-size: 30px;
+  position: absolute;
+  cursor: pointer;
+  color: #333333;
+}
+
+.rightBtnVehicle button {
+  background: linear-gradient(303.02deg, #2fc2fe 29.51%, #0094f6 81.02%);
+  border-radius: 4px;
+  cursor: pointer;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 8px 16px;
+  border: none;
+}
