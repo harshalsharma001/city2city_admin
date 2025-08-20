@@ -969,6 +969,12 @@ class SwiftVanApi {
     );
     return res;
   }
+
+  /* ------ Verify contact info -----*/
+  static async verifyContactNumber(postData) {
+    let res = await this.request(`/phone-verify`, postData, "post", {});
+    return res;
+  }
 }
 
 export default SwiftVanApi;

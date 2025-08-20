@@ -867,5 +867,7 @@
   "SURE_DELETE_VEHICLE": "Are you sure you want to delete this vehicle?",
   "DELETE_VEHICLE_SUCCESSFULLY": "Vehicle deleted successfully.",
   "ADD_VAN_SUCCESS": "Van added successfully.",
-  "FAILED_VEHICLE_FIND": "Couldn't find a vehicle with the registration."
+  "FAILED_VEHICLE_FIND": "Couldn't find a vehicle with the registration.",
+  "PLEASE_VERIFY_CONTACT": "Please verify contact number.",
+  "FAILED_CONTACT_VERIFY": "Couldn't find a contact number."
 }

@@ -61,3 +61,22 @@
   left: 45px;
   text-align: center;
 }
+.rightBtnPhone {
+  right: 6px;
+  top: 30px;
+  font-size: 30px;
+  position: absolute;
+  cursor: pointer;
+  color: #333333;
+}
+
+.rightBtnPhone button {
+  background: linear-gradient(303.02deg, #509dfc 29.51%, #0f7dff 81.02%);
+  border-radius: 4px;
+  cursor: pointer;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 4px 12px;
+  border: none;
+}

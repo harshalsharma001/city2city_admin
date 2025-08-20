@@ -8,7 +8,7 @@ import Tabs from "react-bootstrap/Tabs";
 import Table from "react-bootstrap/Table";
 import Styles from "../Driver/Driver.module.css";
 import Form from "react-bootstrap/Form";
-import { Col, Row } from "react-bootstrap";
+import { Button, Col, Row } from "react-bootstrap";
 import InputSearch from "../../Assests/Images/uil_search.png";
 import { jobStatus, jobTrackingStatus } from "../../mockData";
 import Container from "react-bootstrap/Container";
@@ -32,7 +32,11 @@ import DriverStatusModal from "./DriverStatusModal";
 import Loader from "../../Validation/LoadingSpinner";
 import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
-import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import {
+  MdKeyboardArrowLeft,
+  MdKeyboardArrowRight,
+  MdVerified,
+} from "react-icons/md";
 import DateRagePopup from "./DateRagePopup";
 import VehicleStatusPopup from "./VehicleStatusPopup";
 import DriverCategoryPopup from "./DriverCategoryPopup";
@@ -145,6 +149,7 @@ const DriverDetails = () => {
   const [isUpdate, setIsUpdate] = useState(false);
   const [vanList, setVanList] = useState("");
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+  const [isContactVerified, setIsContactVerified] = useState(false);
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -237,6 +242,7 @@ const DriverDetails = () => {
       setPhoneNo(driverData.phone_number || "");
       setDialCode(driverData.dial_code || "");
       setCountryCode(driverData.country_code || "");
+      setIsContactVerified(driverData?.phone_number ? true : false);
     }
   }, [driverData]);
 
@@ -678,6 +684,11 @@ const DriverDetails = () => {
       return;
     }
 
+    if (!isContactVerified) {
+      Toster(t("PLEASE_VERIFY_CONTACT"), "info");
+      return;
+    }
+
     let requestData = new FormData();
     requestData.append(
       "first_name",
@@ -831,6 +842,30 @@ const DriverDetails = () => {
       ...prevState,
       show: false,
     }));
+  };
+
+  const fetchContactInfo = () => {
+    clearErrors("phoneNumber");
+
+    const postData = new FormData();
+    postData.append("dial_code", `+${dialCode}`);
+    postData.append("phone_number", phoneNo);
+
+    setIsLoading(true);
+    const contactResponse = SwiftVanApi.verifyContactNumber(postData);
+    contactResponse.then((response) => {
+      const ResponseCode = STATUS_MSG[response?.data?.code];
+      if (response?.code == STATUS_CODES.SUCCESS) {
+        setIsContactVerified(true);
+        setIsLoading(false);
+      } else if (response.data.code == STATUS_CODES.SERVER_VALIDATION) {
+        Toster(response.data.message, "error");
+        setIsLoading(false);
+      } else {
+        Toster(t(ResponseCode), "error");
+        setIsLoading(false);
+      }
+    });
   };
 
   return (
@@ -2302,7 +2337,7 @@ const DriverDetails = () => {
                                       )}
                                     </Form.Group>
                                   )}
-                                  <Form.Group className="mb-3 phoneInputSet">
+                                  <Form.Group className="mb-3 phoneInputSet setIconPassword">
                                     <Form.Label>{t("CONTACT")}</Form.Label>
                                     <Controller
                                       control={control}
@@ -2328,6 +2363,7 @@ const DriverDetails = () => {
                                             setPhoneNo(phone);
                                             field.onChange(value);
                                             clearErrors("phoneNumber");
+                                            setIsContactVerified(false);
                                           }}
                                         />
                                       )}
@@ -2337,6 +2373,20 @@ const DriverDetails = () => {
                                       <span className="validateError">
                                         {errors.phoneNumber.message}
                                       </span>
+                                    )}
+
+                                    {phoneNo.length > 4 && (
+                                      <div className={Styles.rightBtnPhone}>
+                                        {!isContactVerified ? (
+                                          <Button
+                                            onClick={() => fetchContactInfo()}
+                                          >
+                                            Verify
+                                          </Button>
+                                        ) : (
+                                          <MdVerified size={20} color="green" />
+                                        )}
+                                      </div>
                                     )}
                                   </Form.Group>
 

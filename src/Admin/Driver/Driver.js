@@ -381,7 +381,13 @@ const Driver = () => {
                                 return (
                                   <tr key={index} className="align-middle">
                                     <td className="tableTdText text-center tableImgMain ">
-                                      <span>
+                                      <span
+                                        onClick={() => {
+                                          navigate(
+                                            `/driver/driver-details/${item.id}`
+                                          );
+                                        }}
+                                      >
                                         <img
                                           src={item && item.profile_image}
                                           alt=""

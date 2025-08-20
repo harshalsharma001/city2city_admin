@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import styles from "./EditUser.module.css";
 import { useForm } from "react-hook-form";
-import { Form, Modal } from "react-bootstrap";
-import { MdCancel } from "react-icons/md";
+import { Button, Form, Modal } from "react-bootstrap";
+import { MdCancel, MdVerified } from "react-icons/md";
 import { sanitizeHtmlTags } from "../../Utils/sanitizeHtmlTags";
 import SwiftVanApi from "../../helpers/Api";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
@@ -29,6 +29,7 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
   const [countryCode, setCountryCode] = useState("");
   const [profilePreview, setProfilePreview] = useState(profile);
   const [profileImage, setProfileImage] = useState("");
+  const [isContactVerified, setIsContactVerified] = useState(false);
 
   const {
     register,
@@ -59,6 +60,7 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
         ? response?.profile_image
         : profile
     );
+    setIsContactVerified(response?.phone_number ? true : false);
   }, [editModal]);
 
   // disable space on key press input email field
@@ -108,6 +110,11 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
   }
 
   const onSubmit = (data) => {
+    if (!isContactVerified) {
+      Toster(t("PLEASE_VERIFY_CONTACT"), "info");
+      return;
+    }
+
     const requestData = new FormData();
 
     requestData.append(
@@ -160,6 +167,31 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
         } else {
           Toster(t(ResponseCode), "error");
         }
+      }
+    });
+  };
+
+  const fetchContactInfo = () => {
+    clearErrors("phoneNumber");
+
+    setIsLoading(true);
+
+    const postData = new FormData();
+    postData.append("dial_code", `+${dialCode}`);
+    postData.append("phone_number", phoneNo);
+
+    const contactResponse = SwiftVanApi.verifyContactNumber(postData);
+    contactResponse.then((response) => {
+      const ResponseCode = STATUS_MSG[response?.data?.code];
+      if (response?.code == STATUS_CODES.SUCCESS) {
+        setIsContactVerified(true);
+        setIsLoading(false);
+      } else if (response.data.code == STATUS_CODES.SERVER_VALIDATION) {
+        Toster(response.data.message, "error");
+        setIsLoading(false);
+      } else {
+        Toster(t(ResponseCode), "error");
+        setIsLoading(false);
       }
     });
   };
@@ -272,7 +304,7 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
                     </span>
                   )}
                 </Form.Group>
-                <Form.Group className="mb-3 phoneInputSet">
+                <Form.Group className="mb-3 phoneInputSet setIconPassword">
                   <Form.Label>{t("CONTACT")}</Form.Label>
                   <Controller
                     control={control}
@@ -295,6 +327,7 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
                           setPhoneNo(phone);
                           field.onChange(value);
                           clearErrors("phoneNumber");
+                          setIsContactVerified(false);
                         }}
                       />
                     )}
@@ -304,6 +337,18 @@ export default function EditUser({ editModal, setEditModal, getUserList }) {
                     <span className={styles.errorMsg}>
                       {errors.phoneNumber.message}
                     </span>
+                  )}
+
+                  {phoneNo.length > 4 && (
+                    <div className={styles.rightBtnPhone}>
+                      {!isContactVerified ? (
+                        <Button onClick={() => fetchContactInfo()}>
+                          Verify
+                        </Button>
+                      ) : (
+                        <MdVerified color="green" style={{ height: "20px" }} />
+                      )}
+                    </div>
                   )}
                 </Form.Group>
                 <div className={styles.uploadSection}>
