@@ -21,6 +21,7 @@ function ReplacePopup({
   tutorialId,
   videoId,
   TutorialList,
+  seletedTutorialData,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -60,6 +61,7 @@ function ReplacePopup({
     PostData.append("tutorial_id", tutorialId);
     PostData.append("vid_id", videoId);
     PostData.append("description", "opo");
+    // PostData.append("description", seletedTutorialData[0]?.description);
     if (videosItems.length > 0) {
       PostData.append("videos", videosItems[0]);
     }

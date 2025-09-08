@@ -79,11 +79,12 @@ class SwiftVanApi {
     search,
     filter_by_doc,
     rating_from,
-    list_type
+    list_type,
+    isRemovePagination = ""
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}&list_type=${list_type}`,
+      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}&list_type=${list_type}&isRemovePagination=${isRemovePagination}`,
       "",
       "get",
       header

@@ -1295,3 +1295,55 @@
 .newDriverText {
   font-weight: 500;
 }
+
+/* Completed job css */
+
+.tableCheckBox {
+  cursor: pointer;
+}
+
+.releasePaymentBtn {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding: 10px 10px 0px 0px;
+  flex-wrap: wrap;
+}
+.releasePaymentBtn span {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  margin-right: 15px;
+  margin-bottom: 10px;
+}
+
+.releasePaymentBtn span p {
+  margin-bottom: 0px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #626262 !important;
+  margin-right: 6px;
+}
+
+.releasePaymentBtn button {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #0094f6;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  padding: 7px 20px;
+  margin-bottom: 10px;
+}
+
+.releasePaymentBtnCheckBox {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  flex-wrap: wrap;
+}
