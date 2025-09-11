@@ -976,6 +976,17 @@ class SwiftVanApi {
     let res = await this.request(`/phone-verify`, postData, "post", {});
     return res;
   }
+
+  static async fetchConnectedAccount(authToken, driver_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/driver/${driver_id}/connectedAccount`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
 }
 
 export default SwiftVanApi;

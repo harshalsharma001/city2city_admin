@@ -150,6 +150,9 @@ const DriverDetails = () => {
   const [vanList, setVanList] = useState("");
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
   const [isContactVerified, setIsContactVerified] = useState(false);
+  const [isPayoutEnable, setIsPayoutEnable] = useState(false);
+  const [bankDetails, setBankDetails] = useState();
+  console.log(bankDetails, "bankDetails");
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -867,6 +870,34 @@ const DriverDetails = () => {
       }
     });
   };
+
+  useEffect(() => {
+    setIsLoading(true);
+
+    SwiftVanApi.fetchConnectedAccount(userToken, id).then((response) => {
+      setIsLoading(false);
+
+      if (response && response.code === STATUS_CODES.SUCCESS) {
+        if (
+          response.data?.account?.external_accounts?.length > 0 &&
+          response.data?.account?.payouts_enabled
+        ) {
+          setIsPayoutEnable(response.data?.account?.payouts_enabled);
+          const responseData = response.data.account.external_accounts[0];
+          setBankDetails(responseData);
+        } else {
+          setBankDetails();
+        }
+      } else if (
+        response &&
+        response.data &&
+        response.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        navigate("/driver-login");
+      }
+    });
+  }, [userToken, dispatch, navigate, setValue]);
 
   return (
     <>
@@ -2892,28 +2923,40 @@ const DriverDetails = () => {
                               className="mt-5"
                             >
                               <div className={Styles.accountInfoSection}>
-                                <div>
-                                  {t("BANK_NAME")} :{" "}
-                                  {(driverData &&
-                                    driverData.bankInfo &&
-                                    driverData.bankInfo[0]?.bank_name) ||
-                                    "N/A"}
-                                </div>
-                                <div>
-                                  {t("ACCOUNT_NUMBER")} :{" "}
-                                  {(driverData &&
-                                    driverData.bankInfo &&
-                                    driverData.bankInfo[0]?.bank_account_no) ||
-                                    "N/A"}
-                                </div>
-                                <div>
-                                  {t("SORT_CODE")} :{" "}
-                                  {(driverData &&
-                                    driverData.bankInfo &&
-                                    driverData.bankInfo[0]?.sort_code) ||
-                                    "N/A"}
-                                </div>
+                                {isPayoutEnable && (
+                                  <>
+                                    <div>
+                                      {t("BANK_NAME")} :{" "}
+                                      {(bankDetails &&
+                                        bankDetails.bank_name &&
+                                        bankDetails.bank_name) ||
+                                        "N/A"}
+                                    </div>
+                                    <div>
+                                      {t("Account Last 4 Digit")} :{" "}
+                                      {(bankDetails &&
+                                        bankDetails.last4 &&
+                                        bankDetails.last4) ||
+                                        "N/A"}
+                                    </div>
+                                    <div>
+                                      {t("Routing Number")} :{" "}
+                                      {(bankDetails &&
+                                        bankDetails.routing_number &&
+                                        bankDetails.routing_number) ||
+                                        "N/A"}
+                                    </div>
+                                  </>
+                                )}
                               </div>
+
+                              {!isPayoutEnable && (
+                                <div className={Styles.payoutDisabled}>
+                                  Payout is not enabled for this account, after
+                                  adding account successfully, info will shows
+                                  here.
+                                </div>
+                              )}
                             </Tab>
 
                             {/* ----Review----- */}

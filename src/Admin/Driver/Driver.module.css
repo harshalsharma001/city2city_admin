@@ -795,3 +795,16 @@
   padding: 4px 12px;
   border: none;
 }
+
+.payoutDisabled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  font-weight: 600;
+  color: red;
+  max-width: 420px;
+  margin: auto;
+  margin-bottom: 42px;
+}

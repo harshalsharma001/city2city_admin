@@ -387,6 +387,7 @@ const Driver = () => {
                                             `/driver/driver-details/${item.id}`
                                           );
                                         }}
+                                        style={{cursor:"pointer"}}
                                       >
                                         <img
                                           src={item && item.profile_image}
