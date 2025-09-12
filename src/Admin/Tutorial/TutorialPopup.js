@@ -23,6 +23,7 @@ function TutorialPopup({
   seletedTutorialData,
   TutorialList,
   eventKeyValue,
+  videoId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -34,8 +35,13 @@ function TutorialPopup({
       mode: "onChange",
     });
 
-  const [previewVideos, setPreviewVideos] = useState([null, null, null]);
+  // const [previewVideos, setPreviewVideos] = useState([null, null, null]);
+  const [previewVideos, setPreviewVideos] = useState(null);
+  const [previewVideo, setPreviewVideo] = useState(null);
+  const [videoFile, setVideoFile] = useState(null);
 
+  const [videoUrl, setVideoUrl] = useState(null);
+  
   useEffect(() => {
     if (seletedTutorialData.length == 0) {
       setPreviewVideos([null, null, null]);
@@ -44,11 +50,15 @@ function TutorialPopup({
     }
     const getVideoCount = seletedTutorialData?.[0]?.videos?.length;
     let array = [];
-    if (getVideoCount) {
-      [...Array(3 - getVideoCount)].map((val) => array.push(null));
-    }
-    setPreviewVideos(array);
-    setValue("description", seletedTutorialData?.[0]?.description);
+    // if (getVideoCount) {
+    //   [...Array(3 - getVideoCount)].map((val) => array.push(null));
+    // }
+    // setPreviewVideos(array);
+    // setValue("description", seletedTutorialData?.[0]?.description);
+
+    setPreviewVideo(tutorialPopupShow?.data?.name);
+    setVideoUrl(tutorialPopupShow?.data?.name);
+    setValue("description", tutorialPopupShow?.data?.description);
   }, [seletedTutorialData, tutorialPopupShow]);
 
   const handleFileSelection = (index) => (e) => {
@@ -72,24 +82,46 @@ function TutorialPopup({
       return item != null;
     });
 
+    if (!videoFile && !tutorialPopupShow?.data?.id) {
+      return Toster(t("VIDEO_IS_REQUIRED"), "info");
+    }
+
+    // PostData.append(
+    //   "type",
+    //   seletedTutorialData.length == 0 ? TUTORIAL_TYPE.ADD : TUTORIAL_TYPE.UPDATE
+    // );
     PostData.append(
       "type",
-      seletedTutorialData.length == 0 ? TUTORIAL_TYPE.ADD : TUTORIAL_TYPE.UPDATE
+      !tutorialPopupShow?.data?.id ? TUTORIAL_TYPE.ADD : TUTORIAL_TYPE.UPDATE
     );
+    // PostData.append("type", TUTORIAL_TYPE.ADD);
+    // {
+    //   seletedTutorialData.length !== 0 &&
+    //     PostData.append("tutorial_id", seletedTutorialData[0]?.id);
+    // }
     {
-      seletedTutorialData.length !== 0 &&
+      tutorialPopupShow?.data?.id &&
         PostData.append("tutorial_id", seletedTutorialData[0]?.id);
     }
-    PostData.append("description", trimmedDescription);
     {
-      seletedTutorialData.length == 0 &&
-        PostData.append("category_id", eventKeyValue);
+      tutorialPopupShow?.data?.id &&
+        PostData.append("vid_id", tutorialPopupShow?.data?.id);
     }
-    videosItems &&
-      videosItems.length > 0 &&
-      videosItems.map((item) => {
-        PostData.append("videos", item);
-      });
+
+    PostData.append("description", trimmedDescription);
+    // {
+    //   seletedTutorialData.length == 0 &&
+    //     PostData.append("category_id", eventKeyValue);
+    // }
+    PostData.append("category_id", eventKeyValue);
+
+    // videosItems &&
+    //   videosItems.length > 0 &&
+    //   videosItems.map((item) => {
+    //     PostData.append("videos", item);
+    //   });
+
+    PostData.append("videos", videoFile);
 
     setIsLoading(true);
     let res = SwiftVanApi.postTutorialData(authToken, PostData);
@@ -99,7 +131,7 @@ function TutorialPopup({
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         {
-          seletedTutorialData.length == 0
+          !tutorialPopupShow?.data?.id
             ? Toster(t("ADD_TUTORIAL_SUCCESSFULLY"), "success")
             : Toster(t("UPDATE_TUTORIAL_SUCCESSFULLY"), "success");
         }
@@ -129,6 +161,7 @@ function TutorialPopup({
   const onClose = () => {
     tutorialPopupHandleClose();
     reset();
+    setVideoFile(null);
   };
 
   return (
@@ -137,9 +170,10 @@ function TutorialPopup({
       <Modal show={tutorialPopupShow.show} onHide={() => onClose()}>
         <div className="addVanPopupMain">
           <Modal.Header>
-            {seletedTutorialData?.[0]?.videos?.length > 0 ? (
+            {tutorialPopupShow?.data?.id ? (
               <Modal.Title>{t("UPDATE_TUTORIAL")}</Modal.Title>
             ) : (
+              // <Modal.Title>{t("ADD_TUTORIAL")}</Modal.Title>
               <Modal.Title>{t("ADD_TUTORIAL")}</Modal.Title>
             )}
             <MdCancel onClick={() => onClose()} />
@@ -147,34 +181,57 @@ function TutorialPopup({
 
           <Modal.Body>
             <form onSubmit={handleSubmit(onSubmit)}>
-              {previewVideos?.length > 0 && (
-                <div className={Styles.tutorialPopupMain}>
-                  <div className={Styles.addVanUploadBtn}>
-                    {previewVideos.length > 0 && <h1>{t("TUTORIAL_VIDEO")}</h1>}
+              <div className={Styles.tutorialPopupMain}>
+                <div className={Styles.addVanUploadBtn}>
+                  <h1>{t("TUTORIAL_VIDEO")}</h1>
 
-                    {previewVideos.map((previewVideo, index) => (
-                      <>
-                        <div className={Styles.vanUploadBtnInner} key={index}>
-                          {previewVideo && (
-                            <div className={Styles.addVanPreviewImg}>
-                              <span
-                                className={Styles.previewImageCrossIcon}
-                                onClick={() => {
-                                  const updatedPreviews = [...previewVideos];
-                                  updatedPreviews[index] = null;
-                                  setPreviewVideos(updatedPreviews);
-                                }}
-                              >
-                                <MdCancel />
-                              </span>
-                            </div>
-                          )}
+                  <div className={Styles.vanUploadBtnInner}>
+                    {/* ❌ / ✅ Clear button */}
+                    <div className={Styles.addVanPreviewImg}>
+                      {(videoFile || previewVideo) && (
+                        <span
+                          className={Styles.previewImageCrossIcon}
+                          onClick={() => {
+                            setVideoFile(null);
+                            setPreviewVideo(null);
+                            setValue("tutorialVideo", null, {
+                              shouldValidate: true,
+                            }); // reset form field
+                          }}
+                        >
+                          <MdCancel />
+                        </span>
+                      )}
+                    </div>
+
+                    {/* File Upload / Preview */}
+                    <Controller
+                      control={control}
+                      name="tutorialVideo"
+                      render={({ field }) => (
+                        <>
+                          {/* hidden input */}
+                          <input
+                            id="fileInput"
+                            type="file"
+                            style={{ display: "none" }}
+                            accept="video/*"
+                            onChange={(e) => {
+                              const file = e.target.files[0];
+                              if (file) {
+                                setVideoFile(file);
+                                setPreviewVideo(URL.createObjectURL(file));
+                                field.onChange(file);
+                              }
+                              e.target.value = null; // allow re-selecting same file
+                            }}
+                          />
 
                           <div className={Styles.vanUploadInnerText}>
                             {previewVideo ? (
                               <div className={Styles.vanUploadImg}>
                                 <video
-                                  src={URL.createObjectURL(previewVideo)}
+                                  src={previewVideo}
                                   controls
                                   width="100%"
                                   height="100%"
@@ -193,52 +250,28 @@ function TutorialPopup({
 
                                 <p>{t("UPLOAD_TUTORIAL_VIDEO")}</p>
 
-                                <div>
-                                  <Controller
-                                    control={control}
-                                    name={`tutorialVideo${index + 1}`}
-                                    render={({ field }) => (
-                                      <input
-                                        id={`file${index}`}
-                                        type="file"
-                                        style={{ display: "none" }}
-                                        accept="video/*"
-                                        onChange={handleFileSelection(index)}
-                                      />
-                                    )}
-                                  />
-                                  <div className={Styles.uploadBtnMain}>
-                                    <button type="button">
-                                      <label
-                                        style={{ cursor: "pointer" }}
-                                        htmlFor={`file${index}`}
-                                      >
-                                        <img src={CameraImg} alt="Camera" />
-                                        {t("UPLOAD")}
-                                      </label>
-                                    </button>
-                                  </div>
+                                <div className={Styles.uploadBtnMain}>
+                                  <button type="button">
+                                    <label
+                                      style={{ cursor: "pointer" }}
+                                      htmlFor="fileInput"
+                                    >
+                                      <img src={CameraImg} alt="Camera" />
+                                      {t("UPLOAD")}
+                                    </label>
+                                  </button>
                                 </div>
                               </>
                             )}
                           </div>
-                        </div>
-
-                        {!previewVideo &&
-                          formState.errors[`tutorialVideo${index + 1}`] && (
-                            <p style={{ color: "red" }}>
-                              {t(
-                                formState.errors[`tutorialVideo${index + 1}`]
-                                  .message
-                              )}
-                            </p>
-                          )}
-                      </>
-                    ))}
+                        </>
+                      )}
+                    />
                   </div>
                 </div>
-              )}
+              </div>
 
+              {/* Description */}
               <Row>
                 <Col lg={12}>
                   <Form.Group className="popupInput">
@@ -253,11 +286,11 @@ function TutorialPopup({
                         "description",
                         Validation.vehicleDescription
                       )}
-                      onChange={(e) => {
+                      onChange={(e) =>
                         setValue("description", e.target.value, {
                           shouldValidate: true,
-                        });
-                      }}
+                        })
+                      }
                     />
                     {formState.errors.description && (
                       <p style={{ color: "red" }}>
@@ -268,6 +301,7 @@ function TutorialPopup({
                 </Col>
               </Row>
 
+              {/* Save button */}
               <div className={Styles.AddVanBtn}>
                 <button type="submit">{t("SAVE")}</button>
               </div>

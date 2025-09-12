@@ -553,7 +553,7 @@ class SwiftVanApi {
   static async getTutorial(authToken, category_type) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
-      `/fetch-tutorial?category_type=${category_type}`,
+      `/fetch-tutorial?category_id=${category_type}`,
       {},
       "get",
       header
