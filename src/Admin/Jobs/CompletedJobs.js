@@ -1,8 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Sidebar from "../Sidebar/Sidebar";
 import Header from "../Header/Header";
 import { useTranslation } from "react-i18next";
-import InputSearch from "../../Assests/Images/uil_search.png";
 import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
 import { Col, Row } from "react-bootstrap";
@@ -16,7 +15,6 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { useDispatch, useSelector } from "react-redux";
 import { userLogoutClear } from "../../Redux/Slices/userSlice";
 import Toster from "../../Utils/Toster";
-import { jobStatus, jobTrackingStatus } from "../../mockData";
 import { LIST_FOR, PAGE } from "../../Utils/Constant";
 import ReactPaginate from "react-paginate";
 import moment from "moment";
@@ -25,10 +23,10 @@ import Loader from "../../Validation/LoadingSpinner";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import dayjs from "dayjs";
 import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
-import { Space } from "antd";
-import { RangePicker, rangePresets } from "../../Utils/DateRange";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Confirm from "../CreateJob/Modals/confirm";
+import ReleaseModal from "./ReleaseModal";
+import ReleaseModal2 from "./ReleaseModal2";
 
 const CompletedJobs = () => {
   const { t } = useTranslation();
@@ -44,7 +42,6 @@ const CompletedJobs = () => {
   const [filterByTrackJob, setFilterByTrackJob] = useState("");
   const [filterByJobStatus, setFilterByJobStatus] = useState("complete");
   const [filterByCategory, setFilterByCategory] = useState("");
-  const [categegory, setCategegory] = useState("");
   const itemsPerPage = PAGE.PAGE_COUNT;
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState({ show: false, id: "" });
@@ -53,7 +50,14 @@ const CompletedJobs = () => {
   const [selectedDriver, setSelectedDriver] = useState("");
   const [isAllChecked, setIsAllChecked] = useState(false);
   const [selectedRows, setSelectedRows] = useState([]);
-  console.log(selectedRows, "selectedRows");
+  const [releaseModal, setReleaseModal] = useState({
+    show: false,
+    jobData: null,
+  });
+  const [releaseModal2, setReleaseModal2] = useState({
+    show: false,
+    jobData: null,
+  });
 
   const getCalculatedAmount = (jobList) => {
     let newValue = 0;
@@ -75,10 +79,6 @@ const CompletedJobs = () => {
     return getCalculatedAmount(selectedRows);
   }, [selectedRows]);
 
-  const totalDriverEarning = useMemo(() => {
-    return getCalculatedAmount(jobList);
-  }, [jobList]);
-
   const handleCheckboxChange = (selectedItem, type) => {
     if (type == "single") {
       const isSelected = selectedRows.some((row) => row.id === selectedItem.id);
@@ -93,7 +93,6 @@ const CompletedJobs = () => {
     }
 
     if (type == "multiple") {
-      // setSelectedRows(getRows);
       setSelectedRows(jobList);
     }
   };
@@ -123,7 +122,6 @@ const CompletedJobs = () => {
     setIsLoading(false);
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
-      // setTotalRecords(details && details.data && details.data.driverCount);
     } else if (
       details &&
       details.data &&
@@ -151,6 +149,15 @@ const CompletedJobs = () => {
   }, [selectedRows, jobList]);
 
   const handleDriverPaymentRelease = () => {
+    setReleaseModal({ show: true, jobData: null });
+  };
+
+  const onConfirmRelease = () => {
+    setReleaseModal({ show: false, jobData: null });
+    setReleaseModal2({ show: true, jobData: null });
+  };
+
+  const onConfirmReleaseFinal = () => {
     setIsLoading(true);
     let requestData = new FormData();
     const selectedJobIds = selectedRows.map((row) => row.id).join(",");
@@ -159,14 +166,13 @@ const CompletedJobs = () => {
     let res = SwiftVanApi.driverPaymentRelease(userToken, requestData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      // console.log(data, "data");
-      // console.log(msg, "msg");
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         Toster(msg, "success");
         getJobLists();
         setIsLoading(false);
         setSelectedRows([]);
+        setReleaseModal2({ show: false, jobData: null });
       } else if (
         (data && data.code === STATUS_CODES.INVALID_TOKEN) ||
         (data && data.data && data.data.code === STATUS_CODES.INVALID_TOKEN)
@@ -192,37 +198,6 @@ const CompletedJobs = () => {
   const handlePageChange = (selectedPage) => {
     const newPageNumber = selectedPage.selected + 1;
     setPageNumber(newPageNumber);
-  };
-
-  const handleDateRangeChange = (dates) => {
-    if (!dates) {
-      resetJobList();
-      return;
-    }
-
-    const [start, end] = dates;
-    setFilterByStartDate(start);
-    setFilterByEndDate(end);
-  };
-
-  // function for change category
-  const ChangeCategory = (e) => {
-    setFilterByCategory(e.target.value);
-  };
-
-  // function for change tracking status
-  const trackingStatus = (e) => {
-    setFilterByTrackJob(e.target.value);
-  };
-
-  // function for change job status
-  const JobStatus = (e) => {
-    setFilterByJobStatus(e.target.value);
-  };
-
-  // function for handle search
-  const hadleSearch = (e) => {
-    setSearch(e.target.value);
   };
 
   // function for get job list
@@ -271,22 +246,6 @@ const CompletedJobs = () => {
   useEffect(() => {
     getJobLists();
   }, [pageNumber, search, selectedDriver]);
-
-  function resetJobList() {
-    setSearch("");
-    setFilterByEndDate("");
-    setFilterByStartDate("");
-    setFilterByTrackJob("");
-    setFilterByJobStatus("");
-    setFilterByCategory("");
-    setPageNumber(1);
-    getJobLists(true);
-  }
-
-  function applyFilterCall() {
-    setPageNumber(1);
-    getJobLists();
-  }
 
   const CancelJobList = (id) => {
     setIsLoading(true);
@@ -482,6 +441,14 @@ const CompletedJobs = () => {
                               <th
                                 className="tableThBg"
                                 style={{
+                                  minWidth: "150px",
+                                }}
+                              >
+                                {t("Complete Job Date")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{
                                   minWidth: "100px",
                                 }}
                               >
@@ -613,6 +580,22 @@ const CompletedJobs = () => {
                                           {moment(item && item.date).format(
                                             "DD/MM/YYYY"
                                           )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className={Styles.tableDate}
+                                      style={{
+                                        Color: "#000000",
+                                      }}
+                                    >
+                                      {item && item.job_complete_date ? (
+                                        <>
+                                          {moment(
+                                            item && item.job_complete_date
+                                          ).format("DD/MM/YYYY")}
                                         </>
                                       ) : (
                                         "NA"
@@ -754,11 +737,6 @@ const CompletedJobs = () => {
                       </div>
 
                       <div className={Styles.releasePaymentBtn}>
-                        {/* <span>
-                          <p>{t("TOTAL_EARNING")}&nbsp;:</p>£
-                          {totalDriverEarning.toFixed(2)}
-                        </span> */}
-
                         {selectedRows.length !== 0 && (
                           <div className={Styles.releasePaymentBtnCheckBox}>
                             <span>
@@ -814,6 +792,18 @@ const CompletedJobs = () => {
           subTitle={t("CANCEL_JOB_SURE")}
           handleConfirm={handleConfirm}
           handleCancel={handleCancel}
+        />
+
+        <ReleaseModal
+          releaseModal={releaseModal}
+          onHide={() => setReleaseModal({ show: false, jobData: null })}
+          onConfirm={onConfirmRelease}
+        />
+
+        <ReleaseModal2
+          releaseModal={releaseModal2}
+          onHide={() => setReleaseModal2({ show: false, jobData: null })}
+          onConfirm={onConfirmReleaseFinal}
         />
         <Footer />
       </div>

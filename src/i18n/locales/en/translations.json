@@ -576,7 +576,7 @@
   "DESCRIPTIONS": "Descriptions",
   "ARE_YOU_SURE_REMOVE_SUPPORT_USER": "Are you sure you want to remove this user?",
   "DELETE_SUPPORT_SUCCESSFULLY": "User deleted successfully.",
-  "ARE_YOU_SURE_PAYMENT_RELEASE": "Are you sure you want to release the payment to the driver?",
+  "ARE_YOU_SURE_PAYMENT_RELEASE": "Are you sure you want to release this payment?",
   "BUSINESS_LOCATION": "Business Location",
   "TUTORIAL_VIDEO": "Tutorial Video",
   "ADD_TUTORIAL": "Add Tutorial",

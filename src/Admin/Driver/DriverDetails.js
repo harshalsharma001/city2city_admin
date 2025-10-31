@@ -1084,7 +1084,11 @@ const DriverDetails = () => {
                             {t("UNIQUE_ID")} - {driverData.unique_id}
                           </h5>
                           <h5>
-                            {t("COMMISSION")} - {driverData.commission}%
+                            {t("COMMISSION")} -{" "}
+                            {driverData.commission
+                              ? driverData.commission
+                              : driverData.globalCommission}
+                            %
                           </h5>
                           {driverData.company_name && (
                             <p>{driverData.company_name}</p>

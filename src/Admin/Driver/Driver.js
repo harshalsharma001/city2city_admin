@@ -43,6 +43,7 @@ const Driver = () => {
   const [rating, setRating] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+  const [globalCommission, setGlobalCommission] = useState();
   const [commissionModal, setCommissionModal] = useState({
     id: "",
     show: false,
@@ -79,6 +80,9 @@ const Driver = () => {
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
       setTotalRecords(details && details.data && details.data.driverCount);
+      setGlobalCommission(
+        details && details.data && details.data.globalCommission
+      );
     } else if (
       details &&
       details.data &&
@@ -193,9 +197,10 @@ const Driver = () => {
     }));
   };
 
-  const handleShowCommission = (item) => {
+  const handleShowCommission = (item, commission) => {
     setCommissionModal(() => ({
       item,
+      driverCommission: commission,
       show: true,
     }));
   };
@@ -387,7 +392,7 @@ const Driver = () => {
                                             `/driver/driver-details/${item.id}`
                                           );
                                         }}
-                                        style={{cursor:"pointer"}}
+                                        style={{ cursor: "pointer" }}
                                       >
                                         <img
                                           src={item && item.profile_image}
@@ -457,7 +462,11 @@ const Driver = () => {
                                     <td className="tableTdText">
                                       {/* Nullish coalescing assignment (??=) */}
                                       {item
-                                        ? `${(item.commission ??= 0)} %`
+                                        ? `${
+                                            item.commission
+                                              ? item.commission
+                                              : globalCommission
+                                          } %`
                                         : "NA"}
                                     </td>
                                     <td className="tableTdText">
@@ -513,7 +522,12 @@ const Driver = () => {
                                             </Dropdown.Item>
                                             <Dropdown.Item
                                               onClick={() => {
-                                                handleShowCommission(item);
+                                                handleShowCommission(
+                                                  item,
+                                                  item.commission
+                                                    ? item.commission
+                                                    : globalCommission
+                                                );
                                               }}
                                             >
                                               {t("COMMISSION")}

@@ -37,8 +37,8 @@ export default function CommissionModal({
     const response = commissionModal.item;
     if (!response) return;
 
-    setValue("CommissionRate", response.commission);
-    setCommissionInput(response.commission);
+    setValue("CommissionRate", commissionModal.driverCommission);
+    setCommissionInput(commissionModal.driverCommission);
   }, [commissionModal]);
 
   const onClose = () => {

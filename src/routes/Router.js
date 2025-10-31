@@ -40,6 +40,7 @@ import { resetAllJobData, setActiveTab } from "../Redux/Slices/createJob";
 import Faq from "../Admin/FAQ/Faq";
 import DeletedAccount from "../Admin/DeletedAccount/DeletedAccount";
 import CompletedJobs from "../Admin/Jobs/CompletedJobs";
+import PaidJobs from "../Admin/Jobs/PaidJobs";
 
 const Router = () => {
   const ScrollToTop = () => {
@@ -136,6 +137,10 @@ const Router = () => {
             path="/jobs"
             element={<PrivateRoute>{<Jobs />}</PrivateRoute>}
           />
+            <Route
+              path="/paid-jobs"
+              element={<PrivateRoute>{<PaidJobs />}</PrivateRoute>}
+            />
           <Route
             path="/complete-jobs"
             element={<PrivateRoute>{<CompletedJobs />}</PrivateRoute>}
