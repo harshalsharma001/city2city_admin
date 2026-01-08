@@ -163,6 +163,48 @@ const Sidebar = () => {
                     </CDBSidebarMenuItem>
                   </li>
                 </NavLink>
+                 <NavLink to="/paid-jobs">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <Icon
+                            icon="material-symbols:paid"
+                            width="24"
+                            height="24"
+                          />
+                        </i>
+                        <span className="item-content">
+                          {t("Paid Jobs")}
+                        </span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
+                <NavLink to="/complete-jobs">
+                  <li>
+                    <CDBSidebarMenuItem className="allBtnPaddingLeft">
+                      <div className=" gmeTLe eDStxa" index="0" role="button">
+                        <i
+                          data-test="fa"
+                          className="sidebarAction  fa  fa-md side-icon"
+                        >
+                          <Icon
+                            icon="weui:done2-filled"
+                            width="24"
+                            height="24"
+                          />
+                        </i>
+                        <span className="item-content">
+                          {t("COMPLETED_JOBS")}
+                        </span>
+                      </div>
+                    </CDBSidebarMenuItem>
+                  </li>
+                </NavLink>
                 <NavLink to="/create-job">
                   <li>
                     <CDBSidebarMenuItem className="allBtnPaddingLeft">

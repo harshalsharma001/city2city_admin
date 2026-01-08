@@ -15,5 +15,12 @@ export default function Toster(text, status) {
       pauseOnFocusLoss: false,
       pauseOnHover: false,
     });
+  } else if (status === "info") {
+    return toast.info(text, {
+      autoClose: 4000,
+      toastId: text,
+      pauseOnFocusLoss: false,
+      pauseOnHover: false,
+    });
   }
 }

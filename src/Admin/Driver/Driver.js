@@ -25,6 +25,8 @@ import Loader from "../../Validation/LoadingSpinner";
 import { formatNumberOneDigit } from "../../Utils/FormateNumber";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import Confirm from "../CreateJob/Modals/confirm";
+import CommissionModal from "./CommissionModal";
 
 //---function for driver list------
 const Driver = () => {
@@ -40,6 +42,12 @@ const Driver = () => {
   const [status, setStatus] = useState("");
   const [rating, setRating] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+  const [globalCommission, setGlobalCommission] = useState();
+  const [commissionModal, setCommissionModal] = useState({
+    id: "",
+    show: false,
+  });
 
   // function for change document status
   const statusChange = (e) => {
@@ -72,6 +80,9 @@ const Driver = () => {
     if (details && details.code === STATUS_CODES.SUCCESS) {
       setDriverList(details && details.data && details.data.driverList);
       setTotalRecords(details && details.data && details.data.driverCount);
+      setGlobalCommission(
+        details && details.data && details.data.globalCommission
+      );
     } else if (
       details &&
       details.data &&
@@ -131,6 +142,68 @@ const Driver = () => {
       }
     }
   }
+
+  // function for delete user account api calling
+  async function handleDeleteAccount(id) {
+    setIsLoading(true);
+    const response = await SwiftVanApi.deleteAccount(userToken, id);
+    setIsLoading(false);
+    const msg = response && response.data && response.data.message;
+    const ResponseCode =
+      STATUS_MSG[response && response.data && response.data.code];
+    if (response && response.code === STATUS_CODES.SUCCESS) {
+      setShowConfirm(() => ({
+        id: "",
+        show: false,
+      }));
+      Toster(t("DELETE_ACCOUNT_SUCCESSFULLY"), "success");
+      getDriverList(true);
+    } else if (
+      response &&
+      response.data &&
+      response.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        response &&
+        response.data &&
+        response.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  const handleShowConfirm = (id) => {
+    setShowConfirm(() => ({
+      id,
+      show: true,
+    }));
+  };
+
+  const handleConfirm = () => {
+    handleDeleteAccount(showConfirm.id);
+  };
+
+  const handleCancel = () => {
+    setShowConfirm((prevState) => ({
+      ...prevState,
+      show: false,
+    }));
+  };
+
+  const handleShowCommission = (item, commission) => {
+    setCommissionModal(() => ({
+      item,
+      driverCommission: commission,
+      show: true,
+    }));
+  };
 
   return (
     <>
@@ -288,6 +361,12 @@ const Driver = () => {
                                 className="tableThBg"
                                 style={{ minWidth: "80px" }}
                               >
+                                {t("COMMISSION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "80px" }}
+                              >
                                 {t("STATUS_ITEM")}
                               </th>
                               <th
@@ -307,7 +386,14 @@ const Driver = () => {
                                 return (
                                   <tr key={index} className="align-middle">
                                     <td className="tableTdText text-center tableImgMain ">
-                                      <span>
+                                      <span
+                                        onClick={() => {
+                                          navigate(
+                                            `/driver/driver-details/${item.id}`
+                                          );
+                                        }}
+                                        style={{ cursor: "pointer" }}
+                                      >
                                         <img
                                           src={item && item.profile_image}
                                           alt=""
@@ -374,6 +460,16 @@ const Driver = () => {
                                         )}
                                     </td>
                                     <td className="tableTdText">
+                                      {/* Nullish coalescing assignment (??=) */}
+                                      {item
+                                        ? `${
+                                            item.commission
+                                              ? item.commission
+                                              : globalCommission
+                                          } %`
+                                        : "NA"}
+                                    </td>
+                                    <td className="tableTdText">
                                       {item && item.is_active === 1 ? (
                                         <div className="activeClass">
                                           {t("ACTIVE")}
@@ -425,6 +521,18 @@ const Driver = () => {
                                               {t("VIEW_DROPDOWN")}
                                             </Dropdown.Item>
                                             <Dropdown.Item
+                                              onClick={() => {
+                                                handleShowCommission(
+                                                  item,
+                                                  item.commission
+                                                    ? item.commission
+                                                    : globalCommission
+                                                );
+                                              }}
+                                            >
+                                              {t("COMMISSION")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
                                               onClick={() =>
                                                 changeUserStatus(
                                                   item && item.id
@@ -434,6 +542,15 @@ const Driver = () => {
                                               {item && item.is_active === 1
                                                 ? `${t("INACTIVE")}`
                                                 : `${t("ACTIVE")}`}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                handleShowConfirm(
+                                                  item && item.id
+                                                )
+                                              }
+                                            >
+                                              {t("DELETE_DROPDOWN")}
                                             </Dropdown.Item>
                                           </Dropdown.Menu>
                                         </Dropdown>
@@ -486,6 +603,19 @@ const Driver = () => {
         </div>
         <Footer />
       </div>
+
+      <Confirm
+        show={showConfirm.show}
+        subTitle={t("SURE_DELETE_ACCOUNT")}
+        handleConfirm={handleConfirm}
+        handleCancel={handleCancel}
+      />
+
+      <CommissionModal
+        commissionModal={commissionModal}
+        setCommissionModal={setCommissionModal}
+        getDriverList={getDriverList}
+      />
     </>
   );
 };

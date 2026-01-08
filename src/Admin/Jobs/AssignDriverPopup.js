@@ -197,7 +197,9 @@ const AssignDriverPopup = ({
                                   <div className={Styles.driverReviewContainer}>
                                     <div className={Styles.driverReviewRating}>
                                       <div>
-                                        {item.rating.average_rating.toFixed(1)}
+                                        {Number(
+                                          item?.rating?.average_rating
+                                        )?.toFixed(1)}
                                       </div>
                                       <IoStar />
                                     </div>

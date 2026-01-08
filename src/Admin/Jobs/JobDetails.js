@@ -166,10 +166,10 @@ const JobDetails = () => {
     if (jobData && jobData.jobTrackList) {
       jobData.jobTrackList.map((val) => {
         if (val.action == "pickup") {
-          setPickupImages(val.image);
+          val.image && setPickupImages(val.image);
         }
         if (val.action == "delivered") {
-          setDeliveredImages(val.image);
+          val.image && setDeliveredImages(val.image);
         }
 
         // Process the jobTrackList to extract stop images
@@ -1780,7 +1780,7 @@ const JobDetails = () => {
                           </div>
                         </div>
                       </div>
-                      {pickupImages.length > 0 ? (
+                      {pickupImages?.length > 0 ? (
                         <div className={Styles.pickUpTitle}>
                           {t("PICKUP_IMAGE")}
                         </div>
@@ -1852,7 +1852,9 @@ const JobDetails = () => {
                       )}
                       <div className={Styles.releasePaymentBtn}>
                         {jobData &&
-                        jobData.payment_release === "request_payment" ? (
+                        jobData.payment_status === "pending" &&
+                        jobData.job_status == "complete" ? (
+                          // jobData.payment_release === "request_payment" ? (
                           <button
                             onClick={() => {
                               paymentReleaseShowPopup();
@@ -2135,6 +2137,7 @@ const JobDetails = () => {
         isChangeDriver={isChangeDriver}
         setIsChangeDriver={setIsChangeDriver}
         fetchJobDetail={fetchJobDetail}
+        jobCommission={jobCommission}
       />
     </>
   );

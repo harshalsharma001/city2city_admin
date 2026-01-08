@@ -79,11 +79,12 @@ class SwiftVanApi {
     search,
     filter_by_doc,
     rating_from,
-    list_type
+    list_type,
+    isRemovePagination = ""
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}&list_type=${list_type}`,
+      `/driver-list?page_no=${page_no}&search=${search}&filter_by_doc=${filter_by_doc}&rating_from=${rating_from}&list_type=${list_type}&isRemovePagination=${isRemovePagination}`,
       "",
       "get",
       header
@@ -312,11 +313,12 @@ class SwiftVanApi {
     filter_by_end_date,
     filter_by_category,
     filter_by_job_status,
-    filter_by_track_job
+    filter_by_track_job,
+    payment_status
   ) {
     let header = { "access-token": `${authToken}` };
     let res = await this.request(
-      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_start_date=${filter_by_start_date}&filter_by_end_date=${filter_by_end_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}`,
+      `/job-list?page_no=${page_no}&search=${search}&list_for=${list_for}&driver_id=${driver_id}&customer_id=${customer_id}&filter_by_start_date=${filter_by_start_date}&filter_by_end_date=${filter_by_end_date}&filter_by_category=${filter_by_category}&filter_by_job_status=${filter_by_job_status}&filter_by_track_job=${filter_by_track_job}&payment_release=${payment_status}`,
       "",
       "get",
       header
@@ -551,7 +553,7 @@ class SwiftVanApi {
   static async getTutorial(authToken, category_type) {
     let header = { "access-token": ` ${authToken}` };
     let res = await this.request(
-      `/fetch-tutorial?category_type=${category_type}`,
+      `/fetch-tutorial?category_id=${category_type}`,
       {},
       "get",
       header
@@ -865,6 +867,122 @@ class SwiftVanApi {
       `/driver-shuffling-process/${id}`,
       data,
       "post",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Delete user account -----*/
+  static async deleteAccount(authToken, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/delete-account/${id}`, {}, "delete", header);
+    return res;
+  }
+
+  /* ------ Delete user account -----*/
+  static async updateCustomerUser(authToken, data, id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/customer-profile/${id}`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
+
+  /* ------ Driver Payment Release -----*/
+  static async driverPaymentRelease(authToken, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(`/driver-payment`, data, "put", header);
+    return res;
+  }
+
+  /* ------ fetch driver location -----*/
+  static async fetchDriverLocation(authToken, driver_id) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/driver-last-location?driver_id=${driver_id}`,
+      {},
+      "get",
+      header
+    );
+    return res;
+  }
+
+  /* ------ set driver commission -----*/
+  static async setDriverCommission(authToken, driver_id, data) {
+    let header = { "access-token": ` ${authToken}` };
+    let res = await this.request(
+      `/driver-commission/${driver_id}`,
+      data,
+      "put",
+      header
+    );
+    return res;
+  }
+
+  /* -----DRIVER UPDATE DOCUMENT -----*/
+  static async updateDriverDocument(driver_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/document/${driver_id}`,
+      data,
+      "post",
+      header
+    );
+    return res;
+  }
+
+  /* -----DRIVER UPDATE PROFILE -----*/
+  static async updateDriverProfile(driver_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/profile/${driver_id}`, data, "put", header);
+    return res;
+  }
+
+  /* -----ADD/EDIT VEHICLE-----*/
+  static async addDriverVehicle(driver_id, data, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(`/vehicle/${driver_id}`, data, "post", header);
+    return res;
+  }
+
+  /* -----DELETE VEHICLE-----*/
+  static async deleteDriverVehicle(driver_vehicle_id, authToken) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/vehicle/${driver_vehicle_id}`,
+      {},
+      "delete",
+      header
+    );
+    return res;
+  }
+
+  /* ------ fetch vehicle info -----*/
+  static async fetchVehicleInformation(registration_number) {
+    let res = await this.request(
+      `/vehicle-detail/${registration_number}`,
+      {},
+      "get",
+      {}
+    );
+    return res;
+  }
+
+  /* ------ Verify contact info -----*/
+  static async verifyContactNumber(postData) {
+    let res = await this.request(`/phone-verify`, postData, "post", {});
+    return res;
+  }
+
+  static async fetchConnectedAccount(authToken, driver_id) {
+    let header = { "access-token": `${authToken}` };
+    let res = await this.request(
+      `/driver/${driver_id}/connectedAccount`,
+      {},
+      "get",
       header
     );
     return res;

@@ -21,6 +21,7 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Loader from "../../Validation/LoadingSpinner";
 import ReplacePopup from "./ReplacePopup";
+import TruncatedText from "./TruncatedText";
 
 const Tutorial = () => {
   const { t } = useTranslation();
@@ -40,8 +41,8 @@ const Tutorial = () => {
 
   const tutorialPopupHandleClose = () =>
     SetTutorialPopupShow({ show: false, id: "" });
-  const tutorialPopupHandleShow = (id) => {
-    SetTutorialPopupShow({ show: true, id });
+  const tutorialPopupHandleShow = (data) => {
+    SetTutorialPopupShow({ show: true, data });
   };
 
   const replaceVideoHandleClose = () =>
@@ -59,7 +60,7 @@ const Tutorial = () => {
   const [tutorialId, setTutorialId] = useState("");
   const [videoId, setVideoId] = useState("");
   const [eventKeyValue, setEventKeyValue] = useState(
-    category && category.length > 0 ? category[0].id : null
+    category && category.length > 0 ? category[0].id : ""
   );
   const [seletedTutorialData, setSeletedTutorialData] = useState([]);
 
@@ -68,7 +69,7 @@ const Tutorial = () => {
   };
 
   useEffect(() => {
-    setEventKeyValue(category && category.length > 0 ? category[0].id : null);
+    setEventKeyValue(category && category.length > 0 ? category[0].id : "");
   }, [category]);
 
   // get category function
@@ -225,6 +226,19 @@ const Tutorial = () => {
                               <>
                                 <div className="categoryTapLeft">
                                   <div className="metadataTapLeft">
+                                    <div className={Styles.videoAddbtn}>
+                                      <button
+                                        className={Styles.btnAddNew}
+                                        onClick={() => {
+                                          UpdateTutorialPopup(
+                                            seletedTutorialData.category_id
+                                          );
+                                        }}
+                                      >
+                                        {t("ADD_NEW")}
+                                      </button>
+                                    </div>
+
                                     {seletedTutorialData &&
                                       seletedTutorialData &&
                                       seletedTutorialData.map((item, idx) => (
@@ -239,34 +253,44 @@ const Tutorial = () => {
                                                 return (
                                                   <div
                                                     className={
-                                                      Styles.TutorialVideoMain
+                                                      Styles.TutorialVideoContainer
                                                     }
-                                                    key={index}
                                                   >
                                                     <div
                                                       className={
-                                                        Styles.TutorialVideoleft
+                                                        Styles.TutorialVideoMain
                                                       }
+                                                      key={index}
                                                     >
-                                                      <ReactPlayer
-                                                        url={data.name}
-                                                        controls
-                                                        width="100%"
-                                                        height="100%"
-                                                      />
-                                                    </div>
-
-                                                    <div
-                                                      className={
-                                                        Styles.TutorialVideoRight
-                                                      }
-                                                    >
-                                                      <span
+                                                      <div
                                                         className={
-                                                          Styles.videoRightBtnTop
+                                                          Styles.TutorialVideoleft
                                                         }
                                                       >
-                                                        <img
+                                                        <ReactPlayer
+                                                          url={data.name}
+                                                          controls
+                                                          width="100%"
+                                                          height="100%"
+                                                        />
+                                                      </div>
+
+                                                      <div
+                                                        className={
+                                                          Styles.TutorialVideoRight
+                                                        }
+                                                      >
+                                                        <span
+                                                          className={
+                                                            Styles.videoRightBtnTop
+                                                          }
+                                                          onClick={() => {
+                                                            UpdateTutorialPopup(
+                                                              data
+                                                            );
+                                                          }}
+                                                        >
+                                                          {/* <img
                                                           src={Repleaceicon}
                                                           alt="Replace"
                                                           onClick={() => {
@@ -276,15 +300,17 @@ const Tutorial = () => {
                                                             );
                                                             setVideoId(data.id);
                                                           }}
-                                                        />
-                                                        <p>{t("REPLACE")}</p>
-                                                      </span>
-                                                      <span
-                                                        className={
-                                                          Styles.videoRightBtnBottom
-                                                        }
-                                                      >
-                                                        <RiDeleteBin6Line
+                                                        /> */}
+                                                          <FaRegEdit
+                                                            size={26}
+                                                          />
+
+                                                          <p>{t("Edit")}</p>
+                                                        </span>
+                                                        <span
+                                                          className={
+                                                            Styles.videoRightBtnBottom
+                                                          }
                                                           onClick={() => {
                                                             tutorialDeletePopupHandleShow();
                                                             setTutorialId(
@@ -292,19 +318,64 @@ const Tutorial = () => {
                                                             );
                                                             setVideoId(data.id);
                                                           }}
+                                                        >
+                                                          <RiDeleteBin6Line />
+                                                          <p>
+                                                            {t(
+                                                              "DELETE_DROPDOWN"
+                                                            )}
+                                                          </p>
+                                                        </span>
+                                                      </div>
+                                                    </div>
+
+                                                    <div
+                                                      className={
+                                                        Styles.descVideoTutorial
+                                                      }
+                                                      key={idx}
+                                                    >
+                                                      <div
+                                                        className={
+                                                          Styles.descVideoTutorialLeft
+                                                        }
+                                                      >
+                                                        {/* {item.description} */}
+                                                        <TruncatedText
+                                                          text={
+                                                            data.description
+                                                          }
+                                                          limit={200}
                                                         />
-                                                        <p>
-                                                          {t("DELETE_DROPDOWN")}
-                                                        </p>
-                                                      </span>
+                                                      </div>
+                                                      {/* <div
+                                                        className={
+                                                          Styles.descVideoTutorialRight
+                                                        }
+                                                      >
+                                                        <span
+                                                          onClick={() => {
+                                                            UpdateTutorialPopup(
+                                                              item.id
+                                                            );
+                                                          }}
+                                                        >
+                                                          <FaRegEdit />
+                                                        </span>
+                                                      </div> */}
                                                     </div>
                                                   </div>
                                                 );
                                               })}
+                                            {item.videos.length == 0 && (
+                                              <div className={Styles.notFound}>
+                                                Tutorial not found.
+                                              </div>
+                                            )}
                                           </div>
                                         </Col>
                                       ))}
-                                    {seletedTutorialData &&
+                                    {/* {seletedTutorialData &&
                                       seletedTutorialData &&
                                       seletedTutorialData.map((item, idx) => (
                                         <div
@@ -332,7 +403,7 @@ const Tutorial = () => {
                                             </span>
                                           </div>
                                         </div>
-                                      ))}
+                                      ))} */}
                                   </div>
                                 </div>
                               </>
@@ -370,6 +441,7 @@ const Tutorial = () => {
         seletedTutorialData={seletedTutorialData}
         TutorialList={TutorialList}
         eventKeyValue={eventKeyValue}
+        videoId={videoId}
       />
       <TutorialDeletePopup
         tutorialDeletePopupShow={tutorialDeletePopupShow}

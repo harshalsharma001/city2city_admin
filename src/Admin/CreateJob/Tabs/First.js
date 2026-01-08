@@ -634,6 +634,9 @@ function First() {
                               onPlaceChanged={(place) =>
                                 handlePlaceSelected(place, "sourceLocation")
                               }
+                              options={{
+                                componentRestrictions: { country: "gb" },
+                              }}
                             >
                               <input
                                 type="text"
@@ -777,6 +780,11 @@ function First() {
                                           ind
                                         )
                                       }
+                                      options={{
+                                        componentRestrictions: {
+                                          country: "gb",
+                                        },
+                                      }}
                                     >
                                       <input
                                         type="text"
@@ -836,6 +844,9 @@ function First() {
                                   "destinationLocation"
                                 )
                               }
+                              options={{
+                                componentRestrictions: { country: "gb" },
+                              }}
                             >
                               <input
                                 type="text"
