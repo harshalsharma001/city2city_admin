@@ -1,153 +1,423 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Header from "../Header/Header";
-import Styles from "../User/User.module.css";
 import { useTranslation } from "react-i18next";
 import Sidebar from "../Sidebar/Sidebar";
 import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
 import InputSearch from "../../Assests/Images/uil_search.png";
-import { UserTable } from "../../mockData";
-import Pagination from "react-bootstrap/Pagination";
-import { NavLink } from "react-router-dom";
-
+import { useNavigate } from "react-router-dom";
+import UserShowMessage from "./UserShowMessage";
+import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
+import SwiftVanApi from "../../helpers/Api";
+import { useDispatch, useSelector } from "react-redux";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import Toster from "../../Utils/Toster";
+import ReactPaginate from "react-paginate";
+import { PAGE } from "../../Utils/Constant";
+import { MdRemoveRedEye } from "react-icons/md";
+import { SlOptions } from "react-icons/sl";
+import Loader from "../../Validation/LoadingSpinner";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import Confirm from "../CreateJob/Modals/confirm";
+import EditUser from "./EditUser";
 
 const User = () => {
   const { t } = useTranslation();
+  const [show, setShow] = useState(false);
+  const target = useRef(null);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { userToken } = useSelector((state) => state.user);
+  const [userList, setUserList] = useState("");
+  const itemsPerPage = PAGE.PAGE_COUNT;
+  const [totalRecords, setTotalRecords] = useState();
+  const [pageNumber, setPageNumber] = useState(1);
+  const [search, setSearch] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [showConfirm, setShowConfirm] = useState({ id: "", show: false });
+  const [editModal, setEditModal] = useState({ id: "", show: false });
+
+  // function for handle pagination
+  const handlePageChange = (selectedPage) => {
+    const newPageNumber = selectedPage.selected + 1;
+    setPageNumber(newPageNumber);
+  };
+
+  // function for handle search
+  const hadleSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  // function for get user list api calling
+  async function getUserList(pageNumber) {
+    setIsLoading(true);
+    const details = await SwiftVanApi.getUserList(
+      userToken,
+      pageNumber,
+      search
+    );
+    setIsLoading(false);
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      setUserList(details && details.data && details.data.customerList);
+      setTotalRecords(details && details.data && details.data.customerCount);
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    }
+  }
+
+  useEffect(() => {
+    getUserList(pageNumber);
+  }, [pageNumber, search]);
+
+  // function for change user status api calling
+  async function changeUserStatus(id) {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("user_id", id);
+    const details = await SwiftVanApi.changeUserStatus(requestData, userToken);
+    setIsLoading(false);
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      getUserList();
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  // function for delete user account api calling
+  async function handleDeleteAccount(id) {
+    setIsLoading(true);
+    const response = await SwiftVanApi.deleteAccount(userToken, id);
+    setIsLoading(false);
+    const msg = response && response.data && response.data.message;
+    const ResponseCode =
+      STATUS_MSG[response && response.data && response.data.code];
+    if (response && response.code === STATUS_CODES.SUCCESS) {
+      setShowConfirm(() => ({
+        id: "",
+        show: false,
+      }));
+      Toster(t("DELETE_ACCOUNT_SUCCESSFULLY"), "success");
+      getUserList();
+    } else if (
+      response &&
+      response.data &&
+      response.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    } else {
+      if (
+        response &&
+        response.data &&
+        response.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  const handleShowConfirm = (id) => {
+    setShowConfirm(() => ({
+      id,
+      show: true,
+    }));
+  };
+
+  const handleShowEdit = (item) => {
+    setEditModal(() => ({
+      item,
+      show: true,
+    }));
+  };
+
+  const handleConfirm = () => {
+    handleDeleteAccount(showConfirm.id);
+  };
+
+  const handleCancel = () => {
+    setShowConfirm((prevState) => ({
+      ...prevState,
+      show: false,
+    }));
+  };
 
   return (
-    <div className="adminPageWrapper">
-      <div className="adminPageInner">
-        <div className="adminPageInner_sidebar">
-          <Sidebar />
-        </div>
-        <div className="adminPageInner_rightside">
-          <div className="headersection">
-            <Header />
+    <>
+      {isLoading ? <Loader /> : ""}
+      <div className="adminPageWrapper">
+        <div className="adminPageInner">
+          <div className="adminPageInner_sidebar">
+            <Sidebar />
           </div>
+          <div className="adminPageInner_rightside">
+            <div className="headersection">
+              <Header />
+            </div>
 
-          <div className="adminPageInner_heading">
-            <div className="UserDetailsMainSection">
-              {/*---search-section---*/}
-              <div className="topSearchSection">
-                <div className="topSearchSectionInner">
-                  <h1>{t("USER")}</h1>
-                  <div className="topSearchMain">
-                    <img src={InputSearch} />
-                    <Form.Control
-                      placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                      aria-label="Username"
-                      aria-describedby="basic-addon1"
-                    />
+            <div className="adminPageInner_heading">
+              <div className="UserDetailsMainSection">
+                {/*---search-section---*/}
+                <div className="topSearchSection">
+                  <div className="topSearchSectionInner">
+                    <h1>{t("USERS")}</h1>
+                    <div className="topSearchMain">
+                      <img src={InputSearch} />
+                      <Form.Control
+                        type="search"
+                        placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
+                        value={search}
+                        onChange={(e) => hadleSearch(e)}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* table */}
-              <div className="tableMainSection">
-                <div className="tableMainInner">
-                  <div className="UserTableInner">
-                    <Table striped responsive="xl">
-                      <thead>
-                        <tr className="align-middle">
-                          <th className="tableThBg tablethleft text-center">
-                            {t("IMG")}
-                          </th>
-                          <th className="tableThBg">{t("NAME")}</th>
-                          <th className="tableThBg">{t("EMAIL")}</th>
-                          <th className="tableThBg">{t("CONTACT_NUMBER")}</th>
-                          <th className="tableThBg">{t("JOBS")}</th>
-                          <th className="tableThBg text-center">{t("VIEW")}</th>
-                          <th className="tableThBg tablethRight text-center">
-                            {t("ACTION")}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {UserTable.map((item, index) => {
-                          return (
-                            <tr key={index} className="align-middle">
-                              <td className="tableTdText text-center ">
-                                <img src={item.Img} alt="gdgdg"></img>
-                              </td>
-                              <td className="tableTdText">{item.Name}</td>
-                              <td className="tableTdText">{item.Email}</td>
-                              <td className="tableTdText">
-                                {item.Contact_Number}
-                              </td>
-                              <td className="tableTdText">{item.Jobs}</td>
-                              <td className="text-center">
-                                <NavLink to="/userdetails">
-                                  <svg
-                                    width="20"
-                                    height="14"
-                                    viewBox="0 0 20 14"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path d={item.View} fill="#333333" />
-                                  </svg>
-                                </NavLink>
-                              </td>
-                              <td className="text-center">{item.Action}</td>
+                {/* table */}
+                <div className="tableMainSection">
+                  <div className="tableMainInner">
+                    <div className="tableBootomScroll">
+                      <div className="UserTableInner">
+                        <Table striped responsive="lg">
+                          <thead>
+                            <tr className="align-middle">
+                              <th className="tableThBg tablethleft text-center">
+                                {t("IMG")}
+                              </th>
+                              <th className="tableThBg">{t("NAME")}</th>
+                              <th className="tableThBg">{t("EMAIL")}</th>
+                              <th className="tableThBg">
+                                {t("CONTACT_NUMBER")}
+                              </th>
+                              <th className="tableThBg">{t("JOBS")}</th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "80px" }}
+                              >
+                                {t("STATUS_ITEM")}
+                              </th>
+                              <th className="tableThBg text-center">
+                                {t("VIEW")}
+                              </th>
+                              <th className="tableThBg tablethRight text-center">
+                                {t("ACTION")}
+                              </th>
                             </tr>
-                          );
-                        })}
-                      </tbody>
-                    </Table>
-                  </div>
+                          </thead>
+                          <tbody>
+                            {userList && userList.length > 0 ? (
+                              userList.map((item, index) => {
+                                return (
+                                  <tr key={index} className="align-middle">
+                                    <td className="tableTdText text-center tableImgMain ">
+                                      <span>
+                                        <img
+                                          src={item && item.profile_image}
+                                          alt="img"
+                                        />
+                                      </span>
+                                    </td>
+                                    <td
+                                      className="tableTdText textUpperLatter"
+                                      style={{ minWidth: "180px" }}
+                                    >
+                                      {item && item.first_name ? (
+                                        <>
+                                          {item && item.first_name}{" "}
+                                          {item && item.last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "200px" }}
+                                    >
+                                      {item && item.email ? item.email : "NA"}
+                                    </td>
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "180px" }}
+                                    >
+                                      {item && item.phone_number ? (
+                                        <>
+                                          {item &&
+                                          item.dial_code &&
+                                          !item.dial_code.includes("+")
+                                            ? `+${item && item.dial_code}`
+                                            : `${item && item.dial_code}`}{" "}
+                                          {formatPhoneNumber(
+                                            item && item.phone_number
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className="tableTdText"
+                                      style={{ minWidth: "80px" }}
+                                    >
+                                      {item && item.jobs_count}
+                                    </td>
+                                    <td className="tableTdText">
+                                      {item && item.is_active === 1 ? (
+                                        <div className="activeClass">
+                                          {t("ACTIVE")}
+                                        </div>
+                                      ) : (
+                                        <div className="InactiveClass">
+                                          {t("INACTIVE")}
+                                        </div>
+                                      )}
+                                    </td>
 
-                  {/* pagination */}
-                  <div className="tablePaginationDash">
-                    <Pagination>
-                      <div className="paginationPrev">
-                        <span>
-                          <svg
-                            width="22"
-                            height="22"
-                            viewBox="0 0 22 22"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M14.7221 2.25024C14.9799 2.50809 15.1247 2.85776 15.1247 3.22236C15.1247 3.58696 14.9799 3.93664 14.7221 4.19449L7.91588 11.0007L14.7221 17.807C14.9726 18.0663 15.1112 18.4136 15.1081 18.7742C15.1049 19.1347 14.9603 19.4796 14.7054 19.7345C14.4504 19.9894 14.1056 20.134 13.7451 20.1372C13.3845 20.1403 13.0372 20.0017 12.7779 19.7512L4.99951 11.9729C4.74173 11.715 4.59692 11.3653 4.59692 11.0007C4.59692 10.6361 4.74173 10.2865 4.99951 10.0286L12.7779 2.25024C13.0357 1.99246 13.3854 1.84766 13.75 1.84766C14.1146 1.84766 14.4643 1.99246 14.7221 2.25024Z"
-                              fill="white"
-                            />
-                          </svg>
-                        </span>
+                                    <td
+                                      className="text-center"
+                                      style={{ minWidth: "120px" }}
+                                    >
+                                      <MdRemoveRedEye
+                                        className="eyeIcon"
+                                        onClick={() => {
+                                          navigate(
+                                            `/user/user-details/${item.id}`
+                                          );
+                                        }}
+                                      />
+                                    </td>
+                                    <td className="text-center">
+                                      <div className="TableDropdown">
+                                        <Dropdown>
+                                          <Dropdown.Toggle id="dropdown-basic">
+                                            <div className="optionList">
+                                              <SlOptions />
+                                            </div>
+                                          </Dropdown.Toggle>
+
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                handleShowEdit(item && item)
+                                              }
+                                            >
+                                              {t("Edit User")}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                changeUserStatus(
+                                                  item && item.id
+                                                )
+                                              }
+                                            >
+                                              {item && item.is_active === 1
+                                                ? `${t("INACTIVE")}`
+                                                : `${t("ACTIVE")}`}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                              onClick={() =>
+                                                handleShowConfirm(
+                                                  item && item.id
+                                                )
+                                              }
+                                            >
+                                              {t("DELETE_DROPDOWN")}
+                                            </Dropdown.Item>
+                                          </Dropdown.Menu>
+                                        </Dropdown>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            ) : (
+                              <tr>
+                                <td colSpan="7" className="centeredCell">
+                                  <div className="dataRecord">
+                                    {t("NO_REC_FOUND")}
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
+                          </tbody>
+                        </Table>
                       </div>
-                      {/* <Pagination.Prev /> */}
-                      <div className="PaginationDashInner">
-                        <p>
-                          1<span>/8</span>
-                        </p>
-                      </div>
-                      {/* <Pagination.Item active>{1}</Pagination.Item> */}
-                      <div className="paginationNext">
-                        <span>
-                          <svg
-                            width="22"
-                            height="22"
-                            viewBox="0 0 22 22"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M7.27787 19.7498C7.0201 19.4919 6.87529 19.1422 6.87529 18.7776C6.87529 18.413 7.0201 18.0634 7.27787 17.8055L14.0841 10.9993L7.27787 4.19301C7.0274 3.93368 6.88881 3.58636 6.89194 3.22583C6.89508 2.86531 7.03968 2.52045 7.29462 2.26551C7.54956 2.01057 7.89442 1.86597 8.25494 1.86283C8.61546 1.8597 8.96279 1.99829 9.22212 2.24876L17.0005 10.0271C17.2583 10.285 17.4031 10.6347 17.4031 10.9993C17.4031 11.3639 17.2583 11.7135 17.0005 11.9714L9.22212 19.7498C8.96427 20.0075 8.6146 20.1523 8.25 20.1523C7.88539 20.1523 7.53572 20.0075 7.27787 19.7498Z"
-                              fill="white"
-                            />
-                          </svg>
-                        </span>
-                      </div>
-                      {/* <Pagination.Next /> */}
-                    </Pagination>
+                    </div>
+
+                    {/* pagination */}
+                    <div className="tablePaginationDash">
+                      {totalRecords > itemsPerPage && (
+                        <ReactPaginate
+                          previousLabel={<MdKeyboardArrowLeft />}
+                          nextLabel={<MdKeyboardArrowRight />}
+                          pageClassName="page-item"
+                          pageLinkClassName="page-link"
+                          previousLinkClassName="page-link"
+                          nextLinkClassName="page-link"
+                          breakLinkClassName="page-link"
+                          containerClassName="pagination"
+                          activeClassName="active"
+                          pageCount={Math.ceil(totalRecords / itemsPerPage)}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
+                          onPageChange={handlePageChange}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <UserShowMessage target={target} show={show} />
+        <Footer />
       </div>
-    </div>
+
+      <Confirm
+        show={showConfirm.show}
+        subTitle={t("SURE_DELETE_ACCOUNT")}
+        handleConfirm={handleConfirm}
+        handleCancel={handleCancel}
+      />
+      <EditUser
+        editModal={editModal}
+        setEditModal={setEditModal}
+        getUserList={getUserList}
+      />
+    </>
   );
 };
 

@@ -1,6 +1,7 @@
 .loginMain {
   width: 100%;
-  padding: 108px 0px;
+  padding: 101.5px 0px;
+  height: 100vh;
   background-color: #0094f6;
   display: flex;
   justify-content: center;
@@ -42,16 +43,16 @@
 }
 
 .loginLogoIn img {
-  width: 112px;
-  height: 92px;
+  width: 157px;
+  height: 157px;
+  object-fit: contain;
 }
 
 .loginLable {
-  color: #202020;
-  font-family: Inter;
-  font-size: 16px;
-  font-style: normal;
+  color: #333333;
   font-weight: 500;
+  font-size: 16px;
+  line-height: 25px;
   margin-bottom: 9px;
 }
 
@@ -65,15 +66,20 @@
 }
 
 .formGroup input {
-  width: 100%;
-  border-radius: 4px;
-  border: 0.5px solid #bfbfbf;
-  padding: 10px 9px;
-  font-family: Inter;
-  font-size: 14px;
-  font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  font-size: 14px;
+  line-height: 16.94px;
+  height: 45px;
+  box-shadow: 0px 3px 12px 0px #ffffff33;
+  border: 1px solid #bfbfbf;
+  background: #ffffff;
+  display: block;
+  width: 100%;
+  padding: 12px 0.75rem;
+  border-radius: 5px;
+}
+.formGroup input::placeholder {
+  color: #7a7a7a;
 }
 .loginForm .forgetPasswordInput {
   padding: 10px 42px 10px 10px;
@@ -82,7 +88,7 @@
 
 .formGroup svg {
   position: absolute;
-  top: 40px;
+  top: 45px;
   right: 13px;
   font-size: 22px;
   cursor: pointer;
@@ -121,5 +127,17 @@
   .loginBoxTop {
     width: 100%;
     width: 86vw;
+  }
+}
+
+@media (max-width: 425px) {
+  .loginLogoIn {
+    width: 140px;
+    height: 140px;
+  }
+
+  .loginLogoIn img {
+    width: 98px;
+    height: 95px;
   }
 }

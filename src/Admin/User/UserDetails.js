@@ -1,315 +1,806 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../Header/Header";
 import { useTranslation } from "react-i18next";
 import Sidebar from "../Sidebar/Sidebar";
 import Table from "react-bootstrap/Table";
 import Form from "react-bootstrap/Form";
 import InputSearch from "../../Assests/Images/uil_search.png";
-import { dashboardTable } from "../../mockData";
-import Pagination from "react-bootstrap/Pagination";
-import { NavLink } from "react-router-dom";
+import { jobStatus, jobTrackingStatus } from "../../mockData";
 import { Col, Row } from "react-bootstrap";
 import Styles from "../User/UserDetails.module.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { Dropdown } from "react-bootstrap";
+import Footer from "../Footer/Footer";
+import SwiftVanApi from "../../helpers/Api";
+import { STATUS_CODES } from "../../Utils/StatusCode";
+import Toster from "../../Utils/Toster";
+import { userLogoutClear } from "../../Redux/Slices/userSlice";
+import { STATUS_MSG } from "../../Utils/StatusMsg";
+import { useDispatch, useSelector } from "react-redux";
+import { SlOptions } from "react-icons/sl";
+import { LIST_FOR, PAGE } from "../../Utils/Constant";
+import ReactPaginate from "react-paginate";
+import moment from "moment";
+import Loader from "../../Validation/LoadingSpinner";
+import { capitalizeFirstLetter } from "../../Utils/CapitalFirstLetter";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import { DatePicker, Space } from "antd";
+import dayjs from "dayjs";
+import { formatPhoneNumber } from "../../Utils/FormateMobileNumber";
+import { calculateTotalAmountWithDiscount } from "../../Utils/CalculateAmountJob";
+import { RangePicker, rangePresets } from "../../Utils/DateRange";
 
+//-----function for user details-------
 const UserDetails = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { userToken } = useSelector((state) => state.user);
+  const { id } = useParams();
+  const [userData, setUserData] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const [totalRecords, setTotalRecords] = useState();
+  const [jobList, setJobList] = useState();
+  const [search, setSearch] = useState("");
+  const [filterByStartDate, setFilterByStartDate] = useState(null);
+  const [filterByEndDate, setFilterByEndDate] = useState(null);
+  const [filterByTrackJob, setFilterByTrackJob] = useState("");
+  const [filterByJobStatus, setFilterByJobStatus] = useState("");
+  const [filterByCategory, setFilterByCategory] = useState("");
+  const [categegory, setCategegory] = useState("");
+  const itemsPerPage = PAGE.PAGE_COUNT;
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handlePageChange = (selectedPage) => {
+    const newPageNumber = selectedPage.selected + 1;
+    setPageNumber(newPageNumber);
+  };
+
+  const handleDateRangeChange = (dates) => {
+    if (!dates) {
+      resetJobList();
+      return;
+    }
+    const [start, end] = dates;
+    setFilterByStartDate(start);
+    setFilterByEndDate(end);
+  };
+
+  // function for change category
+  const ChangeCategory = (e) => {
+    setFilterByCategory(e.target.value);
+  };
+
+  // function for change tracking status
+  const trackingStatus = (e) => {
+    setFilterByTrackJob(e.target.value);
+  };
+
+  // function for change job status
+  const JobStatus = (e) => {
+    setFilterByJobStatus(e.target.value);
+  };
+
+  // function for handle search
+  const hadleSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  // function for get user details api calling
+  async function getUserDetails() {
+    setIsLoading(true);
+    let requestData = new FormData();
+    requestData.append("customer_id", id);
+    const details = await SwiftVanApi.userDetails(requestData, userToken);
+    const msg = details && details.data && details.data.message;
+    const ResponseCode =
+      STATUS_MSG[details && details.data && details.data.code];
+    if (details && details.code === STATUS_CODES.SUCCESS) {
+      setUserData(details && details.data && details.data.customerData);
+      setIsLoading(false);
+    } else if (
+      details &&
+      details.data &&
+      details.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+      setIsLoading(false);
+    } else {
+      setIsLoading(false);
+      if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.SERVER_VALIDATION
+      ) {
+        Toster(msg, "error");
+      } else {
+        Toster(t(ResponseCode), "error");
+      }
+    }
+  }
+
+  useEffect(() => {
+    getUserDetails();
+  }, [id]);
+
+  // function for get category list
+  useEffect(() => {
+    async function getCategoryList(id = "", level = "") {
+      const details = await SwiftVanApi.getCategoryList(userToken, id, level);
+      if (details && details.code === STATUS_CODES.SUCCESS) {
+        setCategegory(details && details.data);
+      } else if (
+        details &&
+        details.data &&
+        details.data.code === STATUS_CODES.INVALID_TOKEN
+      ) {
+        dispatch(userLogoutClear());
+        Toster(t("SESSION_EXPIRED"), "error");
+        navigate("/");
+      }
+    }
+    getCategoryList();
+  }, []);
+
+  // function for get job list
+  async function getJobLists(reset = false) {
+    let formattedStartDate = "";
+    let formattedEndDate = "";
+
+    if (!reset && filterByStartDate && filterByEndDate) {
+      formattedStartDate = dayjs(filterByStartDate).format("YYYY-MM-DD");
+      formattedEndDate = dayjs(filterByEndDate).format("YYYY-MM-DD");
+    }
+    const data = await SwiftVanApi.getJobList(
+      userToken,
+      pageNumber,
+      search,
+      LIST_FOR.CUSTOMER,
+      "",
+
+      id,
+      formattedStartDate,
+      formattedEndDate,
+      reset == true ? "" : filterByCategory,
+      reset == true ? "" : filterByJobStatus,
+      reset == true ? "" : filterByTrackJob
+    );
+    if (data && data.code === STATUS_CODES.SUCCESS) {
+      setJobList(data && data.data && data.data.jobList);
+      setTotalRecords(data && data.data && data.data.jobListCount);
+    } else if (
+      data &&
+      data.data &&
+      data.data.code === STATUS_CODES.INVALID_TOKEN
+    ) {
+      dispatch(userLogoutClear());
+      Toster(t("SESSION_EXPIRED"), "error");
+      navigate("/");
+    }
+  }
+
+  useEffect(() => {
+    getJobLists();
+  }, [pageNumber, search, id]);
+
+  function resetJobList() {
+    setFilterByTrackJob("");
+    setFilterByJobStatus("");
+    setFilterByCategory("");
+    getJobLists(true);
+    setFilterByEndDate("");
+    setFilterByStartDate("");
+    setPageNumber(1);
+  }
+
+  function applyFilterCall() {
+    setPageNumber(1);
+    getJobLists();
+  }
+
   return (
-    <div className="adminPageWrapper">
-      <div className="adminPageInner">
-        <div className="adminPageInner_sidebar">
-          <Sidebar />
-        </div>
-        <div className="adminPageInner_rightside">
-          <div className="headersection">
-            <Header />
+    <>
+      {isLoading ? <Loader /> : ""}
+      <div className="adminPageWrapper">
+        <div className="adminPageInner">
+          <div className="adminPageInner_sidebar">
+            <Sidebar />
           </div>
+          <div className="adminPageInner_rightside">
+            <div className="headersection">
+              <Header />
+            </div>
 
-          <div className="adminPageInner_heading">
-            <div className="userDetailMain">
-              {/* ---userDetail--BackBtn---- */}
-              <div className="userDetailsBackBtn">
-                <span style={{ cursor:"pointer"}} onClick={() => {
-                                  navigate("/user");
-                                }}>
-                  <svg
-                    width="58"
-                    height="58"
-                    viewBox="0 0 58 58"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+            <div className="adminPageInner_heading">
+              <div className="userDetailMain">
+                {/* ---userDetail--BackBtn---- */}
+                <div className="userDetailsBackBtn">
+                  <span
+                    style={{ cursor: "pointer" }}
+                    onClick={() => {
+                      navigate("/user");
+                    }}
                   >
-                    <g filter="url(#filter0_d_1734_2262)">
-                      <circle cx="29" cy="29" r="25" fill="#ECECEC" />
-                    </g>
-                    <path
-                      d="M23.4114 29.958L31.578 38.1247L29.4999 40.1663L17.8333 28.4997L29.4999 16.833L31.578 18.8747L23.4114 27.0413H41.1666V29.958H23.4114Z"
-                      fill="#202020"
-                    />
-                    <defs>
-                      <filter
-                        id="filter0_d_1734_2262"
-                        x="0"
-                        y="0"
-                        width="58"
-                        height="58"
-                        filterUnits="userSpaceOnUse"
-                        color-interpolation-filters="sRGB"
-                      >
-                        <feFlood
-                          flood-opacity="0"
-                          result="BackgroundImageFix"
-                        />
-                        <feColorMatrix
-                          in="SourceAlpha"
-                          type="matrix"
-                          values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
-                          result="hardAlpha"
-                        />
-                        <feOffset />
-                        <feGaussianBlur stdDeviation="2" />
-                        <feComposite in2="hardAlpha" operator="out" />
-                        <feColorMatrix
-                          type="matrix"
-                          values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"
-                        />
-                        <feBlend
-                          mode="normal"
-                          in2="BackgroundImageFix"
-                          result="effect1_dropShadow_1734_2262"
-                        />
-                        <feBlend
-                          mode="normal"
-                          in="SourceGraphic"
-                          in2="effect1_dropShadow_1734_2262"
-                          result="shape"
-                        />
-                      </filter>
-                    </defs>
-                  </svg>
-                </span>
-                <h1>{t("USER_DETAILS")}</h1>
-              </div>
-
-              {/* ---userDetail--profile---- */}
-              <div className="userDetailsProfile">
-                <div className="userDetailsProfileInner">
-                  <div className="userDetailsProfileImg"></div>
-                  <h1>{t("USER_NAME")}</h1>
-                  <p>{t("USER_EMAIL")}</p>
-                  <h5>{t("USER_CONTACT")}</h5>
+                    <svg
+                      width="58"
+                      height="58"
+                      viewBox="0 0 58 58"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g filter="url(#filter0_d_1734_2262)">
+                        <circle cx="29" cy="29" r="25" fill="#ECECEC" />
+                      </g>
+                      <path
+                        d="M23.4114 29.958L31.578 38.1247L29.4999 40.1663L17.8333 28.4997L29.4999 16.833L31.578 18.8747L23.4114 27.0413H41.1666V29.958H23.4114Z"
+                        fill="#202020"
+                      />
+                      <defs>
+                        <filter
+                          id="filter0_d_1734_2262"
+                          x="0"
+                          y="0"
+                          width="58"
+                          height="58"
+                          filterUnits="userSpaceOnUse"
+                          colorInterpolationFilters="sRGB"
+                        >
+                          <feFlood
+                            floodOpacity="0"
+                            result="BackgroundImageFix"
+                          />
+                          <feColorMatrix
+                            in="SourceAlpha"
+                            type="matrix"
+                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                            result="hardAlpha"
+                          />
+                          <feOffset />
+                          <feGaussianBlur stdDeviation="2" />
+                          <feComposite in2="hardAlpha" operator="out" />
+                          <feColorMatrix
+                            type="matrix"
+                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"
+                          />
+                          <feBlend
+                            mode="normal"
+                            in2="BackgroundImageFix"
+                            result="effect1_dropShadow_1734_2262"
+                          />
+                          <feBlend
+                            mode="normal"
+                            in="SourceGraphic"
+                            in2="effect1_dropShadow_1734_2262"
+                            result="shape"
+                          />
+                        </filter>
+                      </defs>
+                    </svg>
+                  </span>
+                  <h1>{t("USER_DETAILS")}</h1>
                 </div>
-              </div>
 
-              {/*---search-section---*/}
-              <div className="topSearchSection">
-                <div className="topSearchSectionInner">
-                  <h1>{t("JOB_LIST")}</h1>
-                  <div className="topSearchMain">
-                    <img src={InputSearch} alt="" />
-                    <Form.Control
-                      placeholder={`${t("SEARCH_BY_NAME_EMAIL")}`}
-                      aria-label="Username"
-                      aria-describedby="basic-addon1"
-                    />
+                {/* ---userDetail--profile---- */}
+                <div className="userDetailsProfile">
+                  <div className="userDetailsProfileInner">
+                    <div className="driverDetailsImg">
+                      <img
+                        src={userData && userData.profile_image}
+                        alt="profile-image"
+                      />
+                    </div>
+                    <h1>
+                      {userData && userData.first_name}{" "}
+                      {userData && userData.last_name}
+                    </h1>
+                    <p>{userData && userData.email}</p>
+                    <h5>
+                      {" "}
+                      {userData &&
+                      userData.dial_code &&
+                      !userData.dial_code.includes("+")
+                        ? `+${userData && userData.dial_code}`
+                        : `${
+                            userData && userData.dial_code
+                              ? userData.dial_code
+                              : ""
+                          }`}{" "}
+                      {formatPhoneNumber(userData && userData.phone_number)}
+                    </h5>
                   </div>
                 </div>
-              </div>
 
-              {/* ---userDetail---dropdown-dateall */}
-              <div className="UserDetailDropMenu">
-                <Row xs={1} sm={2} md={2} lg={3} xl={5}>
-
-               
-                  <Col  className="mb-3">
-                    <Form.Label>{t("DATE")}</Form.Label>
-                    <Form.Group >
+                {/*---search-section---*/}
+                <div className="topSearchSection">
+                  <div className="topSearchSectionInner">
+                    <h1>{t("JOB_LIST")}</h1>
+                    <div className="topSearchMain">
+                      <img src={InputSearch} alt="" />
                       <Form.Control
-                        type="date"
-                        name="order"
-                        className={Styles.userDetailsDate}
-                      
-                        placeholder={t("SELECT_DELIVERY_DATE")}
-                        autoComplete="off"
+                        type="search"
+                        placeholder={`${t("SEARCH_FOR_USER")}`}
+                        value={search}
+                        onChange={(e) => hadleSearch(e)}
                       />
-                    </Form.Group>
-                  </Col>
-
-                  <Col className="mb-3">
-                    <Form.Label>{t("STATUS")}</Form.Label>
-
-                    <Form.Select
-                      className="inputDrop"
-                      aria-label="Default select example"
-                      type="date"
-                    >
-                      <option>{t("SELECT_STATUS")} </option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </Col>
-
-                  <Col  className="mb-3">
-                    <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
-                    <Form.Select
-                      aria-label="Default select example"
-                      className="inputDrop"
-                    >
-                      <option>{t("SELECT_PAYMENT_STATUS")}</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </Col>
-
-                  <Col  className="mb-3">
-                    <Form.Label>{t("CATEGORY")}</Form.Label>
-                    <Form.Select
-                      aria-label="Default select example"
-                      className="inputDrop"
-                    >
-                      <option>{t("SELECT_CATEGORY")}</option>
-                      <option value="1">One</option>
-                      <option value="2">Two</option>
-                      <option value="3">Three</option>
-                    </Form.Select>
-                  </Col>
-
-                  <Col  className="mb-3">
-                    <div className="userDetailsBtn">
-                      <button className="filterBtn">{t("APPLY_FILTER")}</button>
-                      <button className="resetBtn">{t("RESET")}</button>
                     </div>
-                  </Col>
-                </Row>
-              </div>
+                  </div>
+                </div>
 
-              {/* table */}
-              <div className="tableMainSection">
-                <div className="tableMainInner">
-                  <div className="userDetailsTable">
-                    <Table className="tabledashboard" striped responsive="md">
-                      <thead>
-                        <tr className="align-middle">
-                          <th className="tableThBg tablethleft dashboardTdSource">
-                            {t("SOURCE_LOCATION")}
-                          </th>
-                          <th className="tableThBg dashboardTdSource">
-                            {t("DESTINATION_LOCATION")}
-                          </th>
-                          <th className="tableThBg">{t("CUSTOMER")}</th>
-                          <th className="tableThBg">{t("DRIVER")}</th>
-                          <th className="tableThBg">{t("DATE")}</th>
-                          <th className="tableThBg">{t("PAYMENT_STATUS")}</th>
-                          <th className="tableThBg">{t("STOPS")}</th>
-                          <th className="tableThBg">{t("STATUS")}</th>
-                          <th className="tableThBg">{t("AMOUNT")}</th>
-                          <th className="tableThBg tablethRight">
-                            {t("ACTION")}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {dashboardTable.map((item, index) => {
+                {/* ---userDetail---dropdown-dateall */}
+                <div className="UserDetailDropMenu">
+                  <Row xs={1} sm={2} md={2} lg={3} xl={4}>
+                    <Col className="mb-3" lg={4} xl={3}>
+                      <Form.Label>{t("DATE")}</Form.Label>
+                      <Form.Group className={Styles.selectDateRange}>
+                        <Space
+                          direction="vertical"
+                          size={12}
+                          style={{ width: "100%" }}
+                        >
+                          <RangePicker
+                            inputReadOnly={true}
+                            className="ant-picker-outlined"
+                            presets={rangePresets}
+                            value={[filterByStartDate, filterByEndDate]}
+                            onChange={handleDateRangeChange}
+                            format="DD/MM/YYYY"
+                          />
+                        </Space>
+                      </Form.Group>
+                    </Col>
+
+                    <Col className="mb-3" lg={4} xl={3}>
+                      <Form.Label>{t("JOB_TRACK")}</Form.Label>
+                      <Form.Select
+                        className="inputDrop"
+                        aria-label="Default select example"
+                        type="date"
+                        value={filterByTrackJob}
+                        onChange={(value) => trackingStatus(value)}
+                      >
+                        <option key={0} value="">
+                          {t("SELECT_STATUS")}{" "}
+                        </option>
+                        {jobTrackingStatus.map((item, index) => {
                           return (
-                            <tr
-                              className="tableDashtd align-middle"
-                              key={index}
-                            >
-                              <td className="dashboardTdSource">
-                                {item.SourceLocation}
-                              </td>
-                              <td className="dashboardTdSource">
-                                {item.DestinationLocation}
-                              </td>
-                              <td className={Styles.tableDr}>
-                                {item.Customer}
-                              </td>
-                              <td className={Styles.tableDr}>{item.Driver}</td>
-                              <td
-                                className={Styles.tableDate}
-                                style={{ Color: "#000000" }}
-                              >
-                                {item.Date}
-                              </td>
-                              <td style={{ color: item.Color }}>
-                                {item.PaymentStatus}
-                              </td>
-                              <td className="tableTdStops text-center">
-                                {item.Stops}
-                              </td>
-                              <td
-                                style={{ color: item.StatusColor }}
-                                className={Styles.tableStatus}
-                              >
-                                {item.Status}
-                              </td>
-
-                              <td className={Styles.tableAmount}>
-                                {item.Amount}
-                              </td>
-                              <td className="text-center">{item.Action}</td>
-                            </tr>
+                            <option key={index + 1} value={item.value}>
+                              {item.text}
+                            </option>
                           );
                         })}
-                      </tbody>
-                    </Table>
-                  </div>
+                      </Form.Select>
+                    </Col>
 
-                  {/* pagination */}
-                  <div className="tablePaginationDash">
-                    <Pagination>
-                      <div className="paginationPrev">
-                        <span>
-                          <svg
-                            width="22"
-                            height="22"
-                            viewBox="0 0 22 22"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M14.7221 2.25024C14.9799 2.50809 15.1247 2.85776 15.1247 3.22236C15.1247 3.58696 14.9799 3.93664 14.7221 4.19449L7.91588 11.0007L14.7221 17.807C14.9726 18.0663 15.1112 18.4136 15.1081 18.7742C15.1049 19.1347 14.9603 19.4796 14.7054 19.7345C14.4504 19.9894 14.1056 20.134 13.7451 20.1372C13.3845 20.1403 13.0372 20.0017 12.7779 19.7512L4.99951 11.9729C4.74173 11.715 4.59692 11.3653 4.59692 11.0007C4.59692 10.6361 4.74173 10.2865 4.99951 10.0286L12.7779 2.25024C13.0357 1.99246 13.3854 1.84766 13.75 1.84766C14.1146 1.84766 14.4643 1.99246 14.7221 2.25024Z"
-                              fill="white"
-                            />
-                          </svg>
-                        </span>
+                    <Col className="mb-3" lg={4} xl={3}>
+                      <Form.Label>{t("PAYMENT_STATUS")}</Form.Label>
+                      <Form.Select
+                        aria-label="Default select example"
+                        className="inputDrop"
+                        value={filterByJobStatus}
+                        onChange={(value) => JobStatus(value)}
+                      >
+                        <option key={0} value="">
+                          {t("SELECT_PAYMENT_STATUS")}
+                        </option>
+                        {jobStatus.map((item, index) => {
+                          return (
+                            <option key={index + 1} value={item.value}>
+                              {item.text}
+                            </option>
+                          );
+                        })}
+                      </Form.Select>
+                    </Col>
+
+                    <Col className="mb-3" lg={4} xl={3}>
+                      <Form.Label>{t("CATEGORY")}</Form.Label>
+                      <Form.Select
+                        aria-label="Default select example"
+                        className="inputDrop"
+                        value={filterByCategory}
+                        onChange={(value) => ChangeCategory(value)}
+                      >
+                        <option key={0} value="">
+                          {t("SELECT_CATEGORY")}
+                        </option>
+                        {categegory &&
+                          categegory.length > 0 &&
+                          categegory.map((item, index) => {
+                            return (
+                              <option key={index + 1} value={item.id}>
+                                {item.name}
+                              </option>
+                            );
+                          })}
+                      </Form.Select>
+                    </Col>
+
+                    <Col
+                      className="mb-3"
+                      lg={4}
+                      xl={4}
+                      style={{ marginTop: "10px" }}
+                    >
+                      <div className="userDetailsBtn">
+                        <button
+                          className="filterBtn"
+                          onClick={() => applyFilterCall()}
+                        >
+                          {t("APPLY_FILTER")}
+                        </button>
+                        <button
+                          className="resetBtn"
+                          onClick={() => resetJobList()}
+                        >
+                          {t("RESET")}
+                        </button>
                       </div>
-                      {/* <Pagination.Prev /> */}
-                      <div className="PaginationDashInner">
-                        <p>
-                          1<span>/8</span>
-                        </p>
+                    </Col>
+                  </Row>
+                </div>
+
+                {/* table */}
+                <div className="tableMainSection">
+                  <div className="tableMainInner">
+                    <div className="tableBootomScroll">
+                      <div className="userDetailsTable">
+                        <Table
+                          className="tabledashboard"
+                          striped
+                          responsive="md"
+                        >
+                          <thead>
+                            <tr className="align-middle">
+                              <th
+                                className="tableThBg tablethleft  leftsidepadding"
+                                style={{ minWidth: "300px" }}
+                              >
+                                {t("SOURCE_LOCATION")}
+                              </th>
+                              <th
+                                className="tableThBg "
+                                style={{ minWidth: "300px" }}
+                              >
+                                {t("DESTINATION_LOCATION")}
+                              </th>
+
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "150px" }}
+                              >
+                                {t("DRIVER")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "100px" }}
+                              >
+                                {t("DATE")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "100px" }}
+                              >
+                                {t("PAYMENT_STATUS")}
+                              </th>
+                              <th
+                                className="tableThBg text-center "
+                                style={{ minWidth: "80px" }}
+                              >
+                                {t("STOPS")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "120px" }}
+                              >
+                                {t("JOB_TRACK")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "120px" }}
+                              >
+                                {t("COMMISSION")}
+                              </th>
+                              <th
+                                className="tableThBg"
+                                style={{ minWidth: "120px" }}
+                              >
+                                {t("AMOUNT")}
+                              </th>
+                              <th className="tableThBg tablethRight rightsidepadding">
+                                {t("ACTION")}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {jobList && jobList.length > 0 ? (
+                              jobList.map((item, index) => {
+                                return (
+                                  <tr
+                                    className="tableDashtd align-middle"
+                                    key={index}
+                                  >
+                                    <td className="dashboardTdSource leftsidepadding ">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.source_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.source_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td className="dashboardTdSource ">
+                                      <div className="tableTextThreeLine">
+                                        {item && item.destination_location ? (
+                                          <>
+                                            {capitalizeFirstLetter(
+                                              item && item.destination_location
+                                            )}
+                                          </>
+                                        ) : (
+                                          "NA"
+                                        )}
+                                      </div>
+                                    </td>
+                                    <td
+                                      className={`${Styles.tableDr} textUpperLatter`}
+                                    >
+                                      {item && item.driver_first_name ? (
+                                        <>
+                                          {item && item.driver_first_name}
+                                          &nbsp;
+                                          {item && item.driver_last_name}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className={Styles.tableDate}
+                                      style={{ Color: "#000000" }}
+                                    >
+                                      {item && item.date ? (
+                                        <>
+                                          {moment(item && item.date).format(
+                                            "DD/MM/YYYY"
+                                          )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td
+                                      className={`${Styles.paymentStatus} textUpperLatter`}
+                                      style={{ color: item.Color }}
+                                    >
+                                      {item && item.job_status ? (
+                                        <>
+                                          {item &&
+                                            item.job_status == "pending" && (
+                                              <div className="PendingClass">
+                                                {t("PENDING")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status == "inprogress" && (
+                                              <div>{t("INPROGRESS")}</div>
+                                            )}
+                                          {item &&
+                                            item.job_status == "complete" && (
+                                              <div className="activeClass">
+                                                {t("COMPLETE")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_by_admin" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_ADMIN")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_customer" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_CUSTOMER")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.job_status ==
+                                              "cancel_driver" && (
+                                              <div className="InactiveClass">
+                                                {t("CANCEL_DRIVER")}
+                                              </div>
+                                            )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+                                    <td className="tableTdStops text-center">
+                                      {item && item.stops}
+                                    </td>
+                                    <td
+                                      className={`${Styles.tableStatu} textUpperLatter`}
+                                    >
+                                      {item && item.track_status ? (
+                                        <>
+                                          {item &&
+                                            item.track_status ==
+                                              "on-the-way" && (
+                                              <div className="PendingClass">
+                                                {t("ON_THE_WAY")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "pickup" && (
+                                              <div>{t("PICKUP")}</div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "stop" && (
+                                              <div className="PendingClass">
+                                                {t("ON_THE_STOP")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status ==
+                                              "delivered" && (
+                                              <div className="activeClass">
+                                                {t("DELIVERED")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "start" && (
+                                              <div className="PendingClass">
+                                                {t("START")}
+                                              </div>
+                                            )}
+                                          {item &&
+                                            item.track_status == "reached" && (
+                                              <div className="activeClass">
+                                                {t("REACHED")}
+                                              </div>
+                                            )}
+                                        </>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+
+                                    <td className={Styles.tableAmount}>
+                                      {item &&
+                                        item.payment_summary.map(
+                                          (com, index) => {
+                                            return (
+                                              <>
+                                                {com && com.admin_commission ? (
+                                                  <span
+                                                    className={
+                                                      Styles.currencySize
+                                                    }
+                                                    key={index}
+                                                  >
+                                                    <span
+                                                      className={
+                                                        Styles.currancySymbol
+                                                      }
+                                                    >
+                                                      {item &&
+                                                        item.payment_summary[0]
+                                                          .currency_symbol}
+                                                    </span>
+                                                    {parseFloat(
+                                                      calculateTotalAmountWithDiscount(
+                                                        item,
+                                                        "commission"
+                                                      )
+                                                    ).toFixed(2)}
+                                                  </span>
+                                                ) : (
+                                                  "NA "
+                                                )}
+                                              </>
+                                            );
+                                          }
+                                        )}
+                                    </td>
+
+                                    <td className={Styles.tableAmount}>
+                                      {item &&
+                                      item.payment_summary[0].amount ? (
+                                        <span className={Styles.currencySize}>
+                                          <span
+                                            className={Styles.currancySymbol}
+                                          >
+                                            {item &&
+                                              item.payment_summary[0]
+                                                .currency_symbol}
+                                          </span>
+                                          {parseFloat(
+                                            item &&
+                                              item.payment_summary[0].amount
+                                          ).toFixed(2)}
+                                        </span>
+                                      ) : (
+                                        "NA"
+                                      )}
+                                    </td>
+
+                                    <td className="text-center tableTextStartTop rightsidepadding">
+                                      <div className="TableDropdown">
+                                        <Dropdown>
+                                          <Dropdown.Toggle id="dropdown-basic">
+                                            <div className="optionListNew">
+                                              <SlOptions />
+                                            </div>
+                                          </Dropdown.Toggle>
+
+                                          <Dropdown.Menu className="dropDownOnlyOneList">
+                                            <Dropdown.Item
+                                              onClick={() => {
+                                                navigate(
+                                                  `/jobs/job-details/${item.id}`
+                                                );
+                                              }}
+                                            >
+                                              {t("VIEW_DROPDOWN")}
+                                            </Dropdown.Item>
+                                          </Dropdown.Menu>
+                                        </Dropdown>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            ) : (
+                              <tr>
+                                <td colSpan="7" className="centeredCell">
+                                  <div className="dataRecord">
+                                    {t("NO_REC_FOUND")}
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
+                          </tbody>
+                        </Table>
                       </div>
-                      {/* <Pagination.Item active>{1}</Pagination.Item> */}
-                      <div className="paginationNext">
-                        <span>
-                          <svg
-                            width="22"
-                            height="22"
-                            viewBox="0 0 22 22"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M7.27787 19.7498C7.0201 19.4919 6.87529 19.1422 6.87529 18.7776C6.87529 18.413 7.0201 18.0634 7.27787 17.8055L14.0841 10.9993L7.27787 4.19301C7.0274 3.93368 6.88881 3.58636 6.89194 3.22583C6.89508 2.86531 7.03968 2.52045 7.29462 2.26551C7.54956 2.01057 7.89442 1.86597 8.25494 1.86283C8.61546 1.8597 8.96279 1.99829 9.22212 2.24876L17.0005 10.0271C17.2583 10.285 17.4031 10.6347 17.4031 10.9993C17.4031 11.3639 17.2583 11.7135 17.0005 11.9714L9.22212 19.7498C8.96427 20.0075 8.6146 20.1523 8.25 20.1523C7.88539 20.1523 7.53572 20.0075 7.27787 19.7498Z"
-                              fill="white"
-                            />
-                          </svg>
-                        </span>
-                      </div>
-                      {/* <Pagination.Next /> */}
-                    </Pagination>
+                    </div>
+                    {/* pagination */}
+                    <div className="tablePaginationDash">
+                      {totalRecords > itemsPerPage && (
+                        <ReactPaginate
+                          previousLabel={<MdKeyboardArrowLeft />}
+                          nextLabel={<MdKeyboardArrowRight />}
+                          pageClassName="page-item"
+                          pageLinkClassName="page-link"
+                          previousLinkClassName="page-link"
+                          nextLinkClassName="page-link"
+                          breakLinkClassName="page-link"
+                          containerClassName="pagination"
+                          activeClassName="active"
+                          pageCount={Math.ceil(totalRecords / itemsPerPage)}
+                          breakLabel={<span className="page-link">...</span>}
+                          marginPagesDisplayed={0}
+                          forcePage={pageNumber - 1}
+                          pageRangeDisplayed={window.innerWidth > 768 ? 10 : 2}
+                          onPageChange={handlePageChange}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <Footer />
       </div>
-    </div>
+    </>
   );
 };
 
