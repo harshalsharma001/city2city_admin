@@ -870,5 +870,6 @@
   "FAILED_VEHICLE_FIND": "Couldn't find a vehicle with the registration.",
   "PLEASE_VERIFY_CONTACT": "Please verify contact number.",
   "FAILED_CONTACT_VERIFY": "Couldn't find a contact number.",
-  "COMPLETED_JOBS": "Completed jobs"
+  "COMPLETED_JOBS": "Completed jobs",
+  "INFO": "Info"
 }

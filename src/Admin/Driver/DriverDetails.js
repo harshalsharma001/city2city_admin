@@ -152,7 +152,6 @@ const DriverDetails = () => {
   const [isContactVerified, setIsContactVerified] = useState(false);
   const [isPayoutEnable, setIsPayoutEnable] = useState(false);
   const [bankDetails, setBankDetails] = useState();
-  console.log(bankDetails, "bankDetails");
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -267,7 +266,7 @@ const DriverDetails = () => {
           prevState.map((item) => ({
             ...item,
             isChecked: serviceMap[item.type] || false,
-          }))
+          })),
         );
       }
     }
@@ -352,13 +351,16 @@ const DriverDetails = () => {
         details &&
           details.data &&
           details.data.driverData &&
-          details.data.driverData.user_vehicle
+          details.data.driverData.user_vehicle.map((item) => ({
+            ...item,
+            vehicle_infos_json: JSON.parse(item.vehicle_infos_json || "{}"),
+          })),
       );
       setDocumentData(
         details &&
           details.data &&
           details.data.driverData &&
-          details.data.driverData.user_doc
+          details.data.driverData.user_doc,
       );
     } else if (
       details &&
@@ -428,14 +430,14 @@ const DriverDetails = () => {
       reset == true
         ? ""
         : jobTypeTab === "allJobs"
-        ? filterByJobStatus
-        : "complete",
+          ? filterByJobStatus
+          : "complete",
       reset == true ? "" : filterByTrackJob,
       jobTypeTab === "allJobs"
         ? ""
         : jobTypeTab === "unPaidJobs"
-        ? "pending"
-        : "release_payment"
+          ? "pending"
+          : "release_payment",
     );
     if (data && data.code === STATUS_CODES.SUCCESS) {
       setJobList(data && data.data && data.data.jobList);
@@ -487,7 +489,7 @@ const DriverDetails = () => {
     const data = await SwiftVanApi.getDriverReviewList(
       userToken,
       pageNumber,
-      id
+      id,
     );
     setIsLoading(false);
     if (data && data.code === STATUS_CODES.SUCCESS) {
@@ -514,14 +516,14 @@ const DriverDetails = () => {
 
   const handleCheckboxChange = (selectedItem, type) => {
     const getRows = jobList.filter(
-      (val) => val.payment_release == "request_payment"
+      (val) => val.payment_release == "request_payment",
     );
     if (type == "single") {
       const isSelected = selectedRows.some((row) => row.id === selectedItem.id);
 
       if (isSelected) {
         setSelectedRows(
-          selectedRows.filter((row) => row.id !== selectedItem.id)
+          selectedRows.filter((row) => row.id !== selectedItem.id),
         );
       } else {
         setSelectedRows([...selectedRows, selectedItem]);
@@ -578,7 +580,7 @@ const DriverDetails = () => {
       for (let n = 0; n < jobList.length; n++) {
         const amount = calculateTotalAmountWithDiscount(
           jobList[n],
-          "driver_earning"
+          "driver_earning",
         );
         if (amount !== undefined) {
           newValue += parseFloat(amount);
@@ -636,14 +638,12 @@ const DriverDetails = () => {
     setIsLoading(true);
     let requestData = new FormData();
     const selectedJobIds = selectedRows.map((row) => row.id).join(",");
-    console.log(selectedJobIds, "selectedJobIds");
     requestData.append("job_ids", selectedJobIds);
 
     let res = SwiftVanApi.driverPaymentRelease(userToken, requestData);
     res.then((data) => {
       const msg = data && data.data && data.data.message;
-      // console.log(data, "data");
-      // console.log(msg, "msg");
+
       const ResponseCode = STATUS_MSG[data && data.data && data.data.code];
       if (data && data.code === STATUS_CODES.SUCCESS) {
         Toster(msg, "success");
@@ -695,28 +695,28 @@ const DriverDetails = () => {
     let requestData = new FormData();
     requestData.append(
       "first_name",
-      formdata ? formdata.firstName && formdata.firstName.trim() : ""
+      formdata ? formdata.firstName && formdata.firstName.trim() : "",
     );
     requestData.append(
       "last_name",
-      formdata ? formdata.lastName && formdata.lastName.trim() : ""
+      formdata ? formdata.lastName && formdata.lastName.trim() : "",
     );
     requestData.append("email", formdata.email ? formdata.email.trim() : "");
     requestData.append(
       "company_name",
-      formdata.driverCompany ? formdata.driverCompany.trim() : ""
+      formdata.driverCompany ? formdata.driverCompany.trim() : "",
     );
     requestData.append(
       "location",
-      businessLocation ? businessLocation.address : ""
+      businessLocation ? businessLocation.address : "",
     );
     requestData.append(
       "latitude",
-      businessLocation ? Number(businessLocation.lat)?.toFixed(6) : ""
+      businessLocation ? Number(businessLocation.lat)?.toFixed(6) : "",
     );
     requestData.append(
       "longitude",
-      businessLocation ? Number(businessLocation.lng)?.toFixed(6) : ""
+      businessLocation ? Number(businessLocation.lng)?.toFixed(6) : "",
     );
     if (dialCode && !dialCode.includes("+")) {
       requestData.append("dial_code", `${dialCode}`);
@@ -802,7 +802,7 @@ const DriverDetails = () => {
     setIsLoading(true);
     const response = await SwiftVanApi.deleteDriverVehicle(
       driver_vehicle_id,
-      userToken
+      userToken,
     );
     setIsLoading(false);
     const msg = response && response.data && response.data.message;
@@ -1052,7 +1052,9 @@ const DriverDetails = () => {
                                     formatNumberOneDigit(
                                       driverData &&
                                         driverData.rating &&
-                                        Number(driverData.rating.average_rating)
+                                        Number(
+                                          driverData.rating.average_rating,
+                                        ),
                                     )}
                                   )
                                 </span>
@@ -1075,7 +1077,7 @@ const DriverDetails = () => {
                             ? `+${driverData && driverData.dial_code}`
                             : `${driverData && driverData.dial_code}`}{" "}
                           {formatPhoneNumber(
-                            driverData && driverData.phone_number
+                            driverData && driverData.phone_number,
                           )}
                         </h5>
                         <div></div>
@@ -1177,11 +1179,11 @@ const DriverDetails = () => {
                                                 onClick={() => {
                                                   FurnitureHandleShow(true);
                                                   setDriverServiceId(
-                                                    item && item.id
+                                                    item && item.id,
                                                   );
 
                                                   setDriverServiceStatus(
-                                                    "Pending"
+                                                    "Pending",
                                                   );
                                                 }}
                                               >
@@ -1343,7 +1345,7 @@ const DriverDetails = () => {
                                                   {item.text}
                                                 </option>
                                               );
-                                            }
+                                            },
                                           )}
                                         </Form.Select>
                                       </Col>
@@ -1469,7 +1471,7 @@ const DriverDetails = () => {
                                                     checked={isAllChecked}
                                                     onChange={(e) =>
                                                       handleAllSelect(
-                                                        e.target.checked
+                                                        e.target.checked,
                                                       )
                                                     }
                                                   />
@@ -1590,12 +1592,12 @@ const DriverDetails = () => {
                                                             checked={selectedRows.some(
                                                               (row) =>
                                                                 row.id ===
-                                                                item.id
+                                                                item.id,
                                                             )}
                                                             onChange={() =>
                                                               handleCheckboxChange(
                                                                 item,
-                                                                "single"
+                                                                "single",
                                                               )
                                                             }
                                                           />
@@ -1620,7 +1622,7 @@ const DriverDetails = () => {
                                                         <>
                                                           {capitalizeFirstLetter(
                                                             item &&
-                                                              item.source_location
+                                                              item.source_location,
                                                           )}
                                                         </>
                                                       ) : (
@@ -1635,7 +1637,7 @@ const DriverDetails = () => {
                                                         <>
                                                           {capitalizeFirstLetter(
                                                             item &&
-                                                              item.destination_location
+                                                              item.destination_location,
                                                           )}
                                                         </>
                                                       ) : (
@@ -1667,7 +1669,7 @@ const DriverDetails = () => {
                                                     {item && item.date ? (
                                                       <>
                                                         {moment(
-                                                          item && item.date
+                                                          item && item.date,
                                                         ).format("DD/MM/YYYY")}
                                                       </>
                                                     ) : (
@@ -1705,7 +1707,7 @@ const DriverDetails = () => {
                                                             "cancel_by_admin" && (
                                                             <div className="InactiveClass">
                                                               {t(
-                                                                "CANCEL_ADMIN"
+                                                                "CANCEL_ADMIN",
                                                               )}
                                                             </div>
                                                           )}
@@ -1714,7 +1716,7 @@ const DriverDetails = () => {
                                                             "cancel_customer" && (
                                                             <div className="InactiveClass">
                                                               {t(
-                                                                "CANCEL_CUSTOMER"
+                                                                "CANCEL_CUSTOMER",
                                                               )}
                                                             </div>
                                                           )}
@@ -1723,7 +1725,7 @@ const DriverDetails = () => {
                                                             "cancel_driver" && (
                                                             <div className="InactiveClass">
                                                               {t(
-                                                                "CANCEL_DRIVER"
+                                                                "CANCEL_DRIVER",
                                                               )}
                                                             </div>
                                                           )}
@@ -1810,8 +1812,8 @@ const DriverDetails = () => {
                                                         {parseFloat(
                                                           calculateTotalAmountWithDiscount(
                                                             item,
-                                                            "commission"
-                                                          )
+                                                            "commission",
+                                                          ),
                                                         ).toFixed(2)}
                                                       </span>
                                                     ) : (
@@ -1846,7 +1848,7 @@ const DriverDetails = () => {
                                                               .admin_amount) ||
                                                             item
                                                               .payment_summary[0]
-                                                              .amount
+                                                              .amount,
                                                         ).toFixed(2)}
                                                       </span>
                                                     ) : (
@@ -1866,7 +1868,7 @@ const DriverDetails = () => {
                                                           <Dropdown.Item
                                                             onClick={() => {
                                                               navigate(
-                                                                `/jobs/job-details/${item.id}`
+                                                                `/jobs/job-details/${item.id}`,
                                                               );
                                                             }}
                                                           >
@@ -1940,7 +1942,7 @@ const DriverDetails = () => {
                                         containerClassName="pagination"
                                         activeClassName="active"
                                         pageCount={Math.ceil(
-                                          totalRecords / itemsPerPage
+                                          totalRecords / itemsPerPage,
                                         )}
                                         breakLabel={
                                           <span className="page-link">...</span>
@@ -1991,6 +1993,13 @@ const DriverDetails = () => {
                                             style={{ minWidth: "200px" }}
                                           >
                                             {t("PLATE_NUMBER")}
+                                          </th>
+
+                                          <th
+                                            className="tableThBg"
+                                            style={{ minWidth: "250px" }}
+                                          >
+                                            {t("INFO")}
                                           </th>
 
                                           <th
@@ -2050,7 +2059,7 @@ const DriverDetails = () => {
                                                   ></img>
                                                 </td>
                                                 <td
-                                                  className="tableTdText"
+                                                  className="tableTdText textUpperCase"
                                                   style={{
                                                     width: "200px",
                                                   }}
@@ -2059,6 +2068,91 @@ const DriverDetails = () => {
                                                   vehicle.licence_plate_number
                                                     ? vehicle.licence_plate_number
                                                     : "NA"}
+                                                </td>
+                                                <td
+                                                  className="tableTdText"
+                                                  style={{
+                                                    width: "250px",
+                                                  }}
+                                                >
+                                                  {vehicle && (
+                                                    <div
+                                                      className={
+                                                        Styles.vehicleSection
+                                                      }
+                                                    >
+                                                      <div>
+                                                        Manufacturer :{" "}
+                                                        <span
+                                                          className={
+                                                            Styles.vehicleValue
+                                                          }
+                                                        >
+                                                          {
+                                                            vehicle
+                                                              .vehicle_infos_json
+                                                              .make
+                                                          }
+                                                        </span>
+                                                      </div>
+                                                      <div>
+                                                        Colour :{" "}
+                                                        <span
+                                                          className={
+                                                            Styles.vehicleValue
+                                                          }
+                                                        >
+                                                          {
+                                                            vehicle
+                                                              .vehicle_infos_json
+                                                              .colour
+                                                          }
+                                                        </span>
+                                                      </div>
+                                                      <div>
+                                                        Year :{" "}
+                                                        <span
+                                                          className={
+                                                            Styles.vehicleValue
+                                                          }
+                                                        >
+                                                          {
+                                                            vehicle
+                                                              .vehicle_infos_json
+                                                              .yearOfManufacture
+                                                          }
+                                                        </span>
+                                                      </div>
+                                                      <div>
+                                                        Fuel type :{" "}
+                                                        <span
+                                                          className={
+                                                            Styles.vehicleValue
+                                                          }
+                                                        >
+                                                          {
+                                                            vehicle
+                                                              .vehicle_infos_json
+                                                              .fuelType
+                                                          }
+                                                        </span>
+                                                      </div>
+                                                      <div>
+                                                        Engine size :{" "}
+                                                        <span
+                                                          className={
+                                                            Styles.vehicleValue
+                                                          }
+                                                        >
+                                                          {
+                                                            vehicle
+                                                              .vehicle_infos_json
+                                                              .engineCapacity
+                                                          }
+                                                        </span>
+                                                      </div>
+                                                    </div>
+                                                  )}
                                                 </td>
                                                 <td
                                                   className="tableTdText"
@@ -2082,7 +2176,7 @@ const DriverDetails = () => {
                                                       <>
                                                         {capitalizeFirstLetter(
                                                           vehicle &&
-                                                            vehicle.vehicle_description
+                                                            vehicle.vehicle_description,
                                                         )}
                                                       </>
                                                     ) : (
@@ -2102,15 +2196,15 @@ const DriverDetails = () => {
                                                         <button
                                                           onClick={() => {
                                                             VehicleHandleShow(
-                                                              true
+                                                              true,
                                                             );
                                                             setVehicleId(
                                                               vehicle &&
-                                                                vehicle.id
+                                                                vehicle.id,
                                                             );
 
                                                             setVehicleStatus(
-                                                              "Pending"
+                                                              "Pending",
                                                             );
                                                           }}
                                                         >
@@ -2158,7 +2252,7 @@ const DriverDetails = () => {
                                                         <Dropdown.Item
                                                           onClick={() => {
                                                             handleVanPopup(
-                                                              vehicle
+                                                              vehicle,
                                                             );
                                                             setIsUpdate(true);
                                                           }}
@@ -2169,7 +2263,7 @@ const DriverDetails = () => {
                                                           onClick={() =>
                                                             handleShowConfirm(
                                                               vehicle &&
-                                                                vehicle.id
+                                                                vehicle.id,
                                                             )
                                                           }
                                                         >
@@ -2226,7 +2320,7 @@ const DriverDetails = () => {
                                           value:
                                             /^(?=.*[a-zA-Z0-9])[a-zA-Z0-9' -]+$/,
                                           message: `${t(
-                                            "FIRSTNAME_SPECIALCHAR_NOT_ALLOWED"
+                                            "FIRSTNAME_SPECIALCHAR_NOT_ALLOWED",
                                           )}`,
                                         },
                                         required: {
@@ -2236,13 +2330,13 @@ const DriverDetails = () => {
                                         minLength: {
                                           value: 2,
                                           message: `${t(
-                                            "FIRSTNAME_MINLENGTH"
+                                            "FIRSTNAME_MINLENGTH",
                                           )}`,
                                         },
                                         maxLength: {
                                           value: 50,
                                           message: `${t(
-                                            "FIRSTNAME_MAXLENGTH"
+                                            "FIRSTNAME_MAXLENGTH",
                                           )}`,
                                         },
                                         ...sanitizeHtmlTags(),
@@ -2265,7 +2359,7 @@ const DriverDetails = () => {
                                           value:
                                             /^(?=.*[a-zA-Z0-9])[a-zA-Z0-9' -]+$/,
                                           message: `${t(
-                                            "LASTNAME_SPECIALCHAR_NOT_ALLOWED"
+                                            "LASTNAME_SPECIALCHAR_NOT_ALLOWED",
                                           )}`,
                                         },
                                         required: {
@@ -2326,7 +2420,7 @@ const DriverDetails = () => {
                                     <Form.Label>{t("Company name")}</Form.Label>
                                     <Form.Control
                                       placeholder={`${t(
-                                        "Enter company name (optional)"
+                                        "Enter company name (optional)",
                                       )}`}
                                       type="text"
                                       {...register("driverCompany", {
@@ -2356,7 +2450,7 @@ const DriverDetails = () => {
                                         <input
                                           type="text"
                                           placeholder={t(
-                                            "Enter business location"
+                                            "Enter business location",
                                           )}
                                           value={businessLocation.address}
                                           onChange={(e) =>
@@ -2391,7 +2485,7 @@ const DriverDetails = () => {
                                             let dialCode = country.dialCode;
                                             let phone = value.slice(
                                               dialCode.length,
-                                              value.length
+                                              value.length,
                                             );
                                             setCountryCode(country.countryCode);
                                             setDialCode(dialCode);
@@ -2499,9 +2593,9 @@ const DriverDetails = () => {
                                                           <>
                                                             {moment(
                                                               document &&
-                                                                document.expiry_date
+                                                                document.expiry_date,
                                                             ).format(
-                                                              "DD/MM/YY"
+                                                              "DD/MM/YY",
                                                             )}
                                                           </>
                                                         ) : (
@@ -2532,9 +2626,9 @@ const DriverDetails = () => {
                                                           <>
                                                             {moment(
                                                               document &&
-                                                                document.expiry_date
+                                                                document.expiry_date,
                                                             ).format(
-                                                              "DD/MM/YY"
+                                                              "DD/MM/YY",
                                                             )}
                                                           </>
                                                         ) : (
@@ -2565,9 +2659,9 @@ const DriverDetails = () => {
                                                           <>
                                                             {moment(
                                                               document &&
-                                                                document.expiry_date
+                                                                document.expiry_date,
                                                             ).format(
-                                                              "DD/MM/YY"
+                                                              "DD/MM/YY",
                                                             )}
                                                           </>
                                                         ) : (
@@ -2598,9 +2692,9 @@ const DriverDetails = () => {
                                                           <>
                                                             {moment(
                                                               document &&
-                                                                document.expiry_date
+                                                                document.expiry_date,
                                                             ).format(
-                                                              "DD/MM/YY"
+                                                              "DD/MM/YY",
                                                             )}
                                                           </>
                                                         ) : (
@@ -2634,7 +2728,7 @@ const DriverDetails = () => {
                                                       onClick={() =>
                                                         window.open(
                                                           document &&
-                                                            document.document_image
+                                                            document.document_image,
                                                         )
                                                       }
                                                     />
@@ -2665,14 +2759,14 @@ const DriverDetails = () => {
                                                           className="rejectBtn"
                                                           onClick={() => {
                                                             setShowAlertModal(
-                                                              true
+                                                              true,
                                                             );
                                                             setDocumentId(
                                                               document &&
-                                                                document.id
+                                                                document.id,
                                                             );
                                                             setDocumentStatus(
-                                                              "rejected"
+                                                              "rejected",
                                                             );
                                                             setTitle("reject");
                                                           }}
@@ -2698,14 +2792,14 @@ const DriverDetails = () => {
                                                         <button
                                                           onClick={() => {
                                                             setShowAlertModal(
-                                                              true
+                                                              true,
                                                             );
                                                             setDocumentId(
                                                               document &&
-                                                                document.id
+                                                                document.id,
                                                             );
                                                             setDocumentStatus(
-                                                              "approved"
+                                                              "approved",
                                                             );
                                                             setTitle("approve");
                                                           }}
@@ -2828,7 +2922,7 @@ const DriverDetails = () => {
                                                           }
                                                         >
                                                           {capitalizeFirstLetter(
-                                                            item && item.days
+                                                            item && item.days,
                                                           )}
                                                           &nbsp;
                                                           :-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -2897,7 +2991,7 @@ const DriverDetails = () => {
                                                       </td>
                                                     </tr>
                                                   );
-                                                }
+                                                },
                                               )
                                             ) : (
                                               <tr>
@@ -3000,7 +3094,7 @@ const DriverDetails = () => {
                                                 {item && item.created_at ? (
                                                   <>
                                                     {moment(
-                                                      item && item.created_at
+                                                      item && item.created_at,
                                                     ).format("DD/MM/YYYY")}
                                                   </>
                                                 ) : (
@@ -3054,7 +3148,7 @@ const DriverDetails = () => {
                                     containerClassName="pagination"
                                     activeClassName="active"
                                     pageCount={Math.ceil(
-                                      totalRecordsReview / itemsPerPage
+                                      totalRecordsReview / itemsPerPage,
                                     )}
                                     breakLabel={
                                       <span className="page-link">...</span>

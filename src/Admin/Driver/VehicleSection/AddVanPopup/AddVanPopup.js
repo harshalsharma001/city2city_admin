@@ -11,9 +11,9 @@ import { RiUploadCloud2Line } from "react-icons/ri";
 import styles from "./AddVanPopup.module.css";
 import SublyApi from "../../../../helpers/Api";
 import { useNavigate, useParams } from "react-router-dom";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DesktopDatePicker } from "@mui/x-date-pickers";
+// import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+// import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+// import { DesktopDatePicker } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
 import { sanitizeHtmlTags } from "../../../../Validation/Validation";
 import Loader from "../../../../Validation/LoadingSpinner";
@@ -136,14 +136,14 @@ function AddVanPopup({
     if (Object.keys(vanList).length > 0) {
       setValue(
         "LicencePlateNumber",
-        vanList ? vanList.licence_plate_number : ""
+        vanList ? vanList.licence_plate_number : "",
       );
       setValue(
         "vehicleDescription",
         vanList && vanList.vehicle_description
           ? vanList.vehicle_description.charAt(0).toUpperCase() +
               vanList.vehicle_description.slice(1).toLowerCase()
-          : ""
+          : "",
       );
       setVehiclePreview(vanList ? vanList && vanList.vehicle_image : "");
       setValue("vanType", (vanList && vanList.vehicle_type_name) || "");
@@ -157,7 +157,8 @@ function AddVanPopup({
         vehicle_name: (vanList && vanList.colour_name) || "",
       });
       setFormatedDate((vanList.vehicle_year && vanList.vehicle_year) || "");
-      setVehicleData(vanList && JSON.parse(vanList?.vehicle_infos_json));
+      // setVehicleData(vanList && JSON.parse(vanList?.vehicle_infos_json));
+      setVehicleData(vanList && vanList?.vehicle_infos_json);
     } else {
       setVehiclePreview("");
       setVehicleImage("");
@@ -192,21 +193,21 @@ function AddVanPopup({
       "licence_plate_number",
       formdata
         ? formdata.LicencePlateNumber && formdata.LicencePlateNumber.trim()
-        : ""
+        : "",
     );
     requestData.append(
       "vehicle_type_id",
-      selectVehicle ? selectVehicle && selectVehicle.id : ""
+      selectVehicle ? selectVehicle && selectVehicle.id : "",
     );
     requestData.append(
       "vehicle_colour_id",
-      selectVehicleColor ? selectVehicleColor && selectVehicleColor.id : ""
+      selectVehicleColor ? selectVehicleColor && selectVehicleColor.id : "",
     );
     requestData.append(
       "vehicle_description",
       formdata
         ? formdata.vehicleDescription && formdata.vehicleDescription.trim()
-        : ""
+        : "",
     );
     requestData.append("vehicle_year", formatedDate ? formatedDate : "");
 
@@ -214,7 +215,7 @@ function AddVanPopup({
 
     requestData.append(
       "vehicle_infos_json",
-      vehicleData ? JSON.stringify(vehicleData) : ""
+      vehicleData ? JSON.stringify(vehicleData) : "",
     );
     await SublyApi.addDriverVehicle(id, requestData, userToken).then(
       (response) => {
@@ -246,7 +247,7 @@ function AddVanPopup({
             Toster(t(ResponseCode), "error");
           }
         }
-      }
+      },
     );
   };
 
@@ -258,27 +259,27 @@ function AddVanPopup({
       "licence_plate_number",
       formdata
         ? formdata.LicencePlateNumber && formdata.LicencePlateNumber.trim()
-        : ""
+        : "",
     );
     requestData.append(
       "vehicle_type_id",
-      selectVehicle ? selectVehicle && selectVehicle.id : ""
+      selectVehicle ? selectVehicle && selectVehicle.id : "",
     );
     requestData.append(
       "vehicle_colour_id",
-      selectVehicleColor ? selectVehicleColor && selectVehicleColor.id : ""
+      selectVehicleColor ? selectVehicleColor && selectVehicleColor.id : "",
     );
     requestData.append(
       "vehicle_description",
       formdata
         ? formdata.vehicleDescription && formdata.vehicleDescription.trim()
-        : ""
+        : "",
     );
     requestData.append("vehicle_year", formatedDate ? formatedDate : "");
     requestData.append("vehicle_image", vehicleImage ? vehicleImage : "");
     requestData.append(
       "vehicle_infos_json",
-      vehicleData ? JSON.stringify(vehicleData) : ""
+      vehicleData ? JSON.stringify(vehicleData) : "",
     );
     await SublyApi.addDriverVehicle(id, requestData, userToken).then(
       (response) => {
@@ -311,7 +312,7 @@ function AddVanPopup({
             Toster(t(ResponseCode), "error");
           }
         }
-      }
+      },
     );
   };
 
