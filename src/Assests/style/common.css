@@ -2669,7 +2669,8 @@ button#justify-tab-example-tab-Driver_Support {
 .confirmIcon {
   text-align: center;
   border: 2px solid #0094f6;
-  border-image-source: linear-gradient(180deg, #0094f6 0%, #2fc2fe 100%),
+  border-image-source:
+    linear-gradient(180deg, #0094f6 0%, #2fc2fe 100%),
     linear-gradient(0deg, #ec3b1e, #ec3b1e);
   border-radius: 50%;
   width: 100%;
@@ -2968,7 +2969,6 @@ button#justify-tab-example-tab-Driver_Support {
   border: 2px solid #0094f6;
 }
 
-
 /* custom vehicle select radio button css */
 .vehicleInput input[type="radio"] {
   display: none;
@@ -2998,4 +2998,8 @@ button#justify-tab-example-tab-Driver_Support {
 
 .vehicleInput input[type="radio"]:checked + label div p {
   color: #333333 !important;
+}
+
+.textUpperCase {
+  text-transform: uppercase;
 }

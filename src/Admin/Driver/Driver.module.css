@@ -808,3 +808,13 @@
   margin: auto;
   margin-bottom: 42px;
 }
+
+.vehicleSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vehicleValue {
+  font-weight: 600;
+}
