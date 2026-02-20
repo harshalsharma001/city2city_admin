@@ -871,5 +871,17 @@
   "PLEASE_VERIFY_CONTACT": "Please verify contact number.",
   "FAILED_CONTACT_VERIFY": "Couldn't find a contact number.",
   "COMPLETED_JOBS": "Completed jobs",
-  "INFO": "Info"
+  "INFO": "Info",
+  "LENGTH": "Length",
+  "INVALID_LENGTH": "Please enter valid length",
+  "INVALID_WIDTH": "Please enter valid width",
+  "INVALID_HEIGHT": "Please enter valid height",
+  "INVALID_WEIGHT": "Please enter valid weight",
+  "ENTER_LENGTH": "Enter length",
+  "ENTER_WIDTH": "Enter width",
+  "ENTER_HEIGHT": "Enter height",
+  "ENTER_WEIGHT": "Enter weight",
+  "STACKABLE": "Stackable",
+  "ROTATABLE": "Rotatable",
+  "MAXIMUM_PAYLOAD_WEIGHT": "Max Payload Weight"
 }

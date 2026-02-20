@@ -110,7 +110,7 @@ const Login = () => {
                           e.target.value.replace(/\s/g, ""),
                           {
                             shouldValidate: true,
-                          }
+                          },
                         );
                       }}
                     />

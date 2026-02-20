@@ -14,6 +14,7 @@ import { useForm } from "react-hook-form";
 import { sanitizeHtmlTags } from "../../Utils/sanitizeHtmlTags";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdCancel } from "react-icons/md";
+import { convertMeterToFeet } from "../../Utils/MeterToFeet";
 
 const AddItemPopup = ({
   addItemshow,
@@ -33,12 +34,30 @@ const AddItemPopup = ({
     setValue,
     reset,
     clearErrors,
+    watch,
     formState: { errors },
   } = useForm();
 
   const [loader, setLoader] = useState(false);
   const { userToken } = useSelector((state) => state.user);
   const [timeInput, setTimeInput] = useState("");
+  const [convertedValues, setConvertedValues] = useState({
+    length: "",
+    width: "",
+    height: "",
+  });
+
+  const lengthValue = watch("length");
+  const widthValue = watch("width");
+  const heightValue = watch("height");
+
+  useEffect(() => {
+    setConvertedValues({
+      length: convertMeterToFeet(lengthValue),
+      width: convertMeterToFeet(widthValue),
+      height: convertMeterToFeet(heightValue),
+    });
+  }, [lengthValue, widthValue, heightValue]);
 
   useEffect(() => {
     if (isUpdate === false) {
@@ -53,6 +72,14 @@ const AddItemPopup = ({
     if (Object.keys(itemList).length > 0) {
       setValue("itemName", itemList.name);
       setTimeInput(itemList.time);
+
+      setValue("length", itemList.length);
+      setValue("width", itemList.width);
+      setValue("height", itemList.height);
+      setValue("weight", itemList.weight);
+
+      setValue("stackable", itemList.stackable ? true : false);
+      setValue("rotatable", itemList.rotatable ? true : false);
     } else {
       reset();
       clearErrors();
@@ -85,14 +112,24 @@ const AddItemPopup = ({
 
   //----- function for edit subcategory items-----
   const updateApi = async (formdata) => {
+    console.log(formdata, "formdata");
     let requestData = new FormData();
     requestData.append("category_id", itemList ? itemList.id : "");
     requestData.append(
       "category_name",
-      formdata ? formdata.itemName && formdata.itemName.trim() : ""
+      formdata ? formdata.itemName && formdata.itemName.trim() : "",
     );
     requestData.append("parent_id", subEventKeyValue);
     requestData.append("time", Number(timeInput));
+
+    requestData.append("length", formdata.length);
+    requestData.append("width", formdata.width);
+    requestData.append("height", formdata.height);
+    requestData.append("weight", formdata.weight);
+
+    requestData.append("stackable", formdata.stackable ? 1 : 0);
+    requestData.append("rotatable", formdata.rotatable ? 1 : 0);
+
     setLoader(true);
     await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
       const msg = response && response.data && response.data.message;
@@ -133,10 +170,19 @@ const AddItemPopup = ({
     let requestData = new FormData();
     requestData.append(
       "category_name",
-      formdata ? formdata.itemName && formdata.itemName.trim() : ""
+      formdata ? formdata.itemName && formdata.itemName.trim() : "",
     );
     requestData.append("parent_id", subEventKeyValue);
     requestData.append("time", Number(timeInput));
+
+    requestData.append("length", formdata.length);
+    requestData.append("width", formdata.width);
+    requestData.append("height", formdata.height);
+    requestData.append("weight", formdata.weight);
+
+    requestData.append("stackable", formdata.stackable ? 1 : 0);
+    requestData.append("rotatable", formdata.rotatable ? 1 : 0);
+
     setLoader(true);
     await SwiftVanApi.addCategory(requestData, userToken).then((response) => {
       const msg = response && response.data && response.data.message;
@@ -265,6 +311,126 @@ const AddItemPopup = ({
                         </div>
                       </div>
                     </Form.Group>
+                  </Col>
+
+                  {/* LENGTH */}
+                  <Col lg={6}>
+                    <Form.Group className="popupInput mb-3">
+                      <Form.Label>{t("LENGTH")} (m)</Form.Label>
+                      <Form.Control
+                        type="number"
+                        step="0.01"
+                        placeholder={t("ENTER_LENGTH")}
+                        {...register("length", {
+                          required: { value: true, message: t("ENTER_LENGTH") },
+                          min: { value: 0.01, message: t("INVALID_LENGTH") },
+                          max: { value: 1000, message: t("INVALID_LENGTH") },
+                        })}
+                      />
+                      <small style={{ color: "gray" }}>
+                        {convertedValues.length &&
+                          `In feet : ${convertedValues.length}`}
+                      </small>
+                      {errors.length && (
+                        <p style={{ color: "red" }}>{errors.length.message}</p>
+                      )}
+                    </Form.Group>
+                  </Col>
+
+                  {/* WIDTH */}
+                  <Col lg={6}>
+                    <Form.Group className="popupInput mb-3">
+                      <Form.Label>{t("WIDTH")} (m)</Form.Label>
+                      <Form.Control
+                        type="number"
+                        step="0.01"
+                        placeholder={t("ENTER_WIDTH")}
+                        {...register("width", {
+                          required: { value: true, message: t("ENTER_WIDTH") },
+                          min: { value: 0.01, message: t("INVALID_WIDTH") },
+                          max: { value: 1000, message: t("INVALID_WIDTH") },
+                        })}
+                      />
+                      <small style={{ color: "gray" }}>
+                        {convertedValues.width &&
+                          `In feet : ${convertedValues.width}`}
+                      </small>
+                      {errors.width && (
+                        <p style={{ color: "red" }}>{errors.width.message}</p>
+                      )}
+                    </Form.Group>
+                  </Col>
+
+                  {/* HEIGHT */}
+                  <Col lg={6}>
+                    <Form.Group className="popupInput mb-3">
+                      <Form.Label>{t("HEIGHT")} (m)</Form.Label>
+                      <Form.Control
+                        type="number"
+                        step="0.01"
+                        placeholder={t("ENTER_HEIGHT")}
+                        {...register("height", {
+                          required: { value: true, message: t("ENTER_HEIGHT") },
+                          min: { value: 0.01, message: t("INVALID_HEIGHT") },
+                          max: { value: 1000, message: t("INVALID_HEIGHT") },
+                        })}
+                      />
+                      <small style={{ color: "gray" }}>
+                        {convertedValues.height &&
+                          `In feet : ${convertedValues.height}`}
+                      </small>
+                      {errors.height && (
+                        <p style={{ color: "red" }}>{errors.height.message}</p>
+                      )}
+                    </Form.Group>
+                  </Col>
+
+                  {/* WEIGHT */}
+                  <Col lg={6}>
+                    <Form.Group className="popupInput mb-3">
+                      <Form.Label>{t("WEIGHT")} (kg)</Form.Label>
+                      <Form.Control
+                        type="number"
+                        step="0.01"
+                        placeholder={t("ENTER_WEIGHT")}
+                        {...register("weight", {
+                          required: { value: true, message: t("ENTER_WEIGHT") },
+                          min: { value: 0.01, message: t("INVALID_WEIGHT") },
+                          max: { value: 100000, message: t("INVALID_WEIGHT") },
+                        })}
+                      />
+                      {errors.weight && (
+                        <p style={{ color: "red" }}>{errors.weight.message}</p>
+                      )}
+                    </Form.Group>
+                  </Col>
+
+                  {/* STACKABLE */}
+                  <Col lg={6}>
+                    <div className={Styles.switchRow}>
+                      <span>{t("STACKABLE")}</span>
+
+                      <Form.Check
+                        type="switch"
+                        className="packing_switch"
+                        id="stackable-switch"
+                        {...register("stackable")}
+                      />
+                    </div>
+                  </Col>
+
+                  {/* ROTATABLE */}
+                  <Col lg={6}>
+                    <div className={Styles.switchRow}>
+                      <span>{t("ROTATABLE")}</span>
+
+                      <Form.Check
+                        type="switch"
+                        className="packing_switch"
+                        id="rotatable-switch"
+                        {...register("rotatable")}
+                      />
+                    </div>
                   </Col>
                 </Row>
 

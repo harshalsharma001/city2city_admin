@@ -15,6 +15,7 @@ import { STATUS_CODES } from "../../Utils/StatusCode";
 import { STATUS_MSG } from "../../Utils/StatusMsg";
 import Loader from "../../Validation/LoadingSpinner";
 import { MdCancel } from "react-icons/md";
+import { convertMeterToFeet } from "../../Utils/MeterToFeet";
 
 function MetadataPopup({
   show,
@@ -33,6 +34,11 @@ function MetadataPopup({
     id: "",
     label: "",
   });
+  const [convertedValues, setConvertedValues] = useState({
+    length: "",
+    width: "",
+    height: "",
+  });
 
   const {
     register,
@@ -42,6 +48,7 @@ function MetadataPopup({
     reset,
     control,
     clearErrors,
+    watch,
   } = useForm({
     mode: "onChange",
   });
@@ -78,6 +85,18 @@ function MetadataPopup({
     }
   };
 
+  const lengthValue = watch("length");
+  const widthValue = watch("width");
+  const heightValue = watch("height");
+
+  useEffect(() => {
+    setConvertedValues({
+      length: convertMeterToFeet(lengthValue),
+      width: convertMeterToFeet(widthValue),
+      height: convertMeterToFeet(heightValue),
+    });
+  }, [lengthValue, widthValue, heightValue]);
+
   useEffect(() => {
     if (isUpdate === false) {
       reset();
@@ -97,6 +116,11 @@ function MetadataPopup({
       setValue("vehicleDescription", vanUpdateId.vehicle_description);
       setValue("minimumTime", vanUpdateId.time);
       setTimeInput(vanUpdateId.time);
+
+      // setValue("length", vanUpdateId.length);
+      // setValue("width", vanUpdateId.width);
+      // setValue("height", vanUpdateId.height);
+      // setValue("weight", vanUpdateId.weight);
     } else {
       setPreviewImage("");
       setShowPreview("");
@@ -164,6 +188,11 @@ function MetadataPopup({
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
+    // PostData.append("length", data.length);
+    // PostData.append("width", data.width);
+    // PostData.append("height", data.height);
+    // PostData.append("weight", data.weight);
+
     setIsLoading(true);
     let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
     res.then((data) => {
@@ -211,6 +240,11 @@ function MetadataPopup({
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
+    // PostData.append("length", data.length);
+    // PostData.append("width", data.width);
+    // PostData.append("height", data.height);
+    // PostData.append("weight", data.weight);
+
     setIsLoading(true);
     let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
     res.then((data) => {
@@ -422,6 +456,107 @@ function MetadataPopup({
                     })}
                   </Form.Select>
                 </Col>
+
+                {/* LENGTH */}
+                <Col lg={6}>
+                  <Form.Group className="popupInput mb-3">
+                    <Form.Label>{t("LENGTH")} (m)</Form.Label>
+                    <Form.Control
+                      type="number"
+                      step="0.01"
+                      placeholder={t("ENTER_LENGTH")}
+                      {...register("length", {
+                        required: { value: true, message: t("ENTER_LENGTH") },
+                        min: { value: 0.01, message: t("INVALID_LENGTH") },
+                        max: { value: 1000, message: t("INVALID_LENGTH") },
+                      })}
+                    />
+                    <small style={{ color: "gray" }}>
+                      {convertedValues.length &&
+                        `In feet : ${convertedValues.length}`}
+                    </small>
+                    {formState.errors.length && (
+                      <p style={{ color: "red" }}>
+                        {formState.errors.length.message}
+                      </p>
+                    )}
+                  </Form.Group>
+                </Col>
+
+                {/* WIDTH */}
+                <Col lg={6}>
+                  <Form.Group className="popupInput mb-3">
+                    <Form.Label>{t("WIDTH")} (m)</Form.Label>
+                    <Form.Control
+                      type="number"
+                      step="0.01"
+                      placeholder={t("ENTER_WIDTH")}
+                      {...register("width", {
+                        required: { value: true, message: t("ENTER_WIDTH") },
+                        min: { value: 0.01, message: t("INVALID_WIDTH") },
+                        max: { value: 1000, message: t("INVALID_WIDTH") },
+                      })}
+                    />
+                    <small style={{ color: "gray" }}>
+                      {convertedValues.width &&
+                        `In feet : ${convertedValues.width} ft`}
+                    </small>
+                    {formState.errors.width && (
+                      <p style={{ color: "red" }}>
+                        {formState.errors.width.message}
+                      </p>
+                    )}
+                  </Form.Group>
+                </Col>
+
+                {/* HEIGHT */}
+                <Col lg={6}>
+                  <Form.Group className="popupInput mb-3">
+                    <Form.Label>{t("HEIGHT")} (m)</Form.Label>
+                    <Form.Control
+                      type="number"
+                      step="0.01"
+                      placeholder={t("ENTER_HEIGHT")}
+                      {...register("height", {
+                        required: { value: true, message: t("ENTER_HEIGHT") },
+                        min: { value: 0.01, message: t("INVALID_HEIGHT") },
+                        max: { value: 1000, message: t("INVALID_HEIGHT") },
+                      })}
+                    />
+                    <small style={{ color: "gray" }}>
+                      {convertedValues.height &&
+                        `In feet : ${convertedValues.height}`}
+                    </small>
+                    {formState.errors.height && (
+                      <p style={{ color: "red" }}>
+                        {formState.errors.height.message}
+                      </p>
+                    )}
+                  </Form.Group>
+                </Col>
+
+                {/* WEIGHT */}
+                <Col lg={6}>
+                  <Form.Group className="popupInput mb-3">
+                    <Form.Label>{t("MAXIMUM_PAYLOAD_WEIGHT")} (kg)</Form.Label>
+                    <Form.Control
+                      type="number"
+                      step="0.01"
+                      placeholder={t("ENTER_WEIGHT")}
+                      {...register("weight", {
+                        required: { value: true, message: t("ENTER_WEIGHT") },
+                        min: { value: 0.01, message: t("INVALID_WEIGHT") },
+                        max: { value: 100000, message: t("INVALID_WEIGHT") },
+                      })}
+                    />
+                    {formState.errors.weight && (
+                      <p style={{ color: "red" }}>
+                        {formState.errors.weight.message}
+                      </p>
+                    )}
+                  </Form.Group>
+                </Col>
+
                 <Col lg={12}>
                   <Form.Group className="popupInput">
                     <Form.Label>{t("DESCRIPTION")}</Form.Label>
@@ -434,7 +569,7 @@ function MetadataPopup({
                       autoComplete="off"
                       {...register(
                         "vehicleDescription",
-                        Validation.vehicleDescription
+                        Validation.vehicleDescription,
                       )}
                       onChange={(e) => {
                         setValue("vehicleDescription", e.target.value, {

@@ -356,3 +356,11 @@
     padding: 15px 7px 0px 7px;
   }
 }
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
