@@ -117,10 +117,10 @@ function MetadataPopup({
       setValue("minimumTime", vanUpdateId.time);
       setTimeInput(vanUpdateId.time);
 
-      // setValue("length", vanUpdateId.length);
-      // setValue("width", vanUpdateId.width);
-      // setValue("height", vanUpdateId.height);
-      // setValue("weight", vanUpdateId.weight);
+      setValue("length", vanUpdateId.length);
+      setValue("width", vanUpdateId.width);
+      setValue("height", vanUpdateId.height);
+      setValue("weight", vanUpdateId.weight);
     } else {
       setPreviewImage("");
       setShowPreview("");
@@ -188,10 +188,10 @@ function MetadataPopup({
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
-    // PostData.append("length", data.length);
-    // PostData.append("width", data.width);
-    // PostData.append("height", data.height);
-    // PostData.append("weight", data.weight);
+    PostData.append("length", data.length);
+    PostData.append("width", data.width);
+    PostData.append("height", data.height);
+    PostData.append("weight", data.weight);
 
     setIsLoading(true);
     let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
@@ -240,10 +240,10 @@ function MetadataPopup({
     PostData.append("vehicle_description", trimmedVehicleDescription);
     PostData.append("vehicle_image", showPreview);
     PostData.append("time", Number(timeInput));
-    // PostData.append("length", data.length);
-    // PostData.append("width", data.width);
-    // PostData.append("height", data.height);
-    // PostData.append("weight", data.weight);
+    PostData.append("length", data.length);
+    PostData.append("width", data.width);
+    PostData.append("height", data.height);
+    PostData.append("weight", data.weight);
 
     setIsLoading(true);
     let res = SwiftVanApi.postVehicleTypeLists(authToken, PostData);
